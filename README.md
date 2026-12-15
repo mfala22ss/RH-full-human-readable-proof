@@ -32,6 +32,7 @@ each piece contributes, and the plan and agent prompt for the rest.
 | `docs/08-lean-uploads-and-translation.md` (+ PDF) | Why our Lean uploads add almost no understanding, and why the Lean cannot simply be turned into words |
 | `phase1/FINAL-REPORT.md` | Kimi's phase 1 report (22 CHECKED / 23 INFERRED, 24 milestones) |
 | `phase2/` | Kimi's phase 2 records: paper (30 pp), blueprint (17 pp), gaps, review packet, citation audit, edge kinds, validation |
+| `docs/09-checklist.md` (+ PDF) | The 5-stage method, what each phase did, and the done / open checklist |
 | `phase4/SWARM-SUMMARY.md` | Kimi's phase 4 swarm: 8 reports, 4 steps promoted, 4 residuals, caveats |
 | `kimi/PROMPT-phase2.md`, `kimi/PROMPT-phase3.md`, `kimi/PROMPT-phase5.md` | The prompts for the Kimi phases (phase 5 is next) |
 | `kimi/PROMPT.md` | The prompt given to Kimi K3.1 Pro (openmath) to produce the readable proof |
