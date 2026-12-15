@@ -34,7 +34,7 @@ each piece contributes, and the plan and agent prompt for the rest.
 | [`phase2/`](phase2/) | Kimi's phase 2 records: paper (30 pp), blueprint (17 pp), gaps, review packet, citation audit, edge kinds, validation |
 | [`docs/11-the-45-steps.md`](docs/11-the-45-steps.md) (+ PDF) | **The map, in full:** all 45 steps with their Lean declaration, file, Prove2Me node, grade and derivation size; how and why they were chosen |
 | [`docs/10-plan-and-status.md`](docs/10-plan-and-status.md) (+ PDF) | The plan, the seven steps, grades by phase, other write-ups, open issues, tools |
-| [`openmath-chats/`](openmath-chats/) | Exports of the Open Math chats that ran phases 1 to 6 |
+| [`openmath-chats/`](openmath-chats/) | Exports of the Open Math chats: phases 1 to 7 (continuation chat, full to 15 Dec 16:20 UTC) and the separate review of the phase 6 paper |
 | [`docs/09-checklist.md`](docs/09-checklist.md) (+ PDF) | The 5-stage method, what each phase did, and the done / open checklist |
 | [`derivations/`](derivations/README.md) | **One page per step**: statement, derivation, grade, Lean and Prove2Me links, full reports |
 | [`kimi-deliver/`](kimi-deliver/) | Kimi's phase 5 and 6 deliveries, unchanged (papers, reports, checks) |
