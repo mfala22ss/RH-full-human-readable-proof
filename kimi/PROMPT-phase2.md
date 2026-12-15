@@ -34,13 +34,16 @@ W2. The three missing nodes (Data.remainder_eq, re_logDerivMean_one, primeError_
   /theorems/:id/graph of their parents): they may exist under another name.
   If none exists: PUBLISH_NEW_NODES = NO. Write each as a ready-to-publish draft
   (drafts/<name>.lean with formal statement, preamble, and the proof copied with credit from the
-  compact source, compiled with `lake env lean` on that single file) and list them in the final
-  report. Do not publish. I will decide.
+  compact source). The compact source pins Lean v4.35.0 / Mathlib 56a00585, but Prove2Me envs
+  differ (check the env of the parent node). Compile each draft with `lake env lean` in an
+  environment matching the target Prove2Me env; if it needs porting, say so and list what broke.
+  List them in the final report. Do not publish. I will decide.
 
 W3. The 25 expository Uses edges with no accepted-import path.
   Do NOT run a full build. For each edge A uses B, classify by reading the pinned source:
-  (a) module-internal: B's name appears in A's proof body in the same module -> keep the edge,
-      mark kind=module-internal, cite the line;
+  (a) module-internal: B is called in A's proof body (in code, not in a comment or docstring, and
+      the name resolves to the same declaration, not a same-named one in another namespace) ->
+      keep the edge, mark kind=module-internal, cite the line;
   (b) transitive: B is reached through a named intermediate -> replace with the real path;
   (c) expository-only: no Lean dependency at all -> keep it only if the prose genuinely needs it,
       drawn dashed and labelled "explanatory, not a Lean dependency"; otherwise delete it.
