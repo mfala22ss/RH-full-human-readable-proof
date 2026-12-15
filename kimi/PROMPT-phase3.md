@@ -27,7 +27,7 @@ happen. Use docs/05-who-did-what.md in the repo rh-full-human-readable-proof as 
 1c. Replace internal labels in running text with descriptive names. Write "the polar window
   lemma (spine-polar)" at first use, then the descriptive name only. Labels such as
   ch2-jet-exponent appear only in the correspondence table, the blueprint and the graph.
-1d. Make the chapter titles say what they prove: "Chapter 2. Theorems A and B: the upper bound",
+1d. Make the chapter titles name what each chapter covers: "Chapter 2. Theorems A and B: the upper bound",
   "Chapter 3. Theorem C: the lower bound". The spine figure gets a legend that a non-expert can
   read, and a simplified version (about 10 boxes: setup, A, B, C, star, Landau, GRH, RH) placed
   before the full 45-node graph.
