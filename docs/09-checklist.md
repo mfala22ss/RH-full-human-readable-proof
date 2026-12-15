@@ -34,7 +34,8 @@ and sent for review (docs/04).
 | 2 | Kimi | More stage 3; classified the 59 arrows; citation audit; gaps list | 28 CHECKED / 17 INFERRED; 30-page paper |
 | 3 | Kimi | Introduced EXPLAINED (stage 4). Its final report was not shown to us | 13 EXPLAINED claimed (see 3.2) |
 | 4 | Kimi swarm | Eight deep dives on the hardest stage 3 gaps | 4 steps promoted to CHECKED; 4 narrowed to exact lines |
-| 5 | Kimi (running) | Export, rebuild PDFs, split maths from textbook credit, close the remaining gaps | 13 EXPLAINED / 20 CHECKED / 12 INFERRED so far |
+| 5 | Kimi | Export, rebuild PDFs, split maths from textbook credit, close the remaining gaps | 15 EXPLAINED / 21 CHECKED / 9 INFERRED |
+| 6 | Kimi (running) | Compare with other write-ups, re-audit EXPLAINED, close last gaps, readable paper | 11 EXPLAINED / 27 CHECKED / 7 INFERRED so far |
 
 # 3. Checklist
 
@@ -51,16 +52,15 @@ and sent for review (docs/04).
 
 ## 3.2 In progress or not yet confirmed
 
-- [ ] Stage 3 for all 45 steps: 33 done (13 EXPLAINED + 20 CHECKED), **12 still INFERRED**
-- [ ] ch3-ribet residual (RibetFirstOrder.lean:171-184): Kimi is working on it now
-- [ ] The 13 EXPLAINED entries: graded without docs/06 in Kimi's workspace. Re-check each against the 8 parts before trusting the number
+- [ ] Stage 3 for all 45 steps: 38 done (11 EXPLAINED + 27 CHECKED), **7 still INFERRED** (phase 6, 16 Dec)
+- [x] ch3-ribet, ch2-energy, ch3-exchange (3 parts) closed in phase 5
+- [x] EXPLAINED re-audit (phase 6): 6 of 15 demoted; docs/06 itself still not in Kimi's workspace
 - [ ] We have not seen the phase 5 files ourselves; checksums and content to be checked when they arrive
 
 ## 3.3 Remaining
 
-- [ ] Close ch2-energy (Moments.lean:131-182)
-- [ ] Close ch3-exchange in three parts (top period exchange, one-plane descent, equal-rank nonvanishing)
-- [ ] Close the other 9 INFERRED steps (not named in Kimi's latest output; ask for the list)
+- [ ] Close the last 7 INFERRED steps
+- [ ] Compare with Rubinstein, Banks, Adriazola (phase 6 running; see docs/10)
 - [ ] Stage 4 for all 45 steps, spine first: the star inequality (Main.lean:121), spine-data, spine-volume
 - [ ] Textbook credit: spine-data, spine-landau (Montgomery and Vaughan Lemma 15.1), ch3-exchange, plus the 8 background citations from phase 2. Needs someone with the books
 - [ ] Decide the depth: which of the many supporting lemmas (69% of the Lean lines) are explained and which are cited as standard results, as a journal paper would
@@ -78,5 +78,5 @@ and sent for review (docs/04).
 # 4. How you know it is finished
 
 All 45 steps EXPLAINED, no INFERRED left, every citation verified, the paper passes its gates,
-and at least one independent expert has reviewed it. Counting today: stage 3 is about 73%
-(33 of 45), stage 4 is unconfirmed, stage 5 has not started.
+and at least one independent expert has reviewed it. Counting on 16 Dec: stage 3 is about 84%
+(38 of 45), stage 4 is 11 of 45, stage 5 has not started.
