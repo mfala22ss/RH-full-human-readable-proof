@@ -36,6 +36,8 @@ each piece contributes, and the plan and agent prompt for the rest.
 | [`docs/10-plan-and-status.md`](docs/10-plan-and-status.md) (+ PDF) | The plan, the seven steps, grades by phase, other write-ups, open issues, tools |
 | [`openmath-chats/`](openmath-chats/) | Exports of the Open Math chats that ran phases 1 to 6 |
 | [`docs/09-checklist.md`](docs/09-checklist.md) (+ PDF) | The 5-stage method, what each phase did, and the done / open checklist |
+| [`phase6/SUMMARY.md`](phase6/SUMMARY.md) | Kimi's phase 6 result: 11 / 27 / 7, re-audit, 73-page paper, 306-page derivations |
+| [`kimi/PROMPT-phase7.md`](kimi/PROMPT-phase7.md) | **Next prompt** (new chat; attach docs/06 and Rubinstein v2) |
 | [`phase5/SUMMARY.md`](phase5/SUMMARY.md) | Kimi's phase 5 result: 15 / 21 / 9, residuals closed, caveats |
 | [`phase4/SWARM-SUMMARY.md`](phase4/SWARM-SUMMARY.md) | Kimi's phase 4 swarm: 8 reports, 4 steps promoted, 4 residuals, caveats |
 | [`kimi/PROMPT-phase2.md`](kimi/PROMPT-phase2.md), [`kimi/PROMPT-phase3.md`](kimi/PROMPT-phase3.md), [`kimi/PROMPT-phase5.md`](kimi/PROMPT-phase5.md), [`kimi/PROMPT-phase6.md`](kimi/PROMPT-phase6.md) | The prompts for the Kimi phases (phase 6 is next) |
@@ -54,7 +56,7 @@ figures (15 Dec 2026, 14:48 UTC) unless marked otherwise.
 |---|---|---|
 | 1. Map | Done | 45 steps, 59 arrows, each tied to a Lean declaration and a Prove2Me node |
 | 2. Derive | 38 of 45 | Every non-INFERRED step has a written derivation |
-| 3. Explain | 11 of 45 | Graded EXPLAINED; 7 of those 11 look too short (see below) |
+| 3. Explain | 11 of 45 | Graded EXPLAINED after Kimi's phase 6 re-audit, which demoted 6 |
 | 4. Self-check | Done for phases 4 and 5 | Agent cross-review plus small Lean checks; no outside reviewer |
 | 5. Compare | In progress | Against Rubinstein, [Banks](https://arxiv.org/abs/2612.09198) and Adriazola |
 | 6. Assemble | First build | Phase 5 paper 135 pp; phase 6 rebuild in progress |
@@ -105,10 +107,12 @@ figures (15 Dec 2026, 14:48 UTC) unless marked otherwise.
 ### 3. Explain
 
 - **What.** For each step, the eight parts in [`docs/06`](docs/06-what-understanding-means.md): plain statement, definitions with Lean names, why it is needed, the idea, the justified proof, a worked example, what breaks without each hypothesis, and what is still unexplained.
-- **How many.** 11 steps are graded EXPLAINED. **Caveat (ANALYSIS, ours):** 7 of the 11 have a stored
-  entry under 100 words (4.3, 4.11, 4.12, 5.5, 5.16, 6.2, 6.7). Eight parts cannot fit in that
-  space, so either the explanation lives elsewhere or the grade is too generous. Treat them as
-  CHECKED at best until the files are read.
+- **How many.** 11 steps are graded EXPLAINED. Kimi's phase 6 re-audit demoted 6 others back to CHECKED and
+  lists the exact repair for each (`deliver/phase6/reports/GRADE-REAUDIT.md`). **Correction (16 Dec):** an
+  earlier note here said 7 of the 11 looked too short. That came from counting only the proof field of
+  each entry; the other parts are stored in separate fields, and two steps (`spine-B`, `spine-one-sided`)
+  have full reports of their own. The short count was not evidence of over-grading. Every grade is still
+  Kimi reviewing Kimi.
 - **Why.** Checking that a step is true is not the same as understanding why it is true.
 - **Where.** [`docs/06-what-understanding-means.md`](docs/06-what-understanding-means.md); the list in [`docs/11`](docs/11-the-45-steps.md) section 4.
 

@@ -131,18 +131,11 @@ GRHLean node uploaded by other accounts; nothing here was newly proved on Prove2
 - 5.13 `spine-fit`: Fit families of twists exist ([src/New/Selmer/FitTwistsExist.lean:24](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean#L24))
 - 5.14 `ch3-lift-ratio`: Cost of one lift ([src/New/Rows/LiftVolumeHeight.lean:103](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean#L103))
 
-**EXPLAINED, 11 steps.** Seven of them have a stored entry under 100 words:
-- 4.3 `ch2-jet-size` (61 words)
-- 4.11 `spine-B` (65 words)
-- 4.12 `spine-family` (68 words)
-- 5.5 `spine-product-formula` (58 words)
-- 5.16 `spine-C` (87 words)
-- 6.2 `spine-one-sided` (94 words)
-- 6.7 `spine-rh` (52 words)
-
-An eight-part explanation ([docs/06](06-what-understanding-means.md)) cannot fit in under 100 words, so either the explanation
-lives in a separate file or the grade is too generous. ANALYSIS: to be checked when the phase 6
-files are downloaded; until then treat these 7 as CHECKED at best.
+**EXPLAINED, 11 steps.** The "Words" column counts only the proof field of each entry. Kimi stores
+the other parts of the eight-part standard in separate fields, and `spine-B` and `spine-one-sided` have full
+reports of their own, so a short count does not mean a thin explanation. (An earlier version of this file
+said the 7 shortest were probably over-graded; Kimi's phase 6 re-audit, `GRADE-REAUDIT.md`, checked each
+one part by part and kept them, while demoting 6 other entries. Still self-review.)
 
 **Largest derivations (the hard parts, closed in phases 4 and 5):**
 
