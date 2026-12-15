@@ -11,7 +11,7 @@ already proved adds certainty that was not missing, and no explanation.
 
 | What we put on Prove2Me | What it actually does | Understanding added |
 |---|---|---|
-| Mission 16fb55a5, 43 milestones | An ordered checklist: each milestone points to a node someone else already proved | **A little**: it is a table of contents. Useful for finding your way, not for knowing why |
+| [Mission 16fb55a5](https://prove2.me/missions/The_compact_Lean_edition_of_the_Alp%C3%B6ge_and_Claude_proof_of_GRH_for_Dirichlet_L-functions%3A_a_guided_formal_reading), 43 milestones | An ordered checklist: each milestone points to a node someone else already proved | **A little**: it is a table of contents. Useful for finding your way, not for knowing why |
 | Proofs for the Theorem A and C nodes (submissions 9e7fbe04, 3af09556) | Re-check in Lean statements that Alpöge's code already establishes | **None**: a second machine check of the same fact |
 | Kimi's submission 8dbd017d (Row0b implies GRH) | Ignored its hypothesis and imported GRH | **None** |
 | Classical background (zero criteria, explicit formula), by openmath | Formalised textbook facts near RH | **Some, for learners**, but these are not steps of Alpöge's proof |

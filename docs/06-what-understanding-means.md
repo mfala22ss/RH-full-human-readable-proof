@@ -13,7 +13,7 @@ things, and only three of them have happened so far.
 |---|---|---|
 | **Navigation**: what the steps are, in what order, where each one is | Yes | 45 steps, each with file:line and Prove2Me id; the spine picture |
 | **Translation**: Lean syntax rewritten as ordinary mathematics | Yes | `D.m * D.remainder ≤ D.logB ^ 2 * D.budget` becomes "m·rem ≤ (log b)²·B" |
-| **Audit**: caveats a reader would miss | Yes | `one_square` allows its constant to be zero; data exist only for large x |
+| **Audit**: caveats a reader would miss | Yes | [`one_square`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/OneSquare.lean#L59) allows its constant to be zero; data exist only for large x |
 | **Explanation**: *why* each step is true and *why* it is needed | **Mostly not yet** | see Section 2 |
 
 So my earlier sentence "it added understanding" was too strong. The accurate version (ANALYSIS):

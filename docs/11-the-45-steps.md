@@ -12,8 +12,8 @@ the Lean declaration and file, its Prove2Me node, and its current grade.
 
 Grades as of phase 6 (Kimi's records, 15 Dec 2026 14:48 UTC): **11 EXPLAINED, 27 CHECKED, 7 INFERRED**.
 Source of the grades: Kimi's own tool output at record 49524 of the exported chat
-(`openmath-chats/pathway-rh-continuation-raw.json`). Source of labels, declarations, files and
-node ids: the correspondence table in `phase2/rh-grh-readable-proof.pdf`. Titles: `phase2/blueprint.pdf`.
+([`openmath-chats/pathway-rh-continuation-raw.json`](../openmath-chats/pathway-rh-continuation-raw.json)). Source of labels, declarations, files and
+node ids: the correspondence table in [`phase2/rh-grh-readable-proof.pdf`](../phase2/rh-grh-readable-proof.pdf). Titles: [`phase2/blueprint.pdf`](../phase2/blueprint.pdf).
 All grades are Kimi reviewing Kimi; none is a human verdict.
 
 Every declaration name and file below was checked against the source at commit 72fead1 (16 Dec 2026): the named declaration is on the linked line. Kimi's tables had cut off 12 names and gave some files only as a folder; those were completed from the source and agree with the line numbers in the phase 2 paper. One Kimi label was wrong: step 5.7 is `SidePairing.scaledCupBounds_sparse_thick`, not a `Lift.KummerChart` lemma. Each file link opens the file on GitHub at that line.
@@ -91,12 +91,12 @@ GRHLean node uploaded by other accounts; nothing here was newly proved on Prove2
 
 # 2. How the 45 were chosen
 
-1. **Start at the top.** Kimi began at the final theorems in `src/Main.lean` (Mathlib's
-   `RiemannHypothesis`) and `src/New/Main.lean` (GRH, zeros on the line) and walked backward
+1. **Start at the top.** Kimi began at the final theorems in [`src/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean) (Mathlib's
+   [`RiemannHypothesis`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/RiemannZeta.html#RiemannHypothesis)) and [`src/New/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean) (GRH, zeros on the line) and walked backward
    through what each proof calls.
 2. **Follow the author's own split.** The source's `GUIDE.md` organises the proof around one
    main inequality (step 6.1) fed by Theorems A, B and C. Each of those became a chapter.
-3. **Stop where textbook material begins.** Each chapter stops at `src/Lib` (69% of the lines:
+3. **Stop where textbook material begins.** Each chapter stops at [`src/Lib`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib) (69% of the lines:
    standard analysis, number theory and representation theory). Those results are cited, not
    re-explained, as a journal paper would. Only 2 of the 45 steps sit in `Lib`
    (the quadratic twist and the seesaw).
@@ -107,7 +107,7 @@ GRHLean node uploaded by other accounts; nothing here was newly proved on Prove2
    matching node on Prove2Me, found by walking the platform graph from `Riemann_hypothesis`.
 6. **Record the arrows.** The 59 "uses" arrows between steps were classified by checking real
    calls in the code: 19 platform-import, 15 platform-decomposition, 9 transitive, 2
-   module-internal, 14 expository-only (`phase2/edge-kinds.json`, explained in docs/07).
+   module-internal, 14 expository-only ([`phase2/edge-kinds.json`](../phase2/edge-kinds.json), explained in [docs/07](07-reading-the-graph.md)).
 
 # 3. Why it was cut this way
 
@@ -115,7 +115,7 @@ GRHLean node uploaded by other accounts; nothing here was newly proved on Prove2
   The spine is 1,917 lines (1.7%); the rest is the machinery behind A, B and C and the library.
 - **Checkability.** One step equals one Lean location, so a referee can check each paragraph
   of prose against one piece of code, and the grade says whether anyone has.
-- **Reuse of what is standard.** Stopping at `src/Lib` keeps the paper about the new argument,
+- **Reuse of what is standard.** Stopping at [`src/Lib`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib) keeps the paper about the new argument,
   not about re-proving textbook results.
 - **A known worklist.** Every step not yet CHECKED is a named, located task (section 4).
 
@@ -140,7 +140,7 @@ GRHLean node uploaded by other accounts; nothing here was newly proved on Prove2
 - 6.2 `spine-one-sided` (94 words)
 - 6.7 `spine-rh` (52 words)
 
-An eight-part explanation (docs/06) cannot fit in under 100 words, so either the explanation
+An eight-part explanation ([docs/06](06-what-understanding-means.md)) cannot fit in under 100 words, so either the explanation
 lives in a separate file or the grade is too generous. ANALYSIS: to be checked when the phase 6
 files are downloaded; until then treat these 7 as CHECKED at best.
 

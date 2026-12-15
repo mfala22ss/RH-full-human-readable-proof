@@ -8,7 +8,7 @@ date: "15 December 2026"
 - **Alpöge's proof** is a computer program: Lean code that the computer has checked line by
   line. It proves the Riemann Hypothesis and GRH for Dirichlet L-functions (ESTABLISHED as a
   machine-checked result: recompiled independently by Sutherland, statement certified by the
-  Lean FRO and Mathlib, 21 Nov 2026). It is correct (machine
+  [Lean FRO and Mathlib, 21 Nov 2026](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)). It is correct (machine
   checked, re-checked independently) but almost no human can read it.
 - **Our work** is a **guidebook** to that program. It proves nothing new. It tells a human reader
   what each part of the code does, in which order, and why, and it lists honestly the parts the
@@ -23,7 +23,7 @@ been inside.
 | Layer | What it is | Who made it | Where it lives |
 |---|---|---|---|
 | 1. The proof | Lean code, about 112,800 lines in 794 files (compact edition) | Levent Alpöge with Claude, 20 Nov 2026; compact edition by L. Sernau | github.com/lsernau/grh-lean, commit 72fead1, folder grh-compact |
-| 1a. Checks of the proof | Independent recompilation and audits | Andrew Sutherland (MIT), Lean FRO and Mathlib statement | math.mit.edu/~drew/grh/ |
+| 1a. Checks of the proof | Independent recompilation and audits | Andrew [Sutherland](https://math.mit.edu/~drew/grh/) (MIT), [Lean FRO and Mathlib statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) | [math.mit.edu/~drew/grh/](https://math.mit.edu/~drew/grh/) |
 | 2. The proof on Prove2Me | The same Lean results uploaded as many small theorem nodes (the "GRHLean" nodes: 1,486, of which 1,479 Proved on 15 Dec) | Other Prove2Me users (marwahaha, dbenbenn, mwm and others) | prove2.me, tag grh |
 | 3. Our guidebook | A mission that orders the key nodes, a readable paper, a blueprint, a review packet | You (Meshaal), with Claude Code and openmath (Kimi) | below |
 
@@ -31,14 +31,14 @@ been inside.
 
 | Item | What it is for | Where |
 |---|---|---|
-| Mission 16fb55a5 "the spine" | The ordered checklist of the 43 main steps on Prove2Me (19 by Claude Code, 24 added by Kimi), each linked to an already Proved node | prove2.me/missions, mission id 16fb55a5 |
+| [Mission 16fb55a5](https://prove2.me/missions/The_compact_Lean_edition_of_the_Alp%C3%B6ge_and_Claude_proof_of_GRH_for_Dirichlet_L-functions%3A_a_guided_formal_reading) "the spine" | The ordered checklist of the 43 main steps on Prove2Me (19 by Claude Code, 24 added by Kimi), each linked to an already Proved node | prove2.me/missions, mission id 16fb55a5 |
 | The readable paper (30 pages) | The guidebook in prose: the whole argument, step by step | `rh-grh-readable-proof.pdf` |
 | The blueprint (17 pages) | The same 45 steps, one box per step, each with its Lean name and status | `blueprint.pdf` |
 | The dependency graph | A picture of which step uses which | page 7 of the paper |
-| GAPS.md | Every place the guidebook is still incomplete | `GAPS.md` |
-| REVIEW-PACKET.md | 10 yes/no questions for a human expert | `REVIEW-PACKET.md` |
+| GAPS.md | Every place the guidebook is still incomplete | [`GAPS.md`](../phase2/GAPS.md) |
+| REVIEW-PACKET.md | 10 yes/no questions for a human expert | [`REVIEW-PACKET.md`](../phase2/REVIEW-PACKET.md) |
 | 3 draft lemmas | Small Lean pieces with no node yet; checked, **not published** | `drafts/` |
-| Earlier uploads | Classical background (zero criteria, explicit formula), not part of Alpöge's route | see `docs/03-uploads.md` |
+| Earlier uploads | Classical background (zero criteria, explicit formula), not part of Alpöge's route | see [`docs/03-uploads.md`](03-uploads.md) |
 
 # Decoder: what the confusing names mean
 
@@ -82,7 +82,7 @@ So "INFERRED" never means "unproved". It means "our explanation is unfinished".
 - 28 of 45 steps have a written explanation checked against the code (Kimi's count, phase 2;
   it was 22 after phase 1).
 - Concrete findings a reader would otherwise miss:
-  - one step (`one_square`) allows its key constant to be zero, so it gives no comparison by
+  - one step ([`one_square`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/OneSquare.lean#L59)) allows its key constant to be zero, so it gives no comparison by
     itself; the needed non-vanishing comes from a different, separate theorem;
   - the "admissible data" exist only for large x and small epsilon, not for all sizes;
   - six of the textbook results the code relies on are stated differently in the books

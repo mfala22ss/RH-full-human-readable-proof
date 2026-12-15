@@ -12,42 +12,42 @@ each piece contributes, and the plan and agent prompt for the rest.
 
 | Question | Answer (2026-12-15) | Source |
 |---|---|---|
-| Is RH proved as a formal statement? | Yes: Lean proof, kernel-checked by several independent checkers; statement is Mathlib's own `RiemannHypothesis` | Lean FRO and Mathlib Initiative joint statement, 21 Nov 2026; Sutherland's files at math.mit.edu/~drew/grh/ |
-| Is GRH proved? | For **Dirichlet L-functions** only. Dedekind zeta (ERH), Artin and Dedekind conjectures were announced on 7 Dec 2026 as Lean **statements without proofs** | Rubinstein et al., "Alpöge's 41 Lean files described", draft 0.5 |
-| Is there a readable proof? | No. Alpöge released Lean only. Zhang's 76-page note is partly AI-written and not claimed faithful; Liu's prose proof (arXiv 2611.38136) is not refereed | see `docs/01-why-the-lean-proof-is-not-readable.md` |
-| What is explained so far? | 45 main steps mapped to the Lean. Of these, 11 are graded EXPLAINED, 27 CHECKED, 7 INFERRED (Kimi, phase 6, 15 Dec 2026; not yet independently checked). Measured by lines, the 45 steps sit on the spine, which is 1.7% of the 112,827-line compact edition | `docs/11-the-45-steps.md`, `docs/02-the-approach.md` |
+| Is RH proved as a formal statement? | Yes: Lean proof, kernel-checked by several independent checkers; statement is Mathlib's own [`RiemannHypothesis`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/RiemannZeta.html#RiemannHypothesis) | [Lean FRO and Mathlib Initiative joint statement, 21 Nov 2026](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/); [Sutherland's files](https://math.mit.edu/~drew/grh/) at [math.mit.edu/~drew/grh/](https://math.mit.edu/~drew/grh/) |
+| Is GRH proved? | For **Dirichlet L-functions** only. Dedekind zeta (ERH), Artin and Dedekind conjectures were announced on 7 Dec 2026 as Lean **statements without proofs** | [Rubinstein](https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/) et al., "Alpöge's 41 Lean files described", draft 0.5 |
+| Is there a readable proof? | No. Alpöge released Lean only. [Zhang's 76-page note](https://hexagonmath.org/2611.00809v2) is partly AI-written and not claimed faithful; Liu's prose proof ([arXiv 2611.38136](https://arxiv.org/abs/2611.38136)) is not refereed | see [`docs/01-why-the-lean-proof-is-not-readable.md`](docs/01-why-the-lean-proof-is-not-readable.md) |
+| What is explained so far? | 45 main steps mapped to the Lean. Of these, 11 are graded EXPLAINED, 27 CHECKED, 7 INFERRED (Kimi, phase 6, 15 Dec 2026; not yet independently checked). Measured by lines, the 45 steps sit on the spine, which is 1.7% of the 112,827-line compact edition | [`docs/11-the-45-steps.md`](docs/11-the-45-steps.md), [`docs/02-the-approach.md`](docs/02-the-approach.md) |
 
 ## Contents
 
 | File | What it is |
 |---|---|
-| `docs/01-why-the-lean-proof-is-not-readable.md` | Why a verified Lean proof does not give human understanding, measured on the compact edition |
-| `docs/02-the-approach.md` | The blueprint method, and why it makes the proof readable |
-| `docs/03-uploads.md` | Every RH, GRH and L-function upload to Prove2Me, by the user's Claude Code pipeline and by openmath (Kimi), with links and what each one adds to human understanding |
-| `docs/APPENDIX-node-ids.md` | All 170 node ids and 4 mission links, read from the Prove2Me API |
-| `docs/04-getting-it-reviewed.md` | How to get a human to review it: arXiv endorsement, Annals of Formalized Mathematics rules |
-| `docs/05-who-did-what.md` (+ PDF) | **Start here.** Plain map: Alpöge's proof vs the Prove2Me copies vs this project, and a decoder for the names |
-| `docs/06-what-understanding-means.md` (+ PDF) | Translation vs explanation, the star inequality shown three ways, the eight-part standard |
-| `docs/07-reading-the-graph.md` (+ PDF) | How to read the proof graph: boxes, statuses, the five arrow kinds, the proof in twelve boxes, all 45 steps |
-| `docs/08-lean-uploads-and-translation.md` (+ PDF) | Why our Lean uploads add almost no understanding, and why the Lean cannot simply be turned into words |
-| `phase1/FINAL-REPORT.md` | Kimi's phase 1 report (22 CHECKED / 23 INFERRED, 24 milestones) |
-| `phase2/` | Kimi's phase 2 records: paper (30 pp), blueprint (17 pp), gaps, review packet, citation audit, edge kinds, validation |
-| `docs/11-the-45-steps.md` (+ PDF) | **The map, in full:** all 45 steps with their Lean declaration, file, Prove2Me node, grade and derivation size; how and why they were chosen |
-| `docs/10-plan-and-status.md` (+ PDF) | The plan, the seven steps, grades by phase, other write-ups, open issues, tools |
-| `openmath-chats/` | Exports of the Open Math chats that ran phases 1 to 6 |
-| `docs/09-checklist.md` (+ PDF) | The 5-stage method, what each phase did, and the done / open checklist |
-| `phase5/SUMMARY.md` | Kimi's phase 5 result: 15 / 21 / 9, residuals closed, caveats |
-| `phase4/SWARM-SUMMARY.md` | Kimi's phase 4 swarm: 8 reports, 4 steps promoted, 4 residuals, caveats |
-| `kimi/PROMPT-phase2.md`, `kimi/PROMPT-phase3.md`, `kimi/PROMPT-phase5.md`, `kimi/PROMPT-phase6.md` | The prompts for the Kimi phases (phase 6 is next) |
-| `kimi/PROMPT.md` | The prompt given to Kimi K3.1 Pro (openmath) to produce the readable proof |
-| `kimi/skills/` | The skills and the RH/GRH ledger Kimi reads first |
-| `paper/rh-readable-proof-status.pdf` | All of the above, typeset |
-| `data/prove2me-inventory-2026-12-15.json` | Raw API data behind the tables |
+| [`docs/01-why-the-lean-proof-is-not-readable.md`](docs/01-why-the-lean-proof-is-not-readable.md) | Why a verified Lean proof does not give human understanding, measured on the compact edition |
+| [`docs/02-the-approach.md`](docs/02-the-approach.md) | The blueprint method, and why it makes the proof readable |
+| [`docs/03-uploads.md`](docs/03-uploads.md) | Every RH, GRH and L-function upload to Prove2Me, by the user's Claude Code pipeline and by openmath (Kimi), with links and what each one adds to human understanding |
+| [`docs/APPENDIX-node-ids.md`](docs/APPENDIX-node-ids.md) | All 170 node ids and 4 mission links, read from the Prove2Me API |
+| [`docs/04-getting-it-reviewed.md`](docs/04-getting-it-reviewed.md) | How to get a human to review it: [arXiv endorsement](https://info.arxiv.org/help/endorsement.html), [Annals of Formalized Mathematics](https://afm.episciences.org/) rules |
+| [`docs/05-who-did-what.md`](docs/05-who-did-what.md) (+ PDF) | **Start here.** Plain map: Alpöge's proof vs the Prove2Me copies vs this project, and a decoder for the names |
+| [`docs/06-what-understanding-means.md`](docs/06-what-understanding-means.md) (+ PDF) | Translation vs explanation, the star inequality shown three ways, the eight-part standard |
+| [`docs/07-reading-the-graph.md`](docs/07-reading-the-graph.md) (+ PDF) | How to read the proof graph: boxes, statuses, the five arrow kinds, the proof in twelve boxes, all 45 steps |
+| [`docs/08-lean-uploads-and-translation.md`](docs/08-lean-uploads-and-translation.md) (+ PDF) | Why our Lean uploads add almost no understanding, and why the Lean cannot simply be turned into words |
+| [`phase1/FINAL-REPORT.md`](phase1/FINAL-REPORT.md) | Kimi's phase 1 report (22 CHECKED / 23 INFERRED, 24 milestones) |
+| [`phase2/`](phase2/) | Kimi's phase 2 records: paper (30 pp), blueprint (17 pp), gaps, review packet, citation audit, edge kinds, validation |
+| [`docs/11-the-45-steps.md`](docs/11-the-45-steps.md) (+ PDF) | **The map, in full:** all 45 steps with their Lean declaration, file, Prove2Me node, grade and derivation size; how and why they were chosen |
+| [`docs/10-plan-and-status.md`](docs/10-plan-and-status.md) (+ PDF) | The plan, the seven steps, grades by phase, other write-ups, open issues, tools |
+| [`openmath-chats/`](openmath-chats/) | Exports of the Open Math chats that ran phases 1 to 6 |
+| [`docs/09-checklist.md`](docs/09-checklist.md) (+ PDF) | The 5-stage method, what each phase did, and the done / open checklist |
+| [`phase5/SUMMARY.md`](phase5/SUMMARY.md) | Kimi's phase 5 result: 15 / 21 / 9, residuals closed, caveats |
+| [`phase4/SWARM-SUMMARY.md`](phase4/SWARM-SUMMARY.md) | Kimi's phase 4 swarm: 8 reports, 4 steps promoted, 4 residuals, caveats |
+| [`kimi/PROMPT-phase2.md`](kimi/PROMPT-phase2.md), [`kimi/PROMPT-phase3.md`](kimi/PROMPT-phase3.md), [`kimi/PROMPT-phase5.md`](kimi/PROMPT-phase5.md), [`kimi/PROMPT-phase6.md`](kimi/PROMPT-phase6.md) | The prompts for the Kimi phases (phase 6 is next) |
+| [`kimi/PROMPT.md`](kimi/PROMPT.md) | The prompt given to Kimi K3.1 Pro (openmath) to produce the readable proof |
+| [`kimi/skills/`](kimi/skills/) | The skills and the RH/GRH ledger Kimi reads first |
+| [`paper/rh-readable-proof-status.pdf`](paper/rh-readable-proof-status.pdf) | All of the above, typeset |
+| [`data/prove2me-inventory-2026-12-15.json`](data/prove2me-inventory-2026-12-15.json) | Raw API data behind the tables |
 
 ## How the work is done: the seven steps in detail
 
 Grades used below. **INFERRED**: a summary only. **CHECKED**: the prose matches the Lean line by line.
-**EXPLAINED**: all eight parts of the standard in `docs/06` are present. Counts are Kimi's phase 6
+**EXPLAINED**: all eight parts of the standard in [`docs/06`](docs/06-what-understanding-means.md) are present. Counts are Kimi's phase 6
 figures (15 Dec 2026, 14:48 UTC) unless marked otherwise.
 
 | Step | Status | One line |
@@ -56,9 +56,9 @@ figures (15 Dec 2026, 14:48 UTC) unless marked otherwise.
 | 2. Derive | 38 of 45 | Every non-INFERRED step has a written derivation |
 | 3. Explain | 11 of 45 | Graded EXPLAINED; 7 of those 11 look too short (see below) |
 | 4. Self-check | Done for phases 4 and 5 | Agent cross-review plus small Lean checks; no outside reviewer |
-| 5. Compare | In progress | Against Rubinstein, Banks and Adriazola |
+| 5. Compare | In progress | Against Rubinstein, [Banks](https://arxiv.org/abs/2612.09198) and Adriazola |
 | 6. Assemble | First build | Phase 5 paper 135 pp; phase 6 rebuild in progress |
-| 7. Human review | Not started | Plan in `docs/04` |
+| 7. Human review | Not started | Plan in [`docs/04`](docs/04-getting-it-reviewed.md) |
 
 ### 1. Map
 
@@ -74,7 +74,7 @@ figures (15 Dec 2026, 14:48 UTC) unless marked otherwise.
   - Arrows by kind: 19 platform-import, 15 platform-decomposition, 9 transitive, 2 module-internal,
     14 expository-only. The first four are real proof dependencies; the 14 expository-only arrows
     are reading aids and carry no proof.
-- **Which.** Every step, with its declaration, file, node and grade, is in `docs/11-the-45-steps.md`.
+- **Which.** Every step, with its declaration, file, node and grade, is in [`docs/11-the-45-steps.md`](docs/11-the-45-steps.md).
 - **Links to the Lean.** Every Lean file and declaration named in this repo links to the file on GitHub, at the exact line, in the compact edition of Alpöge's proof ([lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact), commit 72fead1). The links are pinned to that commit, so line numbers stay correct if the repository changes. The compact edition is the one the map was built on; Alpöge's original 17-million-line release has different files and lines. Each of the 45 declarations was checked against a local copy of that commit on 16 Dec 2026, and every link was tested.
 - **How it was mapped.** Kimi started at the final theorem in [`src/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean) and walked backward.
   It followed the split that the compact edition's own [`GUIDE.md`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md) makes into Theorems A, B and C,
@@ -86,9 +86,9 @@ figures (15 Dec 2026, 14:48 UTC) unless marked otherwise.
   Following [`GUIDE.md`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md) keeps the authors' own structure instead of inventing one. Stopping at
   [`src/Lib`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib) keeps the map to the part a referee has not seen before. Labelling arrows separates
   what the Lean actually calls from what is only there to help a reader.
-- **Where.** `docs/11-the-45-steps.md` (the table), `docs/07-reading-the-graph.md` (how to read the
-  graph), `phase2/blueprint.pdf` and `phase2/edge-kinds.json` (Kimi's originals), Prove2Me mission
-  `16fb55a5` (the nodes).
+- **Where.** [`docs/11-the-45-steps.md`](docs/11-the-45-steps.md) (the table), [`docs/07-reading-the-graph.md`](docs/07-reading-the-graph.md) (how to read the
+  graph), [`phase2/blueprint.pdf`](phase2/blueprint.pdf) and [`phase2/edge-kinds.json`](phase2/edge-kinds.json) (Kimi's originals), Prove2Me mission
+  [`16fb55a5`](https://prove2.me/missions/The_compact_Lean_edition_of_the_Alp%C3%B6ge_and_Claude_proof_of_GRH_for_Dirichlet_L-functions%3A_a_guided_formal_reading) (the nodes).
 
 ### 2. Derive
 
@@ -104,13 +104,13 @@ figures (15 Dec 2026, 14:48 UTC) unless marked otherwise.
 
 ### 3. Explain
 
-- **What.** For each step, the eight parts in `docs/06`: plain statement, definitions with Lean names, why it is needed, the idea, the justified proof, a worked example, what breaks without each hypothesis, and what is still unexplained.
+- **What.** For each step, the eight parts in [`docs/06`](docs/06-what-understanding-means.md): plain statement, definitions with Lean names, why it is needed, the idea, the justified proof, a worked example, what breaks without each hypothesis, and what is still unexplained.
 - **How many.** 11 steps are graded EXPLAINED. **Caveat (ANALYSIS, ours):** 7 of the 11 have a stored
   entry under 100 words (4.3, 4.11, 4.12, 5.5, 5.16, 6.2, 6.7). Eight parts cannot fit in that
   space, so either the explanation lives elsewhere or the grade is too generous. Treat them as
   CHECKED at best until the files are read.
 - **Why.** Checking that a step is true is not the same as understanding why it is true.
-- **Where.** `docs/06-what-understanding-means.md`; the list in `docs/11` section 4.
+- **Where.** [`docs/06-what-understanding-means.md`](docs/06-what-understanding-means.md); the list in [`docs/11`](docs/11-the-45-steps.md) section 4.
 
 ### 4. Self-check
 
@@ -120,15 +120,15 @@ figures (15 Dec 2026, 14:48 UTC) unless marked otherwise.
   6 EXPLAINED entries.
 - **Limits.** All checks are by the same model family. The Lean checks ran on Lean 4.33.1 and test
   small steps; they are not a replay of the compact edition on 4.35.0.
-- **Where.** `phase4/SWARM-SUMMARY.md`, `phase5/SUMMARY.md`.
+- **Where.** [`phase4/SWARM-SUMMARY.md`](phase4/SWARM-SUMMARY.md), [`phase5/SUMMARY.md`](phase5/SUMMARY.md).
 
 ### 5. Compare
 
 - **What.** Line the 45 steps up against other human-written accounts, to find agreements and gaps.
-- **Which.** Rubinstein (zeta paper v2, 265 pp; outline 61 pp), Banks (arXiv:2612.09198, 39 pp),
-  Adriazola (GitHub write-ups). Kimi could reach only Rubinstein v1 (164 pp) and outline v1.5.14,
+- **Which.** [Rubinstein](https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/) (zeta paper v2, 265 pp; outline 61 pp), [Banks](https://arxiv.org/abs/2612.09198) ([arXiv:2612.09198](https://arxiv.org/abs/2612.09198), 39 pp),
+  [Adriazola](https://github.com/jimjamzola/RH-Alpoge-Reconstruction) (GitHub write-ups). Kimi could reach only [Rubinstein](https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/) v1 (164 pp) and outline v1.5.14,
   so its comparison is against older versions.
-- **Where.** `docs/10-plan-and-status.md` section 4.
+- **Where.** [`docs/10-plan-and-status.md`](docs/10-plan-and-status.md) section 4.
 
 ### 6. Assemble
 
@@ -136,20 +136,20 @@ figures (15 Dec 2026, 14:48 UTC) unless marked otherwise.
 - **How many.** Phase 2 paper 30 pp; phase 5 paper 135 pp (grew because whole derivation reports
   were pasted in); phase 6 first build 43 pp. The phase 6 prompt's 60 to 90 page target was a
   mistake on our side and led to padding; the fix (tell Kimi not to pad) waits for your OK.
-- **Where.** `phase2/rh-grh-readable-proof.pdf`; later builds in Kimi's workspace.
+- **Where.** [`phase2/rh-grh-readable-proof.pdf`](phase2/rh-grh-readable-proof.pdf); later builds in Kimi's workspace.
 
 ### 7. Human review
 
 - **What.** A qualified mathematician reads and referees it.
 - **Status.** Not started. Nothing here is peer reviewed.
-- **Where.** `docs/04-getting-it-reviewed.md`.
+- **Where.** [`docs/04-getting-it-reviewed.md`](docs/04-getting-it-reviewed.md).
 
 ## Who did what
 
 - **Alpöge, with Claude:** the proof (17 million lines of Lean, 20 Nov 2026).
 - **Luke Sernau and colleagues at Anthropic:** the compact edition, lsernau/grh-lean, commit 72fead1, 25 Nov 2026.
 - **Other Prove2Me accounts** (davidloeffler, marwahaha, dbenbenn, and others): the headline RH and GRH nodes on Prove2Me and most of the 1,486 `GRHLean` nodes.
-- **This account (Meshaal Alenezi), through Claude Code:** the missions and nodes listed in `docs/03-uploads.md` part A.
-- **This account, through openmath (Kimi K3.1 Pro):** the criteria and explicit-formula work in `docs/03-uploads.md` part B.
+- **This account (Meshaal Alenezi), through Claude Code:** the missions and nodes listed in [`docs/03-uploads.md`](docs/03-uploads.md) part A.
+- **This account, through openmath (Kimi K3.1 Pro):** the criteria and explicit-formula work in [`docs/03-uploads.md`](docs/03-uploads.md) part B.
 
 No claim in this repository is peer reviewed.

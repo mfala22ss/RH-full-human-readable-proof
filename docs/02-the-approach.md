@@ -25,10 +25,10 @@ project and the PFR project (leanblueprint, Patrick Massot).
 
 | Chapter | Lean source (compact edition) | Folders | State |
 |---|---|---|---|
-| 0 Spine | [`New/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean), [`New/Endgame`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame), [`New/Data`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data) | Main, Endgame, Data | explained (mission 16fb55a5, 19 milestones) |
-| 1 Theorem A, short forms | `Data.short_forms` | Curve, Columns, TwistedHecke, Core, Seesaw | open |
+| 0 Spine | [`New/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean), [`New/Endgame`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame), [`New/Data`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data) | Main, Endgame, Data | explained ([mission 16fb55a5](https://prove2.me/missions/The_compact_Lean_edition_of_the_Alp%C3%B6ge_and_Claude_proof_of_GRH_for_Dirichlet_L-functions%3A_a_guided_formal_reading), 19 milestones) |
+| 1 Theorem A, short forms | [`Data.short_forms`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L138) | Curve, Columns, TwistedHecke, Core, Seesaw | open |
 | 2 Theorem B, enough forms | `Data.enough_forms` | Filling, RealPlace, DiscreteSeries | open |
-| 3 Theorem C, integral forms are long | `Data.integral_forms_long` | Heights, Rows, Exchange, Trace, GaloisRep, Forms, SiegelWeil, Weil, Selmer, Patching, Lift | open |
+| 3 Theorem C, integral forms are long | [`Data.integral_forms_long`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63) | Heights, Rows, Exchange, Trace, GaloisRep, Forms, SiegelWeil, Weil, Selmer, Patching, Lift | open |
 | 4 Background | [`src/Lib`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib) | 16 folders | open: one checked citation per result |
 
 ## The argument in plain words (chapter 0, already explained)
@@ -45,12 +45,12 @@ divisibility; the new idea, per Alpöge's remark, is repeated theta lifts standi
 ## Definition of done
 
 The readable proof is complete when chapters 1 to 4 have entries for every step on the route, no
-entry is INFERRED, every background citation has a confirmed place, and `GAPS.md` is empty. Then it
+entry is INFERRED, every background citation has a confirmed place, and [`GAPS.md`](../phase2/GAPS.md) is empty. Then it
 is ready for a human referee, which is the step no agent can replace.
 
 ## How the work is run
 
-`kimi/PROMPT.md` drives openmath (Kimi K3.1 Pro) through the chapters with a ledger and a stop rule.
-`kimi/skills/SKILL-human-proof-blueprint.md` fixes the entry format. Inputs: the pinned repository,
+[`kimi/PROMPT.md`](../kimi/PROMPT.md) drives openmath (Kimi K3.1 Pro) through the chapters with a ledger and a stop rule.
+[`kimi/skills/SKILL-human-proof-blueprint.md`](../kimi/skills/SKILL-human-proof-blueprint.md) fixes the entry format. Inputs: the pinned repository,
 its [`GUIDE.md`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md), the Prove2Me graph (`GET /theorems/:id/graph`, 1,486 `GRHLean` nodes, 1,479 Proved
-on 2026-12-15), `REFERENCES.md`, and the existing prose.
+on 2026-12-15), [`REFERENCES.md`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/REFERENCES.md), and the existing prose.

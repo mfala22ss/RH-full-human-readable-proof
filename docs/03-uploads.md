@@ -18,7 +18,7 @@ around RH, not part of Alpöge's argument), **infrastructure** (tools other proo
 - Limit: it covers the spine, 1.7% of the lines. It states Theorems A, B and C but does not explain why they hold.
 
 ### A2. Theorems A and C as their own nodes
-- `GRHLean.Data.short_forms` (Theorem A, node 3a093d8d, proof submission 9e7fbe04, ACCEPTED) and `GRHLean.Data.integral_forms_long` (Theorem C, node 7e9d17b1, submission 3af09556, ACCEPTED). Proofs reuse dbenbenn's accepted code (Apache-2.0, credited).
+- [`GRHLean.Data.short_forms`](https://prove2.me/theorems/3a093d8d-9319-5834-814e-bc6beaf20ebb) (Theorem A, node [3a093d8d](https://prove2.me/theorems/3a093d8d-9319-5834-814e-bc6beaf20ebb), proof submission 9e7fbe04, ACCEPTED) and [`GRHLean.Data.integral_forms_long`](https://prove2.me/theorems/7e9d17b1-6b8c-5db6-8aed-cf23a29bda50) (Theorem C, node [7e9d17b1](https://prove2.me/theorems/7e9d17b1-6b8c-5db6-8aed-cf23a29bda50), submission 3af09556, ACCEPTED). Proofs reuse dbenbenn's accepted code (Apache-2.0, credited).
 - Adds to understanding: **core.** Before this, A and C existed only inside other proofs. Now each has a written statement, so the three main theorems of the source's [`GUIDE.md`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md) are visible as nodes.
 - Limit: statements, not explanations of the proofs.
 
@@ -40,7 +40,7 @@ around RH, not part of Alpöge's argument), **infrastructure** (tools other proo
 - Adds to understanding: **background.** It shows a reader, on a concrete example, why Dirichlet L-functions control primes in residue classes, which is the object GRH is about. Classical (Dirichlet 1837).
 
 ### A6. GRH Polymath Zulip toy lemmas (2026-12-06)
-- `TaoToy.coefficient_bound`, `TaoToy.positivity_needed`, `SpeyerVandermonde.det_eq_superFactorial`, `SpeyerVandermonde.padicVal_det_ge`, `SpeyerVandermonde.literal_N_sq_bound_fails`.
+- [`TaoToy.coefficient_bound`](https://prove2.me/theorems/d5d295c2-d3c3-5519-9288-4d43e3cb6ede), [`TaoToy.positivity_needed`](https://prove2.me/theorems/fc6c72be-56da-5835-be32-dfe496f9b640), [`SpeyerVandermonde.det_eq_superFactorial`](https://prove2.me/theorems/7b2bad42-c947-53de-883e-073ab18a72f9), [`SpeyerVandermonde.padicVal_det_ge`](https://prove2.me/theorems/0b262c08-abc4-5483-831a-f6e97583add5), [`SpeyerVandermonde.literal_N_sq_bound_fails`](https://prove2.me/theorems/bdb515a1-730b-5167-8b1f-31858f1ef696).
 - Adds to understanding: **background.** Toy versions of ideas discussed for extending the proof, now formal. `literal_N_sq_bound_fails` records that one literal reading of a posted claim is false.
 
 ### A7. Two helper lemmas from the original archive
@@ -63,7 +63,7 @@ were accepted by other accounts.
 - Limit: an equivalence, not a proof of RH. At least 6 of the 36 draft proposals duplicated existing nodes; all 36 drafts were found deleted (HTTP 404) on 2026-12-15, by an account action not established (3 definition bundles remain published).
 
 ### B2. Explicit formula and contour work (`UniversalVanishing.*`)
-- Accepted 2026-12-15: `UniversalVanishing.ExplicitFormula.zeroSeries_tendsto` (submission 9cb6ec44) and `normalized_explicit_formula` (submission ea3832c4, after one WA caused by a duplicated definition). A third grouped form was queued.
+- Accepted 2026-12-15: [`UniversalVanishing.ExplicitFormula.zeroSeries_tendsto`](https://prove2.me/theorems/0d56ba54-2bbc-529e-b8b2-97b47e1bf1fa) (submission 9cb6ec44) and `normalized_explicit_formula` (submission ea3832c4, after one WA caused by a duplicated definition). A third grouped form was queued.
 - Partial, not proofs: the Perron and contour reductions of the target "E5" (contour budget $K = 2.053$, Perron $R = 2.977$, sum $5.03$); Kimi labels them partial.
 - Adds to understanding: **infrastructure.** The explicit formula links primes to zeros, the classical road to RH. These are reusable pieces; they are not part of Alpöge's route and do not prove RH. openmath's own `LogicalAssembly.lean` states that it "proves only a conditional logical schema to RH, retaining its admissibility, positivity and universal-vanishing hypotheses".
 
@@ -84,4 +84,4 @@ were accepted by other accounts.
 
 **Conclusion (ANALYSIS):** the uploads make the *shape* of the proof readable and make the *target*
 precise. They do not yet explain *why* Theorems A, B and C hold, which is 98% of the proof. That is
-the work in `kimi/PROMPT.md`.
+the work in [`kimi/PROMPT.md`](../kimi/PROMPT.md).

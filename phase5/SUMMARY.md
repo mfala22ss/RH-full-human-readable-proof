@@ -16,7 +16,7 @@ Kimi's workspace (`deliver/phase5/`) and have NOT yet been copied to this machin
 
 1. Self-review only. The m3 rejection shows the internal review does catch errors, but it is
    still one system checking itself.
-2. Kimi again says the named docs (docs/06, the prompts) were not in its workspace. docs/06 was
+2. Kimi again says the named docs ([docs/06](../docs/06-what-understanding-means.md), the prompts) were not in its workspace. [docs/06](../docs/06-what-understanding-means.md) was
    never attached, so EXPLAINED is graded against the prompt's summary, not the full standard.
 3. The paper went from 30 to 135 pages because whole derivation reports were pasted in. That is a
    record of the work, not yet a readable paper. Editing it is a phase 6 task.

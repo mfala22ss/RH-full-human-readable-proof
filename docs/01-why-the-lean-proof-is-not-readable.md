@@ -1,7 +1,7 @@
 # 1. Why the Alpöge Lean proof does not give human understanding
 
 A Lean proof answers one question: **does the statement follow from the axioms?** For RH the answer is
-yes, checked by machine (status: ESTABLISHED, Lean FRO and Mathlib statement of 21 Nov 2026). A
+yes, checked by machine (status: ESTABLISHED, [Lean FRO and Mathlib statement of 21 Nov 2026](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)). A
 mathematician asks a second question: **why is it true?** The Lean proof does not answer that, for
 five measurable reasons.
 
@@ -10,8 +10,8 @@ five measurable reasons.
 | Edition | Size | Source |
 |---|---|---|
 | Original (Alpöge) | about 17 million lines, 175,187 modules | Alpöge, Sutherland |
-| Compact (Sernau) | 112,827 lines in 794 files under `grh-compact/src` | counted in this repo from commit 72fead1 |
-| Alpöge's unreleased AI exposition | more than 250,000 pages | Zhang, preliminary note, p. 2 |
+| Compact (Sernau) | 112,827 lines in 794 files under [`grh-compact/src`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src) | counted in this repo from commit 72fead1 |
+| Alpöge's unreleased AI exposition | more than 250,000 pages | [Zhang, preliminary note](https://hexagonmath.org/2611.00809v2), p. 2 |
 
 Nobody reads 113,000 lines of Lean as an argument. A referee needs a few hundred pages at most.
 
@@ -25,7 +25,7 @@ Nobody reads 113,000 lines of Lean as an argument. A referee needs a few hundred
 
 Two thirds of the proof is textbook-level background (ANALYSIS: in principle citable rather than
 re-explained), written out because Mathlib lacks it. Human readers would cite a textbook instead.
-That replacement has not been checked: the repository's own `REFERENCES.md` lists 196 citations, of
+That replacement has not been checked: the repository's own [`REFERENCES.md`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/REFERENCES.md) lists 196 citations, of
 which 57 were compared with the source and the place confirmed, 30 confirmed at second hand, and 109
 have no confirmed place.
 
@@ -52,9 +52,9 @@ through. The existing prose has limits:
 | Prose | Length | Limit |
 |---|---|---|
 | Alpöge, remark.pdf | 4 pages | no proof |
-| Robin Zhang, preliminary note, 22 Nov 2026 | 76 pages | most of Section 2 onward written by AI; the author does not claim it is faithful to the Lean |
-| Baiying Liu, arXiv 2611.38136 (v2, 1 Dec 2026) | full prose proof claimed | not refereed; follows Sernau's arrangement |
-| Rubinstein, Waterloo exposition | 265 pages, zeta case | working draft |
+| [Robin Zhang, preliminary note](https://hexagonmath.org/2611.00809v2), 22 Nov 2026 | 76 pages | most of Section 2 onward written by AI; the author does not claim it is faithful to the Lean |
+| Baiying Liu, [arXiv 2611.38136](https://arxiv.org/abs/2611.38136) (v2, 1 Dec 2026) | full prose proof claimed | not refereed; follows Sernau's arrangement |
+| [Rubinstein](https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/), Waterloo exposition | 265 pages, zeta case | working draft |
 
 ## What would count as "human understanding"
 

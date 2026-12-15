@@ -7,7 +7,7 @@ Written 2026-12-15. Requirements quoted below were read from the official pages 
 The Lean proof is Alpöge's (with Claude, 20 Nov 2026), already checked by machine. What a
 reviewer can add is a judgement on the human explanation: does the prose say what the Lean says,
 and does it explain why it is true. Ask for that, not for "a check of the proof of RH". A small,
-specific request (the questions in `REVIEW-PACKET.md`) gets answered; a 27-page "please check
+specific request (the questions in [`REVIEW-PACKET.md`](../phase2/REVIEW-PACKET.md)) gets answered; a 27-page "please check
 this" usually does not.
 
 ## Routes, cheapest first
@@ -18,7 +18,7 @@ this" usually does not.
 | 2 | Lean community Zulip, and the RH polymath Zulip | Formalization experts can check the informal-to-formal table | Post short, link the PDF and the Lean lines |
 | 3 | Direct email to 2 or 3 people who already worked on this proof | The people best placed to judge faithfulness | One short email each, with the review packet attached |
 | 4 | arXiv (math.NT, cross-list cs.LO) | Visibility with number theorists | First-time submitters need an endorser |
-| 5 | Journal: Annals of Formalized Mathematics | Real refereeing (single-blind) | Must be human-authored; see below |
+| 5 | Journal: [Annals of Formalized Mathematics](https://afm.episciences.org/) | Real refereeing (single-blind) | Must be human-authored; see below |
 
 ### arXiv
 arXiv asks first-time submitters to be endorsed per category. The endorser should know you or
@@ -26,7 +26,7 @@ have seen the paper, and endorsement "is not peer review". It is only for author
 their own work. Do not email many endorsers at once.
 (https://info.arxiv.org/help/endorsement.html)
 
-### Annals of Formalized Mathematics (the best-fitting journal)
+### [Annals of Formalized Mathematics](https://afm.episciences.org/) (the best-fitting journal)
 Aims: papers on the mathematics of formalization, written for mathematicians. The paper must
 correspond to a formal artifact, link its main results to specific code, and explain where the
 informal and formal statements differ. The manuscript must first be deposited on HAL, arXiv or
@@ -44,7 +44,7 @@ https://afm.episciences.org/page/instructions-for-authors)
 
 1. The PDF, one paragraph saying what it is and what it is not ("AI-drafted, Lean-linked, not
    refereed; the Lean proof is Alpöge's").
-2. `REVIEW-PACKET.md`: each open question with its Lean statement and a yes/no question.
+2. [`REVIEW-PACKET.md`](../phase2/REVIEW-PACKET.md): each open question with its Lean statement and a yes/no question.
 3. Links to the pinned commit and the Prove2Me mission.
 4. How much time you are asking for (for example "the three questions in Section 9, about an hour").
 

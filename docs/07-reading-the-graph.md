@@ -5,8 +5,8 @@ date: "15 December 2026"
 
 # 1. What the graph is
 
-The graph on page 7 of the phase 2 paper (`phase2/rh-grh-readable-proof.pdf`) and in
-`phase2/blueprint.pdf` is a map of **45 steps** of Alpöge's proof.
+The graph on page 7 of the phase 2 paper ([`phase2/rh-grh-readable-proof.pdf`](../phase2/rh-grh-readable-proof.pdf)) and in
+[`phase2/blueprint.pdf`](../phase2/blueprint.pdf) is a map of **45 steps** of Alpöge's proof.
 
 - **A box** is one step: one theorem in Alpöge's Lean code. Its label (for example
   `spine-star`) is only an internal name; the table in Section 4 gives every step its plain title.
@@ -27,7 +27,7 @@ The graph on page 7 of the phase 2 paper (`phase2/rh-grh-readable-proof.pdf`) an
 | module-internal | solid gray | 2 | A calls B inside the same Lean file, so Prove2Me shows no separate arrow. |
 | expository-only | dashed gray | 14 | Not a Lean dependency at all. Drawn only because the explanation needs it. |
 
-Total: 59 arrows (counts from `phase2/edge-kinds.json`).
+Total: 59 arrows (counts from [`phase2/edge-kinds.json`](../phase2/edge-kinds.json)).
 
 **Why there are two graphs.** The paper's graph (45 boxes, 59 arrows) is drawn for a reader.
 The Prove2Me graph of the same 45 nodes has only 27 direct arrows, because many uploaded proofs
@@ -136,6 +136,6 @@ paper's "uses" arrows.
 | 6.6 | Mathlib's Riemann Hypothesis | [src/Main.lean:4](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L4) | CHECKED |
 | 6.7 | Critical-strip Riemann Hypothesis | [src/Main.lean:6](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L6) | CHECKED |
 
-Line numbers are at commit 72fead1 of `lsernau/grh-lean`, folder `grh-compact/src`; some file
+Line numbers are at commit 72fead1 of [`lsernau/grh-lean`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact), folder [`grh-compact/src`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src); some file
 names were cut off in the paper's text and are shown here without their line number.
 Source of this table: the phase 2 paper's theorem headings and faithfulness lines.
