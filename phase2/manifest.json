@@ -1,0 +1,62 @@
+{
+  "status": "DRAFT ONLY, NOT PUBLISHED OR SUBMITTED",
+  "compact_source": {
+    "repository": "lsernau/grh-lean",
+    "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "license": "Apache-2.0",
+    "attribution": "Proof by Levent Alpoge with Claude; Lean text by Claude"
+  },
+  "port_source": {
+    "parent": "GRHLean.eventually_primeError_le_rpow",
+    "theorem_id": "87ce1f5d-723a-52bd-bf81-a8faaaa4f617",
+    "extraction": "Statements and proofs are extracted from the accepted parent source and local supporting sections"
+  },
+  "environment_checked": {
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "command": "lake env lean -DautoImplicit=false -o <output> <one-file>",
+    "full_lake_build": false
+  },
+  "compact_environment_not_replayed": {
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "checks": {
+    "Data.remainder_eq": {
+      "file": "drafts/Data.remainder_eq.lean",
+      "sha256": "f7f5a0f2b1af49078ecb3456795ab93c3e75a741da405465770ae1064924c012",
+      "log": "drafts/logs/Data.remainder_eq.log",
+      "compile_exit_zero": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "GRHLean.Data.remainder_eq"
+    },
+    "re_logDerivMean_one": {
+      "file": "drafts/re_logDerivMean_one.lean",
+      "sha256": "3107ee1eee6d835e477715e0890b65bfa5357f91ebec5b18e1e16a28e08a42ae",
+      "log": "drafts/logs/re_logDerivMean_one.log",
+      "compile_exit_zero": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "GRHLean.re_logDerivMean_one"
+    },
+    "primeError_eq_sum": {
+      "file": "drafts/primeError_eq_sum.lean",
+      "sha256": "7fc678766d6b9878298aeac7ab2229c77402fd214dab01db247cf6ceb22d705f",
+      "log": "drafts/logs/primeError_eq_sum.log",
+      "compile_exit_zero": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "GRHLean.primeError_eq_sum"
+    }
+  }
+}

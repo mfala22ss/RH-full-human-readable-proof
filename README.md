@@ -25,6 +25,14 @@ each piece contributes, and the plan and agent prompt for the rest.
 | `docs/02-the-approach.md` | The blueprint method, and why it makes the proof readable |
 | `docs/03-uploads.md` | Every RH, GRH and L-function upload to Prove2Me, by the user's Claude Code pipeline and by openmath (Kimi), with links and what each one adds to human understanding |
 | `docs/APPENDIX-node-ids.md` | All 170 node ids and 4 mission links, read from the Prove2Me API |
+| `docs/04-getting-it-reviewed.md` | How to get a human to review it: arXiv endorsement, Annals of Formalized Mathematics rules |
+| `docs/05-who-did-what.md` (+ PDF) | **Start here.** Plain map: Alpöge's proof vs the Prove2Me copies vs this project, and a decoder for the names |
+| `docs/06-what-understanding-means.md` (+ PDF) | Translation vs explanation, the star inequality shown three ways, the eight-part standard |
+| `docs/07-reading-the-graph.md` (+ PDF) | How to read the proof graph: boxes, statuses, the five arrow kinds, the proof in twelve boxes, all 45 steps |
+| `docs/08-lean-uploads-and-translation.md` (+ PDF) | Why our Lean uploads add almost no understanding, and why the Lean cannot simply be turned into words |
+| `phase1/FINAL-REPORT.md` | Kimi's phase 1 report (22 CHECKED / 23 INFERRED, 24 milestones) |
+| `phase2/` | Kimi's phase 2 records: paper (30 pp), blueprint (17 pp), gaps, review packet, citation audit, edge kinds, validation |
+| `kimi/PROMPT-phase2.md`, `kimi/PROMPT-phase3.md` | The prompts for the next Kimi phases |
 | `kimi/PROMPT.md` | The prompt given to Kimi K3.1 Pro (openmath) to produce the readable proof |
 | `kimi/skills/` | The skills and the RH/GRH ledger Kimi reads first |
 | `paper/rh-readable-proof-status.pdf` | All of the above, typeset |

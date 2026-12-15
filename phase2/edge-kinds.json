@@ -1,0 +1,730 @@
+{
+  "summary": {
+    "total_edges": 59,
+    "kind_counts": {
+      "platform-decomposition": 15,
+      "expository-only": 14,
+      "platform-import": 19,
+      "transitive": 9,
+      "module-internal": 2
+    },
+    "original_platform_audit": {
+      "chosen_route_count": 19,
+      "any_accepted_route_count": 34
+    },
+    "scope": "The original reachability counts are retained. The two graph models are different. Only expository-only edges are dashed semantics; their statements are explanatory, not proof calls."
+  },
+  "edges": [
+    {
+      "from": "spine-data",
+      "uses": "ch1-behrend",
+      "from_id": "f5346a24-7ff5-5fad-9fb2-b6877bb2067f",
+      "uses_id": "5eceebf2-1f8e-5470-9073-b004279f7fc7",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": true,
+      "kind": "platform-decomposition",
+      "source": "Reachable through some accepted Prove2Me decomposition, not necessarily the selected source; raw witness is blueprint/platform-uses-check.json and the saved decomposition records.",
+      "display": "solid orange"
+    },
+    {
+      "from": "spine-data",
+      "uses": "ch1-class-group",
+      "from_id": "f5346a24-7ff5-5fad-9fb2-b6877bb2067f",
+      "uses_id": "048dd4fc-7cde-592a-bd7d-f6b27ae10887",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": true,
+      "kind": "platform-decomposition",
+      "source": "Reachable through some accepted Prove2Me decomposition, not necessarily the selected source; raw witness is blueprint/platform-uses-check.json and the saved decomposition records.",
+      "display": "solid orange"
+    },
+    {
+      "from": "spine-window",
+      "uses": "ch1-moments",
+      "from_id": "0a504b13-2f3c-529d-9cc0-c111a7668dc7",
+      "uses_id": "697ec108-25d3-520d-b3e2-e1013577b8e6",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": true,
+      "kind": "platform-decomposition",
+      "source": "Reachable through some accepted Prove2Me decomposition, not necessarily the selected source; raw witness is blueprint/platform-uses-check.json and the saved decomposition records.",
+      "display": "solid orange"
+    },
+    {
+      "from": "spine-window",
+      "uses": "spine-polar",
+      "from_id": "0a504b13-2f3c-529d-9cc0-c111a7668dc7",
+      "uses_id": "1b7c4067-d80c-47fc-8d2d-4c9282ae03f6",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "expository-only",
+      "source": "The generic window lemma takes arbitrary IsPolar inputs at OneSidedCriterion.lean:73-75. Its body calls eventually_moment_le, not isPolar_primeError. The concrete prime error is supplied later by Main.lean:151-154.",
+      "display": "dashed gray; explanatory, not a Lean dependency",
+      "retained": true
+    },
+    {
+      "from": "spine-landau",
+      "uses": "ch1-quad-twist",
+      "from_id": "4cd11fc3-7c8c-4684-99f8-6b2f6da2de68",
+      "uses_id": "c90c58ac-80d4-564b-8707-3a3b84be87d4",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": true,
+      "kind": "platform-decomposition",
+      "source": "Reachable through some accepted Prove2Me decomposition, not necessarily the selected source; raw witness is blueprint/platform-uses-check.json and the saved decomposition records.",
+      "display": "solid orange"
+    },
+    {
+      "from": "spine-landau",
+      "uses": "spine-polar",
+      "from_id": "4cd11fc3-7c8c-4684-99f8-6b2f6da2de68",
+      "uses_id": "1b7c4067-d80c-47fc-8d2d-4c9282ae03f6",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": true,
+      "kind": "platform-decomposition",
+      "source": "Reachable through some accepted Prove2Me decomposition, not necessarily the selected source; raw witness is blueprint/platform-uses-check.json and the saved decomposition records.",
+      "display": "solid orange"
+    },
+    {
+      "from": "ch2-short-span",
+      "uses": "ch2-root",
+      "from_id": "b2d623d2-4051-5e19-90f2-fe314862ea84",
+      "uses_id": "db4a2f38-cf10-5dd8-b116-2b00ff591561",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "expository-only",
+      "source": "ChainValuation.lean:251-257 calls ramifyingOp_finrank_comap_and_short and span_isShort_eq_top. Neither these proof bodies nor TwistingData.root_lemma occurrences at Counting.lean:109 and ElementaryDivisors.lean:128 give a path from root_lemma to the target.",
+      "display": "dashed gray; explanatory, not a Lean dependency",
+      "retained": true
+    },
+    {
+      "from": "ch2-jet-exponent",
+      "uses": "ch1-place-thick",
+      "from_id": "b2619632-8fb8-59d0-b8d9-599f9dcc0297",
+      "uses_id": "250ca818-3edc-53c9-8a92-d5ccec7bef3b",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "ch2-sieve",
+      "uses": "ch2-poisson",
+      "from_id": "749a62a5-bd83-5198-975d-ac53960f1ec9",
+      "uses_id": "371ffcd2-5ac6-5618-baa8-54b6c4ad8e5f",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "ch2-energy",
+      "uses": "ch2-sieve",
+      "from_id": "90c783f1-c538-572d-889d-0a1667fd22b1",
+      "uses_id": "749a62a5-bd83-5198-975d-ac53960f1ec9",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "spine-B",
+      "uses": "ch2-poisson",
+      "from_id": "aa0a3624-d531-5763-9b82-e9fb9c0d28f1",
+      "uses_id": "371ffcd2-5ac6-5618-baa8-54b6c4ad8e5f",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "transitive",
+      "source": "Data.enough_forms -> Data.ramifiedColumns_fill_rows (ShortAndEnough.lean:176-177; FillingTheorem.lean:22-25); Fits.exists_translate_finrank_comap_le (Moments.lean:301); sum_le_of_positive_type (Moments.lean:226; used at :333); energy_fixingSet_le (Moments.lean:105; used at :234); Filling.sieve (GlobalSieve.lean:172; used at Moments.lean:149); Filling.one_sided_poisson (GlobalSieve.lean:92; used at :184)",
+      "proof_path": [
+        "Data.enough_forms -> Data.ramifiedColumns_fill_rows (ShortAndEnough.lean:176-177; FillingTheorem.lean:22-25)",
+        "Fits.exists_translate_finrank_comap_le (Moments.lean:301)",
+        "sum_le_of_positive_type (Moments.lean:226; used at :333)",
+        "energy_fixingSet_le (Moments.lean:105; used at :234)",
+        "Filling.sieve (GlobalSieve.lean:172; used at Moments.lean:149)",
+        "Filling.one_sided_poisson (GlobalSieve.lean:92; used at :184)"
+      ],
+      "display": "dotted"
+    },
+    {
+      "from": "spine-B",
+      "uses": "ch2-sieve",
+      "from_id": "aa0a3624-d531-5763-9b82-e9fb9c0d28f1",
+      "uses_id": "749a62a5-bd83-5198-975d-ac53960f1ec9",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "transitive",
+      "source": "Data.enough_forms -> Data.ramifiedColumns_fill_rows (ShortAndEnough.lean:176-177; FillingTheorem.lean:22-25); Fits.exists_translate_finrank_comap_le -> sum_le_of_positive_type (Moments.lean:301, :333); energy_fixingSet_le (Moments.lean:105; used at :234); Filling.sieve (GlobalSieve.lean:172; used at Moments.lean:149)",
+      "proof_path": [
+        "Data.enough_forms -> Data.ramifiedColumns_fill_rows (ShortAndEnough.lean:176-177; FillingTheorem.lean:22-25)",
+        "Fits.exists_translate_finrank_comap_le -> sum_le_of_positive_type (Moments.lean:301, :333)",
+        "energy_fixingSet_le (Moments.lean:105; used at :234)",
+        "Filling.sieve (GlobalSieve.lean:172; used at Moments.lean:149)"
+      ],
+      "display": "dotted"
+    },
+    {
+      "from": "spine-B",
+      "uses": "ch2-energy",
+      "from_id": "aa0a3624-d531-5763-9b82-e9fb9c0d28f1",
+      "uses_id": "90c783f1-c538-572d-889d-0a1667fd22b1",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "transitive",
+      "source": "Data.enough_forms -> Data.ramifiedColumns_fill_rows (ShortAndEnough.lean:176-177; FillingTheorem.lean:22-25); Fits.exists_translate_finrank_comap_le (Moments.lean:301); sum_le_of_positive_type (Moments.lean:226; used at :333); energy_fixingSet_le (Moments.lean:105; used at :234)",
+      "proof_path": [
+        "Data.enough_forms -> Data.ramifiedColumns_fill_rows (ShortAndEnough.lean:176-177; FillingTheorem.lean:22-25)",
+        "Fits.exists_translate_finrank_comap_le (Moments.lean:301)",
+        "sum_le_of_positive_type (Moments.lean:226; used at :333)",
+        "energy_fixingSet_le (Moments.lean:105; used at :234)"
+      ],
+      "display": "dotted"
+    },
+    {
+      "from": "spine-A",
+      "uses": "ch1-height-row",
+      "from_id": "3a093d8d-9319-5834-814e-bc6beaf20ebb",
+      "uses_id": "ddca6928-285d-5a5f-b59c-cb808c767e3c",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": true,
+      "kind": "platform-decomposition",
+      "source": "Reachable through some accepted Prove2Me decomposition, not necessarily the selected source; raw witness is blueprint/platform-uses-check.json and the saved decomposition records.",
+      "display": "solid orange"
+    },
+    {
+      "from": "spine-A",
+      "uses": "ch2-seesaw",
+      "from_id": "3a093d8d-9319-5834-814e-bc6beaf20ebb",
+      "uses_id": "f3534e94-8e64-5f07-9788-c2f1b6d08aa6",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "expository-only",
+      "source": "ShortAndEnough.lean:146-151 uses Data.seesaw and weylNormSq_Bmu_le. The compact seesaw_periods declaration occurs only at CrudeRows.lean:74 and :92. Data.seesaw at SeesawTheorem.lean:135-158 uses a different unfolding chain, so there is no named call path from Theorem A to seesaw_periods.",
+      "display": "dashed gray; explanatory, not a Lean dependency",
+      "retained": true
+    },
+    {
+      "from": "spine-A",
+      "uses": "ch2-short-span",
+      "from_id": "3a093d8d-9319-5834-814e-bc6beaf20ebb",
+      "uses_id": "b2d623d2-4051-5e19-90f2-fe314862ea84",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": true,
+      "kind": "platform-decomposition",
+      "source": "Reachable through some accepted Prove2Me decomposition, not necessarily the selected source; raw witness is blueprint/platform-uses-check.json and the saved decomposition records.",
+      "display": "solid orange"
+    },
+    {
+      "from": "spine-A",
+      "uses": "ch2-jet-exponent",
+      "from_id": "3a093d8d-9319-5834-814e-bc6beaf20ebb",
+      "uses_id": "b2619632-8fb8-59d0-b8d9-599f9dcc0297",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "transitive",
+      "source": "Data.short_forms uses exists_indexDvd_Bmu_divisible (ShortAndEnough.lean:156); the local valuation chain uses Data.IsGoodDatum.gaugeLe_Bmu_of_isMarked / gaugeLe_collisionSum (LocalStatement.lean:251-267); those lemmas use Data.le_jetExponent (LocalStatement.lean:258 and :267)",
+      "proof_path": [
+        "Data.short_forms uses exists_indexDvd_Bmu_divisible (ShortAndEnough.lean:156)",
+        "the local valuation chain uses Data.IsGoodDatum.gaugeLe_Bmu_of_isMarked / gaugeLe_collisionSum (LocalStatement.lean:251-267)",
+        "those lemmas use Data.le_jetExponent (LocalStatement.lean:258 and :267)"
+      ],
+      "display": "dotted"
+    },
+    {
+      "from": "spine-A",
+      "uses": "ch2-jet-size",
+      "from_id": "3a093d8d-9319-5834-814e-bc6beaf20ebb",
+      "uses_id": "6e092f29-6c04-54cf-8a3a-5841be11e47b",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "transitive",
+      "source": "Data.short_forms uses Data.weylNormSq_Bmu_le (ShortAndEnough.lean:149); its proof uses jetSize_le_add (LocalStatement.lean:201-224, especially :218)",
+      "proof_path": [
+        "Data.short_forms uses Data.weylNormSq_Bmu_le (ShortAndEnough.lean:149)",
+        "its proof uses jetSize_le_add (LocalStatement.lean:201-224, especially :218)"
+      ],
+      "display": "dotted"
+    },
+    {
+      "from": "spine-family",
+      "uses": "spine-A",
+      "from_id": "bfe6c85f-7cab-5621-9b4f-6be7ffa09ac2",
+      "uses_id": "3a093d8d-9319-5834-814e-bc6beaf20ebb",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": true,
+      "kind": "platform-decomposition",
+      "source": "Reachable through some accepted Prove2Me decomposition, not necessarily the selected source; raw witness is blueprint/platform-uses-check.json and the saved decomposition records.",
+      "display": "solid orange"
+    },
+    {
+      "from": "spine-family",
+      "uses": "spine-B",
+      "from_id": "bfe6c85f-7cab-5621-9b4f-6be7ffa09ac2",
+      "uses_id": "aa0a3624-d531-5763-9b82-e9fb9c0d28f1",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "ch3-one-square",
+      "uses": "ch3-exchange",
+      "from_id": "5ef8d20c-26aa-5aa9-a29e-7966fc157397",
+      "uses_id": "7c297f4d-824f-5ad0-b99c-1ff238b48482",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "ch3-twist",
+      "uses": "ch3-ribet",
+      "from_id": "53bc5a8b-5679-5a9c-89a7-8f7a16844ca4",
+      "uses_id": "24472fde-bc4d-59a7-a02f-455d03578992",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "expository-only",
+      "source": "TwistForRows.lean:20-44 uses IsRow.eventually_isBalanced and exists_anticyclotomic_twist. ribet_first_order is used at RibetElement.lean:171, not by either declaration.",
+      "display": "dashed gray; explanatory, not a Lean dependency",
+      "retained": true
+    },
+    {
+      "from": "ch3-twist",
+      "uses": "ch3-low-jumps",
+      "from_id": "53bc5a8b-5679-5a9c-89a7-8f7a16844ca4",
+      "uses_id": "6f7ea6e2-1eeb-534b-bc4d-34d761c564cf",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "expository-only",
+      "source": "The target uses IsRow.eventually_isBalanced at RowBalanced.lean:124-168. few_low_jumps occurs only at ExponentTheorems.lean:69 and CrystallineBound.lean:65; that lemma is not called by the balancing proof.",
+      "display": "dashed gray; explanatory, not a Lean dependency",
+      "retained": true
+    },
+    {
+      "from": "ch3-twist",
+      "uses": "ch3-sparse-cups",
+      "from_id": "53bc5a8b-5679-5a9c-89a7-8f7a16844ca4",
+      "uses_id": "e1118882-06d1-5aa7-909e-4e30ea5020a9",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "expository-only",
+      "source": "As for low jumps, no call path exists from the balancing or twisting declarations to scaledCupBounds_sparse_thick. Its call is in CrystallineBound.lean:52.",
+      "display": "dashed gray; explanatory, not a Lean dependency",
+      "retained": true
+    },
+    {
+      "from": "ch3-sparse-cups",
+      "uses": "ch3-low-jumps",
+      "from_id": "e1118882-06d1-5aa7-909e-4e30ea5020a9",
+      "uses_id": "6f7ea6e2-1eeb-534b-bc4d-34d761c564cf",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "expository-only",
+      "source": "SparseThickLetters.lean:253-271 calls scaledCupBounds_of_cut_windows. few_low_jumps is called only at ExponentTheorems.lean and CrystallineBound.lean:65, so it is background, not a direct prerequisite of this proof body.",
+      "display": "dashed gray; explanatory, not a Lean dependency",
+      "retained": true
+    },
+    {
+      "from": "spine-fit",
+      "uses": "ch3-twist",
+      "from_id": "4172b7be-b91d-5c02-91cc-94b71d354231",
+      "uses_id": "53bc5a8b-5679-5a9c-89a7-8f7a16844ca4",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "spine-fit",
+      "uses": "ch3-ribet",
+      "from_id": "4172b7be-b91d-5c02-91cc-94b71d354231",
+      "uses_id": "24472fde-bc4d-59a7-a02f-455d03578992",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "expository-only",
+      "source": "FitTwistsExist.lean:24-65 calls exists_mFoldTwist_selmerLengthLe, representation-row constructions and budget lemmas. No call to ribet_first_order or RibetElement occurs.",
+      "display": "dashed gray; explanatory, not a Lean dependency",
+      "retained": true
+    },
+    {
+      "from": "spine-fit",
+      "uses": "ch3-low-jumps",
+      "from_id": "4172b7be-b91d-5c02-91cc-94b71d354231",
+      "uses_id": "6f7ea6e2-1eeb-534b-bc4d-34d761c564cf",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "expository-only",
+      "source": "The same proof gives no named path to few_low_jumps. The import-level background must not be mistaken for a proof dependency.",
+      "display": "dashed gray; explanatory, not a Lean dependency",
+      "retained": true
+    },
+    {
+      "from": "spine-fit",
+      "uses": "ch3-sparse-cups",
+      "from_id": "4172b7be-b91d-5c02-91cc-94b71d354231",
+      "uses_id": "e1118882-06d1-5aa7-909e-4e30ea5020a9",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "expository-only",
+      "source": "The same proof gives no named path to scaledCupBounds_sparse_thick.",
+      "display": "dashed gray; explanatory, not a Lean dependency",
+      "retained": true
+    },
+    {
+      "from": "ch3-lift-ratio",
+      "uses": "spine-fit",
+      "from_id": "81dd0917-4258-548c-a616-4ebb759e98f1",
+      "uses_id": "4172b7be-b91d-5c02-91cc-94b71d354231",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "expository-only",
+      "source": "LiftVolumeHeight.lean:103-104 takes O : D.IsFitFamily θ as a premise. It does not call exists_isFitFamily. The fit predicate is defined at FitTwists.lean:256-263.",
+      "display": "dashed gray; explanatory, not a Lean dependency",
+      "retained": true
+    },
+    {
+      "from": "spine-volume",
+      "uses": "ch3-exchange",
+      "from_id": "98ca9da9-b113-5720-b4d2-eaea2d0841ac",
+      "uses_id": "7c297f4d-824f-5ad0-b99c-1ff238b48482",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "transitive",
+      "source": "Data.volume_iota_eq_prod_liftVolume uses (exists_isTriangle ...).inner_weightedChain_eq (RowVolume.lean:44); exists_isTriangle applies one_square twice (TriangleArrows.lean:113, :141-143); one_square calls exchange_theorem (OneSquare.lean:71-72)",
+      "proof_path": [
+        "Data.volume_iota_eq_prod_liftVolume uses (exists_isTriangle ...).inner_weightedChain_eq (RowVolume.lean:44)",
+        "exists_isTriangle applies one_square twice (TriangleArrows.lean:113, :141-143)",
+        "one_square calls exchange_theorem (OneSquare.lean:71-72)"
+      ],
+      "display": "dotted"
+    },
+    {
+      "from": "spine-volume",
+      "uses": "ch3-one-square",
+      "from_id": "98ca9da9-b113-5720-b4d2-eaea2d0841ac",
+      "uses_id": "5ef8d20c-26aa-5aa9-a29e-7966fc157397",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "transitive",
+      "source": "Data.volume_iota_eq_prod_liftVolume uses (exists_isTriangle ...).inner_weightedChain_eq (RowVolume.lean:44); exists_isTriangle applies one_square twice (TriangleArrows.lean:113, :141-143)",
+      "proof_path": [
+        "Data.volume_iota_eq_prod_liftVolume uses (exists_isTriangle ...).inner_weightedChain_eq (RowVolume.lean:44)",
+        "exists_isTriangle applies one_square twice (TriangleArrows.lean:113, :141-143)"
+      ],
+      "display": "dotted"
+    },
+    {
+      "from": "spine-ratio-sq",
+      "uses": "spine-fit",
+      "from_id": "5f9bb54e-9ddc-57a6-aeae-fcda719ab083",
+      "uses_id": "4172b7be-b91d-5c02-91cc-94b71d354231",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "expository-only",
+      "source": "LongForms.lean:19 takes o : D.IsFitFamily θ as a premise. The existence theorem is used separately in integral_forms_long at LongForms.lean:66, not inside heightLe_volume_ratio_sq.",
+      "display": "dashed gray; explanatory, not a Lean dependency",
+      "retained": true
+    },
+    {
+      "from": "spine-ratio-sq",
+      "uses": "spine-volume",
+      "from_id": "5f9bb54e-9ddc-57a6-aeae-fcda719ab083",
+      "uses_id": "98ca9da9-b113-5720-b4d2-eaea2d0841ac",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "spine-ratio-sq",
+      "uses": "ch3-lift-ratio",
+      "from_id": "5f9bb54e-9ddc-57a6-aeae-fcda719ab083",
+      "uses_id": "81dd0917-4258-548c-a616-4ebb759e98f1",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": true,
+      "kind": "platform-decomposition",
+      "source": "Reachable through some accepted Prove2Me decomposition, not necessarily the selected source; raw witness is blueprint/platform-uses-check.json and the saved decomposition records.",
+      "display": "solid orange"
+    },
+    {
+      "from": "spine-crude-rows",
+      "uses": "ch3-one-square",
+      "from_id": "29498202-edd9-58f6-9d9c-f7d7a4db7e21",
+      "uses_id": "5ef8d20c-26aa-5aa9-a29e-7966fc157397",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "transitive",
+      "source": "Data.crude_rows uses Data.gridPeriod_climb (CrudeRows.lean:194); gridPeriod_climb uses hasRoute_succ (CrudeRows.lean:109-115); hasRoute_succ uses exists_squareLaw_grid (CrudeRows.lean:52-54); exists_squareLaw_grid calls one_square (RowLadder.lean:16-24)",
+      "proof_path": [
+        "Data.crude_rows uses Data.gridPeriod_climb (CrudeRows.lean:194)",
+        "gridPeriod_climb uses hasRoute_succ (CrudeRows.lean:109-115)",
+        "hasRoute_succ uses exists_squareLaw_grid (CrudeRows.lean:52-54)",
+        "exists_squareLaw_grid calls one_square (RowLadder.lean:16-24)"
+      ],
+      "display": "dotted"
+    },
+    {
+      "from": "spine-crude-rows",
+      "uses": "ch3-exchange",
+      "from_id": "29498202-edd9-58f6-9d9c-f7d7a4db7e21",
+      "uses_id": "7c297f4d-824f-5ad0-b99c-1ff238b48482",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "transitive",
+      "source": "Data.crude_rows -> Data.gridPeriod_climb -> hasRoute_succ -> exists_squareLaw_grid -> one_square (CrudeRows.lean:52-54, :109-115, :194; RowLadder.lean:16-24); one_square calls exchange_theorem (OneSquare.lean:71-72)",
+      "proof_path": [
+        "Data.crude_rows -> Data.gridPeriod_climb -> hasRoute_succ -> exists_squareLaw_grid -> one_square (CrudeRows.lean:52-54, :109-115, :194; RowLadder.lean:16-24)",
+        "one_square calls exchange_theorem (OneSquare.lean:71-72)"
+      ],
+      "display": "dotted"
+    },
+    {
+      "from": "ch3-volume-rows",
+      "uses": "spine-crude-rows",
+      "from_id": "b33cb29e-4075-517b-b683-d9a56940b23a",
+      "uses_id": "29498202-edd9-58f6-9d9c-f7d7a4db7e21",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "ch3-volume-rows",
+      "uses": "ch3-one-determinant",
+      "from_id": "b33cb29e-4075-517b-b683-d9a56940b23a",
+      "uses_id": "87a5698a-e213-5997-b487-f7df81d2813a",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "ch3-height-nonneg",
+      "uses": "spine-product-formula",
+      "from_id": "1c70778f-fd28-5163-a39a-27db9300cbec",
+      "uses_id": "ac82d1c6-c66a-5ed1-8d5c-64830e002eaa",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "module-internal",
+      "source": "HeightLe.nonneg calls log_product_formula at Heights.lean:77, in the same module.",
+      "display": "solid gray"
+    },
+    {
+      "from": "spine-C",
+      "uses": "spine-fit",
+      "from_id": "7e9d17b1-6b8c-5db6-8aed-cf23a29bda50",
+      "uses_id": "4172b7be-b91d-5c02-91cc-94b71d354231",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "spine-C",
+      "uses": "spine-volume",
+      "from_id": "7e9d17b1-6b8c-5db6-8aed-cf23a29bda50",
+      "uses_id": "98ca9da9-b113-5720-b4d2-eaea2d0841ac",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "spine-C",
+      "uses": "ch3-volume-rows",
+      "from_id": "7e9d17b1-6b8c-5db6-8aed-cf23a29bda50",
+      "uses_id": "b33cb29e-4075-517b-b683-d9a56940b23a",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": true,
+      "kind": "platform-decomposition",
+      "source": "Reachable through some accepted Prove2Me decomposition, not necessarily the selected source; raw witness is blueprint/platform-uses-check.json and the saved decomposition records.",
+      "display": "solid orange"
+    },
+    {
+      "from": "spine-C",
+      "uses": "spine-ratio-sq",
+      "from_id": "7e9d17b1-6b8c-5db6-8aed-cf23a29bda50",
+      "uses_id": "5f9bb54e-9ddc-57a6-aeae-fcda719ab083",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "spine-C",
+      "uses": "ch3-height-nonneg",
+      "from_id": "7e9d17b1-6b8c-5db6-8aed-cf23a29bda50",
+      "uses_id": "1c70778f-fd28-5163-a39a-27db9300cbec",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": true,
+      "kind": "platform-decomposition",
+      "source": "Reachable through some accepted Prove2Me decomposition, not necessarily the selected source; raw witness is blueprint/platform-uses-check.json and the saved decomposition records.",
+      "display": "solid orange"
+    },
+    {
+      "from": "spine-star",
+      "uses": "spine-family",
+      "from_id": "4bd299e1-877a-5037-a78f-35924d1c0c69",
+      "uses_id": "bfe6c85f-7cab-5621-9b4f-6be7ffa09ac2",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "spine-star",
+      "uses": "spine-C",
+      "from_id": "4bd299e1-877a-5037-a78f-35924d1c0c69",
+      "uses_id": "7e9d17b1-6b8c-5db6-8aed-cf23a29bda50",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": true,
+      "kind": "platform-decomposition",
+      "source": "Reachable through some accepted Prove2Me decomposition, not necessarily the selected source; raw witness is blueprint/platform-uses-check.json and the saved decomposition records.",
+      "display": "solid orange"
+    },
+    {
+      "from": "spine-star",
+      "uses": "spine-crude",
+      "from_id": "4bd299e1-877a-5037-a78f-35924d1c0c69",
+      "uses_id": "76029a30-aa0c-544c-bc5c-2a045338fe6e",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": true,
+      "kind": "platform-decomposition",
+      "source": "Reachable through some accepted Prove2Me decomposition, not necessarily the selected source; raw witness is blueprint/platform-uses-check.json and the saved decomposition records.",
+      "display": "solid orange"
+    },
+    {
+      "from": "spine-one-sided",
+      "uses": "spine-data",
+      "from_id": "87ce1f5d-723a-52bd-bf81-a8faaaa4f617",
+      "uses_id": "f5346a24-7ff5-5fad-9fb2-b6877bb2067f",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "spine-one-sided",
+      "uses": "spine-star",
+      "from_id": "87ce1f5d-723a-52bd-bf81-a8faaaa4f617",
+      "uses_id": "4bd299e1-877a-5037-a78f-35924d1c0c69",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "spine-one-sided",
+      "uses": "spine-window",
+      "from_id": "87ce1f5d-723a-52bd-bf81-a8faaaa4f617",
+      "uses_id": "0a504b13-2f3c-529d-9cc0-c111a7668dc7",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "spine-one-sided",
+      "uses": "spine-polar",
+      "from_id": "87ce1f5d-723a-52bd-bf81-a8faaaa4f617",
+      "uses_id": "1b7c4067-d80c-47fc-8d2d-4c9282ae03f6",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "spine-grh",
+      "uses": "spine-one-sided",
+      "from_id": "64487008-5d46-570d-90a2-6bfbb6e02bb9",
+      "uses_id": "87ce1f5d-723a-52bd-bf81-a8faaaa4f617",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "spine-grh",
+      "uses": "spine-landau",
+      "from_id": "64487008-5d46-570d-90a2-6bfbb6e02bb9",
+      "uses_id": "4cd11fc3-7c8c-4684-99f8-6b2f6da2de68",
+      "platform_chosen_route": true,
+      "platform_any_accepted_route": true,
+      "kind": "platform-import",
+      "source": "Reachable in the selected accepted Prove2Me proof source; raw witness is blueprint/platform-uses-check.json and the selected-proofs archive.",
+      "display": "solid green"
+    },
+    {
+      "from": "spine-grh-line",
+      "uses": "spine-grh",
+      "from_id": "4bcb146e-fdf4-4c09-9e00-da78e7353fe7",
+      "uses_id": "64487008-5d46-570d-90a2-6bfbb6e02bb9",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "expository-only",
+      "source": "New.zeros_on_line at Main.lean:194-197 takes h : DirichletLNonvanishingRightOfHalf as an argument. It contains no call to New.grh. The application to New.grh is a separate explanatory use.",
+      "display": "dashed gray; explanatory, not a Lean dependency",
+      "retained": true
+    },
+    {
+      "from": "spine-rh-transfer",
+      "uses": "spine-grh",
+      "from_id": "10f3fb9e-7764-43af-9d3f-ed47af19201d",
+      "uses_id": "64487008-5d46-570d-90a2-6bfbb6e02bb9",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "expository-only",
+      "source": "New.zeta_zeros_on_line at Main.lean:200-204 likewise takes the half-plane nonvanishing assertion as a premise rather than using New.grh in its proof body.",
+      "display": "dashed gray; explanatory, not a Lean dependency",
+      "retained": true
+    },
+    {
+      "from": "spine-rh-full",
+      "uses": "spine-grh",
+      "from_id": "f1eccbd4-3af0-46da-b120-55b13cc8d8db",
+      "uses_id": "64487008-5d46-570d-90a2-6bfbb6e02bb9",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": false,
+      "kind": "module-internal",
+      "source": "Main.lean:4 is theorem riemannHypothesis := New.zeta_zeros_on_line New.grh. New.grh occurs explicitly in the root-module proof body.",
+      "display": "solid gray"
+    },
+    {
+      "from": "spine-rh-full",
+      "uses": "spine-rh-transfer",
+      "from_id": "f1eccbd4-3af0-46da-b120-55b13cc8d8db",
+      "uses_id": "10f3fb9e-7764-43af-9d3f-ed47af19201d",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": true,
+      "kind": "platform-decomposition",
+      "source": "Reachable through some accepted Prove2Me decomposition, not necessarily the selected source; raw witness is blueprint/platform-uses-check.json and the saved decomposition records.",
+      "display": "solid orange"
+    },
+    {
+      "from": "spine-rh",
+      "uses": "spine-rh-full",
+      "from_id": "91a06865-1b6c-4a2f-a519-8a38daad5ecf",
+      "uses_id": "f1eccbd4-3af0-46da-b120-55b13cc8d8db",
+      "platform_chosen_route": false,
+      "platform_any_accepted_route": true,
+      "kind": "platform-decomposition",
+      "source": "Reachable through some accepted Prove2Me decomposition, not necessarily the selected source; raw witness is blueprint/platform-uses-check.json and the saved decomposition records.",
+      "display": "solid orange"
+    }
+  ]
+}
