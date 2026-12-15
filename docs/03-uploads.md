@@ -67,7 +67,7 @@ were accepted by other accounts.
 - Partial, not proofs: the Perron and contour reductions of the target "E5" (contour budget $K = 2.053$, Perron $R = 2.977$, sum $5.03$); Kimi labels them partial.
 - Adds to understanding: **infrastructure.** The explicit formula links primes to zeros, the classical road to RH. These are reusable pieces; they are not part of Alpöge's route and do not prove RH. openmath's own `LogicalAssembly.lean` states that it "proves only a conditional logical schema to RH, retaining its admissibility, positivity and universal-vanishing hypotheses".
 
-### B3. Prime-endings verification and papers (local, `/Users/mesh/openmath`)
+### B3. Prime-endings verification and papers (local openmath folder)
 - 50 Lean files rechecked (1,259 axiom checks, one proof fix), a 59-page formal presentation and the readable paper `primes-by-last-digit.pdf`.
 - Adds to understanding: **background**, same role as A5.
 

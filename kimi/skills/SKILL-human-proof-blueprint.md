@@ -34,7 +34,7 @@ Each blueprint entry has exactly these parts, in this order:
 | The map | `grh-compact/GUIDE.md` sections 2 and 3 | reading order; which folders serve A, B, C; the meaning of every letter |
 | Dependency graph | Prove2Me `GET /theorems/:id/graph` from `Riemann_hypothesis` down; 1,486 `GRHLean.*` nodes, 1,479 Proved (2026-12-15) | the "Uses" edges, without building Lean locally |
 | Citations | `grh-compact/REFERENCES.md`: 196 citations, only 57 compared with a confirmed place | lets `src/Lib` (69% of lines) be replaced by textbook citations, but each must be checked: 139 lack a first-hand confirmed place (30 of those are confirmed only at second hand) |
-| Existing prose | Zhang note (`/Users/mesh/openmath/GRH note.pdf`), Liu arXiv 2611.38136, Rubinstein's Waterloo draft, `~/prove2me-proofs/2026-12-05_grh-*` | start from these; compare, don't rewrite |
+| Existing prose | Zhang note (`openmath/GRH note.pdf` (local)), Liu arXiv 2611.38136, Rubinstein's Waterloo draft, `~/prove2me-proofs/2026-12-05_grh-*` | start from these; compare, don't rewrite |
 
 ## Chapter plan (stop each chapter at the Lib boundary)
 
@@ -51,7 +51,7 @@ Each blueprint entry has exactly these parts, in this order:
 | Source | What it is | Limits |
 |---|---|---|
 | Alpöge, remark.pdf (alpo.ge) | 4-page author's note | no proof |
-| Robin Zhang, "A preliminary note on Alpöge's proposed proof of GRH" (22 Nov 2026, 76 pp.; local copy `/Users/mesh/openmath/GRH note.pdf`) | structured overview with history | author says most of Section 2 onwards was AI-written and is not claimed faithful to the Lean |
+| Robin Zhang, "A preliminary note on Alpöge's proposed proof of GRH" (22 Nov 2026, 76 pp.; local copy `openmath/GRH note.pdf` (local)) | structured overview with history | author says most of Section 2 onwards was AI-written and is not claimed faithful to the Lean |
 | Rubinstein, Waterloo page | 265-page exposition, zeta case | working draft |
 | `~/prove2me-proofs/2026-12-05_grh-*` | the user's reading map, readers' guide and dissection | navigation only |
 
