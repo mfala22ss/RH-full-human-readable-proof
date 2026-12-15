@@ -1,0 +1,34 @@
+\section{Completion at the zero statements}
+
+\subsection{The Dirichlet half-plane conclusion}
+
+Let $\chi$ have level $q$ and suppose an ordinary $L$-function vanishes at $\rho$ with $\Re\rho>1/2$, apart from the excluded principal pole. The compact proof sets
+$$\varepsilon=\frac{\min(\Re\rho,1)-1/2}{51}.$$
+Then $0<\varepsilon<1/100$ and $8\varepsilon+1/2<\Re\rho$. At $\Re\rho=4/5$, for example,
+$$\varepsilon=\frac{3/10}{51}=\frac1{170},\qquad
+ 8\varepsilon+\frac12=\frac{93}{170}<\frac{136}{170}=\frac45.$$
+Using exact fractions avoids any misleading decimal presentation.
+
+The modulus increases to $N_0=18480q$. The source theorem `LFunction_changeLevel` gives a finite-factor relation and preserves the zero. The unit class is $9240q-1$, whose square modulo $N_0$ is $1$. Primes in that class provide parameter records satisfying $d\equiv7\pmod8$ and the coprimality required for the one-sided bound. The resulting parameterization applies at $\beta=8\varepsilon+1/2$. `entireL_ne_zero_of_primeError_le` gives the contradiction to the assumed zero.
+
+The repaired eight-part report below gives the unit construction, both principal branches, the actual finite product, all epsilon bounds and every parameter field. The requested role is half-plane nonvanishing, not a statement about unit modulus.
+
+%%REPORT:work/phase7/promotions/spine-grh.report.md
+
+\subsection{Critical-line forms for Dirichlet $L$-functions}
+
+`New.zeros_on_line`, at `New/Main.lean:194-196`, applies the half-plane result to $\rho$ and to $1-\rho$. If either has real part greater than half, it is excluded. The ordinary/gamma-completed functional equation `LFunction_one_sub_eq_zero` supplies the reflected zero, and $\Gamma_\mathbb R$ does not vanish where its real part is positive. Imprimitivity is handled by the level factoring already available in the analytic development. This is the critical-line conclusion for every Dirichlet character and every open strip zero.
+
+The separate primitive-character formulation is not needed as a stronger hypothesis. The exact final statement grouping includes a theorem specifically for primitive characters, but that wrapper is derived from the all-character result. The distinction matters because local roots of unity and poles for imprimitive characters on $\Re s=0$ are not being identified with nontrivial zeros in the open strip.
+
+\subsection{The Riemann hypothesis in two wrapper forms}
+
+At modulus one, the Dirichlet argument's $L$-function becomes zeta through ordinary-function normalization. The source then uses both the half-plane result and its reflection to obtain `New.zeta_zeros_on_line`, at `New/Main.lean:200-204`. The full Mathlib statement excludes $1$ and the known negative even trivial zeros. Its critical-strip specialization requires no further functional-equation proof: $s=1$ is excluded by $\Re s<1$, and each $-2(n+1)$ is excluded by $\Re s>0$.
+
+The top-level statements of `riemannHypothesis` and `riemannZeta_eq_zero_re` invite an extra verification question: do the functions at the pole behave as the printed mathematical statement intends? In Lean a function has a value at every point, including a pole. One cannot write $\zeta(1)=0$ or infer a required pole without the exact convention. Banks Section 10.1 emphasizes the same point and lists all five final statements. My exposition treats those wrapper details separately from the much deeper arithmetic construction behind them.
+
+\subsection{Where this reading stops}
+
+The paper has a complete route from an eventual one-sided prime estimate to the half-plane and critical-line conclusions, and a detailed exposition of the data construction, one independent-family selection, the weighted-chain determinant factorization, and the algebraic star inequality. All seven Phase 7 residual entries are now expanded at their declared input boundaries; additional detailed blocks remain CHECKED at the eight-part prose standard. These are not hidden failures of the formal proof. They describe the current human-readable completeness of this project.
+
+The extracted formal theorem is the source of the unconditional proof, not the prose claims in this or any external exposition. Independent verification of the formal code should likewise not be confused with the verifiability of a literature attribution or an ordinary mathematical explanation. The remaining work is to expand the residual blocks at the same granularity and to finish two pending primary textbook comparisons. The attached thirteen-hypothesis and shortened-outline audits are now complete, with no matching by shorthand.

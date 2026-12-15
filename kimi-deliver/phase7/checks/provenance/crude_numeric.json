@@ -1,0 +1,32 @@
+{
+  "label": "TOY, scalar real-number model only, not admissible Data",
+  "delta_toy": {
+    "d": "2",
+    "c1": "3",
+    "c_vartheta": "5",
+    "beta": "2",
+    "t": "1/2",
+    "N": "7",
+    "eta_or_hook": "4",
+    "P": "11",
+    "unscaled_A_pair": "44/5",
+    "left_rescaled_A_pair": "308",
+    "right_eta_times_beta_ratio_times_NP": "308"
+  },
+  "L": 2.0,
+  "u_x99_b2": 2.0,
+  "v_x200_b2": 3.0,
+  "hook_bound_H_eq_L_pow_L_cubed": 64.0,
+  "K": 25819.442783535047,
+  "W_eq_K_squared": 666643625.65224,
+  "K_times_sqrt_W": 666643625.65224,
+  "difference_K_sqrt_W_minus_W": 0.0,
+  "log_K": 10.158883083359672,
+  "log_W": 20.317766166719345,
+  "log_W_formula_eq_12_log_2_plus_12": 20.317766166719345,
+  "exp_22": 3584912846.131592,
+  "exp_24": 26489122129.84347,
+  "W_le_exp_22": true,
+  "W_le_exp_24": true,
+  "compiled_lean_bound_uses_exp_24": true
+}

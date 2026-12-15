@@ -1,0 +1,238 @@
+% Phase 7 referee packet.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=19mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs,booktabs,longtable,array,tabularx}
+\usepackage{enumitem,seqsplit}
+\usepackage{fvextra}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmathfont{Latin Modern Math}
+\setmonofont{DejaVu Sans Mono}
+\setlength{\tabcolsep}{3pt}
+\setlength{\LTpre}{0.5em}
+\setlength{\LTpost}{0.5em}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={Phase 7 referee packet},pdfsubject={Self-review and explicit proof-verification limits}}
+\title{Referee packet: compact RH and Dirichlet GRH exposition}
+\author{Meshaal Alenezi with AI assistance}
+\date{15 December 2026}
+\thanks{Self-review only. No independent referee approval, no Lean 4.35.0 replay, no Prove2Me writes.}
+\begin{document}
+\maketitle
+\paragraph{Referee packet: compact RH/Dirichlet GRH exposition}
+
+\textbf{Current self-review: 24 EXPLAINED / 21 CHECKED / 0 INFERRED.} This packet is not an independent referee report. The compact project was not replayed at Lean 4.35.0, and all source readings and grade decisions here are by this model. No Prove2Me writes or authentication imports occurred.
+
+\paragraph{The theorem chain, one page}
+
+The following is the dependency spine, including the inputs needed to pass from local constructions to the final statements. Every name below points at the compact commit \texttt{\seqsplit{72fead102f663d5c7a407964a13dc0cf9d977207}}.
+
+\begingroup\setlength{\tabcolsep}{2pt}\scriptsize
+\begin{longtable}{p{.15\linewidth}p{.40\linewidth}p{.39\linewidth}}
+\toprule
+Step & Exact compact input or declaration & Established use\\
+
+\midrule\endhead
+Data & \texttt{\seqsplit{src/New/Data/DataExist.lean:49-108}} & Eventual admissible data $exists\_data$, including ranks, primes, class and weight scales.\\
+
+Theorem A & \texttt{\seqsplit{src/New/Endgame/ShortAndEnough.lean:138-168}} & $Data.short\_forms$: short lifted forms and index bounds.\\
+
+Theorem B & \texttt{\seqsplit{ShortAndEnough.lean:173-178}} & $Data.enough\_forms$: few translates nearly spanning row space.\\
+
+Selected family & \texttt{\seqsplit{src/New/Endgame/LongForms.lean:78-92}} & Independent translated family, almost-span count, covolume/index bound.\\
+
+Chain volume & \texttt{\seqsplit{src/New/Rows/RowVolume.lean:37-58}} & Nonzero total determinant, factorization into common scalar and one-lift volumes.\\
+
+Fit family & \texttt{\seqsplit{src/New/Selmer/FitTwistsExist.lean:24-65}} & A common twist for all permitted powers with two denominator channels and ratio height.\\
+
+Single ratio & \texttt{\seqsplit{src/New/Rows/LiftVolumeHeight.lean:103-127}} & Height of one lift-volume ratio from compressed determinant at finite and infinite places.\\
+
+Squared reciprocal & \texttt{\seqsplit{src/New/Endgame/LongForms.lean:19-32}} & Sum of one-lift and common scalar costs, exact target coefficient.\\
+
+Theorem C & \texttt{LongForms.\allowbreak{}lean:63-71} & Integral forms are long via reciprocal ratios and nonnegativity of the constant height.\\
+
+Product formula & \texttt{\seqsplit{src/New/Heights/Heights.lean:65-77}} & \texttt{HeightLe.\allowbreak{}nonneg}, applied to constant family one with explicit field-degree normalization.\\
+
+Star & \texttt{\seqsplit{src/New/Main.lean:121-146}} & Cancels shared main height, yields \texttt{m * remainder <= (log b)\textasciicircum{}2 * budget}.\\
+
+Second scale & \texttt{\seqsplit{src/New/Endgame/OneSidedCriterion.lean:73-99}} & A point with signed error at most \texttt{exp(-t)} inside the required window.\\
+
+One-sided estimate & \texttt{\seqsplit{src/New/Main.lean:149-167}} & Eventual prime-error upper bound with exact \texttt{maT}, \texttt{t0} and window normalization.\\
+
+Polar transform & \texttt{\seqsplit{src/New/Endgame/PrimeError.lean:69-111}} & Finite-prime Laplace representation and both residue channels, including exceptional pole one.\\
+
+Landau criterion & \texttt{\seqsplit{src/New/Endgame/OneSidedCriterion.lean:28-36}}, with \texttt{PolarLandau.\allowbreak{}lean:88-136} & Force residue zero under one-sided error and favorable twist zero region.\\
+
+Twist choice & \texttt{\seqsplit{src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193-206}} & Supplies the needed rectangle of nonvanishing quadratic twists.\\
+
+Dirichlet half-plane & \texttt{\seqsplit{src/New/Main.lean:174-190}} & \texttt{New.\allowbreak{}grh}: change of finite level, self-inverse class, epsilon selection and pole exception.\\
+
+Critical-line forms & \texttt{\seqsplit{src/New/Main.lean:194-204}} & Functional-equation reflection to the critical line.\\
+
+RH wrappers & \texttt{src/\allowbreak{}Main.\allowbreak{}lean:4-10} & \texttt{riemannHypothesis} and \texttt{\seqsplit{riemannZeta\_eq\_zero\_re}}, \texttt{\seqsplit{LFunction\_eq\_zero\_re}}, \texttt{\seqsplit{LFunction\_ne\_zero\_of\_half\_lt\_re}}; no zero of the relevant function in the forbidden zone.\\
+
+Proof checks & \texttt{src/\allowbreak{}lean-toolchain:1}, installed focused checks & Source requests Lean 4.35.0. Selected arithmetic files compiled at 4.33.1. No global \texttt{lake build} or global \texttt{\#print axioms} was run.\\
+
+Exact comparison & Rubinstein v2 Part III, Section III.11 & 0 CLOSED BY COMPACT / 5 PARTIAL / 8 OPEN among H0-H12. No formal comparison to the original lattice architecture is claimed beyond those verdicts.\\
+
+\bottomrule
+\end{longtable}\endgroup\normalsize
+
+\clearpage
+\paragraph{Every entry not EXPLAINED}
+
+Each remaining CHECKED entry needs more than source-shaped prose to meet the eight-part standard. The status is presentation-only, not a defect in the underlying Lean statements.
+
+\begingroup\setlength{\tabcolsep}{2pt}\scriptsize
+\begin{longtable}{p{.24\linewidth}p{.70\linewidth}}
+\toprule
+Entry & Exact declaration and remaining explanatory gap\\
+
+\midrule\endhead
+\texttt{ch1-behrend} & \texttt{\seqsplit{exists\_three\_term\_free}}, \texttt{\seqsplit{src/New/Data/DataExist.lean:20-36}}. Current prose verifies the cyclic mixed-radix map but does not exhibit the full sphere, wraparound and squared-distance calculation under a complete eight-part repair.\\
+
+\texttt{ch1-class-group} & \texttt{\seqsplit{exists\_mul\_principal}}, \texttt{DataExist.\allowbreak{}lean:41-45}. The class-pigeonhole argument is translated, but its ideal-class multiplication, multiplicity choice and algebraic normalization are not expanded with all eight parts.\\
+
+\texttt{ch1-place-thick} & $Data.\texttt{\seqsplit{placeClass\_of\_thick}}$, \texttt{Magnitudes.\allowbreak{}lean:34-35}. The field application \texttt{\seqsplit{thick\_eq\_neg\_one\_mod}} is stated, but the divisibility instantiations and class meaning are not given a complete eight-part explanation.\\
+
+\texttt{ch1-height-row} & $Data.heightPerRow\_le$, \texttt{\seqsplit{ShortAndEnough.lean:48-70}}. The level-weight identity is covered, but the Stirling estimate's local instantiation, total remainder scale conversion and background bounds are not fully expanded at this standard.\\
+
+\texttt{ch1-moments} & $IsPolar.\texttt{\seqsplit{eventually\_moment\_le}}$, \texttt{\seqsplit{OneSidedCriterion.lean:41-67}}. The radius, analytic compact thickening, derivative induction and Taylor domination remain prior-input explanations rather than a full eight-part proof of the analytic engine.\\
+
+\texttt{ch1-quad-twist} & \texttt{\seqsplit{exists\_entireL\_quadTwist\_ne\_zero}}, \texttt{\seqsplit{ZeroFreeTwist.lean:193-206}}. A long Phase 5 source expansion exists, but the complete eight-part integration of primitive-character preparation, integrated three-lines and zero-density comparison remains unfinished. Jutila is not a definition-and-family match.\\
+
+\texttt{ch2-seesaw} & $seesaw\_periods$, \texttt{RallisFormula.\allowbreak{}lean:148} and following source proof. The Rallis/seesaw pairing identity, measure normalization, exchange-scalar/projection and source equality chain have not been fully expanded in my exposition.\\
+
+\texttt{ch2-poisson} & $Filling.\texttt{\seqsplit{one\_sided\_poisson}}$, \texttt{GlobalSieve.\allowbreak{}lean:92} and following proof. Repeated Poisson unfolding, local-test normalization and the majorant sum are only checked against selected parts, not a full local eight-part derivation.\\
+
+\texttt{ch3-exchange} & $exchange\_theorem$, \texttt{\seqsplit{ExchangeTheorem.lean:16-46}}, with \texttt{LowRankIdentity}, \texttt{RealPair} and \texttt{EqualRankValue}. The tower residue/exchange route is long and outline coverage is not a full replacement of all local pairing and equal-rank calculations.\\
+
+\texttt{ch3-ribet} & \texttt{\seqsplit{ribet\_first\_order}}, \texttt{\seqsplit{RibetFirstOrder.lean:91-245}}. The normalizer and module identity were repaired, but the global Galois/crystalline-Selmer assembly with all matching row and norm data remains at named previous-input level.\\
+
+\texttt{ch3-one-determinant} & $one\_determinant$, \texttt{\seqsplit{OneDeterminant.lean:129-148}}. The abstract determinant identity is identified, but the p-adic integral-combination matrix, index normalization and full height calculation are not all given a new eight-part proof.\\
+
+\texttt{ch2-jet-exponent} & $Data.le\_jetExponent$, \texttt{\seqsplit{JetExponentBound.lean:168-204}}. The full \texttt{localAsk}/\texttt{collisionSum} summability arguments, periodic coupling count and exact collision normalization are not completely expanded.\\
+
+\texttt{spine-landau} & \texttt{\seqsplit{entireL\_ne\_zero\_of\_primeError\_le}}, \texttt{\seqsplit{OneSidedCriterion.lean:28-36}}. The local application is documented, but the large positive-measure continuation and Taylor-pole contradiction remain at prior-input level, and the attribution to Montgomery and Vaughan Lemma 15.1 is PENDING.\\
+
+\texttt{ch2-short-span} & $Data.\texttt{\seqsplit{span\_short\_ramifiedColumns}}$, \texttt{ChainValuation.\allowbreak{}lean:251} and following sheets. The short-basis projection to ramified columns and the complete range/index normalization remain only source-matched in the current report.\\
+
+\texttt{ch2-sieve} & \texttt{Filling.\allowbreak{}sieve}, \texttt{GlobalSieve.\allowbreak{}lean:172} and following. The full cutoff second-moment split, cardinalities and comparison with the final sieve total are not all reconstructed.\\
+
+\texttt{ch3-one-square} & $one\_square$, \texttt{OneSquare.\allowbreak{}lean:59-134}. The sequential scalar limit, polynomial approximation and affine normalizations still need full eight-part detail. The sequential scalar is not proved nonzero; chain-volume nonvanishing is separately from injectivity, not from this scalar.\\
+
+\texttt{ch2-energy} & $Filling.\texttt{\seqsplit{energy\_fixingSet\_le}}$, \texttt{Moments.\allowbreak{}lean:105-182}. Packet-by-packet covariance, environmental normalization, local correlation treatments and cut-tail comparisons remain only partly integrated despite the Phase 5 normalization repair.\\
+
+\texttt{ch3-volume-rows} & $Data.\texttt{\seqsplit{heightLe\_volume\_rows}}$, \texttt{LongForms.\allowbreak{}lean:39-58}. The full sparse-basis completion, one-index matrix map, covolume elementary estimates and determinant proof are not given a new complete eight-part repair.\\
+
+\texttt{spine-grh-line} & $New.\texttt{\seqsplit{zeros\_on\_line}}$, \texttt{New/\allowbreak{}Main.\allowbreak{}lean:194-196}. The functional equation, gamma-factor nonvanishing cases, and ordinary/gamma-completed imprimitive character conversion are cited rather than fully expanded.\\
+
+\texttt{spine-rh-transfer} & $New.\texttt{\seqsplit{zeta\_zeros\_on\_line}}$, \texttt{New/\allowbreak{}Main.\allowbreak{}lean:200-204}. The zeta specialization and reflected-zero normalization are translated but not supplied with all eight proof components.\\
+
+\texttt{spine-rh-full} & \texttt{riemannHypothesis}, \texttt{src/\allowbreak{}Main.\allowbreak{}lean:4}. Its final wrapper is identified, but this document does not promote a global replay or derive every specialized proposition in full explanatory form.\\
+
+\bottomrule
+\end{longtable}\endgroup\normalsize
+
+\paragraph{Outside and deeper inputs, with the declarations actually used}
+
+The table below lists the prior inputs cited by the new eight-part reports. A fuller interface and hypothesis ledger is in \texttt{DEEP-INPUTS.\allowbreak{}md}, and every report lists its exact remaining background. The declarations are existing source results, not newly replayed here and not independent theorem-approval citations.
+
+\begingroup\setlength{\tabcolsep}{2pt}\scriptsize
+\begin{longtable}{p{.24\linewidth}p{.70\linewidth}}
+\toprule
+Family & Declaration and established output used in the reports\\
+
+\midrule\endhead
+Completed functions & \texttt{PolarLandau.\allowbreak{}lean:52-73}, $analyticAt\_entireL$, \texttt{\seqsplit{entireL\_ne\_zero}}, \texttt{\seqsplit{LSeriesHasSum\_mul\_vonMangoldt}}, \texttt{\seqsplit{tendsto\_sub\_mul\_logDeriv\_entireL}}, supply analytic continuation, basic nonvanishing at Re s >= 1, principal pole correction, and pole-order limits.\\
+
+Polar Landau & \texttt{PolarLandau.\allowbreak{}lean:88-136}, \texttt{IsPolar.\allowbreak{}landau}, builds nonnegative-measure continuation and rules out poles right of a one-sided threshold. Its full proof and primary book comparison are not newly reproved here.\\
+
+Zero-density choice & \texttt{\seqsplit{ZeroFreeTwist.lean:193-206}}, \texttt{\seqsplit{exists\_entireL\_quadTwist\_ne\_zero}}, supplies the rectangle used for no zeros of quadratic twists, not a general free zero-density shortcut.\\
+
+Finite level product & Pinned Mathlib \texttt{\seqsplit{Mathlib/NumberTheory/LSeries/DirichletContinuation.lean:149-152}}, $LFunction\_changeLevel$, gives $L(chi\_N,s) = L(chi,s) * finite Euler product$ with its principal-pole premise.\\
+
+Short bases and filling & \texttt{\seqsplit{ChainValuation.lean:105-147}}, \texttt{\seqsplit{span\_isShort\_eq\_top}}; \texttt{Moments.\allowbreak{}lean:105-182}, \texttt{\seqsplit{energy\_fixingSet\_le}}; \texttt{\seqsplit{FillingTheorem.lean:22-47}}, \texttt{\seqsplit{ramifiedColumns\_fill\_rows}}; and \texttt{\seqsplit{OneDeterminant.lean:97-111}}, \texttt{\seqsplit{exists\_few\_translates}}, supply finite translates and spread under their exact local conditions.\\
+
+Volume/exchange & \texttt{RowVolume.\allowbreak{}lean:37-58}, \texttt{\seqsplit{volume\_iota\_eq\_prod\_liftVolume}}, supplies nonzero total determinant and common-scalar/one-lift factorization. The sequential scalar in $one\_square$ is not asserted nonzero.\\
+
+Comparison and Hecke inputs & \texttt{\seqsplit{ComparisonForms.lean:200-227}}, \texttt{\seqsplit{exists\_comparison\_forms}}, supplies adjoint/nonzero/surjective/tested/integral/norm data; \texttt{\seqsplit{HeckeValueHeight.lean:223-237}}, \texttt{\seqsplit{heightLe\_inv\_heckeValueProd\_div}}, supplies inverse-Hecke height \texttt{10m x\textasciicircum{}999 + k(6B0-dirCost)}.\\
+
+Gram bases and projection & \texttt{\seqsplit{CommonEigenvectors.lean:19-35}}, $exists\_auerbach$, supplies a common dual basis and norm-bounded coordinates; \texttt{FitTwists.\allowbreak{}lean:96-111}, \texttt{\seqsplit{normSqAt\_starProjection\_le}}, supplies nonincrease under the hypotheses used in the lift ratio.\\
+
+Periods and duality & \texttt{CrudeRows.\allowbreak{}lean:118-151}, \texttt{\seqsplit{exists\_mul\_endPeriod\_mem\_embValRing}}, supplies nonzero finite denominator and bound; \texttt{CrudeRows.\allowbreak{}lean:153-184}, $endPeriod\_le$, supplies the two-square-root conjugate bound; \texttt{CrudeRows.\allowbreak{}lean:106-114}, $gridPeriod\_climb$; and \texttt{DualWeights.\allowbreak{}lean:11-40}, \texttt{\seqsplit{exists\_dual\_pairing\_of\_isHCParam}}, supply the route, common unit and integral dual norm facts.\\
+
+Rows and twisting & \texttt{RowBalanced.\allowbreak{}lean:120-129}, $IsRow.eventually\_isBalanced$, eventual common lattice and balance; \texttt{\seqsplit{TwistTheorem.lean:103-111}}, \texttt{\seqsplit{exists\_anticyclotomic\_twist}}, common auxiliary character and eventual Selmer length; \texttt{RowsExist.\allowbreak{}lean:29-89}, supplies untwisted \texttt{HasRow} for both row channels.\\
+
+Denominator and odd classes & \texttt{\seqsplit{DenominatorBound.lean:47-166}}, $denominatorLe\_rowBudget$, turns matching spanning/Selmer data into the denominator bound; \texttt{OddShaBound.\allowbreak{}lean:69-134}, \texttt{\seqsplit{exists\_length\_shaOdd\_le}}, gives nonzero odd-class integer and bounded length; \texttt{\seqsplit{ClassNumberBound.lean:10-24}}, the number-field class-number bound used in scale accounting.\\
+
+Cup-product operators & \texttt{\seqsplit{SparseThickLetters.lean:199-243}}, \texttt{\seqsplit{scaledCupBounds\_of\_cut\_windows}}; \texttt{LongGap.\allowbreak{}lean:161-191}, \texttt{\seqsplit{exists\_reaches\_deep}}; \texttt{LongGap.\allowbreak{}lean:273-309}, \texttt{\seqsplit{scaledCupBounds\_of\_points\_at\_cuts}}; \texttt{LongGap.\allowbreak{}lean:361-404}, \texttt{\seqsplit{exists\_comb\_of\_jumpMultiplicity\_le}}; and the corresponding no-gap point constructors. These supply the explicit local crystalline-depth, cup and unimodular relation data at their exact sign/window/cost constraints.\\
+
+Root and Stepanov & \texttt{RootLemma.\allowbreak{}lean:24-34}, $stepanov\_count$; \texttt{RootLemma.\allowbreak{}lean:70-81}, \texttt{\seqsplit{aeval\_sub\_mem\_of\_gaussFiltration}}. Coprime residue-class linear factors count roots, and substitution gives main/cross Gauss memberships.\\
+
+Height algebraicity and conjugates & \texttt{QuadraticZeta.\allowbreak{}lean:15-24}, \texttt{\seqsplit{isAlgebraic\_of\_padic}}; \texttt{\seqsplit{CommonEigenvectors.lean:35-47}}, \texttt{\seqsplit{exists\_ringEquiv\_extend}}; \texttt{Ainf.\allowbreak{}lean:16-18}, \texttt{\seqsplit{mk\_complex\_eq\_mk\_padicAlgCl}}; $Algebra.\texttt{\seqsplit{norm\_eq\_prod\_embeddings}}$, \texttt{AlgHom.\allowbreak{}card}, and the prime factorization in $Nat.\texttt{\seqsplit{prod\_pow\_prime\_padicValNat}}$. These support the finite-degree conjugate products and nonzero normalization in \texttt{ch3-height-nonneg}.\\
+
+\bottomrule
+\end{longtable}\endgroup\normalsize
+
+The odd-class spelling above is literal source terminology. The actual class-number statement and bound, not a guessed book attribution, are in \texttt{DEEP-INPUTS.\allowbreak{}md}.
+
+\paragraph{Pending attributions and verification limits}
+
+\textbf{Both primary textbook comparisons remain PENDING.} For \texttt{spine-data}, the exact primary statement of Montgomery and Vaughan Corollary 11.19 was unavailable, so eventual uniformity and logarithmic-window hypotheses could not be compared with \texttt{\seqsplit{AuxiliaryPrimes.lean:69-71}}. For \texttt{spine-landau}, the primary Lemma 15.1 was unavailable, so its residue, meromorphic continuity, growth and endpoint conventions could not be compared with \texttt{PolarLandau.\allowbreak{}lean:88-136}. The official 58-page preview contains the title and the contents line putting Section 15.1 at page 463, not the required exact statements. The outline's Lemma 1.1 is a secondary formulation only.
+
+The pinned source requests Lean 4.35.0 and Mathlib \texttt{56a00585}. The installed focused-check toolchain is 4.33.1. No full compact Lean 4.35.0 replay was done: the source's own \texttt{README.\allowbreak{}md:25} allows 24 GB RAM and this VM had about 15 GiB total with no swap. Therefore neither \texttt{\#print axioms riemannHypothesis} nor \texttt{\#print axioms New.\allowbreak{}grh} was run. Fourteen module-independent arithmetic checks did run at 4.33.1. All source comparisons and promotions are self-review, not independent referee approval.
+
+Rubinstein v2 has 0 CLOSED BY COMPACT, 5 PARTIAL and 8 OPEN. All thirteen hypotheses were extracted, but a similar shorthand is not a definition match. v1.5.15 identifies lighter classical routes without changing the formal code. Earlier Phase 6 claims that these sources and \texttt{docs/\allowbreak{}06} were unavailable are historical only. Current Phase 7 source availability and the exact quoted gate are in \texttt{SOURCE-REVISIONS.\allowbreak{}md}.
+
+\clearpage
+\paragraph{Fifteen yes/no referee questions}
+
+These are deliberately factual, checkable questions, not a second proof or review-by-generation.
+
+\begingroup\setlength{\tabcolsep}{2pt}\scriptsize
+\begin{longtable}{p{.24\linewidth}p{.70\linewidth}}
+\toprule
+Question & Answer and exact location\\
+
+\midrule\endhead
+\par\noindent\textbf{1.} Is the transported larger-level ordinary L-function zero redundant with the regularized principal-case zero? & \textbf{No.} Both cases are separated in \texttt{\seqsplit{src/New/Main.lean:178-183}}; principal \texttt{pole} is excluded by \texttt{src/\allowbreak{}Statements.\allowbreak{}lean:6-8}.\\
+
+\par\noindent\textbf{2.} Is $9240q-1$ a unit merely because the prose calls it one? & \textbf{No.} Source has $(IsUnit.\texttt{\seqsplit{of\_mul\_eq\_one}} ... )$, and my report computes the square modulo \texttt{18480*q}, at \texttt{\seqsplit{src/New/Main.lean:182-183}}.\\
+
+\par\noindent\textbf{3.} Is every nonzero sequential $one\_square$ scalar needed for chain-volume nonvanishing? & \textbf{No.} It may be zero; \texttt{RowVolume.\allowbreak{}lean:37-58} separately supplies chain nonvanishing through the lift maps, and \texttt{OneSquare.\allowbreak{}lean:59-134} is not used as a nonzero-scalar theorem.\\
+
+\par\noindent\textbf{4.} Does membership in \texttt{C\textasciicircum{}x} mean modulus one? & \textbf{No.} The bounded common scalar and nonzero witnesses in \texttt{RowVolume.\allowbreak{}lean:37-58} and \texttt{CrudeRows.\allowbreak{}lean:191-247} are used without such a modulus assertion.\\
+
+\par\noindent\textbf{5.} Are both finite-prime Laplace identities written before taking the residue? & \textbf{Yes.} \texttt{(s-1)I0 = D} and \texttt{sI1 = D} are derived at \texttt{PrimeError.\allowbreak{}lean:91-102}, yielding \texttt{D/\allowbreak{}(s(s-1))}; both channels use \texttt{logDerivMean} and \texttt{\seqsplit{LSeriesHasSum\_mul\_vonMangoldt}}.\\
+
+\par\noindent\textbf{6.} Does the residue formula at point one simply substitute into denominator \texttt{s(1-s)}? & \textbf{No.} The analytic propagation of reality for \texttt{H=G/\allowbreak{}s-kappa} at \texttt{PrimeError.\allowbreak{}lean:78-83} and the separate punctured limit at lines 82-87 handle it.\\
+
+\par\noindent\textbf{7.} Is the polar-window integrand positive everywhere? & \textbf{No.} Inside \texttt{[t,t\textasciicircum{}2]} it uses the negated contradiction assumption; outside it uses the two auxiliary exponentials and tail growth. The exact split is \texttt{\seqsplit{OneSidedCriterion.lean:85-99}}.\\
+
+\par\noindent\textbf{8.} Is the crude inequality just the instruction "expand and absorb"? & \textbf{No.} It has the explicit finite ask bound, log/factorial/period exponents and the scale conversion at \texttt{\seqsplit{ShortAndEnough.lean:74-82}} and my corrected \texttt{spine-crude} report.\\
+
+\par\noindent\textbf{9.} Is \texttt{HeightLe.\allowbreak{}nonneg} an assertion that every local height term is nonnegative? & \textbf{No.} It only proves \texttt{0 <= c} for constant family one, via conjugate products and the finite product formula at \texttt{Heights.\allowbreak{}lean:65-77}.\\
+
+\par\noindent\textbf{10.} Does the twist preparation give each row its own coefficient ring? & \textbf{No.} The finite eventual intersection chooses one common ring before applying the anticyclotomic theorem, at \texttt{TwistForRows.\allowbreak{}lean:23-27}; powers and \texttt{invAvatar} are distinguished.\\
+
+\par\noindent\textbf{11.} Is the sparse thick-letter geometric bound only an asymptotic sum claim? & \textbf{No.} \texttt{\seqsplit{sum\_range\_succ}} and the strict sum \texttt{< 2p\textasciicircum{}J} give the center bound with the floor \texttt{3b/\allowbreak{}5}, at \texttt{\seqsplit{SparseThickLetters.lean:266-270}}.\\
+
+\par\noindent\textbf{12.} Is the archimedean eigenvalue cancellation division by an arbitrary nonzero field element? & \textbf{No.} The denominator is the table sum \texttt{Q}, whose positivity follows from the eigenvector and the positivity of the Weyl Gram form, at \texttt{\seqsplit{LiftVolumeHeight.lean:84-101}}.\\
+
+\par\noindent\textbf{13.} Does the crude-row square-root step require the norm to be nonzero? & \textbf{No.} It uses Lean's $div\_sqrt$, handled at zero as well, at \texttt{CrudeRows.\allowbreak{}lean:246-247}.\\
+
+\par\noindent\textbf{14.} Are all thirteen Rubinstein v2 hypotheses closed by compact entries? & \textbf{No.} Only H0, H1, H4, H7 and H12 are PARTIAL. Per-word ranks, word heights, slope packages, and the common map/slope interfaces remain unmatched in the exact v2 statements ($zeta-paper\_v2.tex:10215-10429,10824-10848$).\\
+
+\par\noindent\textbf{15.} Have two primary textbook comparisons or a full compact replay been completed? & \textbf{No.} \texttt{ATTRIBUTION.\allowbreak{}md} leaves both textbook matches pending; \texttt{src/\allowbreak{}lean-toolchain:1} pins 4.35.0, while only the selected 4.33.1 arithmetic checks were run. No global build nor global axiom printout was performed.\\
+
+\bottomrule
+\end{longtable}\endgroup\normalsize
+
+\paragraph{Remaining target for expert review}
+
+The most useful remaining check is an expert source replay and review of the named deep ancestors, not simply an increase in the local grade count. The two pending textbook proofs require the primary text before any attribution can be called verified. The 21 CHECKED ledger entries above state precisely which ordinary explanations have not yet met the eight-part standard.
+\end{document}

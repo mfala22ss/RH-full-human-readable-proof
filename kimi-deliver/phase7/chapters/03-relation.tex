@@ -1,0 +1,46 @@
+\section{Relation to other expositions}
+
+\subsection{Banks: a compact architectural account}
+
+Banks \cite{Banks} is a 39-page account of the rewritten proof, including both Dirichlet characters. He proves the deductions connecting Theorems A, B, and C to the final prime and zero statements in Sections 3, 4 and 8, with Lemma 6.1 giving the remainder identity. Section 4 proves the abstract twisted-lattice determinant bound, and Section 8 proves the main inequality and the passage to real arguments.
+
+The complete deduction has an important exception. Proposition 3.2, the one-sided criterion, is only sketched because the underlying weak zero-density argument is outsourced to the formal development. In Section 7, Theorems A, B and C are stated and their proofs are outlined. Our entries corresponding to those deep proofs therefore remain at their local grades, unaffected by a citation to Banks.
+
+Banks is especially useful for the distinctions between covolume, index and twist. The index is charged twice because the determinant is quadratic. A twist may be chosen for each $p$-adic isomorphism and need not be an untwisted conjugate of a single character. Sizes are always measured with the trivial twist, whereas finite-place integrality can use a permitted local twist. This is exactly the conceptual setting of our `HeightLe`, `IndexLe` and fit-family declarations, though statement-by-statement comparison remains necessary.
+
+The paper also states that its own exposition is not certified by Lean, and its normalizations sometimes use the more extensive community edition rather than our compact file layout. It is a reliable read here as a description of its own contents, not as a proof that our prose or source has been independently reviewed.
+
+\subsection{Rubinstein's shortened outline v1.5.14 and v1.5.15}
+
+The attached v1.5.15 PDF is explicitly compared with local v1.5.14 PDF and TeX, not indexed from memory. Its change notice limits the changes to Step 14 and the Section 8 descriptions of tools. It says the argument is not shortened and the formal proof is unchanged. I inspected the exchange, Siegel-Weil range, Rallis, rank-one-lift, twist and denominator passages themselves.
+
+The expanded Section 8 restricts convergent Siegel-Weil use to $m>2n$ and distinguishes exchange identities outside that range, uses unramified Euler products for $z>1$, and treats $z=1$ by equal-rank-two exchange. The twist discussion separates the one-value conditional Fourier observation from the stronger relative $\ell$-adic bound. These are useful classical guides to exact compact proof roles. They do not promote an entry by themselves, nor identify the nonzero scalar in outline equation (8.28) with the sequential scalar allowed to vanish in compact `one_square`.
+
+\subsection{Rubinstein zeta v2: thirteen hypotheses actually read}
+
+The attached 265-page zeta v2, working draft 22 November 2026 and revised 9 December 2026, was read in Part III. Its Section III.11 has thirteen hypotheses, H0 through H12, none proved outright in that paper. H0 through H11 concern one scale; H12 supplies simultaneous data and auxiliary primes over unbounded window intervals, with constants in their specified quantifier order.
+
+Their full quantified statements and compact comparisons appear in Appendix \ref{sec:grades}. The exact comparison is **0 CLOSED BY COMPACT, 5 PARTIAL, 8 OPEN**. The partial matches are H0, H1, H4, H7 and H12. This is not a proof-status claim about v2 or compact. It records that an actual common component was found but that the exact objects, quantifiers or normalizations remain unmatched.
+
+The main obstruction is not a missing theorem name. The v2 manuscript's dependency map points to the original lattice-based development, with word lattices, weighted means and interfaces between maps. The compact proof instead has determinant-based volume and height packages. For example, a positive target-row dimension does not prove H11's per-word rank condition, and the crude bound on `mainHeight` does not prove H9's slope range. Similar-looking shorthand is not a definition match.
+
+\subsection{Adriazola's JustRH manuscript and repository}
+
+Adriazola's JustRH manuscript is a readable account of the original release. It calls omitted specialized inputs landmines and is explicitly conditional on them. The cloned repository contains both the manuscript and audit documents. It is not all one certification claim.
+
+The older triage lists seventeen numbered hypotheses and one unnumbered condition feeding its then-current Theorem A. The current TeX has 21 numbered `hypothesis` environments, including auxiliary or alternative inputs. In current TeX, the former mass-formula Hypothesis 15.3 is Proposition 15.3 with a proof, followed by discussion of the ramified place above $2$. The earlier finite-correction hypotheses also appear now as a definition and a proved proposition rather than as hypothesis environments. Appendix \ref{sec:landmines} separates those version changes instead of quoting one frozen count for every revision.
+
+There are 21 numbered assumptions in the present comparison plus the unnumbered scalar condition and alternative budget conditions in Corollary 17.19. For each, our audit either gives an exact Lean line establishing the manuscript statement, which it cannot presently do, or leaves the match open. A candidate counterpart is not a closure. In particular, the formula $e_{\rm geo}\ge0$ in Hypothesis 17.18 is vacuously easy without the cost bound required by the downstream theorem, so existence of that scalar alone is not the needed arithmetic input.
+
+\subsection{Architecture need not match quantifiers}
+
+The JustRH second-pass comparison is explicit that its section-by-section matches with Sernau's edition are by role, not term by term. Its strongest differences are not cosmetic:
+\begin{enumerate}
+\item the older exposition works on windows and meshes, whereas the compact theorem holds eventually for all large integers $x$;
+\item the older selection fixes a shift $u_0$, whereas compact existence does not state a selected shift;
+\item the gap between nodes is different, and the manuscript itself identifies an incompatibility with the standard original source record;
+\item the vandiver-type cohomology discussion of the older route is replaced by other arguments in the shortened proof;
+\item the older route's slope comparisons are not the compact Gram-covolume inequality.
+\end{enumerate}
+
+We use the same source discipline for every row of Appendix \ref{sec:coverage}. Where a source merely dismisses a result by role, we describe that fact rather than insert an imaginary termwise correspondence. Where a section is proved by its author, the table still says only that this is the presentation provided there, not an independent verdict from this project.

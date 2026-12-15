@@ -1,0 +1,29 @@
+\section{The main inequality and the one-sided prime bound}
+
+\subsection{Choosing a basis inside the translates}
+%%INSERT:spine-family-proof
+
+To make this precise, write $Y$ for the set of forms $B_s\varphi$ where $s$ ranges over the set in Theorem B and $\varphi$ ranges over the spanning integral set in Theorem A. The proof replaces the supremum over all translates by the span of $Y$, then applies `exists_fun_fin_finrank_span_eq` to obtain an independent family $y$ spanning that space. Theorem B supplies its lower dimension bound, and each vector admits a representation in $Y$. These representations inherit the index and archimedean norm bounds from Theorem A, and `covolumeSq_le` packages the latter into a covolume estimate. This is a basis inside the translates, not an arbitrary basis selected from the target with no size information.
+
+Its count $n$ satisfies $(1-4/b^2)r_D\le n$. For $r_D=20$ and $n=18$, only two dimensions are missing. The multiplier for their cost is $2$, not all $20$ dimensions. This distinction is important because Theorem C charges auxiliary costs per missing dimension.
+
+\subsection{The star inequality}
+%%INSERT:spine-star-proof
+\subsection{The crude absolute backstop}
+
+The following expands the finite prime sum and all exponents behind `abs_mainHeight_add_remainder_le`, which was used above for missing directions.
+
+%%REPORT:work/phase7/promotions/spine-crude.report.md
+
+The numerical example in this proof is a test of the two estimates rather than a bound on numerical prime sums. With $d=2$, $h_{\rm main}=50$, $mR=10$, $n=1$, $\delta=24$, $\log b=3$ and $B_0=6$, one has $L=B_0\log b=18$ and $h=58$, hence
+$$d(h_{\rm main}-3L)=-8\le dh+(d-n)(-h)+2\delta=106.$$
+The final target budget in the same consistent example is $10\le(\log b)^2B_0=54$. The point of the example is the cancellation after division by $d>0$, not any positivity claim about $h_{\rm main}$, $R$, or a missing-dimension error individually.
+
+Banks Proposition 8.1 proves an analogous comparison by starting from the shared main amount and using the outside normalization of the index and covolume errors. Rubinstein Section 9 calls the resulting statement the main inequality (M). These sources confirm the architecture of the deduction from A to C to (M), not our local grade: the full ordinary proof of all three theorems still resides in the Lean development.
+
+\subsection{Movement to the good second scale}
+
+The arithmetic estimate controls the normalized remainder, but its last terms involve $x_1$. A polar window can change $x_1$ inside $[t,t^2]$ while preserving the primary $x$ and all the automorphic ingredients except the fields tied to the auxiliary cutoff. The delicate point is that the new record is explicitly made by replacing only `logX₁`; it is not a new arbitrary construction.
+
+With the older blocker of the data constructor resolved, the one-sided assembly now admits a complete explanation.
+%%REPORT:work/phase6/spine-one-sided.report.md

@@ -1,0 +1,53 @@
+190                               MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+                      Appendix D. Source availability and verification limits
+
+    The attached 06-what-understanding-means.md, Rubinstein zeta v2 and outline v1.5.15
+have now been read. Older Phase 6 records saying that these were unavailable are historical only.
+Section 3 of the first document opens: Every step in the paper gets these eight parts, in this order. A step
+is EXPLAINED only when all eight are present; CHECKED remains the lower grade ”prose matches the
+Lean”. That is the promotion rule used here.
+
+D.1. Textbook comparisons still pending. Two exact primary Montgomery and Vaughan
+comparisons remain PENDING: Corollary 11.19 for spine-data and Lemma 15.1 for spine-
+landau. The official 58-page preview confirms the book and lists Section 15.1 at page 463, but
+does not carry either required statement. No primary-book wording has been reconstructed from
+secondary texts or memory. See the Phase 7 attribution report for precise local hypotheses to
+compare.
+
+D.2. Local checks and global limits. The pinned project requests Lean 4.35.0 and has not been re-
+played locally. Focused new arithmetic checks use Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af24
+they are module-independent and do not recheck the compact project. The source documented
+24 GB RAM allowance and the approximately 15 GiB available here explain why the global replay
+was not attempted in this phase.
+    All grades and comparisons are self-review, not independent referee approval. Every unex-
+panded residual and every outside deep input is named in the Phase 7 reports and referee packet,
+together with the exact declaration used at the selected dependency level. No external theorem
+name alone closes a local entry. No Prove2Me writes or authentication imports occurred.
+    chktex is unavailable, not passed. PDF build and source scans are not semantic certifica-
+tion. Phase 4 through Phase 7 reports remain preserved unchanged in evidence rather than being
+rewritten as current results.
+                       THE COMPACT RH AND DIRICHLET GRH PROOF: A GUIDED READING                                    191
+
+
+                                                    References
+[1] L. Sernau with colleagues at Anthropic and Claude, GRH for Dirichlet 𝐿-functions, in Lean 4. Compact edi-
+    tion, commit 72fead102f663d5c7a407964a13dc0cf9d977207, 25 November 2026. https://github.
+    com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207.
+[2] W. D. Banks, The Alpöge-Claude proof of the Riemann Hypothesis. arXiv:2612.09198v1, 5 December 2026. https:
+    //arxiv.org/abs/2612.09198v1.
+[3] M. O. Rubinstein, An outline of the shortened proof of the Riemann Hypothesis. Version 1.5.15, 11 December 2026,
+    with the older local v1.5.14 PDF and TeX used for comparison. https://math.uwaterloo.ca/~mrubinst/
+    alpoge_\protect\penalty\z@{}claude_\protect\penalty\z@{}grh/.
+[4] Claude Fable 5.2, Codex Astra 6.2 and Gemini Carbon at the behest of M. O. Rubinstein, The Alpöge-Claude
+    proof of the Riemann hypothesis explained for the Riemann zeta function. Version 2, working draft 22 November 2026,
+    revised 9 December 2026. https://math.uwaterloo.ca/~mrubinst/alpoge_\protect\penalty\z@
+    {}claude_\protect\penalty\z@{}grh/zeta-paper_\protect\penalty\z@{}v2.pdf.
+[5] J. Adriazola, RH-Alpoge-Reconstruction. Revision 4996191fc9c2e2e988efa2bd8fb6de4dca58b3eb,
+    with manuscript and audit documents kept distinct. https://github.com/jimjamzola/
+    RH-Alpoge-Reconstruction.
+[6] H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory I: Classical Theory. The contents and metadata
+    in the official preview were checked; the required exact Corollary 11.19 and Lemma 15.1 statements were not
+    obtained, so both comparisons remain pending.
+

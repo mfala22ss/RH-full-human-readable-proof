@@ -1,0 +1,48 @@
+\section{Introduction}
+
+\subsection{Scope}
+
+This paper is a guided mathematical reading of the compact formal proof of the Riemann hypothesis and Dirichlet GRH due to Alpöge with Claude. It is not a new proof and not independent referee approval. Its purpose is to separate the argument's architecture from the checks that support our exposition.
+
+The fixed source is the \texttt{grh-compact} subproject of \texttt{lsernau/grh-lean}, commit \seqsplit{72fead102f663d5c7a407964a13dc0cf9d977207}. The final public statements, their analytic continuation conventions, and the behavior of primitive and imprimitive characters are kept distinct. All internal file references in this paper are to that fixed source, not to a subsequently moving community branch.
+
+The central statement is half-plane nonvanishing: for every Dirichlet character $\chi$ modulo a positive integer $q$ and every complex $\rho$ with $\Re\rho>1/2$, the ordinary Dirichlet $L$-function can vanish at $\rho$ only in the principal-character pole case that is excluded explicitly. The functional equation for the ordinary and gamma-completed functions then gives the critical-line formulation for all Dirichlet $L$-functions, and modulus one gives the Riemann hypothesis.
+
+The arithmetic input is more specific. For every parameter record $P$ and every sufficiently small positive $\varepsilon$, a centered, smoothed count of primes that are inert in an associated imaginary quadratic field satisfies an eventual upper bound $x^{8\varepsilon-1/2}$. A one-sided estimate suffices because the zeros of the unmodified $L$-functions and those of their quadratic twists enter with opposite signs, and a zero-density choice removes the twisted zeros from the required region.
+
+\subsection{The comparison underlying the proof}
+
+The proof compares one covolume from two sides. Theorem A supplies short integral forms with controlled index. Theorem B supplies enough translates of their target images to cover almost the whole target space. A basis chosen in these translates inherits a covolume upper bound. Theorem C gives a lower bound for exactly that kind of nearly spanning family, using the product formula with twists chosen at finite places. Comparing the estimates leaves a small upper bound for a prime remainder.
+
+This description contains no assertion that a zero determinant proves a lower bound. Neither does it require the sequential scalar in the lift-descent square law to be nonzero. Chain injectivity and reciprocal volume ratios provide the needed nonvanishing in their own settings. A repeated failed repair in earlier exposition was to confuse nonzero membership in $\mathbb{C}^{\times}$ with unit modulus. The proof below does not use that false implication.
+
+After cancellation, the leading arithmetic term is the main height, not a transcendental invariant evaluated independently. It is defined in two consistent ways so that the two estimates share it. What remains is $m$ times the remainder and a fixed error budget. Choosing $m$ comparable to $\sqrt x$ is the source of the square-root saving. A second-scale polar window then removes auxiliary prime errors, producing the one-sided bound at $x$ alone.
+
+\subsection{What is certified and what is expositional}
+
+Three distinctions govern the entire document.
+
+First, there is the formal proof. Banks Section 10 reports the final five statements and their three standard axioms, and records external checks by other people. Andrew Sutherland's verification page \url{https://math.mit.edu/~drew/shortgrh/} reports compilation, statement comparisons, axiom audits, and independent checker runs for this exact compact commit. The author of the present paper has not replayed the pinned compact Lean 4.35.0 project. Local small checks use Lean 4.33.1 and are identified individually.
+
+Second, there are the Prove2Me records used in earlier phases. They already existed and serve as index links, not as the mathematical certification of this new text. No new Prove2Me proof, definition, vote, or milestone write occurs in Phase 6. Later mission-discussion uploads are explanatory comments, not proof submissions or certification of this prose.
+
+Third, there is the present exposition. Its three grades mean:
+\begin{description}[leftmargin=2.5cm,style=nextline]
+\item[EXPLAINED] the eight required parts are substantively present: plain statement, named objects, purpose, idea, full proof at the stated dependency level, real-number example, hypothesis failures, and remaining background;
+\item[CHECKED] the prose was matched to the pinned statement and proof body, but the complete eight-part explanation has not been delivered;
+\item[INFERRED] a proof role and some source algebra are understood, but an explicitly identified residual step remains unexpanded.
+\end{description}
+
+A grade is not a probability that the mathematics is correct. Nor is it inherited by analogy from an outside paper. A related statement in Banks, Rubinstein, or Adriazola has no effect on a local grade until its exact hypotheses and normalization have been compared with the pinned declaration.
+
+After the complete Phase 7 repairs, the current count is \textbf{24 EXPLAINED, 21 CHECKED, 0 INFERRED}. The older Phase 6 count is retained next as provenance; 21 CHECKED entries still remain for an eight-part prose presentation.
+
+After a new Phase 6 audit, the count is \textbf{11 EXPLAINED, 27 CHECKED, 7 INFERRED}. The preceding Phase 5 count was 15, 21, 9. Six formerly EXPLAINED entries return to CHECKED because their text cites decisive calculations without presenting them. Two former residual entries, Theorem B and the one-sided prime bound, are now explained from the completed constructor and energy work.
+
+\subsection{Content and evidence}
+
+The main text gives the mathematical reduction, the full admissible-data construction, the selection mechanism for Theorem B, and the algebraic core of the volume and height comparison. It then assembles the star inequality and the one-sided prime bound. These are the entries where new explanation has most improved the readability of the compact source.
+
+The appendices map all 45 catalogued entries to their local status and to three independently written expositions, identify every current JustRH hypothesis, and list the exact remaining residuals. Rubinstein's zeta v2 and outline v1.5.15 were obtained after the original comparison. Their front matter confirms the versions and the thirteen-hypothesis description in zeta v2, but those hypotheses were not audited here and are not guessed from any other version.
+
+The separate \texttt{derivations.pdf} preserves the accepted 135-page Phase 5 evidence record and appends the new Phase 6 reports. The present paper is deliberately not a re-typesetting of every source report. References to component reports mean that the documents are available as supporting evidence, not that each has been independently accepted by a referee.

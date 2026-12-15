@@ -1,0 +1,317 @@
+===== sec6_arithmetic_bound.tex :: hyp:one-shift-arithmetic =====
+\begin{hypothesis}[\openinputB]\label{hyp:one-shift-arithmetic}
+For arbitrarily small $0<\varepsilon<1/52$ there are constants
+$J\ge3/2$, $K>0$ and $0<\kappa_\varepsilon<1$ with the following property for arbitrarily
+large $Y$. There are primes $q,d$ as in
+Proposition~\ref{prop:field-window} on a window $[U,U^J]$ containing
+$[Y,Y^{3/2}]$, and there is a finite mesh
+\[
+  Y=x_0<\cdots<x_\nu=Y^{3/2},\qquad
+  x_{i+1}-x_i\le Kx_i^{1-\kappa_\varepsilon}\quad(0\le i<\nu).
+\]
+At each mesh point $x$ there are ranks satisfying
+\eqref{eq:arithmetic-ranks}, a set $T_2$ with $N_2\ge nx^{-\varepsilon}$,
+and a weight set $T$ satisfying the size and translate bounds of
+Lemma~\ref{lem:weight-count}. For this $T$ there are a shift $u_0\in H$,
+weights $(a_t)_{t\in T}$ and nodes satisfying \eqref{eq:weight-ranges}
+such that
+\begin{equation}\label{eq:arithmetic-bound}
+  D_{u_0}\le x^{5\varepsilon}\mathcal B .
+\end{equation}
+\end{hypothesis}
+
+===== sec8_inert_kernel.tex :: hyp:inert-kernel-integrality =====
+\begin{hypothesis}[\openinputT]\label{hyp:inert-kernel-integrality}
+For the fixed $T,u_0$, let $\Theta_{j,u,p}$ be the kernel of the
+$j$th lift for the auxiliary word $u$, with its prescribed level data,
+frame and determinant factors, and local length factor
+\citep[Definition~11.9]{adriazola-grh}. For every contributing inert
+$p$, every $j,u$ and every lattice pair in the class sum, its expansion
+in the coordinates \eqref{eq:inert-coordinate} satisfies
+\[
+   \exp\!\left(\sum_i\beta(x_i,y_i)\right)\Theta_{j,u,p}(x,y)
+       \in\mathcal O_{\mathbb C_p}[[x,y]] .
+\]
+\end{hypothesis}
+
+===== sec10_chain_divisibility.tex :: hyp:chain-lattice-transfer =====
+\begin{hypothesis}[\openinputB]\label{hyp:chain-lattice-transfer}
+The lifts at $T,u_0$ have a common coefficient model with equivariant
+lattices $H_j(L)$. For every $j,u,L,L',L''$ as above, use the prescribed
+kernel of Hypothesis~\ref{hyp:inert-kernel-integrality} in the adapted
+frames. If every frame coefficient $c$ of every product of jets in
+Corollary~\ref{cor:inert-chain-jets} satisfies $v_p(c)+\sum_v E_v\ge b$,
+then the map of \eqref{eq:chain-class-sum} satisfies
+\begin{equation}\label{eq:chain-entry-inclusion}
+ p^{\sum_v n^{(j)}_{v,i_v}} A_j(L'',L)H_{j-1}(L)
+          \subseteq p^b H_j(L').
+\end{equation}
+\end{hypothesis}
+
+===== sec10_chain_divisibility.tex :: hyp:chain-hecke =====
+\begin{hypothesis}[\openinputK]\label{hyp:chain-hecke}
+For the same word and frames, at every lift and orbit there are
+$\epsilon_{vj}\in\mathcal O^\times$ and $\eta_{vj}$ with
+$v_p(\eta_{vj})=\sum_{s\ {\rm even}}w_j(s)-\sum_{s\ {\rm odd}}w_j(s)$
+such that, modulo $X^{r+1}$,
+\begin{equation}\label{eq:chain-one-hecke}
+ D_{vj}(X)K_j =
+ \prod_{a=0}^{t_r}(1+\epsilon_{vj}\eta_{vj}q_v^{t_r-2a}X)
+ \,K_jD_{v,j-1}(\epsilon_{vj}X).
+\end{equation}
+\end{hypothesis}
+
+===== sec10_chain_divisibility.tex :: hyp:chain-endpoints =====
+\begin{hypothesis}[\openinputB]\label{hyp:chain-endpoints}
+At the chosen shift the source lattice and final pairing satisfy
+\[
+ N_{u,\mathfrak p}\subseteq p^{-a}D_B,\qquad
+ P_u(I_m)\subseteq p^{-b}R^\vee_{\mathfrak p}.
+\]
+\end{hypothesis}
+
+===== sec11_integral_lifts.tex :: hyp:true-jet-model =====
+\begin{hypothesis}[\openinputB]\label{hyp:true-jet-model}
+On one local coefficient model for the prescribed lifts at $T,u_0$,
+the polynomial transfers above give the jets in $A_j$ with these
+changes of frame, the length factor of \citep[Definition~11.9]{adriazola-grh},
+and integral factors at the remaining positions.
+For each prescribed kernel, the corrected bounds on the shared-frame
+coefficients in Hypothesis~\ref{hyp:chain-lattice-transfer} extend to
+the transfer on the full source lattice in the adapted frames.
+\end{hypothesis}
+
+===== sec12_inert_gain.tex :: hyp:loss-hecke-layers =====
+\begin{hypothesis}[\openinputT]\label{hyp:loss-hecke-layers}
+For the prescribed $M,y_v$ and the shares $0\le\kappa_v\le1$ used
+in the loss estimate, there are sets $C_k$ for $0\le k<|B|$ with
+\[
+ p^{\tau_p+ks_*}M\subseteq P+\operatorname{span}_{\mathcal O_w} C_k,
+ \qquad |C_k|\le d_M m^{k+1} e_{k+1}((\kappa_v)_{v\in B}),\qquad C_k\subset M .
+\]
+Here $e_i$ is the elementary symmetric polynomial. The powers $s_v$
+and the shares use this same choice of weights, Hecke operators and shift.
+\end{hypothesis}
+
+===== sec12_inert_gain.tex :: hyp:loss-realization =====
+\begin{hypothesis}[\openinputB]\label{hyp:loss-realization}
+At each required mesh point the prescribed maps of \S\ref{sec:theta-chain}
+realize the local lattices, exponents and corrections above
+and the source \eqref{eq:loss-source}, for every word at the chosen
+$T,u_0$. Their Hecke shares, prime losses, auxiliary indices and
+ramified slopes give, uniformly on the windows,
+\[
+ e_1+\max_u e_{2,u}
+ \le x^{5\varepsilon}\mathcal B-(e_3+e_4+e_5+A e_6+e_7),
+\]
+with the two errors from \eqref{eq:loss-first-error} and
+\eqref{eq:loss-second-error} and the remaining allowances of
+\S\ref{sec:arithmetic-bound} for that family.
+\end{hypothesis}
+
+===== sec13_period_slopes.tex :: hyp:period-maps =====
+\begin{hypothesis}[\openinputB]\label{hyp:period-maps}
+For every word $u$ the composite $B_u=P_uK_{m,u}\cdots K_{1,u}$ of
+\S\ref{sec:theta-chain} is defined over $F$. It satisfies
+$B_u(N_u)\subseteq C$ and $\operatorname{ht}(B_u)\le h_u$ when
+$B_u\ne0$, with the metrics and $h_u$ of \eqref{eq:acct-height}.
+\end{hypothesis}
+
+===== sec13_period_slopes.tex :: hyp:period-frame =====
+\begin{hypothesis}[\openinputB]\label{hyp:period-frame}
+At each required mesh point the normalized Bessel period columns of the
+same words, restricted to the prescribed type at $T_u$, realize
+\eqref{eq:period-rows} at one embedding. Their Gram matrices satisfy
+\eqref{eq:period-gram}. The bounds for $e,\eta,\delta,H$ and the source
+spread in \eqref{eq:period-spread} put \eqref{eq:period-error} within
+the $e_3$ allowance of \S\ref{sec:arithmetic-bound}, uniformly on the
+chosen windows.
+\end{hypothesis}
+
+===== sec14_bessel_periods.tex :: hyp:bessel-transfer =====
+\begin{hypothesis}[\openinputK]\label{hyp:bessel-transfer}
+At the chosen embedding the words have seeds as above, with
+$\mathcal P_u(\mathcal C_u)\subseteq\mathcal H$. There is one
+conjugate-linear embedding $j:Y\to\mathcal H$ with bounded
+rows, and for each word a linear identification $i_u:X_u\to
+\mathcal C_u$ onto its prescribed type at $T_u$. These identifications
+include the translations and normalizations of the theta chain.
+For each $u$, every linear relation among the values
+$(B_{u,v}\phi)(y)$ transfers by the theta seesaw identity to the same
+relation among the inner Bessel periods in \eqref{eq:bessel-unfold},
+with $T'=i_u\phi$ and $\theta=j(y)$, for almost every $g_\infty$.
+\end{hypothesis}
+
+===== sec14_bessel_periods.tex :: hyp:bessel-estimates =====
+\begin{hypothesis}[\openinputB]\label{hyp:bessel-estimates}
+On the chosen windows the Bessel kernels of
+Hypothesis~\ref{hyp:bessel-transfer} satisfy
+\eqref{eq:bessel-diag}--\eqref{eq:bessel-mixed}. For a fixed $C_H>0$
+put $\sigma=x^{-C_H}$. Their row and column multiplicities and the
+cutoff $H$ of \S\ref{sec:period-slopes} satisfy
+\[
+ D\ge D'/2,\qquad H\le b/\sigma,\qquad \lambda\le\sigma,\qquad
+ \tau+\alpha+\beta+1-\vartheta=o(\sigma)
+\]
+as $x$ increases, uniformly over the required mesh points.
+\end{hypothesis}
+
+===== sec15_heights.tex :: hyp:height-norms =====
+\begin{hypothesis}[\openinputB]\label{hyp:height-norms}
+For the prescribed kernels and the pairing on the lattices of
+\S\ref{sec:inert-gain}, the frames above realize the following
+bounds with nonnegative allowances whenever $B_u\ne0$.
+\begin{align*}
+ \mathbb E_\sigma\log\|K_{j,u,\sigma}\|^2
+ &\le \sum_\rho\left(\sum_i\phi(\nu_{j\rho i})-n_{j\rho}\ell\right)
+           +e_{K,j,u},\\
+ \mathbb E_\sigma\log\|P_{u,\sigma}\|_{\rm ref}^2
+ &\le -A\log T_u+e_{P,u},\qquad
+ b_{\rm fr}\ge\sum_{j,\rho}b_{j\rho}-e_{{\rm fr},u}.
+\end{align*}
+For the common target $C=R^\vee$ in the same metric one has
+\[
+ \mu(C)-c-\mathcal L\le
+       \ell\sum_{j,\rho}(p_j-q_j)w_{j\rho}+e_R,
+\]
+with the finite correction $\mathcal L$ of \S\ref{sec:inert-gain}.
+\revp{We specify the row degrees, hook factors and allowances for all words}, with
+\[
+ e_R+e_{P,u}+e_{{\rm fr},u}+\sum_j e_{K,j,u}
+                +\Delta_u^\phi+|\ell|\,(\Delta_u^n-\mathcal S)_+
+       \ll_\varepsilon L\mathcal B
+\]
+uniformly on the windows.
+\end{hypothesis}
+
+===== sec15_heights.tex :: hyp:height-base =====
+\begin{hypothesis}[\openinputT]\label{hyp:height-base}
+\rev{The actual $M_u$ of \S\ref{sec:inert-gain} is the orthogonal sum
+over lattice classes $c'$ of the invariants of the stabilizer
+$\Gamma_{c'}$ in $\bigotimes_{\rho\in\Phi}W_{\lambda_\rho}(Q_{c',\rho})$,
+with the Fock norms normalized at the highest weight vector, and each
+invariant lattice has slope at least the slope of
+$\bigotimes_{\rho\in\Phi}W_{\lambda_\rho}(Q_{c',\rho})$. The
+$Q_{c',\rho}$ are metrized base changes of rank-$k$ hermitian
+$\mathcal O_E$-lattices $L_{c'}\subseteq L_{c'}^\#$ whose hermitian
+duals satisfy $[L_{c'}^\#:L_{c'}]=T_u^{2f}$. The $\lambda_\rho$ are
+the level-zero weights of the word $u$ in \S\ref{sec:theta-chain}.}
+\end{hypothesis}
+
+===== sec17_twisted_defect.tex :: hyp:twisted-lattices =====
+\begin{hypothesis}[\openinputB]\label{hyp:twisted-lattices}
+The integral lattices for the period maps have the components, good
+eigenspaces and support in \eqref{eq:twisted-sum}. For every $j,w$,
+the sum of $\dim V_G$ over its components is at most $d_j^0$.
+There are trims retaining $G$ and endomorphisms as in
+Lemma~\ref{lem:twisted-trim}, with a common positive integer $a_0$
+at the mesh point and $\log a_0\ll_\varepsilon x^{C_\varepsilon}$.
+All size constants in this section are uniform on the chosen windows.
+\end{hypothesis}
+
+===== sec17_twisted_defect.tex :: hyp:twisted-generators =====
+\begin{hypothesis}[\openinputB]\label{hyp:twisted-generators}
+The distinct generator primes satisfy $\log(g_0g_1)\ll y$, as in
+\S\ref{sec:finite-correction}. At $l=g_0,g_1$ the groups above are finite.
+The original lattices satisfy
+the generator-prime comparison of \citep[Hypothesis~17.36]{adriazola-grh}
+in the summed form of \citep[\S3]{kimi-generator},
+\[
+ H_{j,l}\le d_j^0\left[
+  \bigl(Cx^C\eta_{\rm sz}+2/l^2+v_l(h_E)\bigr)\log l+V_l\right].
+\]
+Here $h_E$ is the class number, $C$ is fixed, and the size parameter
+satisfies $\log(2+\eta_{\rm sz})\ll_\varepsilon \log x+x^{\varepsilon/4}$.
+\end{hypothesis}
+
+===== sec17_twisted_defect.tex :: hyp:twisted-attachments =====
+\begin{hypothesis}[\openinputK]\label{hyp:twisted-attachments}
+For the retained eigensystems the semisimple Hecke--Galois
+representations have the string, local inertia and split-prime Hecke
+comparisons below \citep{nongenerator-note}.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item Group traces and the coefficients of the inertia polynomials
+at the level primes belong to the integral Hecke algebra. The
+representations are tame there, crystalline with common labelled
+weights above $l$, and unramified outside the prescribed exceptional
+places and $l$. At the exceptional inertia groups away from $l,g_0,g_1$
+the eigencharacters are $1$ ($r$ times) and $\chi$ ($t$ times).
+\item Good labels contain the designated string. A retained label
+with a global $\chi$-line is good. At a place above $g_0$ the residual
+complement of a good string avoids the value of $\chi$ on a tame
+generator. In each component meeting the good set the common residual
+semisimplification is $\bar\rho\oplus\bigoplus_{h=0}^{t-1}\bar C_h$,
+with $\bar\rho$ absolutely irreducible of rank $r>1$.
+\item At admissible split places of norm $q$ the integral Hecke
+polynomial is the Frobenius polynomial in a common normalization.
+After removing the common twist, $C_0$ has modulus $q^{(t-1)/2}$.
+The roots of a length-$u$ string are $\alpha q^{(u-1)/2-a}$,
+$0\le a<u$, with $q^{-1/2}<|\alpha|<q^{1/2}$ and $|\alpha|=1$
+for rank-one seeds. For every finite Galois extension of $\mathbb Q$
+containing $E$, one may take all places of $E$ over some rational
+prime splitting completely in that extension as test places.
+\end{enumerate}
+\end{hypothesis}
+
+===== sec17_twisted_defect.tex :: hyp:twisted-residual =====
+\begin{hypothesis}[\openinputB]\label{hyp:twisted-residual}
+On the chosen mesh points there are constants independent of the
+window, point, shift and lift, after fixing $\varepsilon$, such that
+\[
+ V_{g_0}+V_{g_1}\ll_\varepsilon yB_0,\qquad
+ R_j^{\rm tw}\ll_\varepsilon d_j^0\, yB_0\quad(1\le j\le m).
+\]
+\end{hypothesis}
+
+===== sec17_twisted_defect.tex :: hyp:twisted-frame =====
+\begin{hypothesis}[\openinputK]\label{hyp:twisted-frame}
+For every lift $j$ and every $w\in S$ there are a hermitian space
+$(V_{j,w},h_{j,w})$ over $F$, a lattice $M_{j,w}$ in it and a
+commutative ring $\mathbb T_{j,w}$ of endomorphisms, stable under
+the adjoint for $h_{j,w}$, which together form the integral Hecke
+lattice of lift $j$ at $w$ whose components define $\eta_j(w)$ in
+\eqref{eq:twisted-sum}. There is a subspace $W_{j,w}\subseteq V_{j,w}$
+of dimension $D_0$ on which $h_{j,w}$ is nondegenerate, with
+$W_{j,w}\otimes_FK=V_G$ for the set $G$ of eigensystems that occur in
+the lift. The data may depend on $w$ through the type prescribed at
+$w$.
+\end{hypothesis}
+
+===== sec17_twisted_defect.tex :: hyp:twisted-base-side =====
+\begin{hypothesis}[\openinputB]\label{hyp:twisted-base-side}
+For the lattices of Hypothesis~\ref{hyp:twisted-frame} there is
+$e_{\rm geo}\ge0$ such that the common target $C=R^\vee$ in the
+metric of Hypothesis~\ref{hyp:height-norms} satisfies
+\[
+ \mu(C)-c-\mathcal L\le
+   \ell\sum_{j,\rho}(p_j-q_j)w_{j\rho}+e_{\rm geo}
+   +\frac1{D_0}\sum_{j=1}^m\sum_{w\in S}\ell_w
+         \operatorname{disc}_w(\Pi_{j,w}).
+\]
+\end{hypothesis}
+
+===== sec18_assembly.tex :: hyp:assembly-windows =====
+\begin{hypothesis}[\openinputB]\label{hyp:assembly-windows}
+For arbitrarily small $0<\varepsilon<1/52$ there exist
+$J\ge3/2$, $K>0$, the fixed word exponent $c_\Delta\ge0$ of
+\S\ref{sec:theta-chain}, $0<\kappa_\varepsilon<1$ and
+$0<\delta_\varepsilon<1$ with the following
+property for arbitrarily large $Y$. There are primes $q,d$ of Proposition~\ref{prop:field-window}
+on one window $[U_0,U_0^J]\supseteq[Y,Y^{3/2}]$ and a mesh
+\[
+ Y=x_0<\cdots<x_\nu=Y^{3/2},\qquad
+          x_{i+1}-x_i\le Kx_i^{1-\kappa_\varepsilon}.
+\]
+At each $x_i$ there are ranks satisfying \eqref{eq:arithmetic-ranks},
+a set $T_2\subset H$ with $|T_2|\ge n x_i^{-\varepsilon}$,
+a set $T$ as in Lemma~\ref{lem:weight-count}, and a shift $u_0$.
+For these choices there are weights, nodes and lifts as in
+\S\ref{sec:theta-chain} for which
+Proposition~\ref{prop:assembly-excess} applies and
+\begin{equation}\label{eq:assembly-budget}
+ e_1+9\bar e_2
+       \le (1-\delta_\varepsilon)x_i^{5\varepsilon}\mathcal B .
+\end{equation}
+All constants are uniform over the points and windows for this
+$\varepsilon$. Every word and every lift at $x_i$ uses this $T,u_0$.
+\end{hypothesis}

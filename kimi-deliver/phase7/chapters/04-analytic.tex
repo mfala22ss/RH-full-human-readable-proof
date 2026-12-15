@@ -1,0 +1,85 @@
+\section{The analytic reduction}
+
+\subsection{The weighted prime error}
+
+Let $N_0$ be a positive multiple of $18480$, and let $d$ be a prime in the prescribed residue class so that $-d$ is a square at all primes dividing $N_0$. Write $K=\mathbb Q(\sqrt{-d})$ and $\chi_d$ for the associated quadratic character. The source defines a weighted arithmetic progression class. In the common normalization used by the outside expositions, the associated factor is
+$$\Lambda(n)(1-\chi_d(n))$$
+when $n\equiv1\pmod{N_0}$, and zero otherwise. At an odd power of a prime inert in $K$, the weight is twice the logarithm of that prime. At split primes it vanishes. Even powers of inert primes are likewise absent. This is the arithmetic rationale for the prime sum entering the covariance argument.
+
+The smoothed remainder subtracts its pole contribution and the constant for which it tends to zero. Up to the source's precise finite-prime notation, its form is
+$$R_M(x)=\sum_{n\le x}\lambda_M(n)\left(\frac1n-\frac1x\right)
+ -\frac{\log x}{\varphi(M)}-c_M.$$
+The definition used in this paper is `primeError`, not a newly substituted window function from a different architecture. The source also includes the finite prime correction at $d$ through the ordinary and regularized $L$-functions rather than assuming away that exceptional behavior.
+
+\subsection{Polarity and the two channels of zeros}
+
+The Laplace transform of $R_M(e^v)$ has the shape
+$$\Phi(s)=\int_0^\infty R_M(e^v)e^{(1-s)v}\,dv.$$
+Finite prime sums interchange with this transform in the convergence half-plane. The identity $\int_0^\infty v^ke^{-sv}\,dv=k!/s^{k+1}$ is used both to justify the moment identities and to check the normalization. It is not called upon as a numerical approximation to $L$-functions.
+
+Character orthogonality gives two channels: the untwisted ordinary/regularized functions $\widetilde L(s,\xi)$ and their quadratic twists $\widetilde L(s,\xi\chi_d)$. Here `entireL` is ordinary $L(s,\xi)$ for nonprincipal $\xi$ and the entire continuation of $(s-1)L(s,\xi)$ for principal $\xi$; it is not a gamma-completed function. The polar structure at $s$ has residue numerator
+$$\sum_{\xi\bmod M}\bigl(\operatorname{ord}_s\widetilde L(\xi)
+ -\operatorname{ord}_s\widetilde L(\xi\chi_d)\bigr),$$
+divided by $\varphi(M)s(1-s)$. Lean's `isPolar_primeError` proves the complete package: measurability, exponential growth, a Laplace identity on $\Re s>2$, analyticity of $(s-1)\Phi(s)$ on $\Re s\ge1$, and the simple-pole limits.
+
+The full finite-series conversion, both residue channels and the exceptional removable-pole calculation at one are now expanded by the repaired eight-part report below. Its deeper analytic inputs remain named at their proven dependency level.
+
+%%REPORT:work/phase7/promotions/spine-polar.report.md
+
+The sign of the residue matters. The untwisted zeros contribute positively on the real segment. Twisted zeros contribute with the opposite sign and could conceal the real part of a proposed zero. That is the reason a zero-density choice is required before applying positivity.
+
+\subsection{The weak zero-density choice}
+
+For $\beta>1/2$ and a real height $y$, the compact theorem `exists_entireL_quadTwist_ne_zero` fixes a residue class modulo $N$. It finds a prime $d$ in that class with all relevant primes in the class being $7\bmod8$ and coprime to $N$, such that every $\widetilde L(s,\xi\chi_d)$ is nonzero whenever $\Re s\ge\beta$ and $|\Im s|\le|y|$.
+
+The proof constructs an integrated estimate for quadratic twists. Its three-lines stage controls an ordinary/regularized $L$-function by integral transforms and explicit constant terms. Jacobi sums are split into exceptional and nonsquare terms. The nonsquare terms are estimated by theta summation and Polya and Vinogradov. Tail integrals, primitive-character preparation, conductor bounds and reciprocity complete the existence argument. Phase 5 expands these steps in `ch1-quad-twist.report.md`.
+
+Jutila's theorem is relevant background, but its character family, exponent and normalization differ. It is not inserted as a drop-in replacement for the Lean existence theorem. Rubinstein Section 4 likewise marks its choice-of-prime statement as from the formal source with an outline, and Banks Section 3.2 includes the same ingredient only within a sketch.
+
+\subsection{The one-sided criterion}
+
+Fix $\beta>1/2$ and a required residue class. If every prime $d$ in that class satisfies $R_M(x)\le x^{\beta-1}$ eventually, then `entireL_ne_zero_of_primeError_le` gives $\widetilde L(\rho,\chi)\ne0$ for $\Re\rho>\beta$.
+
+To see why only an upper bound is necessary, subtract the polar Laplace transform from the transform of a positive exponential:
+$$\Psi(s)=\frac K{s-\beta}-\Phi(s)
+ =\int_0^\infty(Ke^{\beta v}-R_M(e^v)e^v)e^{-sv}\,dv,$$
+with a suitable measure-and-normalization correction for the small $v$ interval. On the bounded initial interval $0<v<Y$ the exponential growth controls the correction, while for large $v$ the one-sided hypothesis gives nonnegativity. Landau's positive-transform principle prevents the left side from having a pole to the right of the eventual abscissa of convergence.
+
+Now choose the auxiliary prime so that the twisted zeros are absent in a rectangle around a proposed $\rho$. On the real segment beyond $\beta$, the presence of no twisted zeros gives the appropriate sign on the unmodified channel. Convergence of the positive integral forces the analytic continuation and, through the residue expression, the vanishing order of the untwisted channel at $\rho$ to be zero.
+
+Our local detailed exposition of this proof is in `spine-landau.report.md`. Its primary comparison with Montgomery and Vaughan Lemma 15.1 is still pending, because no complete primary book statement was obtained and compared at exact hypotheses. Rubinstein Lemma 1.1 is a secondary statement of the classic positivity principle; it does not settle the remaining primary-book comparison.
+
+\subsection{The polar window at the larger cutoff}
+
+Let $E(v)=R_{N_0}(e^v)$ and $E'(v)=R_1(e^v)$. `IsPolar.exists_window_sub_mul_le` states that for all large $t$ and every $0\le X\le e^t$, there is $u\in[t,t^2]$ with
+$$E(u)-XE'(u)\le e^{-t}.$$
+This provides the second scale used in the arithmetic assembly.
+
+The idea is to suppose the opposite strict inequality on the whole window and add two auxiliary exponential terms so that the polynomial-weighted integrand is nonnegative everywhere. The one-sided remainder inequality supplies the sign inside the window; growth controls the tails. The $k$th polynomial moments of the two polar transforms are bounded by factorial scale divided by a power $R^k$. Choosing $k$ near $t^2/9$ makes the main negative moment larger than the auxiliary contributions, contradicting nonnegativity.
+
+For the explicit moment contradiction, put $F(v)=E(v)-XE'(v)-e^{-t}$ and suppose $F>0$ throughout $[t,t^2]$. The polar package supplies $R>3$ arbitrarily close to $3$ such that, for all large $t$ and all $k$,
+$$|E(v)|,|E'(v)|\le te^v\quad(v\ge0),$$
+and the two moments $\int_0^\infty v^ke^{-3v}E(v)\,dv$ and $\int_0^\infty v^ke^{-3v}E'(v)\,dv$ have modulus at most $k!\,t/R^k$. These bounds follow by differentiating the Laplace transforms at $s=4$ and estimating their Taylor coefficients on a disk of radius greater than $R$.
+
+Let $k=\lceil t^2/9\rceil$ and consider
+$$J=\int_0^\infty v^k\left(e^{7t-Rv}+e^{2t-t^2-v}+e^{-3v}F(v)\right)dv.$$
+Growth gives $e^{-3v}F(v)\ge-e^{2t-2v}$. The first auxiliary exponential dominates that lower bound for $0<v<t$, since $5t-(R-2)v\ge(7-R)t>0$; the second dominates it for $v>t^2$. Inside the window $F>0$, so $J\ge0$.
+
+Define
+$$C=e^{-t}\frac{k!}{3^{k+1}},\quad
+ A_R=e^{7t}\frac{k!}{R^{k+1}},\quad
+ A_1=e^{2t-t^2}k!,\quad
+ B=\frac{k!(t+tX)}{R^k}.$$
+Evaluating the two auxiliary moments and using the polar moment bounds transforms $J\ge0$ into $C\le A_R+A_1+B$. But for large $t$ each summand is less than $C/3$: the first comparison is $(k+1)\log(R/3)>8t+\log3$; the second follows from $k\log(R/3)>3t+2\log3$ and $t+tX\le e^{2t}$; and the third has logarithmic form $(k+2)\log3+3t-t^2<0$. Thus $C>A_R+A_1+B$, a contradiction. This supplies the tail and factorial calculations without invoking a pointwise prime number theorem.
+
+The full polar-window proof, including both outside-tail signs, the negative factorial moment and all three logarithmic comparisons, is now expanded. Banks's pointwise alternative would use the prime number theorem; the local proof here does not.
+
+%%REPORT:work/phase7/promotions/spine-window.report.md
+
+\subsection{From nonvanishing to zeros on the line}
+
+For each $\rho$ with real part greater than $1/2$, one chooses a small positive $\varepsilon$ from the height of $\rho$ and applies the criterion at $\beta=8\varepsilon+1/2$. The one-sided arithmetic theorem supplies its input for every prime in the fixed residue class. Passing to a larger modulus $N_0=18480q$ preserves zero information through the finite Euler factors of `LFunction_changeLevel`.
+
+For a Dirichlet character $\chi$ in the open strip, the functional equation for the ordinary and gamma-completed $L$-functions reflects $\rho$ to $1-\rho$. If $\Re\rho<1/2$, then $\Re(1-\rho)>1/2$, which is excluded by the half-plane theorem. If $\Re\rho>1/2$, the zero is excluded directly. The only remaining possibility is $\Re\rho=1/2$. The primitive-character nuance is accounted for through the functional-equation formulation and finite local factors.
+
+Theorem B below is not used in this analytic reflection. Its purpose is to supply the arithmetic dimension bound far earlier in the argument. Later illustrations of zero behavior must not be read backwards as an absolute-value error bound on the prime remainder.

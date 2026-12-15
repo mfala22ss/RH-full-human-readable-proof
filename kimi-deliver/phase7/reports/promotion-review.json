@@ -1,0 +1,166 @@
+{
+  "review_status": "accepted local self-review; not independent referee approval",
+  "swarm": "smxowuwo4",
+  "completed_order": [
+    "spine-grh",
+    "spine-polar",
+    "spine-window",
+    "spine-crude",
+    "ch3-height-nonneg",
+    "spine-ratio-sq",
+    "ch3-twist",
+    "ch3-sparse-cups",
+    "ch2-root",
+    "ch3-lift-ratio",
+    "spine-crude-rows",
+    "ch3-low-jumps",
+    "spine-fit"
+  ],
+  "entries": {
+    "spine-grh": {
+      "report": ".ultramath/smxowuwo4/m1/spine-grh.report.md",
+      "sha256": "557f0e9e328976c2a532d1b7a934df8870c6fb51d816461c43b8b04dcb6cc031",
+      "review": "accepted"
+    },
+    "spine-polar": {
+      "report": ".ultramath/smxowuwo4/m2/spine-polar.report.md",
+      "sha256": "38f32d14753985f0d86fe518e9f06e8c33740ab637de4ab0332bf3aabc463b15",
+      "review": "accepted"
+    },
+    "spine-window": {
+      "report": ".ultramath/smxowuwo4/m3/spine-window.report.md",
+      "sha256": "5ada0a1e2f1dfd5f85df9ac5b87e785c04b39a6aa421e97b55f131e14eb13d4b",
+      "review": "accepted"
+    },
+    "spine-crude": {
+      "report": ".ultramath/smxowuwo4/m4/spine-crude.report.md",
+      "sha256": "ad1151c63e2606fd074b422997ce3486a149816855219c4575233eaccfe028cb",
+      "review": "accepted"
+    },
+    "ch3-height-nonneg": {
+      "report": ".ultramath/smxowuwo4/m5/ch3-height-nonneg.report.md",
+      "sha256": "a277bc21d55d0387ced890adbf2284159f6fb50b41424f921883b9b73c8ff735",
+      "review": "accepted"
+    },
+    "spine-ratio-sq": {
+      "report": ".ultramath/smxowuwo4/m6/spine-ratio-sq.report.md",
+      "sha256": "0f65a672c21e08d668781fd56872deafeea787c651d9e42e83b6196a140011c5",
+      "review": "accepted"
+    },
+    "ch3-twist": {
+      "report": ".ultramath/smxoxhta6/m1/ch3-twist.report.md",
+      "sha256": "bf8a8d26b9bc7495ebcdb2d777a0a87813c140df3bbc9b4a6ebc3755b37d73d3",
+      "review": "accepted"
+    },
+    "ch3-sparse-cups": {
+      "report": ".ultramath/smxoxhta6/m2/ch3-sparse-cups.report.md",
+      "sha256": "47f0cf8be04f05ad6692a2a606d4f3e91f6408734fdb600b63bdc4a9d011ff22",
+      "review": "accepted"
+    },
+    "ch2-root": {
+      "report": ".ultramath/smxoxhta6/m3/ch2-root.report.md",
+      "sha256": "8f35613c86db71d810ff3c156d8ccead0eb4017a3a24a32d6cc3c967efde93bd",
+      "review": "accepted"
+    },
+    "ch3-lift-ratio": {
+      "report": ".ultramath/smxoxhta6/m4/ch3-lift-ratio.report.md",
+      "sha256": "9c340994fab3c631a7bd27fe9c5bcf9be1e472f45cd81ee362f1455d29f3ff5f",
+      "review": "accepted"
+    },
+    "spine-crude-rows": {
+      "report": ".ultramath/smxoxhta6/m5/spine-crude-rows.report.md",
+      "sha256": "86b2934522b53d4b0d7748744f9cc9b77e6c76d603c315f91bfc03849a64b2d5",
+      "review": "accepted"
+    },
+    "ch3-low-jumps": {
+      "report": ".ultramath/smxoxhta6/m6/ch3-low-jumps.report.md",
+      "sha256": "0594e0c75cb690c7d00a67d05f173dc5511dae46cf88975d58b16f437f379eaa",
+      "review": "accepted"
+    },
+    "spine-fit": {
+      "report": ".ultramath/smxoxhta6/m7/spine-fit.report.md",
+      "sha256": "9298fae6d0b39762591400a191792087b03132e8fa5d4da4df12534f6d68e92b",
+      "review": "accepted"
+    }
+  },
+  "spine-grh": {
+    "report": ".ultramath/smxowuwo4/m1/spine-grh.report.md",
+    "sha256": "557f0e9e328976c2a532d1b7a934df8870c6fb51d816461c43b8b04dcb6cc031",
+    "review": "accepted"
+  },
+  "spine-polar": {
+    "report": ".ultramath/smxowuwo4/m2/spine-polar.report.md",
+    "sha256": "38f32d14753985f0d86fe518e9f06e8c33740ab637de4ab0332bf3aabc463b15",
+    "review": "accepted"
+  },
+  "spine-window": {
+    "report": ".ultramath/smxowuwo4/m3/spine-window.report.md",
+    "sha256": "5ada0a1e2f1dfd5f85df9ac5b87e785c04b39a6aa421e97b55f131e14eb13d4b",
+    "review": "accepted"
+  },
+  "spine-crude": {
+    "report": ".ultramath/smxowuwo4/m4/spine-crude.report.md",
+    "sha256": "ad1151c63e2606fd074b422997ce3486a149816855219c4575233eaccfe028cb",
+    "review": "accepted"
+  },
+  "ch3-height-nonneg": {
+    "report": ".ultramath/smxowuwo4/m5/ch3-height-nonneg.report.md",
+    "sha256": "a277bc21d55d0387ced890adbf2284159f6fb50b41424f921883b9b73c8ff735",
+    "review": "accepted"
+  },
+  "spine-ratio-sq": {
+    "report": ".ultramath/smxowuwo4/m6/spine-ratio-sq.report.md",
+    "sha256": "0f65a672c21e08d668781fd56872deafeea787c651d9e42e83b6196a140011c5",
+    "review": "accepted"
+  },
+  "ch3-twist": {
+    "report": ".ultramath/smxoxhta6/m1/ch3-twist.report.md",
+    "sha256": "bf8a8d26b9bc7495ebcdb2d777a0a87813c140df3bbc9b4a6ebc3755b37d73d3",
+    "review": "accepted"
+  },
+  "ch3-sparse-cups": {
+    "report": ".ultramath/smxoxhta6/m2/ch3-sparse-cups.report.md",
+    "sha256": "47f0cf8be04f05ad6692a2a606d4f3e91f6408734fdb600b63bdc4a9d011ff22",
+    "review": "accepted"
+  },
+  "ch2-root": {
+    "report": ".ultramath/smxoxhta6/m3/ch2-root.report.md",
+    "sha256": "8f35613c86db71d810ff3c156d8ccead0eb4017a3a24a32d6cc3c967efde93bd",
+    "review": "accepted"
+  },
+  "current_target_count": {
+    "EXPLAINED": 24,
+    "CHECKED": 21,
+    "INFERRED": 0
+  },
+  "ch3-lift-ratio": {
+    "report": ".ultramath/smxoxhta6/m4/ch3-lift-ratio.report.md",
+    "sha256": "9c340994fab3c631a7bd27fe9c5bcf9be1e472f45cd81ee362f1455d29f3ff5f",
+    "review": "accepted"
+  },
+  "spine-crude-rows": {
+    "report": ".ultramath/smxoxhta6/m5/spine-crude-rows.report.md",
+    "sha256": "86b2934522b53d4b0d7748744f9cc9b77e6c76d603c315f91bfc03849a64b2d5",
+    "review": "accepted"
+  },
+  "ch3-low-jumps": {
+    "report": ".ultramath/smxoxhta6/m6/ch3-low-jumps.report.md",
+    "sha256": "0594e0c75cb690c7d00a67d05f173dc5511dae46cf88975d58b16f437f379eaa",
+    "review": "accepted"
+  },
+  "spine-fit": {
+    "report": ".ultramath/smxoxhta6/m7/spine-fit.report.md",
+    "sha256": "9298fae6d0b39762591400a191792087b03132e8fa5d4da4df12534f6d68e92b",
+    "review": "accepted"
+  },
+  "step3_accepted": [
+    "ch3-twist",
+    "ch3-sparse-cups",
+    "ch2-root",
+    "ch3-lift-ratio",
+    "spine-crude-rows",
+    "ch3-low-jumps",
+    "spine-fit"
+  ],
+  "final_replay": "Not done: pinned 4.35.0 and documented 24 GB not available; focused checks use module-independent Lean 4.33.1 only."
+}

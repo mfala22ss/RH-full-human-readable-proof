@@ -1,0 +1,36 @@
+{
+  "R": 3.9,
+  "all_log_ratios_negative": true,
+  "ceiling_lower_and_upper": [
+    17776.777777777777,
+    17778.0,
+    17778.777777777777
+  ],
+  "delta_log_R_minus_log_3": 0.26236426446749084,
+  "k": 17778,
+  "label": "toy only, not a witness for IsPolar or the theorem",
+  "log_3": 1.0986122886681098,
+  "log_ratios": {
+    "first_auxiliary_over_one_third_negative": -1463.4756456788518,
+    "moment_envelope_over_one_third_negative": -3462.114669125716,
+    "second_auxiliary_over_one_third_negative": -139266.673507481
+  },
+  "small_real_power_toy": {
+    "factorial_2_over_4_cubed": 0.03125,
+    "high_tail_exponents_H_and_second_at_t_9_v_100": [
+      -182.0,
+      -163.0
+    ],
+    "low_tail_exponents_H_and_first_at_t_9_R_7_over_2_v_1": [
+      16.0,
+      59.5
+    ],
+    "moment_envelope_after_K_at_t_2_R_4_k_2": 6.8247687541430295,
+    "negative_reference_at_t_2_k_2": 0.010024835795304644,
+    "signed_envelope_before_K_at_t_2_X_1_R_4_k_2": 0.5
+  },
+  "t": 400.0,
+  "t_squared_over_9": 17777.777777777777,
+  "t_times_delta": 104.94570578699634,
+  "threshold_99_over_delta": 377.3379739841321
+}

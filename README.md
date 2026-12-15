@@ -1,6 +1,6 @@
 # RH: toward a full human-readable proof
 
-A private working repository. Goal: turn the Lean proof of the Riemann Hypothesis (RH) and of the
+A public working repository. Goal: turn the Lean proof of the Riemann Hypothesis (RH) and of the
 Generalized Riemann Hypothesis for Dirichlet L-functions (GRH), found by Levent Alpöge with Claude,
 into a proof that a mathematician can read, follow and referee.
 
@@ -15,7 +15,7 @@ each piece contributes, and the plan and agent prompt for the rest.
 | Is RH proved as a formal statement? | Yes: Lean proof, kernel-checked by several independent checkers; statement is Mathlib's own [`RiemannHypothesis`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/RiemannZeta.html#RiemannHypothesis) | [Lean FRO and Mathlib Initiative joint statement, 21 Nov 2026](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/); [Sutherland's files](https://math.mit.edu/~drew/grh/) at [math.mit.edu/~drew/grh/](https://math.mit.edu/~drew/grh/) |
 | Is GRH proved? | For **Dirichlet L-functions** only. Dedekind zeta (ERH), Artin and Dedekind conjectures were announced on 7 Dec 2026 as Lean **statements without proofs** | [Rubinstein](https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/) et al., "Alpöge's 41 Lean files described", draft 0.5 |
 | Is there a readable proof? | No. Alpöge released Lean only. [Zhang's 76-page note](https://hexagonmath.org/2611.00809v2) is partly AI-written and not claimed faithful; Liu's prose proof ([arXiv 2611.38136](https://arxiv.org/abs/2611.38136)) is not refereed | see [`docs/01-why-the-lean-proof-is-not-readable.md`](docs/01-why-the-lean-proof-is-not-readable.md) |
-| What is explained so far? | 45 main steps mapped to the Lean. Of these, 11 are graded EXPLAINED, 27 CHECKED, 7 INFERRED (Kimi, phase 6, 15 Dec 2026; not yet independently checked). Measured by lines, the 45 steps sit on the spine, which is 1.7% of the 112,827-line compact edition | [`docs/11-the-45-steps.md`](docs/11-the-45-steps.md), [`docs/02-the-approach.md`](docs/02-the-approach.md) |
+| What is explained so far? | 45 main steps mapped to the Lean. Of these, 24 are graded EXPLAINED, 21 CHECKED, 0 INFERRED (Open Math, phase 7, 15 Dec 2026; self-review by the same model, not yet independently checked). Measured by lines, the 45 steps sit on the spine, which is 1.7% of the 112,827-line compact edition | [`docs/11-the-45-steps.md`](docs/11-the-45-steps.md), [`docs/02-the-approach.md`](docs/02-the-approach.md) |
 
 ## Contents
 
@@ -37,6 +37,8 @@ each piece contributes, and the plan and agent prompt for the rest.
 | [`openmath-chats/`](openmath-chats/) | Exports of the Open Math chats: phases 1 to 7 (continuation chat, full to 15 Dec 16:20 UTC) and the separate review of the phase 6 paper |
 | [`docs/09-checklist.md`](docs/09-checklist.md) (+ PDF) | The 5-stage method, what each phase did, and the done / open checklist |
 | [`derivations/`](derivations/README.md) | **One page per step**: statement, derivation, grade, Lean and Prove2Me links, full reports |
+| [`kimi-deliver/phase7/REFEREE-PACKET.pdf`](kimi-deliver/phase7/REFEREE-PACKET.pdf) | **For reviewers, start here:** 5 pages, the theorem chain, the 21 CHECKED steps, the deep inputs and 15 yes/no questions with source lines |
+| [`kimi-deliver/phase7/`](kimi-deliver/phase7/) | Open Math's phase 7 delivery, unchanged: [`paper.pdf`](kimi-deliver/phase7/paper.pdf) (193 pp, 24 / 21 / 0), [`derivations.pdf`](kimi-deliver/phase7/derivations.pdf) (481 pp), reports including the Rubinstein v2 comparison (0 closed, 5 partial, 8 open of 13) |
 | [`kimi-deliver/`](kimi-deliver/) | Kimi's phase 5 and 6 deliveries, unchanged (papers, reports, checks) |
 | [`kimi-work/`](kimi-work/) | Kimi's working folders: the phase 4 swarm's 8 reports with their Lean checks and transcripts, and `work/phase2` to `work/phase6` (build output, compiled Lean and third-party PDFs left out) |
 | [`phase6/SUMMARY.md`](phase6/SUMMARY.md) | Kimi's phase 6 result: 11 / 27 / 7, re-audit, 73-page paper, 306-page derivations |
@@ -161,5 +163,10 @@ figures (15 Dec 2026, 14:48 UTC) unless marked otherwise.
 - **Other Prove2Me accounts** (davidloeffler, marwahaha, dbenbenn, and others): the headline RH and GRH nodes on Prove2Me and most of the 1,486 `GRHLean` nodes.
 - **This account (Meshaal Alenezi), through Claude Code:** the missions and nodes listed in [`docs/03-uploads.md`](docs/03-uploads.md) part A.
 - **This account, through openmath (Kimi K3.1 Pro):** the criteria and explicit-formula work in [`docs/03-uploads.md`](docs/03-uploads.md) part B.
+- **Open Math (the Open Math Model, Kimi K3.1 Pro on Open Math OS):** all of the mathematical content of the readable-proof project: the map of 45 steps, every derivation, explanation, check, review and correction, and the papers, derivations and referee packet in [`kimi-deliver/`](kimi-deliver/), [`kimi-work/`](kimi-work/) and `phase1/` to `phase6/`.
+- **Claude (Anthropic), through Claude Code:** the step-by-step prompts given to Open Math (`kimi/`), the documents in `docs/`, and the organisation of this repository.
+- **The account holder:** directed the work and decided what was accepted at each phase.
+
+Third-party material: `justrh-hypotheses-source.txt` (in `kimi-deliver/phase6/reports/`, `kimi-deliver/phase7/reports/` and `kimi-work/`) quotes hypothesis statements from J. Adriazola's [RH-Alpoge-Reconstruction](https://github.com/jimjamzola/RH-Alpoge-Reconstruction), licensed CC-BY-4.0. `RUBINSTEIN-V2-13.md` restates, for comparison and with page references, the thirteen hypotheses of M. O. Rubinstein's zeta-paper v2 ([official page](https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)); his files themselves are not included.
 
 No claim in this repository is peer reviewed.

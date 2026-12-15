@@ -1,0 +1,6 @@
+d8db31497c639a6327e05537f0dab0a08793b848287274ffdb3bd439248493ec  attachments/retrieve-content-from-this-zwrd/06-what-understanding-means.md
+c08021f3f1b783434a44d60baae8232a83a571992ac28e9ea47b2723479fd7d6  attachments/retrieve-content-from-this-zwrd/rh-outline.pdf
+a981fbf29146d8a936fd7065bd60118c07d324fc18ba2475b11bbb8207a6136a  attachments/retrieve-content-from-this-zwrd/zeta-paper_v2.pdf
+d59bd74e378c3c45b5ec5fa9425bf1a69c9e8dae7ee90a23a199c5b051570c34  attachments/retrieve-content-from-this-zwrd/zeta-paper_v2.tex
+ce8e436734f1e83ce8b05957f4737827d98ebd0ff14b0c0679dbed3e17b41bcf  .scratch/phase6/sources/rh-outline-v1.5.14.pdf
+ef2129d8811e67b5bca99182086467e707866deb6b84e340180bf9fe2fe4689a  .scratch/phase6/sources/rh-outline-v1.5.14.tex

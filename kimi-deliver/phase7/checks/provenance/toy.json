@@ -1,0 +1,31 @@
+{
+  "label": "TOY ONLY: rational scalar q=-6/5 with M=13, not a construction of HeightLe",
+  "q_num_natAbs": 6,
+  "q_den": 5,
+  "cutoff_check": "max(6,5)=6<13",
+  "padicValRat": {
+    "2": 1,
+    "3": 1,
+    "5": -1,
+    "7": 0,
+    "11": 0
+  },
+  "padicNorm": {
+    "2": "1/2",
+    "3": "1/3",
+    "5": "5",
+    "7": "1",
+    "11": "1"
+  },
+  "double_precision_displays": {
+    "log_abs_q": 0.1823215567939546,
+    "log_padic_2": -0.6931471805599453,
+    "log_padic_3": -1.0986122886681098,
+    "log_padic_5": 1.6094379124341003,
+    "log_padic_7": 0.0,
+    "log_padic_11": 0.0,
+    "sum_all_six_double": -1.942890293094024e-16,
+    "nonarchimedean_sum_double": -0.18232155679395498
+  },
+  "exact_identity": "log(6/5)+log(1/2)+log(1/3)+log(5)+log(1)+log(1)=0"
+}

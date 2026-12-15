@@ -1,0 +1,75 @@
+{
+  "parameters": {
+    "p": 101,
+    "a": 3,
+    "eta": 1,
+    "W": 2,
+    "b": 150
+  },
+  "hypothesis_checks": {
+    "R": 36,
+    "hb": [
+      36,
+      150
+    ],
+    "ha_lhs": 153,
+    "ha_rhs": 294,
+    "nonzero_multiples_in_gap_windows": []
+  },
+  "q_window": {
+    "B": 158,
+    "q": 2,
+    "q_times_p": 202,
+    "upper": 259
+  },
+  "cost_at_E": {
+    "low_and_far_negative_interval_valuation_sums": {
+      "-1": 1,
+      "0": 1,
+      "1": 1,
+      "-152": 0,
+      "-151": 0,
+      "-150": 0
+    },
+    "allowed_low_charge": 4,
+    "full_factorial_valuation": 2
+  },
+  "three_letter_budget": {
+    "n": [
+      4,
+      2,
+      5
+    ],
+    "r": [
+      7,
+      3,
+      6
+    ],
+    "per_letter": [
+      172,
+      149,
+      98
+    ],
+    "raw_total": 419,
+    "reindexed_total": 419,
+    "padded_total": 1012
+  },
+  "real_normalization_toy": {
+    "f": 5,
+    "m": 4,
+    "rank_L": 7,
+    "N0": 2035,
+    "finrank_Zp_O": 6,
+    "residue_length_d": 2,
+    "length_O_of_O_mod_p": 3,
+    "Zp_bound": 12210,
+    "sample_Zp_length": 12000,
+    "computed_O_length": "6000",
+    "O_bound": 6105,
+    "real_normalizer": "1/8",
+    "normalized_actual": "750",
+    "normalized_bound": "6105/8",
+    "normalized_actual_decimal": 750.0,
+    "normalized_bound_decimal": 763.125
+  }
+}
