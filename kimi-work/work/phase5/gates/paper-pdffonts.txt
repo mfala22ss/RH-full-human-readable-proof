@@ -1,0 +1,46 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+YMZVCQ+LMRoman10-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes      4  0
+HLAYAV+LMRoman8-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes      6  0
+YTWOMY+LMRomanCaps10-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes      8  0
+OCIUJT+LMRoman9-Bold-Identity-H      CID Type 0C       Identity-H       yes yes yes     10  0
+KWHZQS+LMRoman9-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     12  0
+OIKTKD+LMRoman10-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes     14  0
+FBUCJO+LMRoman8-Italic-Identity-H    CID Type 0C       Identity-H       yes yes yes     35  0
+JXUBQW+LMRoman7-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     37  0
+NTRQXQ+DejaVuSansMono                CID TrueType      Identity-H       yes yes yes     45  0
+DRCBOC+CMMI10                        Type 1C           Builtin          yes yes yes     53  0
+UGXLLF+CMR10                         Type 1C           Builtin          yes yes yes     54  0
+OKSWHL+CMEX10                        Type 1C           Builtin          yes yes no      55  0
+OZFYNB+CMMI7                         Type 1C           Builtin          yes yes yes     56  0
+RYWWXI+CMSY7                         Type 1C           Builtin          yes yes yes     57  0
+ENTFNQ+CMR7                          Type 1C           Builtin          yes yes yes     58  0
+DHGCAX+CMSY10                        Type 1C           Builtin          yes yes no      59  0
+QKTLZW+MSAM10                        Type 1C           Builtin          yes yes yes     90  0
+QFHPZL+DejaVuSans                    TrueType          WinAnsi          yes yes yes     69  0
+RJECIN+DejaVuSans                    TrueType          WinAnsi          yes yes yes     76  0
+VYJTSO+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     82  0
+QMGDRD+LMRoman10-BoldItalic-Identity-H CID Type 0C       Identity-H       yes yes yes     94  0
+UDOQXG+DejaVuSansMono-Oblique        CID TrueType      Identity-H       yes yes yes     96  0
+TLBGKL+LMRoman10-Italic-Identity-H   CID Type 0C       Identity-H       yes yes yes     99  0
+OVCWPI+MSBM10                        Type 1C           Builtin          yes yes yes    101  0
+ARCRVP+CMEX7                         Type 1C           Builtin          yes yes yes    102  0
+UDDNSY+CMMI5                         Type 1C           Builtin          yes yes yes    103  0
+ROITUF+LMSans10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    113  0
+LVMKVT+LMRomanDemi10-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes    123  0
+EHLDVQ+CMR5                          Type 1C           Builtin          yes yes yes    151  0
+LXHCOQ+EUFM10                        Type 1C           Builtin          yes yes yes    209  0
+ZUICAP+rsfs10                        Type 1C           Builtin          yes yes yes    242  0
+PLCYJA+CMSY5                         Type 1C           Builtin          yes yes yes    243  0
+LFDQZO+MSBM7                         Type 1C           Builtin          yes yes yes    268  0
+OBIBRO+CMMI9                         Type 1C           Builtin          yes yes yes    382  0
+IXFNWC+CMR9                          Type 1C           Builtin          yes yes yes    383  0
+QHTEMY+CMR6                          Type 1C           Builtin          yes yes yes    384  0
+KPFGIP+CMSY9                         Type 1C           Builtin          yes yes yes    385  0
+MLRLLG+CMMI6                         Type 1C           Builtin          yes yes yes    386  0
+DPFLII+LMRoman6-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    387  0
+TIIVNZ+LMSans9-Regular-Identity-H    CID Type 0C       Identity-H       yes yes yes    389  0
+UKSOEC+CMEX9                         Type 1C           Builtin          yes yes no     391  0
+SLSKVR+CMMI8                         Type 1C           Builtin          yes yes yes    398  0
+UFMEBD+LMRoman8-Bold-Identity-H      CID Type 0C       Identity-H       yes yes yes    405  0
+OOJUCA+CMR8                          Type 1C           Builtin          yes yes yes    419  0

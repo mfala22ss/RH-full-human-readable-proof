@@ -1,0 +1,66 @@
+\section{The analytic reduction}
+
+\subsection{The weighted prime error}
+
+Let $N_0$ be a positive multiple of $18480$, and let $d$ be a prime in the prescribed residue class so that $-d$ is a square at all primes dividing $N_0$. Write $K=\mathbb Q(\sqrt{-d})$ and $\chi_d$ for the associated quadratic character. The source defines a weighted arithmetic progression class. In the common normalization used by the outside expositions, the associated factor is
+$$\Lambda(n)(1-\chi_d(n))$$
+when $n\equiv1\pmod{N_0}$, and zero otherwise. At an odd power of a prime inert in $K$, the weight is twice the logarithm of that prime. At split primes it vanishes. Even powers of inert primes are likewise absent. This is the arithmetic rationale for the prime sum entering the covariance argument.
+
+The smoothed remainder subtracts its pole contribution and the constant for which it tends to zero. Up to the source's precise finite-prime notation, its form is
+$$R_M(x)=\sum_{n\le x}\lambda_M(n)\left(\frac1n-\frac1x\right)
+ -\frac{\log x}{\varphi(M)}-c_M.$$
+The definition used in this paper is `primeError`, not a newly substituted window function from a different architecture. The source also includes the finite prime correction at $d$ through the completed $L$-functions rather than assuming away that exceptional behavior.
+
+\subsection{Polarity and the two channels of zeros}
+
+The Laplace transform of $R_M(e^v)$ has the shape
+$$\Phi(s)=\int_0^\infty R_M(e^v)e^{(1-s)v}\,dv.$$
+Finite prime sums interchange with this transform in the convergence half-plane. The identity $\int_0^\infty v^ke^{-sv}\,dv=k!/s^{k+1}$ is used both to justify the moment identities and to check the normalization. It is not called upon as a numerical approximation to $L$-functions.
+
+Character orthogonality gives two channels: the untwisted completed functions $\widetilde L(s,\xi)$ and their quadratic twists $\widetilde L(s,\xi\chi_d)$. The polar structure at $s$ has residue numerator
+$$\sum_{\xi\bmod M}\bigl(\operatorname{ord}_s\widetilde L(\xi)
+ -\operatorname{ord}_s\widetilde L(\xi\chi_d)\bigr),$$
+divided by $\varphi(M)s(1-s)$. Lean's `isPolar_primeError` proves the complete package: measurability, exponential growth, a Laplace identity on $\Re s>2$, analyticity of $(s-1)\Phi(s)$ on $\Re s\ge1$, and the simple-pole limits.
+
+Our Phase 6 grade for this explicit proof remains CHECKED. The paper's source map identifies each of the five fields, but the full formal finite-series conversion and every residue-limit calculation are not yet expanded here at the EXPLAINED level. The exact locations are `PrimeError.lean:69-111` and `PolarLandau.lean:22-73`. This is a deliberate limitation rather than an assertion that the informal summary has already met the eight-part standard.
+
+The sign of the residue matters. The untwisted zeros contribute positively on the real segment. Twisted zeros contribute with the opposite sign and could conceal the real part of a proposed zero. That is the reason a zero-density choice is required before applying positivity.
+
+\subsection{The weak zero-density choice}
+
+For $\beta>1/2$ and a real height $y$, the compact theorem `exists_entireL_quadTwist_ne_zero` fixes a residue class modulo $N$. It finds a prime $d$ in that class with all relevant primes in the class being $7\bmod8$ and coprime to $N$, such that every $\widetilde L(s,\xi\chi_d)$ is nonzero whenever $\Re s\ge\beta$ and $|\Im s|\le|y|$.
+
+The proof constructs an integrated estimate for quadratic twists. Its three-lines stage controls a completed $L$-function by integral transforms and explicit constant terms. Jacobi sums are split into exceptional and nonsquare terms. The nonsquare terms are estimated by theta summation and Polya and Vinogradov. Tail integrals, primitive-character preparation, conductor bounds and reciprocity complete the existence argument. Phase 5 expands these steps in `ch1-quad-twist.report.md`.
+
+Jutila's theorem is relevant background, but its character family, exponent and normalization differ. It is not inserted as a drop-in replacement for the Lean existence theorem. Rubinstein Section 4 likewise marks its choice-of-prime statement as from the formal source with an outline, and Banks Section 3.2 includes the same ingredient only within a sketch.
+
+\subsection{The one-sided criterion}
+
+Fix $\beta>1/2$ and a required residue class. If every prime $d$ in that class satisfies $R_M(x)\le x^{\beta-1}$ eventually, then `entireL_ne_zero_of_primeError_le` gives $\widetilde L(\rho,\chi)\ne0$ for $\Re\rho>\beta$.
+
+To see why only an upper bound is necessary, subtract the polar Laplace transform from the transform of a positive exponential:
+$$\Psi(s)=\frac K{s-\beta}-\Phi(s)
+ =\int_0^\infty(Ke^{\beta v}-R_M(e^v)e^v)e^{-sv}\,dv,$$
+with a suitable measure-and-normalization correction for the small $v$ interval. For sufficiently negative $v$ outside the proof's eventual threshold the exponential growth controls the correction, while for large $v$ the one-sided hypothesis gives nonnegativity. Landau's positive-transform principle prevents the left side from having a pole to the right of the eventual abscissa of convergence.
+
+Now choose the auxiliary prime so that the twisted zeros are absent in a rectangle around a proposed $\rho$. On the real segment beyond $\beta$, the presence of no twisted zeros gives the appropriate sign on the unmodified channel. Convergence of the positive integral forces the analytic continuation and, through the residue expression, the vanishing order of the untwisted channel at $\rho$ to be zero.
+
+Our local detailed exposition of this proof is in `spine-landau.report.md`. Its primary comparison with Montgomery and Vaughan Lemma 15.1 is still pending, because no complete primary book statement was obtained and compared at exact hypotheses. Rubinstein Lemma 1.1 is a secondary statement of the classic positivity principle; it does not settle the remaining primary-book comparison.
+
+\subsection{The polar window at the larger cutoff}
+
+Let $E(v)=R_{N_0}(e^v)$ and $E'(v)=R_1(e^v)$. `IsPolar.exists_window_sub_mul_le` states that for all large $t$ and every $0\le X\le e^t$, there is $u\in[t,t^2]$ with
+$$E(u)-XE'(u)\le e^{-t}.$$
+This provides the second scale used in the arithmetic assembly.
+
+The idea is to suppose the opposite strict inequality on the whole window and add two auxiliary exponential terms so that the polynomial-weighted integrand is nonnegative everywhere. The one-sided remainder inequality supplies the sign inside the window; growth controls the tails. The $k$th polynomial moments of the two polar transforms are bounded by factorial scale divided by a power $R^k$. Choosing $k$ near $t^2/9$ makes the main negative moment larger than the auxiliary contributions, contradicting nonnegativity.
+
+The current Phase 6 exposition grades this window CHECKED, not EXPLAINED, because the precise tail domination and the factorial comparisons have not been written at full eight-part granularity here. The source implementation is `OneSidedCriterion.lean:73-105`. Rubinstein and Banks instead present the second-scale estimate by invoking the prime number theorem at the much larger cutoff after proving the main inequality. Those arguments are useful conceptual comparisons but are not proof that our shorter moment exposition has been repaired.
+
+\subsection{From nonvanishing to zeros on the line}
+
+For each $\rho$ with real part greater than $1/2$, one chooses a small positive $\varepsilon$ from the height of $\rho$ and applies the criterion at $\beta=8\varepsilon+1/2$. The one-sided arithmetic theorem supplies its input for every prime in the fixed residue class. Passing to a larger modulus $N_0=18480q$ preserves zero information through the finite Euler factors of `LFunction_changeLevel`.
+
+For a Dirichlet character $\chi$ in the open strip, the completed functional equation reflects $\rho$ to $1-\rho$. If $\Re\rho<1/2$, then $\Re(1-\rho)>1/2$, which is excluded by the half-plane theorem. If $\Re\rho>1/2$, the zero is excluded directly. The only remaining possibility is $\Re\rho=1/2$. The primitive-character nuance is already accounted for through the completed-function formulation and finite local factors.
+
+Theorem B below is not used in this analytic reflection. Its purpose is to supply the arithmetic dimension bound far earlier in the argument. Later illustrations of zero behavior must not be read backwards as an absolute-value error bound on the prime remainder.

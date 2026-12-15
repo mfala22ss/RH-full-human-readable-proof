@@ -1,0 +1,11 @@
+Summable.mul_norm.{u_1, u_2, u_3} {R : Type u_1} {ι : Type u_2} {ι' : Type u_3} [NormedRing R] {f : ι → R} {g : ι' → R}
+  (hf : Summable fun x => ‖f x‖) (hg : Summable fun x => ‖g x‖) : Summable fun x => ‖f x.1 * g x.2‖
+HasSum.tsum_fiberwise.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [AddCommGroup α] [UniformSpace α]
+  [IsUniformAddGroup α] [CompleteSpace α] [T2Space α] {f : β → α} {a : α} (hf : HasSum f a) (g : β → γ) :
+  HasSum (fun c => ∑' (b : ↑(g ⁻¹' {c})), f ↑b) a
+Real.log_le_rpow_div {x ε : ℝ} (hx : 0 ≤ x) (hε : 0 < ε) : Real.log x ≤ x ^ ε / ε
+Real.log_le_self {x : ℝ} (hx : 0 ≤ x) : Real.log x ≤ x
+DirichletCharacter.LFunction_changeLevel {M N : ℕ} [NeZero M] [NeZero N] (hMN : M ∣ N) (χ : DirichletCharacter ℂ M)
+  {s : ℂ} (h : χ ≠ 1 ∨ s ≠ 1) :
+  DirichletCharacter.LFunction ((DirichletCharacter.changeLevel hMN) χ) s =
+    DirichletCharacter.LFunction χ s * ∏ p ∈ N.primeFactors, (1 - χ ↑p * ↑p ^ (-s))

@@ -1,0 +1,723 @@
+[
+  {
+    "label": "ch1-behrend",
+    "title": "Behrend-free set",
+    "chapter": 1,
+    "lean": "exists_three_term_free",
+    "loc": "src/New/Data/DataExist.lean:20",
+    "theorem_id": "5eceebf2-1f8e-5470-9073-b004279f7fc7",
+    "statement": "Let $G,H$ be commutative groups, $\\varphi:G\\to H$ a homomorphism, $c,g\\in G$, and natural numbers $n,M,L$ with $L>0$ and $(LM)^n\\le\\operatorname{ord}(\\varphi g)$. There is a finite set $T\\subseteq\\{cg^e:e\\in\\mathbb Z\\}$ of size at least $M^n/(nM^2)$ such that, whenever $\\sigma,\\tau,\\rho\\in T$, $0<i<j\\le L$, and $\\varphi(\\tau/\\sigma)^j=\\varphi(\\rho/\\sigma)^i$, one has $\\varphi(\\tau/\\sigma)=1$.",
+    "proof": "Start with a large Behrend sphere in $\\mathbb Z^n$ and map its points by $v\\mapsto c g^{\\sum_i(LM)^i v_i}$. The order hypothesis makes this map injective. If the displayed relation held, comparing base-$(LM)$ expansions would give a nontrivial relation among three sphere points. Expand the squared-distance identity: convexity forces the two outer points to coincide, contrary to $i<j$. This is the argument of `DataExist.lean:20-36`, specialized only in notation.",
+    "checked": "CHECKED",
+    "uses": [],
+    "faithfulness": "CHECKED (source statement and proof body inspected).",
+    "milestone_id": "35c7573c-7d99-4877-9921-73530b499296"
+  },
+  {
+    "label": "ch1-class-group",
+    "title": "Class-group pigeonhole",
+    "chapter": 1,
+    "lean": "exists_mul_principal",
+    "loc": "src/New/Data/DataExist.lean:41",
+    "theorem_id": "048dd4fc-7cde-592a-bd7d-f6b27ae10887",
+    "statement": "Let $K$ have class number $h$. Given $h+1$ pairs $(I_i,J_i)$ of finite places (read as their associated prime ideals) with $I_iJ_i$ principal for every $i$, there are distinct $i,j$ for which $I_iJ_j$ is principal.",
+    "proof": "The ideals $I_i$ take at most $h$ classes, so two have the same class. Since $[J_i]=[I_i]^{-1}$ and $[J_j]=[I_j]^{-1}$, the corresponding $J$-ideals also have the same class; hence $I_iJ_j$ is principal. This is exactly the pigeonhole step at `DataExist.lean:41-45`.",
+    "checked": "CHECKED",
+    "uses": [],
+    "faithfulness": "CHECKED (source statement and proof body inspected).",
+    "milestone_id": "e111e267-514f-404e-a05b-6417a0c11ca4"
+  },
+  {
+    "label": "ch1-place-thick",
+    "title": "Thick places have residue class minus one",
+    "chapter": 1,
+    "lean": "Data.placeClass_of_thick",
+    "loc": "src/New/Data/Magnitudes.lean:34",
+    "theorem_id": "250ca818-3edc-53c9-8a92-d5ccec7bef3b",
+    "statement": "Every thick infinite place $\\sigma$ of the admissible data has residue class $-1$ modulo $N_0$: `P.placeClass σ = -1`. The thick set is therefore a subset of the places congruent to $-1$, not an arbitrary set of infinite places.",
+    "proof": "Unfold `Data.thick` and the two possible residue classes $1$ and $-1$. Membership in thick excludes the class $1$ by its defining residue condition, leaving $-1$. The source proof is the short simplification at `Magnitudes.lean:34-38`; the entry does not infer any additional density statement. The separate density bound is supplied by `exists_data`.",
+    "checked": "CHECKED",
+    "uses": [],
+    "faithfulness": "CHECKED (definition expansion inspected; no density claim added).",
+    "milestone_id": "a16cb23b-3931-4b74-aa9d-edcfd3e117ca"
+  },
+  {
+    "label": "ch1-height-row",
+    "title": "The level prime pays the lift excess",
+    "chapter": 1,
+    "lean": "Data.heightPerRow_le",
+    "loc": "src/New/Endgame/ShortAndEnough.lean:48",
+    "theorem_id": "ddca6928-285d-5a5f-b59c-cb808c767e3c",
+    "statement": "For admissible data $D$, write $h_0$ for `heightPerRow`, $h_{\\rm main}=mk\\,\\mathsf U$ for `mainHeight`, $\\operatorname{rem}$ for `remainder`, and $\\mathcal B=fa(\\log b)^3$ for `budget`. Then $$h_0\\le h_{\\rm main}-m\\operatorname{rem}+\\mathcal B.$$ Here $m$ is the number of lifts and $k$ the source rank.",
+    "proof": "Apply Stirling’s upper bound to $\\log a!$. The level-window inequality for $\\log N$ then gives, after expanding $h_0$, the terms $m(\\bar w+G)$ and $G+15\\log b/2$. The first cancels against the lift excess; the remaining logarithmic error is absorbed by $\\mathcal B$ using the scale inequalities. The two prime-sum terms combine into $-m\\operatorname{rem}$. This follows `ShortAndEnough.lean:48-71`, including the definition of $G=\\log(g\\,\\mathrm{rd}_E/2\\pi)$.",
+    "checked": "CHECKED",
+    "uses": [],
+    "faithfulness": "CHECKED (source statement, cancellations and final bound inspected).",
+    "milestone_id": "f55e6844-e37e-4e85-bf74-c2b524888a05"
+  },
+  {
+    "label": "ch1-moments",
+    "title": "Moments of a polar error",
+    "chapter": 1,
+    "lean": "IsPolar.eventually_moment_le",
+    "loc": "src/New/Endgame/OneSidedCriterion.lean:41",
+    "theorem_id": "697ec108-25d3-520d-b3e2-e1013577b8e6",
+    "statement": "Let $E$ be polar in the sense of the proof. For every $R>3$ sufficiently close to $3$ and every sufficiently large $t$ (both quantifiers in the source’s filter sense), $|E(v)|\\le t e^v$ for $v\\ge0$, and for every $k\\ge0$ the function $v^k e^{-3v}E(v)$ is integrable on $(0,\\infty)$ and satisfies $$\\left|\\int_0^\\infty v^k e^{-3v}E(v)\\,dv\\right|\\le \\frac{k!\\,t}{R^k}.$$",
+    "proof": "Choose a compact neighbourhood on which the Laplace transform is analytic and a slightly larger radius $R$. Differentiate the transform $k$ times under the integral sign; the $k$-th derivative has numerator $(-v)^kE(v)$. Estimate it on the compact circle and let the exponential decay absorb the polynomial factor. The initial $O(e^v)$ bound is enlarged uniformly to $t e^v$. This is the proof architecture at `OneSidedCriterion.lean:41-71`.",
+    "checked": "CHECKED",
+    "uses": [],
+    "faithfulness": "CHECKED (statement and differentiation/estimate route inspected).",
+    "milestone_id": "eb8fd772-85fc-4e45-8296-92c3ae883108"
+  },
+  {
+    "label": "ch1-quad-twist",
+    "title": "A good quadratic twist",
+    "chapter": 1,
+    "lean": "exists_entireL_quadTwist_ne_zero",
+    "loc": "src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193",
+    "theorem_id": "c90c58ac-80d4-564b-8707-3a3b84be87d4",
+    "statement": "Fix $\\beta>1/2$, $y\\in\\mathbb R$, and a unit $a\\pmod N$ whose prime representatives are $7\\pmod8$ and coprime to $N$. Some prime $d\\equiv a\\pmod N$ has the following property: for every character $\\xi\\pmod N$, the completed twisted $L$-function $\\widetilde L(s,\\xi(\\cdot/d))$ is nonzero whenever $\\Re s\\ge\\beta$ and $|\\Im s|\\le y$.",
+    "proof": "\\paragraph{3. Step-by-step derivation}\n\n\\subparagraph{3.1 The three-lines estimate}\n\nThe source lemma has the following content. There is $K=K(j)$ such that, whenever:\n\n\\par\\noindent\\hspace{1em}\\textbullet\\ $\\eta>0$, $T>0$;\n\\par\\noindent\\hspace{1em}\\textbullet\\ $\\chi$ is primitive, nonprincipal, modulo $q$, with $\\chi(-1)=(-1)^j$;\n\\par\\noindent\\hspace{1em}\\textbullet\\ $q\\le T^2$;\n\\par\\noindent\\hspace{1em}\\textbullet\\ $L(s,\\chi)=0$ and $\\frac12+9\\eta\\le\\Re s\\le1$; and\n\\par\\noindent\\hspace{1em}\\textbullet\\ $J:=I_{j,\\chi}(T^{-1})+I_{j,\\chi\\mu}(T^{-1})\\le T^{2\\eta}$,\n\nwe have\n$$|\\Gamma_j(s)|^2\\le \\frac K{T^{2\\eta}}.$$\nThe proof in lines 25-69 gives $K=9+G^2$, where $G=G(j)$ is an upper bound for $|\\Gamma_j(z)|$ on $\\frac12\\le\\Re z\\le2$.\n\n\\subparagraph{(a) The interpolated function}\n\nLet\n$$f(t)=\\mathbf 1_{(1/T,\\infty)}(t)\\Theta_\\chi^\\mu(t)$$\nand\n$$F(z)=\\Gamma_j(z)^2-\\Gamma_j(z)L(z,\\chi)\\,\\mathcal M f(z),$$\nwhere $\\mathcal M$ is the Mellin transform. `mellin_differentiableOn_and_bounded` (`MellinTheta.lean:31-43`) and `norm_gaussianTheta_char_le` (lines 145-154) show that $F$ is holomorphic in $\\Re z>0$ and bounded on $\\frac12\\le\\Re z\\le2$. Since\n$$\\mathcal M\\Theta_\\chi(z)=\\Gamma_j(z)L(z,\\chi)\\qquad(\\Re z>0)$$\n(`mellin_gaussianTheta_char`, lines 156-164), the zero hypothesis gives\n$$F(s)=\\Gamma_j(s)^2.$$\n\nThe last identity is first obtained for $\\Re z>1$ by termwise integration of an absolutely convergent Dirichlet series and then extended to $\\Re z>0$ by analytic continuation; this explains both the equality and why no Euler-product convergence in the critical strip is being assumed.\n\nSet\n$$a=(9+G^2)T^{4\\eta},\\qquad b=\\frac aT.$$\nSince $q\\ge1$ and $q\\le T^2$, we have $T\\ge1$, hence $T^{4\\eta}\\ge1$.\n\n\\subparagraph{(b) Boundary $\\Re z=\\frac12$}\n\nOn this line, $|t^{z-1}|=t^{-1/2}$ for $t>0$. Consequently,\n$$|\\mathcal M f(z)|\\le I_{j,\\chi\\mu}(T^{-1}),\\qquad\n|\\Gamma_j(z)L(z,\\chi)|=|\\mathcal M\\Theta_\\chi(z)|\n\\le I_{j,\\chi}(0).$$\nI need the comparison $I_{j,\\chi}(0)\\le2I_{j,\\chi}(T^{-1})$. To see it, write\n$$I_{j,\\chi}(0)=I_{j,\\chi}(T^{-1})+\n\\int_0^{1/T}|\\Theta_\\chi(t)|t^{-1/2}\\,dt.$$\nIn the short integral put $u=(qt)^{-1}$. The functional equation gives\n$$|\\Theta_\\chi(t)|=\\sqrt q\\,u\\,|\\Theta_\\chi(u)|.$$\nWith $t=(qu)^{-1}$ and $|dt|=(qu^2)^{-1}du$, all factors of $q$ cancel:\n$$|\\Theta_\\chi(t)|t^{-1/2}|dt|\n =|\\Theta_\\chi(u)|u^{-1/2}du.$$\nThe endpoint $t=1/T$ becomes $u=T/q\\ge1/T$, because $q\\le T^2$. Thus the short integral is at most $I_{j,\\chi}(T^{-1})$, proving the comparison. This is exactly `thetaTailIntegral_zero_le_two_mul` (`MellinTheta.lean:166-178`), not an unproved Jensen-type assertion.\n\nNow put $A=I_{j,\\chi}(T^{-1})$ and $B=I_{j,\\chi\\mu}(T^{-1})$. Then\n$$\\begin{aligned}\n|F(z)|\n&\\le G^2+2AB\\\\\n&\\le G^2+A^2+B^2\\\\\n&\\le G^2+(A+B)^2\\\\\n&\\le G^2+T^{4\\eta}\\le a,\n\\end{aligned}$$\nwhere the second inequality is $2AB\\le A^2+B^2$, and the last uses $J=A+B\\le T^{2\\eta}$ and $T^{4\\eta}\\ge1$. This accounts for the chain at `ZeroFreeTwist.lean:49-55`.\n\n\\subparagraph{(c) Boundary $\\Re z=2$}\n\nFor $\\Re z>1$, the Dirichlet series inverse of $L(z,\\chi)$ has coefficients $\\chi(n)\\mu(n)$. Hence\n$$L(z,\\chi)L(z,\\chi\\mu)=1,$$\nand termwise Mellin integration (`mellin_gaussianTheta`, lines 67-78) yields\n$$\\Gamma_j(z)^2=(\\mathcal M\\Theta_\\chi)(z)\n                     (\\mathcal M\\Theta_\\chi^\\mu)(z).$$\nSubtracting the tail Mellin transform therefore gives the exact identity\n$$F(z)=(\\mathcal M\\Theta_\\chi)(z)\n \\int_0^{1/T}\\Theta_\\chi^\\mu(t)t^{z-1}\\,dt.$$\nThis is the content of the rewriting at lines 56-66; it is not an approximation with an omitted error term.\n\nFor coefficients bounded by $1$ and $\\Re z=2$,\n$$|\\theta_{j,c}(t)t^{z-1}|\n \\le \\frac{3e^{-t}}t\\cdot t=3e^{-t}.$$\nTherefore\n$$|\\mathcal M\\Theta_\\chi(z)|\\le3\\int_0^\\infty e^{-t}dt=3,$$\nand\n$$\\left|\\int_0^{1/T}\\Theta_\\chi^\\mu(t)t^{z-1}dt\\right|\n \\le3\\int_0^{1/T}e^{-t}dt\n =3(1-e^{-1/T})\\le\\frac3T,$$\nusing $1-e^{-u}\\le u$ for $u\\ge0$. Hence\n$$|F(z)|\\le\\frac9T\\le b,$$\nbecause $b=(9+G^2)T^{4\\eta-1}$ and $T^{4\\eta}\\ge1$.\n\n\\subparagraph{(d) Interpolation and the reason for $9\\eta$}\n\nHadamard's three-lines theorem, applied on $[\\frac12,2]$, gives at $r=\\Re s$\n$$|\\Gamma_j(s)|^2=|F(s)|\n \\le a^{1-\\lambda}b^\\lambda=aT^{-\\lambda},\n \\qquad\n \\lambda=\\frac{r-1/2}{2-1/2}=\\frac{2r-1}{3}.$$\n(The library statement is `norm_le_interp_of_mem_verticalClosedStrip'` in `Mathlib/Analysis/Complex/Hadamard.lean:608-612`.) Since $r\\ge\\frac12+9\\eta$,\n$$\\lambda\\ge\\frac{2(1/2+9\\eta)-1}{3}=6\\eta.$$\nThus\n$$4\\eta-\\lambda\\le-2\\eta,$$\nand, because $T\\ge1$,\n$$aT^{-\\lambda}=(9+G^2)T^{4\\eta-\\lambda}\n \\le(9+G^2)T^{-2\\eta}.$$\nThis completes the three-lines estimate and explains the otherwise opaque $9\\eta$: it is exactly what makes $\\lambda\\ge6\\eta$.\n\n\\subparagraph{3.2 Jacobi character sums}\n\nThe next input is\n$$\\left|\\sum_{v=1}^X J(-v\\mid m)\\right|\n \\le2\\sqrt m\\,(1+\\log m)$$\nwhenever $m\\ge1$ and neither $m$ nor $2m$ is a square (`norm_sum_jacobiSym_le`, lines 71-87).\n\nThe proof constructs a Dirichlet character $\\psi_m$ modulo $m$ with $\\psi_m(v)=J(v\\mid m)$. Multiplicativity in the denominator permits this construction prime by prime. Since $\\psi_m(-v)$ differs from $\\psi_m(v)$ by the fixed sign $\\psi_m(-1)$, the two initial sums have the same modulus.\n\nThe character is nonprincipal under precisely the stated nonsquare hypotheses. Indeed, write $m=a c^2$ with $a$ squarefree. If $a=1$, then $m=c^2$; if $a=2$, then $2m=(2c)^2$. Higher powers of $2$ cannot occur in squarefree $a$. Otherwise an odd prime $p$ divides $a$; writing $a=pb$ with $\\gcd(p,b)=1$, the quadratic character coming from $p$ is nonprincipal, and a change-of-level argument shows that $\\psi_a$, and hence $\\psi_m$, is nonprincipal. This is the case split at lines 80-87. Pólya-Vinogradov now gives the displayed bound. The exact inequality and its nonprincipal hypothesis are in `PolyaVinogradov.lean:26-30`; its proof is at lines 31-63.\n\nIf $m$ or $2m$ is a square, no such cancellation is asserted; the proof uses only the trivial bound\n$$\\left|\\sum_{v=1}^XJ(-v\\mid m)\\right|\\le X.$$\nThis split is essential to the next subsection.\n\n\\subparagraph{3.3 The smoothed Jacobi mean-square}\n\nFix $\\eta>0$. There is $C_0=C_0(j,\\eta)$, independent of $T,t,X$, and the coefficients $c$, with the following property. Whenever $T>0$, $t\\ge1/T$, $X\\in\\mathbb N$ satisfies $X\\le T^2$, and $|c(n)|\\le1$ for all $n$, define for $1\\le v\\le X$\n$$\\Theta_v(t)=\\theta_{j,c_v}(t),\\qquad\n c_v(n)=c(n)J(-v\\mid n).$$\nThen\n$$\\boxed{\\sum_{v=1}^X|\\Theta_v(t)|^2\n \\le C_0T^2t^{-1-2\\eta}.}$$\nThis is lines 89-127. Here is the double-sum computation, including the exceptional terms.\n\n\\subparagraph{(a) Gaussian polynomial majorants}\n\nFor every $\\ell>0$ there is $C_\\ell>0$ such that\n$$|g_j(x)|\\le C_\\ell x^{-\\ell}\\qquad(x>0).$$\nThe source takes $C_\\ell=3\\ell^\\ell$ (`R` at lines 95-98). This follows, for example, from $|g_j(x)|\\le3e^{-2x}$ and the elementary maximum $x^\\ell e^{-2x}\\le(\\ell/(2e))^\\ell\\le\\ell^\\ell$.\n\nChoose the two exponents and constants\n$$\\alpha=\\frac12+\\eta,\\qquad A=C_\\alpha,$$\n$$\\beta=\\frac32+\\eta,\\qquad B=C_\\beta.$$\nThe two choices are not interchangeable: $\\alpha$ is used in the square case, and $\\beta$ supplies enough decay after applying Pólya-Vinogradov in the nonsquare case.\n\nExpand the square as an absolutely convergent double sum. Using multiplicativity of the Jacobi symbol in its denominator,\n$$J(-v\\mid n)J(-v\\mid m)=J(-v\\mid nm),$$\nso\n$$\\sum_{v\\le X}|\\Theta_v(t)|^2$$\nis controlled by the sum over $n,m\\ge1$ of\n$$|c(n)c(m)g_j(nt)g_j(mt)|\\,\n \\left|\\sum_{v\\le X}J(-v\\mid nm)\\right|.$$\nThe absolute convergence needed to exchange the sums is supplied by the Gaussian majorant. Let $E$ be the set of pairs $(n,m)$ for which $nm$ or $2nm$ is a square.\n\n\\subparagraph{(b) Exceptional square pairs}\n\nOn $E$, use the trivial character-sum bound $X\\le T^2$ and the $\\alpha$ Gaussian bound. The resulting majorant is\n$$A^2T^2t^{-1-2\\eta}\n \\sum_{(n,m)\\in E}(nm)^{-1/2-\\eta}.$$\nIt remains to prove that the last double sum is finite, uniformly in $T,t,X$.\n\nFor each $(n,m)\\in E$, choose $k\\in\\{1,2\\}$ with $knm$ square. There are positive integers $a,b,u$ such that\n$$kn=ab^2,\\qquad m=au^2.$$\nOne way to see this is to write $m=au^2$ with $a$ squarefree. If $knm=r^2$, then $u\\mid r$ and $kna=(r/u)^2$; squarefreeness of $a$ now gives $kn=ab^2$. Since $n$ is an integer, $k\\mid ab^2$. Hence\n$$n=\\frac{ab^2}{k},\\qquad nm=\\frac{a^2b^2u^2}{k}.$$\nOvercounting pairs by all such triples $(k,a,b,u)$ is acceptable for an upper bound. It gives\n$$\\begin{aligned}\n\\sum_{(n,m)\\in E}(nm)^{-1/2-\\eta}\n&\\le W_\\eta\\sum_{k=1}^2k^{1/2+\\eta},\\\\\nW_\\eta&:=\\sum_{a,b,u\\ge1}a^{-1-2\\eta}b^{-1-2\\eta}u^{-1-2\\eta}\n =\\zeta(1+2\\eta)^3<\\infty.\n\\end{aligned}$$\nThis is precisely the fiberwise triple majorant described at lines 102-106 and constructed at lines 116-123. Thus the exceptional contribution is at most\n$$K_{j,\\eta}T^2t^{-1-2\\eta},\\qquad\nK_{j,\\eta}=A^2W_\\eta\\sum_{k=1}^2k^{1/2+\\eta}.$$\n\n\\subparagraph{(c) Nonsquare pairs}\n\nFor $(n,m)\\notin E$, Pólya-Vinogradov gives\n$$\\left|\\sum_{v\\le X}J(-v\\mid nm)\\right|\n \\le2(nm)^{1/2}(1+\\log(nm))\n =2(nm)^{1/2}\\log(e\\,nm).$$\nThe identity is just $1+\\log(nm)=\\log(e\\,nm)$. For every $x>0$,\n$$\\log x\\le\\frac{x^{\\eta/2}}{\\eta/2},$$\nso\n$$\\log(e\\,nm)\\le\\frac2\\eta e^{\\eta/2}(nm)^{\\eta/2}.$$\nCombining this with the $\\beta$ Gaussian bound yields the pair majorant\n$$\\frac{4B^2e^{\\eta/2}}\\eta\\,\n t^{-3-2\\eta}(nm)^{-1-\\eta/2},$$\nbecause the exponent arithmetic is\n$$-\\left(\\frac32+\\eta\\right)+\\frac12+\\frac\\eta2\n =-1-\\frac\\eta2.$$\nSumming over **all** $n,m$ only enlarges the majorant and produces\n$$Z_\\eta^2=\\left(\\sum_{n\\ge1}n^{-1-\\eta/2}\\right)^2\n =\\zeta(1+\\eta/2)^2<\\infty.$$\nFinally, from $t\\ge1/T$,\n$$t^{-3-2\\eta}=t^{-1-2\\eta}t^{-2}\n \\le T^2t^{-1-2\\eta}.$$\nSince $e^{\\eta/2}\\le e^\\eta$, the nonsquare contribution is bounded by\n$$L_{j,\\eta}T^2t^{-1-2\\eta},\\qquad\nL_{j,\\eta}=\\frac{4B^2e^\\eta}\\eta Z_\\eta^2.$$\nAdding the exceptional and nonsquare bounds proves the claim with $C_0=K_{j,\\eta}+L_{j,\\eta}$. The constants here are explicit admissible majorants; I do not claim definitional equality with the existential constants chosen by Lean.\n\n\\subparagraph{3.4 Integrating the mean-square}\n\nNow let $C_0$ be the constant just obtained. Cauchy-Schwarz and $X\\le T^2$ give\n$$\\begin{aligned}\n\\left(\\sum_{v\\le X}|\\Theta_v(t)|\\right)^2\n&\\le X\\sum_{v\\le X}|\\Theta_v(t)|^2\\\\\n&\\le T^2\\cdot C_0T^2t^{-1-2\\eta}\n =C_0T^4t^{-1-2\\eta}.\n\\end{aligned}$$\nTherefore\n$$\\sum_{v\\le X}|\\Theta_v(t)|\n \\le\\sqrt{C_0}\\,T^2t^{-1/2-\\eta}.$$\nDividing by $\\sqrt t$ and integrating from $1/T$ to $\\infty$ gives\n$$\\begin{aligned}\n\\sum_{v\\le X}I_{j,c_v}(T^{-1})\n&\\le\\sqrt{C_0}T^2\\int_{1/T}^\\infty t^{-1-\\eta}dt\\\\\n&=\\frac{\\sqrt{C_0}}\\eta T^2T^\\eta\n =C T^{2+\\eta},\\qquad C:=\\frac{\\sqrt{C_0}}\\eta.\n\\end{aligned}$$\nThe integral is finite because $\\eta>0$, and its value is exactly $(1/T)^{-\\eta}/\\eta=T^\\eta/\\eta$. This is lines 129-140. No logarithmic factor has been lost or added.\n\n\\subparagraph{3.5 From tail sums to the zero-density count}\n\n\\subparagraph{(a) Primitive reduction and constants}\n\nChoose $M\\mid N$ and a primitive character $\\psi$ modulo $M$ inducing $\\xi$:\n$$\\xi=\\psi^{(N)}.$$\nThis is `exists_isPrimitive_changeLevel_eq` (`ZeroSymmetry.lean:19-23`). Choose $j\\in\\{0,1\\}$ with\n$$\\psi(-1)=-(-1)^j.$$\nLet $K$ be the three-lines constant, $C$ the integrated mean-square constant, and choose $c>0$ such that\n$$c\\le|\\Gamma_j(s)|$$\non the compact rectangle\n$$\\frac12\\le\\Re s\\le1,\\qquad -y\\le\\Im s\\le y.$$\nSuch a $c$ exists because $\\Gamma_j$ is continuous and zero-free in $\\Re s>0$ (`exists_pos_le_norm_gaussianMellin`, `MellinTheta.lean:103-108`). If the imaginary interval is empty, the bad set is empty and the lower-bound statement is vacuous.\n\nFor $x>0$ set\n$$T=\\sqrt{Mx},\\qquad\\text{so }T^2=Mx.$$\nSince $M\\ge1$, $x\\le T^2$, allowing the mean-square theorem to be applied with $X=x$. For each prime $d$ in the bad set, write\n$$\\chi_d=\\operatorname{quadTwist}(\\psi,d),$$\na character modulo $Md$, and\n$$J_d=I_{j,\\chi_d}(T^{-1})+I_{j,\\chi_d\\mu}(T^{-1}).$$\n\n\\subparagraph{(b) The twist is primitive and nonprincipal}\n\nThe source proves primitive at lines 181-187; the following is the mathematical content. Since $d\\equiv7\\pmod8$, $d$ is odd. Since $d$ is coprime to $N$ and $M\\mid N$, it is coprime to $M$. `quadTwist_ne_one` (`PolarLandau.lean:24-29`) shows that $\\chi_d$ and the pure Legendre twist $\\ell_d$ are nonprincipal.\n\nLet $Q$ be the conductor of $\\chi_d$, and let $\\bar\\psi$ be $\\psi$ viewed at level $Md$. Thus $\\chi_d=\\bar\\psi\\ell_d$. The general conductor estimate for a product, applied to the two identities\n$$\\chi_d\\ell_d^{-1}=\\bar\\psi,\\qquad\n \\chi_d\\bar\\psi^{-1}=\\ell_d,$$\ngives respectively\n$$M\\mid Qd,\\qquad d\\mid QM.$$\nHere $\\ell_d$ has conductor $d$: its conductor divides the prime $d$, and it is not $1$ because $\\ell_d$ is nonprincipal. Coprimality of $M$ and $d$ turns the two divisibilities into $M\\mid Q$ and $d\\mid Q$, hence $Md\\mid Q$. But $Q\\mid Md$ because $\\chi_d$ has level $Md$. Therefore $Q=Md$, i.e. $\\chi_d$ is primitive. In particular $Q\\le Mx=T^2$ whenever $d\\le x$, exactly the hypothesis needed by the three-lines lemma.\n\nFor $n\\ge1$, `quadTwist_apply` gives\n$$\\chi_d(n)=\\psi(n)(n/d),$$\nwhere $(n/d)$ is the Legendre symbol. At $-1$, the congruence $d\\equiv7\\pmod8$ gives $(-1/d)=-1$, hence\n$$\\chi_d(-1)=-\\psi(-1)=(-1)^j,$$\nwhich is the parity required by three lines.\n\n\\subparagraph{(c) Quadratic reciprocity identifies the two tail sums}\n\nFor every $n\\ge1$,\n$$\\boxed{(n/d)=J(-d\\mid n).}$$\nTo verify the signs, write $n=2^km$ with $m$ odd. Since $d\\equiv7\\pmod8$,\n$$(2/d)=1,\\qquad J(-d\\mid2)=1.$$\nFor the odd part, quadratic reciprocity and $d\\equiv3\\pmod4$ give\n$$(m/d)(d/m)=(-1)^{(m-1)/2}.$$\nAlso $J(-1\\mid m)=(-1)^{(m-1)/2}$. Multiplying these signs yields\n$$J(-d\\mid m)=J(-1\\mid m)(d/m)=(m/d),$$\nwhich proves the boxed identity. This is the computation at lines 174-180.\n\nConsequently,\n$$\\chi_d(n)=\\psi(n)J(-d\\mid n),\\qquad\n\\chi_d(n)\\mu(n)=\\psi(n)\\mu(n)J(-d\\mid n).$$\nThus $J_d$ is the sum of the two tail integrals at $v=d$ obtained by applying the integrated mean-square first with coefficients $\\psi(n)$ and then with $\\psi(n)\\mu(n)$. Both coefficient systems are bounded by $1$ (`norm_mul_moebius_le_one`, lines 18-19). Summing over **all** integers $1\\le v\\le x$, not just primes, and discarding no nonnegative terms therefore gives\n$$\\boxed{\\sum_{1\\le d\\le x}J_d\\le2CT^{2+\\eta}.}$$\n\n\\subparagraph{(d) Every bad prime contributes at least $T^{2\\eta}$}\n\nAssume henceforth that\n$$x^\\eta>\\frac K{c^2}.$$\nFor a bad prime $d$, a zero at level $N$ first descends to a zero of $L(s,\\chi_d)$. Indeed, the twist of the induced character is the change of level of $\\chi_d$, and `LFunction_changeLevel` multiplies the primitive-level $L$-function by finitely many Euler factors. Each factor $1-\\chi_d(p)p^{-s}$ is nonzero when $\\Re s>0$: it is $1$ if $\\chi_d(p)=0$, and otherwise $|\\chi_d(p)p^{-s}|=p^{-\\Re s}<1$. This is the simplification at lines 168-170. Nonprincipality also identifies `entireL` with `LFunction`.\n\nSince $\\Re s\\ge\\frac12+9\\eta>0$, these factors are nonzero. Also $\\Re s<1$, for otherwise `entireL_ne_zero` (`PolarLandau.lean:55-56`) would contradict the zero. Hence $s$ belongs to the rectangle on which $c\\le|\\Gamma_j(s)|$.\n\nIf $J_d<T^{2\\eta}$, then all hypotheses of the three-lines estimate hold. It would imply\n$$c^2\\le|\\Gamma_j(s)|^2\\le\\frac K{T^{2\\eta}},$$\nso $T^{2\\eta}\\le K/c^2$. But $T^2=Mx\\ge x$ and $\\eta>0$ imply $x^\\eta\\le T^{2\\eta}$; together these contradict $x^\\eta>K/c^2$. Therefore\n$$\\boxed{J_d\\ge T^{2\\eta}\\quad\\text{for every bad }d.}$$\nFor $d$ not in the bad set, the corresponding indicator contribution is zero while $J_d$ is nonnegative. Summing gives\n$$T^{2\\eta}\\#\\mathcal B_\\xi(x;\\eta,y)\n \\le\\sum_{d\\le x}J_d\\le2CT^{2+\\eta}.$$\n\n\\subparagraph{(e) Final scale simplification}\n\nDivide by $T^{2\\eta}>0$:\n$$\\#\\mathcal B_\\xi(x;\\eta,y)\\le2CT^{2-\\eta}.$$\nFinally, since $T^2=Mx$ and all bases are positive,\n$$T^{2-\\eta}=(T^2)^{(2-\\eta)/2}\n =(Mx)^{1-\\eta/2}=M^{1-\\eta/2}x^{1-\\eta/2}.$$\nThis proves the explicit eventual bound advertised in §2.1 and hence the big-O statement. Lines 159-163 perform exactly this sum, division, and real-power simplification.\n\nThe complete source map and verification limits are archived at \\nolinkurl{deliver/phase5/ch1-quad-twist.report.md}.",
+    "checked": "CHECKED",
+    "uses": [],
+    "faithfulness": "CHECKED (self-review). ZeroFreeTwist.lean:25-188 was checked, including the three-lines estimate, exceptional and nonsquare Jacobi pairs, integrated tail estimate, primitive and conductor preparation, reciprocity, and scale chain. No direct application of Jutila Theorem 2 is asserted.",
+    "milestone_id": "95a7da42-73a9-49ac-b4ef-931e3066bafa",
+    "phase4_report": "deliver/phase5/ch1-quad-twist.report.md"
+  },
+  {
+    "label": "spine-polar",
+    "title": "The prime error is polar",
+    "chapter": 1,
+    "lean": "isPolar_primeError",
+    "loc": "src/New/Endgame/PrimeError.lean:69",
+    "theorem_id": "1b7c4067-d80c-47fc-8d2d-4c9282ae03f6",
+    "statement": "For a prime $d\\equiv7\\pmod8$ coprime to $M$, $v\\mapsto R_M(e^v)$ is polar. Its residue numerator at $s$ is $\\sum_{\\xi\\bmod M}(\\operatorname{ord}_s\\widetilde L(\\cdot,\\xi)-\\operatorname{ord}_s\\widetilde L(\\cdot,\\xi(\\cdot/d)))$, divided by $\\varphi(M)s(1-s)$. Here $R_M$ is `primeError` and $\\widetilde L$ is `entireL`.",
+    "proof": "The proof constructs the ingredients of `IsPolar` in five checks. First, `IsPolar` requires measurability, exponential growth, a Laplace representation for $\\Re s>2$, analyticity of $(s-1)\\Phi(s)$ for $\\Re s\\ge1$, and a residue limit at each $\\rho$ with $\\Re\\rho>0$ (`PolarLandau.lean:22-27`). Set $\\kappa=\\Re(\\operatorname{logDerivMean}(d,M,1))$ and $\\Phi(s)=(\\operatorname{logDerivMean}(d,M,s)/s-\\kappa)/(s-1)$ (`PrimeError.lean:75-76`). The lambda sum is measurable because it is a finite sum, and the estimate $|\\operatorname{lambdaSum}(r,e^v)|\\le2e^v$ (`PrimeError.lean:45`) plus $|\\log x/\\varphi(M)|$ and $|\\kappa|$ yields exponential growth with constant $|\\kappa|+5$ (`PrimeError.lean:76,96-98`). Analyticity of `entireL` and nonvanishing in the relevant half-plane establish the analyticity required on $\\Re s\\ge1$ (`PrimeError.lean:73-74`).\n\nSecond, `laplace_pow` gives $\\int_0^\\infty t^ke^{-st}\\,dt=k!/s^{k+1}$ (`PolarLandau.lean:43-45`). Identity `e r` at `PrimeError.lean:100-109` uses that formula and a change of variables. On the other hand, `LSeriesHasSum_mul_vonMangoldt` identifies the same $L$-series with the logarithmic derivative of `entireL` (`PolarLandau.lean:51-53`). Applying it to $\\xi$ and to $\\xi(\\cdot/d)$ turns `e 0` and `e 1` into statements about `logDerivMean`. Subtracting these identities and using the final `linear_combination ... e 1 / s - e 0 / (s - 1)` at `PrimeError.lean:111` gives the advertised Laplace representation for `primeError` (`PrimeError.lean:105-109`). The constant $\\kappa$ is identified by reality of the continuation on $(2,\\infty)$ and `ext`, applying uniqueness of meromorphic extension on the connected right half-plane (`PrimeError.lean:81-85`).\n\nThird, take $\\rho$ with $\\Re\\rho>0$. The proof evaluates $(z-\\rho)\\Phi(z)$ term by term using `tendsto_sub_mul_logDeriv_entireL` (`PolarLandau.lean:64` and `PrimeError.lean:86-94`). Each logarithmic derivative contributes its analytic order at $\\rho$, and the finite character sum, division by $\\varphi(M)$, and factor $z(1-z)$ become the displayed residue formula. Thus all five defining requirements of `IsPolar` hold. No explicit-formula target is invoked: the argument is the exact finite-prime-sum and Laplace calculation above.",
+    "checked": "CHECKED",
+    "uses": [],
+    "faithfulness": "CHECKED: all five `IsPolar` requirements are mapped to `PolarLandau.lean:22-27` and to exact `have`, `obtain`, `e` and limit steps in `PrimeError.lean:69-111`. The standard analytic continuation lemmas were inspected in `PolarLandau.lean`.",
+    "milestone_id": "cd7b0de7-a142-4d4b-a458-3e9c8685ee50"
+  },
+  {
+    "label": "ch2-seesaw",
+    "title": "Seesaw transfers period proportionality",
+    "chapter": 2,
+    "lean": "seesaw_periods",
+    "loc": "src/Lib/Weil/CompactLift/RallisFormula.lean:148",
+    "theorem_id": "f3534e94-8e64-5f07-9788-c2f1b6d08aa6",
+    "statement": "For two dual-pair edges, suppose a spanning family of matched kernels makes the $M$-periods against lifts proportional to a fixed scalar family $c_o$. Then the corresponding $N$-periods against descents are also proportional to $c_o$, with one scalar $\\beta$ independent of the place $o$. The precise kernel, weight, level, and rapid-form hypotheses are those of `RallisFormula.lean:148-156`.",
+    "proof": "Write $\\mathcal I(f,y)$ for the product-quotient period. The proof first establishes that all interchanges are legitimate. Rapidity of $f$ and $y$ makes the lift and descent integrands integrable on the product (`RallisFormula.lean:157-158`). The continuous linear map `L` packages this integral in precisely the scalar form used by `periodPairing` (`RallisFormula.lean:159-163`).\n\nThe scalar line $\\mathbb C c_o$ is closed because it is finite dimensional. Hence `denseRange_polyVector.induction_on` reduces the required proportionality to polynomial vectors (`RallisFormula.lean:159-161`). For each matched kernel, choose $\\alpha$ and $\\beta$ using `h.exists_lift_eq_realConv Q` (`RallisFormula.lean:164`). The matching-period hypothesis `H` then rewrites the integral as $\\int\\alpha(r)\\beta(r)\\,dr$; pulling out the finite sums and using the definition of `realConv` gives this constant before any integral interchange (`RallisFormula.lean:165-167`).\n\nNow use `integral_integral_swap` in both orders (`RallisFormula.lean:170`). Attempt 1 supplies the integrability required by Fubini, while `pairWeil_integrated` identifies the resulting lift and descent kernels. The matched-kernel equation `hM` is then applied to the inner integral, giving the same family $c_o$ on both sides (`RallisFormula.lean:171-172`). Consequently the whole functional is $\\beta c_o$ with $\\beta=\\int\\alpha\\beta$. This proves proportionality by an actual integral interchange and a density argument; it does not assert nonvanishing of the chain or of $\\beta$.",
+    "checked": "CHECKED",
+    "uses": [],
+    "faithfulness": "CHECKED: `L`, the dense-polynomial reduction, the real-convolution scalar and both `integral_integral_swap` calls are mapped at `RallisFormula.lean:157-172`. No nonvanishing claim is added.",
+    "milestone_id": "79c4c2d1-add6-40b8-8ca2-1d305b2b0087"
+  },
+  {
+    "label": "ch2-root",
+    "title": "Root lemma and the Stepanov count",
+    "chapter": 2,
+    "lean": "TwistingData.root_lemma",
+    "loc": "src/New/TwistedHecke/RootLemma.lean:88",
+    "theorem_id": "db4a2f38-cf10-5dd8-b116-2b00ff591561",
+    "statement": "In the twisting data, let $a\\ne a\\prime$ have the same image under $\\tau$, and let the two root-variable weights differ by a number in $[2/5,8/5]$ at every letter. If every $\\tau$-Levi translate of $f$ lies in the prescribed Gauss filtration at level $l+\\operatorname{weight}(\\alpha)$ but $w^{l+1}\\nmid f_\\alpha$, then $\\alpha$ has nonpositive excess at the chosen letter $i$.",
+    "proof": "Set $y=T.rootVar(a,a\\prime)$, $x=T.rootVar(a\\prime,a)$, and let $\\pi$ replace $y_i$ by $x_i$ (`RootLemma.lean:92-93`). Use the swapped transvection $g_r$ (`RootLemma.lean:95`) and the substitution error bound from `aeval_sub_mem_of_gaussFiltration` (`RootLemma.lean:70-78`). Frobenius congruences supply the filtration bounds `A` and `D` (`RootLemma.lean:113-119`). The function `V` then shows that all required linear factors divide the specialized polynomial (`RootLemma.lean:121-133`). Applying `stepanov_count` (`RootLemma.lean:22-28`) gives $E\\,\\#\\kappa(W)\\le\\deg\\Phi$ with $E=\\operatorname{weight}(e,\\alpha)$; comparing with `D` gives the additional roots needed to conclude that the excess is nonpositive (`RootLemma.lean:135-154`). The interval $[2/5,8/5]$ supplies the numerical sign in this comparison.\n\nThe missing human calculation is the chain establishing the hypothesis `hj` in `V` and the final use of `D` at `RootLemma.lean:121-143`. That calculation requires explicit `MvPolynomial` coefficient, `mapDomain` and `weight_single` identities, not merely the names of Stepanov and Frobenius. It remains INFERRED.",
+    "checked": "INFERRED",
+    "uses": [],
+    "faithfulness": "INFERRED: the construction and the role of `stepanov_count` are mapped at `RootLemma.lean:92-154`. The exact filtration computation at lines 121-143 is not fully explained.",
+    "milestone_id": "6861e325-a566-4034-99a8-a8af2735ab66"
+  },
+  {
+    "label": "ch2-jet-size",
+    "title": "Stirling monotonicity with error",
+    "chapter": 2,
+    "lean": "Data.jetSize_le_add",
+    "loc": "src/New/Columns/SizeEstimates.lean:55",
+    "theorem_id": "6e092f29-6c04-54cf-8a3a-5841be11e47b",
+    "statement": "Put $\\operatorname{st}(l)=\\log(l!)-l\\log(\\Omega/g)$, where $\\Omega$ is `bigOmega` and $g=g_0g_1$. If $l\\le r+e$ for natural $l,r,e$, then $$\\operatorname{st}(l)\\le \\operatorname{st}(r)+e\\bigl(\\log(r+e+1)-\\log(\\Omega/g)\\bigr).$$",
+    "proof": "From $l!\\mid(r+e)!$ write $(r+e)! = l!$ times an ascending factorial. Bound that ascending factorial by $(r+e+1)^e$, take logarithms, and subtract $l\\log(\\Omega/g)$ from both sides. Replace $l=r+e-(r+e-l)$ and use nonnegativity of $\\log(\\Omega/g)$ in the admissible range. This is the elementary calculation at `SizeEstimates.lean:55-60`.",
+    "checked": "CHECKED",
+    "uses": [],
+    "faithfulness": "CHECKED (factorial and logarithm calculation inspected).",
+    "milestone_id": "b104835b-c807-4322-9f62-342e511d1fd7"
+  },
+  {
+    "label": "ch2-poisson",
+    "title": "One-sided Poisson induction",
+    "chapter": 2,
+    "lean": "Filling.one_sided_poisson",
+    "loc": "src/New/Filling/GlobalSieve.lean:92",
+    "theorem_id": "371ffcd2-5ac6-5618-baa8-54b6c4ad8e5f",
+    "statement": "Let $J$ be a nonnegative sieve system with scale $c_a=\\operatorname{vol}(\\mathcal O)\\prod_v\\operatorname{frameScaleSq}(v,a)^{-2}$. If frequency error is at most $\\varepsilon$, weights $\\Lambda$ are nonnegative, and $(\\sum_p\\Lambda_{i,p})^2\\le\\Gamma\\prod_{a<i}c_a$, then for every $i\\le n$ and every finite set of units $V$, $$\\Re\\sum_{t\\in V,p,q}J_{i+1}(p,q)\\le \\Bigl(\\prod_{a\\le i}c_a\\Bigr)(E_n+(2i+1)\\Gamma\\varepsilon).$$",
+    "proof": "Induct on $i$. Poisson summation writes the new quadratic form as a main integral plus a sum over nonzero frequencies. Positivity lets one discard unwanted terms rather than estimate absolute cancellation. The induction hypothesis controls earlier frames, while the two cross terms involving the new frame cost at most $2\\Gamma\\varepsilon$; the new diagonal contributes the remaining $\\Gamma\\varepsilon$. Transforming Haar measure accounts for $c_i$. See `GlobalSieve.lean:92-163`.",
+    "checked": "CHECKED",
+    "uses": [],
+    "faithfulness": "CHECKED at the proof-outline level (induction and constants inspected); symbol-by-symbol integral derivation remains in the source.",
+    "milestone_id": "b1608398-19aa-4818-a0fd-d256d1982d63"
+  },
+  {
+    "label": "spine-crude",
+    "title": "Crude bound for main height and remainder",
+    "chapter": 2,
+    "lean": "Data.abs_mainHeight_add_remainder_le",
+    "loc": "src/New/Endgame/ShortAndEnough.lean:74",
+    "theorem_id": "76029a30-aa0c-544c-bc5c-2a045338fe6e",
+    "statement": "For admissible data, $|h_{\\rm main}|+m|\\operatorname{rem}|\\le b^2x^{99}$. The existing spine milestone uses the equivalent packaged form with a threshold $c_0(P)$ below which all sufficiently large explicit $\\kappa$ work.",
+    "proof": "The class weight satisfies $|\\lambda(\\nu)|\\le2\\nu$, giving a direct bound on each prime ask. Expand $h_{\\rm main}$ and $\\operatorname{rem}$, apply the triangle inequality, then absorb every resulting monomial into $b^2x^{99}$ using the wide scale gaps. The Chowla-Selberg constant is bounded by the fixed parameter constant, so no uniformity in $d$ is needed beyond the parameter record. This is `ShortAndEnough.lean:74-83`.",
+    "checked": "CHECKED",
+    "uses": [],
+    "faithfulness": "The direct Lean declaration is linked; the pre-existing milestone points to its packaged wrapper. The crude estimate and its later use against missing dimensions are checked.",
+    "milestone_id": null
+  },
+  {
+    "label": "ch3-exchange",
+    "title": "Exchange of theta integrals",
+    "chapter": 3,
+    "lean": "exchange_theorem",
+    "loc": "src/New/Exchange/ExchangeTheorem.lean:16",
+    "theorem_id": "7c297f4d-824f-5ad0-b99c-1ff238b48482",
+    "statement": "For complementary unitary spaces with the rank, signature, and weight conditions of `ExchangeTheorem.lean:16-21`, there are a constant $C$ and a rapid datum $x$ such that every tame character and pair of partner data gives an identity $$\\int_{[U(V)]}\\theta(x\\otimes\\Phi)=c\\int_{[U(V\\prime)]}\\theta(v\\otimes\\Psi),\\qquad c\\ne0,$$ with $|c|^2=C\\,\\operatorname{lValueProd}$. The $L$-value product and level set are those in the declaration.",
+    "proof": "Use `exists_equalRankThetaRatio_value` to obtain a rapid datum and the nonzero constant $C_0$ (`ExchangeTheorem.lean:22`; `EqualRankValue.lean:160-180`). Apply `exchange_of_partners` to obtain the partner identity and candidate constant $C_0/C$ (`ExchangeTheorem.lean:23-24`; `EqualRankValue.lean:97-145`). Package the tame character as `SplitTameChar`; positivity of `lValueProdInt` proves $c\\ne0$ and the squared-norm formula (`ExchangeTheorem.lean:25-29`; `LargeSideConstantTerm.lean:31-33`). Finally, construct the reduction section $\\pi$, convert the local data into the exact partner form, and invoke the partner identity `H` (`ExchangeTheorem.lean:30-39`).\n\nThese final assembly steps are mapped, but the deep Siegel-Weil identity itself has only been named. A human proof still needs the precise second-term identity corresponding to `exchange_of_partners`, with its hypotheses, level normalization and the two quotient measures checked. The W4 comparison records differences in hypotheses and normalization; it is not a proof of this entry, so this entry remains INFERRED.",
+    "checked": "INFERRED",
+    "uses": [],
+    "faithfulness": "INFERRED: the equal-rank, nonvanishing and reduction assembly is mapped at `ExchangeTheorem.lean:22-39`. The normalization and hypotheses of `exchange_of_partners` have not been verified against the precise background identity.",
+    "milestone_id": "3066b47a-06b2-47f4-8615-5da03edbd5fc"
+  },
+  {
+    "label": "ch3-ribet",
+    "title": "Ribet’s method to first order",
+    "chapter": 3,
+    "lean": "ribet_first_order",
+    "loc": "src/New/Selmer/RibetFirstOrder.lean:91",
+    "theorem_id": "24472fde-bc4d-59a7-a02f-455d03578992",
+    "statement": "Assume the block representation, spanning, trace-ideal, auxiliary-prime tie, cocycle, and triangle-cost hypotheses stated at `RibetFirstOrder.lean:91-106`. There is a coefficient $c$ furnishing a Ribet element, with valuation bounded by $$b_0+\\sum_e\\left(b_e+t\\Bigl(\\sum_v\\operatorname{addVal}(o_v(1))+2\\#s\\operatorname{addVal}(C)\\Bigr)+(\\#J+1)\\operatorname{addVal}(C)\\right).$$ Here $b_0$ measures the initial denominator, $b_e$ the character-channel costs, $C$ the common tie denominator, and $o_v$ the first-order annihilating polynomials.",
+    "proof": "Form the determinant $\\beta$ of the Ribet normaliser of the deviations $u_x(g)-1$. The block form makes $\\beta$ vanish on the chosen locus and puts $f\\beta$ in the trace ideal for a suitable $f$. Select a coefficient not properly dividing $\\prod X_j$; the first-order tie relations turn its valuation into the initial cost plus character-channel and auxiliary-prime losses. The bound above is the explicit bookkeeping at `RibetFirstOrder.lean:106` onward.",
+    "checked": "INFERRED",
+    "uses": [],
+    "faithfulness": "INFERRED: every major construction is located, but the numerical heart of the proof, the block-determinant/Fitting-ideal coefficient expansion at `RibetFirstOrder.lean:167-245`, is not explained well enough.",
+    "milestone_id": "37c721eb-cf6b-4cab-bf9e-60b42d84ab61"
+  },
+  {
+    "label": "ch3-low-jumps",
+    "title": "Few low jumps",
+    "chapter": 3,
+    "lean": "Lift.KummerChart.few_low_jumps",
+    "loc": "src/New/Lift/ExponentTheorems.lean:69",
+    "theorem_id": "6f7ea6e2-1eeb-534b-bc4d-34d761c564cf",
+    "statement": "In an unramified Kummer chart with $p\\ge5$, suppose the two sides have widely separated weights with no small multiple near the gap and their jumps lie in the specified windows. Then crystalline classes either avoid the negative window or their duals are confined near zero. Moreover, if at most $m$ jumps lie in $[-\\eta,\\eta]$, the relative length outside the cup-orthogonal submodule is at most $$11\\,k.f\\bigl(m(a+1)+\\operatorname{finrank}(L)(W+1)\\bigr)\\operatorname{length}(O/pO),$$ with the exact side and class hypotheses of `ExponentTheorems.lean:69-74`.",
+    "proof": "The depth lemma bounds the constants forced by a class that reaches the low window. Expand lattice elements in a Hodge basis: each low jump costs depth, and cup products against congruent dual lattices kill all but the listed contributions. The sparse gap leaves only $m(a+1)$ low-weight terms and $W+1$ window-width terms per dimension, times the explicit factor $11k.f$. This summarizes the FewLowJumps/CupOrthogonalityBounds chain; it is not a bound on the whole crystalline cohomology group.",
+    "checked": "INFERRED",
+    "uses": [],
+    "faithfulness": "INFERRED: the use of `universalSide.exists_scaledCupBounds_few_low_jumps` at `ExponentTheorems.lean:76-86` is mapped. The deep-constants bound in `FewLowJumps.lean:35-163` remains to be expanded.",
+    "milestone_id": "cc755593-22d6-4413-91c3-189e12365828"
+  },
+  {
+    "label": "ch3-one-determinant",
+    "title": "One determinant inequality",
+    "chapter": 3,
+    "lean": "one_determinant",
+    "loc": "src/New/Heights/OneDeterminant.lean:129",
+    "theorem_id": "87a5698a-e213-5997-b487-f7df81d2813a",
+    "statement": "Let $u_\\vartheta:W\\to H_\\vartheta$ be maps on a finite-dimensional inner-product space, with $u_o$ injective and $x$ a basis. Suppose all conjugates of the untwisted Gram determinant have modulus at most $e^\\alpha$, $|\\gamma|^{-2}$ has height at most $g$, and finite local losses sum to at most $\\delta$. If integral matrices recombine the twisted images with determinant bounded below as specified in `OneDeterminant.lean:129-136`, then the squared volume ratios $u_{\\theta_\\iota}/u_o$ have height at most $$\\alpha+2\\delta+kg,$$ where $k$ is the determinant’s homogeneity degree.",
+    "proof": "Pair one integral recombination-matrix with its conjugate. Integrality of all inner products makes the paired matrix integral, so its determinant has local norm at most one. The determinant of the Gram matrix is the squared covolume; multiplicativity of determinants converts the lower determinant bound into the local height bound. Assemble the archimedean bound $\\alpha$, the two index costs $2\\delta$, and the $k$-th power of the scalar height $g$. See `OneDeterminant.lean:137-148`.",
+    "checked": "CHECKED",
+    "uses": [],
+    "faithfulness": "CHECKED (determinant pairing and height assembly inspected).",
+    "milestone_id": "eb6fe8ab-0404-4c10-a5ef-c6cc7357e820"
+  },
+  {
+    "label": "spine-product-formula",
+    "title": "Finite rational product formula",
+    "chapter": 3,
+    "lean": "log_product_formula",
+    "loc": "src/New/Heights/Heights.lean:28",
+    "theorem_id": "ac82d1c6-c66a-5ed1-8d5c-64830e002eaa",
+    "statement": "For $q\\in\\mathbb Q$ in lowest terms $a/b$ and $M>\\max(|a|,b)$, $\\log|q|+\\sum_{p<M,\\ p\\ \\mathrm{prime}}\\log|q|_p=0$. The positivity convention is that the logarithm is taken of the real absolute value of $q$; the support of the second sum is finite.",
+    "proof": "Only primes dividing the numerator or denominator contribute. Factor $q=\\pm\\prod_p p^{v_p(q)}$; then $\\log|q|=\\sum_pv_p(q)\\log p$ and $\\log|q|_p=-v_p(q)\\log p$ for real $q>0$, with signs treated separately in the declaration’s coercion. Cancel each summand. This elementary identity is the finite arithmetic core used by `HeightLe.nonneg`.",
+    "checked": "CHECKED",
+    "uses": [],
+    "faithfulness": "This is the existing spine’s explicit rational formula. Its use inside the general nonarchimedean height proof is summarized in the next entry.",
+    "milestone_id": "3d5f96f6-e8d7-441d-9a14-a73e67b2305a"
+  },
+  {
+    "label": "spine-data",
+    "title": "Admissible data exist at every large scale",
+    "chapter": 1,
+    "lean": "exists_data",
+    "loc": "src/New/Data/DataExist.lean:49",
+    "theorem_id": "f5346a24-7ff5-5fad-9fb2-b6877bb2067f",
+    "statement": "Fix a parameter record $P$ and $0<\\varepsilon<1/100$. For all sufficiently large $x$, there is admissible data $D$ with $D.x=x$, $\\log x_1=x^{\\varepsilon/6}$, $(10^6\\log x)^2\\le\\log x_1$, $\\log\\log b=\\varepsilon\\log x$, and at least $\\operatorname{towerDeg}(s)/\\log b$ thick places. The Prove2Me port also carries its explicit constant $\\kappa$ with $64,N_0,d,\\varphi(N_0)\\le\\kappa$.",
+    "proof": "\\paragraph{3. Step-by-step derivation}\n\n\\subparagraph{3.1 Fix $n$ and list the eventual numerical hypotheses}\n\nAt `DataExist.lean:52`, choose a natural $n$ with\n$$\nn>\\max\\{99Q/a,6\\}.\n$$\nHence\n\\[\n n\\ge7,\\qquad 99Q<na. \\qquad\\text{(N)}\n\\]\nThis is fixed independently of $X$.\n\nFor a natural $k$, `tendsto_exp_mul_div_rpow_atTop k a e0` says\n$e^{ay}/y^k\\to\\infty$. Therefore, for every fixed $C$, eventually\n$Cy^k\\le e^{ay}=W$ (lines 53-60). The rewrite through `map_exp_atTop` replaces\n$X$ by $e^y$. After the indicated simplifications, the hypotheses used at the\nconstructor are exactly:\n$$\n\\begin{aligned}\n10^{12}y^2&\\le W &&(h3),\\\\\n(8019N_0+2)10368^n\\,y^{n+1}&\\le W &&(hL),\\\\\ny&\\ge2 &&(\\text{also }y\\ge1,\\ y>0),\\\\\n2h+10^6&\\le W &&(h5),\\\\\n10^{12}P.c&\\le ay &&(hf),\\\\\n8019\\,2^n\\,n\\,y&\\le W &&(hC).\n\\end{aligned}\n\\qquad\\text{(E)}\n$$\nFor example, $hC$ comes from exponent $k=1$, while $h3$ comes from $k=2$. The\nbound $hf$ is obtained by taking logarithms of\n$e^{10^{12}P.c}\\le W=e^{ay}$. Since $W\\ge10^6$ by $h5$,\n$$\nW>1,\\qquad W^i\\le W^j\\quad(i\\le j). \\qquad\\text{(W)}\n$$\nThe source names this monotonicity fact `Y` at line 69. Also\n$a>0$ and $a<1/600$.\n\nComposing the prime-window statement with its window exponent parameter $B$\nset to $n$ and with $W=e^{ay}$ gives,\neventually, a theorem `hg` for this same $W$ (lines 56 and 73-74). Its two uses\nare expanded below.\n\n\\subparagraph{3.2 The ranks $m,r$, their intervals, and the bound on $s$}\n\nAt lines 61-62, apply `exists_nat_pow_near` twice. It returns $o,e$ such that\n$$\n2^o\\le e^{y/2}<2^{o+1},\\qquad\n3^e\\le e^{5y}<3^{e+1}.\n$$\nDefine\n$$\nm=2^{o+1},\\qquad r=3^{e+1},\\qquad s=22(o+1).\n$$\nThen immediately\n$$\ne^{y/2}\\le m\\le2e^{y/2},\\qquad e^{5y}\\le r\\le3e^{5y}.\n$$\nFor instance, $m=2\\cdot2^o\\le2e^{y/2}$ proves the upper $m$ bound. These are\nexactly `m_mem` and `r_mem`, discharged at line 101. The power fields\n`m_pow` and `r_pow` are the definitions of $m,r,s$; in particular\n$2^s=m^{22}$.\n\nTo derive `s_le`, take logarithms in $2^o\\le e^{y/2}$:\n$$\no\\log2\\le y/2.\n$$\nThe source uses `log_two_gt_d9`; the weaker explicit consequence $\\log2>2/3$\nsuffices. Hence $o\\le3y/4$. Since $y\\ge2$ gives $22\\le11y$,\n$$\ns=22(o+1)\\le22\\left(\\frac34y+1\\right)\n \\le\\frac{33}{2}y+11y=\\frac{55}{2}y\\le32y,\n$$\nwhich is the assertion `s8` at lines 63-64.\n\nI also need $W\\le2^s$. Since $a<1/600<1/2$ and $y>0$,\n$$\nW=e^{ay}<e^{y/2}<m\\le m^{22}=2^s;\n$$\nthe middle inequality $m\\le m^{22}$ uses $m\\ge2$. This is precisely the\nside condition needed to apply the next power-near construction.\n\n\\subparagraph{3.3 The Behrend side length, modulus bound, and $H<W$}\n\nAt lines 65-68, apply `exists_nat_pow_near` to $2^s/W\\ge1$ with base $2^n>1$.\nAfter the source's field simplification, the resulting $k$ and $H=2^k$ satisfy\n$$\nH^n\\le\\frac{2^s}{W},\\qquad\n\\frac{2^s}{W}<2^nH^n,\n$$\nor, equivalently,\n$$\nH^nW\\le2^s<W2^nH^n. \\qquad\\text{(K)}\n$$\nThese are `k1` and `k2` (lines 66-67,74).\n\nNext, `s6` (lines 70-71) is the real inequality\n$$\nQ^{2(s+6)}\\le W^n. \\qquad\\text{(M)}\n$$\nTo see it without tactic notation, take logarithms. Using\n$\\log Q\\le Q$ (for $Q>0$), $s\\le32y$, and $y\\ge2$, we get\n$$\n2(s+6)\\le64y+12\\le70y<99y,\n$$\nand therefore\n$$\n\\log(Q^{2(s+6)})=2(s+6)\\log Q\n \\le2(s+6)Q<99Qy<nay=n\\log W,\n$$\nwhere (N) supplied $99Q<na$. Applying\n`Real.pow_le_of_le_log` proves (M). The parameters satisfy $Q>2$, so also\n$2^s\\le Q^{2(s+6)}$; together with (M), this yields `s5`:\n$$\n2^s\\le W^n. \\qquad\\text{(S)}\n$$\nFinally, (K), $W>1$, and (S) give\n$$\nH^n\\le\\frac{2^s}{W}<2^s\\le W^n.\n$$\nTaking nonnegative $n$-th roots yields $H<W$. Only $H\\le W$ is needed later,\nbut the strict form at line 107 is justified as well.\n\n\\subparagraph{3.4 Instantiate the prime-window theorem: the two principal-level primes}\n\nSince $M_\\omega(s)^2=Q^{2(s+6)}$, (M) is exactly the modulus hypothesis for the\nprime-window input with modulus exponent $2(s+6)>1$. Thus, for every\n$U\\in[W,W^n]$, there is a prime $p$ with\n$$\np\\equiv1\\pmod{M_\\omega(s)^2},\\qquad \\log p\\in[U,U+W]. \\qquad\\text{(PW)}\n$$\nThis is the normalized content of `hg`; the other saved hypothesis is\n$$\nW^2\\le W^6. \\qquad\\text{(w2)}\n$$\n\nFor $i\\in\\operatorname{Fin}(h+1)$, choose the disjoint starts\n$$\nU_i=10W^6+2iW.\n$$\nThe source's preliminary inequality at lines 75-77 is\n$$\n2(i+1)W\\le W^2.\n$$\nIndeed $i\\le h$, and $h5$ gives\n$$\n2(i+1)\\le2h+2\\le2h+10^6\\le W.\n$$\nConsequently\n$$\nU_i+W\\le10W^6+2(i+1)W\\le11W^6\\le W^7\\le W^n,\n$$\nusing (w2), $W\\ge11$, and $n\\ge7$. Also $U_i\\ge W$. Hence (PW) applies to every\n$U_i$ and yields $p_i$. The congruence modulus immediately gives\n`dvd_g_sub_one`; it also gives $p_i\\equiv1\\pmod{N_1(s)d}$, because\n$N_1(s)d\\mid M_\\omega(s)\\mid M_\\omega(s)^2$.\n\nThe logarithm bounds imply the required size interval. Since\n$0\\le 2iW$ and $2(i+1)W\\le W^2\\le W^6$,\n$$\n10W^6\\le U_i\\le\\log p_i\\le U_i+W\\le11W^6. \\qquad\\text{(G)}\n$$\nExponentiating proves\n$e^{10W^6}\\le p_i\\le e^{11W^6}$, exactly `g_mem` with\n$\\log D.b=W^6$.\n\nIf $i<j$, then $j\\ge i+1$, so\n$$\n\\log p_i\\le10W^6+(2i+1)W\n <10W^6+2(i+1)W\\le U_j\\le\\log p_j.\n$$\nThus $p_i<p_j$; in particular all the $p_i$ are distinct. This proves\n`g_injective` for the two primes ultimately selected.\n\nFor each $i$, the congruence modulo $N_1(s)d$ makes the quadratic character\n$\\chi_K(p_i)$ equal to $1$. The local splitting alternative therefore cannot be\ninert: it supplies finite places $I_i,J_i$ of norms $p_i$ with\n$(p_i)=I_iJ_i$ (lines 79-82). Among these $h+1$ pairs,\n`exists_mul_principal` selects $i\\ne j$ such that $I_iJ_j$ is principal\n(lines 41-45 and 83). A generator $\\alpha$ satisfies, by multiplicativity of\nabsolute ideal norm,\n$$\n\\alpha\\bar\\alpha=N(I_iJ_j)=p_ip_j,\n$$\nwhich is the `norm_piG` field. The distinctness argument above supplies the two\ndistinct primes $p_i,p_j$. This is the arithmetic content behind the concise\nconstructor simplification at lines 92-99; the separate class-group entry\nalready gives the pigeonhole proof itself.\n\n\\subparagraph{3.5 The second prime-window use (`exists_prime_window`)}\n\nThe `Data` field asks: for every\n$$\nU\\in[100\\log D.b,2^s]=[100W^6,2^s],\n$$\nfind a prime congruent to $1$ modulo $M_\\omega(s)^2$ whose logarithm lies in\n$[U,U+\\sqrt{W^6}]$. Since $W^6\\ge W$ and $2^s\\le W^n$ by (S), such a $U$ belongs\nto $[W,W^n]$. Apply (PW). It only remains to enlarge the upper window endpoint:\n$$\nW^2\\le W^6,\\quad W\\ge0\\quad\\Longrightarrow\\quad W\\le\\sqrt{W^6}.\n$$\nHence $U+W\\le U+\\sqrt{W^6}$. This is precisely the argument at lines 102-103;\nno square-root identity stronger than this monotonicity statement is needed.\n\n\\subparagraph{3.6 The order condition and the Behrend set}\n\nLet\n$$\n\\mathcal M=N_0A,\\qquad L=324s.\n$$\nThe generator used at lines 84-91 is the place attached to $\\mathcal M+1$, and\nthe Behrend side length is $H=2^k$. First note the elementary estimate\n$$\nA=3^5\\,3^{\\lfloor\\log_3s\\rfloor}\\le243(s+1).\n$$\nCombining this with $s\\le32y$ and $y\\ge1$ gives the source's constant:\n$$\nA\\le243(32y+1)=7776y+243\\le8019y. \\qquad\\text{(A)}\n$$\nSimilarly,\n$$\nL=324s\\le324\\cdot32y=10368y.\n$$\n\nThe order input is `two_pow_le_of_pow_eq_one`\n(`QuadFieldSplitting.lean:86-88`): if $q\\in\\mathbb Z$, $|q|>1$, and\n$q^o=1$ in $\\mathbb Z/2^{s+1}\\mathbb Z$, then\n$2^s\\le(|q|+1)o$. Here $q=\\mathcal M+1$, so $|q|+1=\\mathcal M+2$.\nThe defining property of `orderOf` and\n`Parameters.placeClass_placeOfInt` supply the modular power equality.\nThus it is enough to prove\n$$\n(\\mathcal M+2)(LH)^n\\le2^s. \\qquad\\text{(B)}\n$$\nFrom (A) and $y\\ge1$,\n$$\n\\mathcal M+2\\le8019N_0y+2\\le(8019N_0+2)y.\n$$\nMultiplying by $L^n$ and using the second part of (E) gives\n$$\n(\\mathcal M+2)L^n\n \\le(8019N_0+2)10368^n\\,y^{n+1}\\le W.\n$$\nMultiplication by $H^n$ and the first half of (K) now prove (B):\n$$\n(\\mathcal M+2)(LH)^n=(\\mathcal M+2)L^nH^n\\le WH^n\\le2^s.\n$$\nAfter cancelling the positive factor $\\mathcal M+2$, the order lemma gives\n$(LH)^n\\le\\operatorname{ord}(\\varphi g)$, exactly the hypothesis of\n`exists_three_term_free` at lines 86-91. Also $L>0$, since\n$s=22(o+1)>0$.\n\nThat lemma returns a finite $T$ with the required three-term relation and\n$$\n\\frac{H^n}{nH^2}\\le\\#T \\qquad\\text{(T)}\n$$\nas real numbers. Its elements have the form $(-1)(\\mathcal M+1)^e$ after being\nread through `placeOfInt`. Reducing modulo a divisor of $\\mathcal M$ therefore\ngives class $-1$, proving `thick_eq_neg_one_mod`; this is the witness-level\ncontent at lines 93-94, not a vacuous quantification over an unspecified set.\n\n\\subparagraph{3.7 The five `Data.scale` inequalities and the four outer identities}\n\nSubstitute $D.logX=y$, $D.logX_1=W$, $D.logB=W^6$. The scale fields at\n`AdmissibleData.lean:29-30` follow one by one:\n\n\\par\\noindent\\textbf{1.} **The fixed parameter constant.** Since $\\log W=ay$ and $ay\\ge0$, (E) gives\n   $$\n   10^{12}P.c\\le ay\\le6ay=\\log(W^6)=\\log\\log D.b.\n   $$\n\\par\\noindent\\textbf{2.} **The comparison with $\\log X$.** Since $6a=\\varepsilon$,\n   $100\\varepsilon<1$, and $y\\ge0$,\n   $$\n   100\\log\\log D.b=100(6ay)=100\\varepsilon y\\le y=\\log X.\n   $$\n\\par\\noindent\\textbf{3.} **From $y$ to $W$.** From $h3$ and $y\\ge2$,\n   $$\n   10^6y\\le10^{12}y^2\\le W=D.logX_1.\n   $$\n\\par\\noindent\\textbf{4.} **From $W$ to $W^6$.** Since $W\\ge10^6$ and $W\\ge1$,\n   $$\n   10^6W\\le W\\cdot W\\le W^6=D.logB\n   $$\n   (indeed $10^6\\le W\\le W^5$).\n\\par\\noindent\\textbf{5.} **The iterated logarithm.** Because $\\log D.x_1=W$,\n   $$\n   6\\log\\log D.x_1=6\\log W=6ay=\\log(W^6)=\\log\\log D.b,\n   $$\n   so the required inequality is actually an equality.\n\nThe outer requested identities/inequalities are equally direct:\n\n\\par\\noindent\\hspace{1em}\\textbullet\\ $D.x=e^y=X$;\n\\par\\noindent\\hspace{1em}\\textbullet\\ $\\log D.x_1=W=X^{\\varepsilon/6}$ by $X=e^y$ and the `rpow` law;\n\\par\\noindent\\hspace{1em}\\textbullet\\ $(10^6\\log X)^2=10^{12}y^2\\le W=\\log D.x_1$, exactly $h3$;\n\\par\\noindent\\hspace{1em}\\textbullet\\ $\\log\\log D.b=6ay=\\varepsilon y=\\varepsilon\\log X$.\n\nThe rank bounds and all the prime fields were proved above. Lines 92-104 are\ntherefore an explicit witness, not an assertion that `grind` has chosen data\nabstractly.\n\n\\subparagraph{3.8 The final thick-place density estimate}\n\nAll terms below are read in $\\mathbb R$. From (K),\n$$\n\\operatorname{towerDeg}(s)=A2^s\\le AW2^nH^n. \\qquad\\text{(D0)}\n$$\nBy (A) and $hC$,\n$$\nAn2^n\\le8019y\\,n2^n\\le W. \\qquad\\text{(D1)}\n$$\nAlso $H^2\\le W^2$ and, by (W), $W^4\\le W^6$ (the source's\n`Y 3 5`, multiplied by $W$). Define\n$$\nq=\\frac{H^n}{nH^2}.\n$$\nWe have $n>0$ and $H>0$, so the field identity\n$$\nAW2^nH^n=q\\,(An2^nWH^2) \\qquad\\text{(D2)}\n$$\nis justified by explicitly cancelling the nonzero $nH^2$. Now use (T), (D1),\nand $H^2\\le W^2$, with every factor nonnegative:\n$$\n\\begin{aligned}\n\\operatorname{towerDeg}(s)\n&\\le q\\,(An2^nWH^2)\\\\\n&\\le(\\#T)(W\\cdot W\\cdot W^2)\\\\\n&=(\\#T)W^4\\\\\n&\\le(\\#T)W^6.\n\\end{aligned}\n\\qquad\\text{(D3)}\n$$\nThe first inequality is (D0) followed by (D2). The second simultaneously uses\n$q\\le\\#T$, $An2^n\\le W$, and $H^2\\le W^2$. Since\n$\\log D.b=W^6>0$, dividing (D3) by $W^6$ gives\n$$\n\\frac{\\operatorname{towerDeg}(s)}{\\log D.b}\\le\\#T,\n$$\nwhich is the final conclusion at lines 105-108. Since `towerDeg` and $W^6$ are\npositive, (D3) also forces this particular $T$ to be nonempty.\n\nThe complete source map and verification limits are archived at \\nolinkurl{deliver/phase5/spine-data.report.md}.",
+    "checked": "CHECKED",
+    "uses": [
+      "ch1-behrend",
+      "ch1-class-group"
+    ],
+    "faithfulness": "CHECKED (self-review). Lines 52-108 of DataExist.lean were checked: the rank brackets, modulus and prime-window bounds, Behrend order condition, all five scale fields, and the final tower-degree density chain are expanded. The analytic prime-window declaration remains a named input, not a literature comparison.",
+    "milestone_id": "6d69237f-7e15-4b50-b20a-e663a857ae71",
+    "phase4_report": "deliver/phase5/spine-data.report.md"
+  },
+  {
+    "label": "ch2-jet-exponent",
+    "title": "Local jet-exponent lower bound",
+    "chapter": 2,
+    "lean": "Data.le_jetExponent",
+    "loc": "src/New/Columns/JetExponentBound.lean:168",
+    "theorem_id": "b2619632-8fb8-59d0-b8d9-599f9dcc0297",
+    "statement": "For a small nonsplit prime $p$, a lift index $j<m$, and a finite set $ev$ of infinite places, the jet exponent is bounded below by $$\\frac{\\operatorname{gain}(p)}m-\\operatorname{collisionSum}(p,ev)+\\frac{1-\\chi_K(p)}2\\#(\\mathrm{tops}\\cap ev)\\frac a{x_1}-\\frac{f(\\log b)^2(a/p)}m.$$ The four terms are, respectively, predicted divisibility, collision loss, the nonsplit contribution, and truncation cost.",
+    "proof": "Use `lowColumns_lowBoxes_bounds` to get $kw\\le lowBoxes\\le kw+x^{60}$ and $lowColumns\\le w+x^{60}$ (`JetExponentBound.lean:152-163`). Unfold `gain` and `jetExponent`, set $N=boxes(D.\\kappa)$ and $u=a/(pm)$ (`JetExponentBound.lean:171-174`). Then $N=\\#(tops)\\,a+\\sum_\\sigma lowBoxes(j,\\sigma)$ and $u\\ge x^{60}$, so $\\log_pN$ is bounded by $\\log^2b$ with the same numerical slack as in the source (`JetExponentBound.lean:177-179`). Truncating at $e\\le\\log_pN$ loses at most $4fu(\\log_pN+1)$, where $f$ counts the infinite places.\n\nThe remaining exponent is split into `couplingCount`, two local asks, the top-place term and the term at 1 (`JetExponentBound.lean:181-188`). The two local asks produce the predicted gain, while `collisionSum` accounts exactly for the couplings marked as collisions. The top-place indicator gives $(1-\\chi_K(p))\\#(tops\\cap ev)\\,a/(2x_1)$ after splitting on $\\chi_K(p)\\in\\{-1,0,1\\}$ (`JetExponentBound.lean:189-191`). Finally, positivity of the collision sum and the bounds on low columns show that cutting the geometric tail costs no more than $4fu(\\log_pN+1)$ (`JetExponentBound.lean:193-201`). This is bounded by $f(\\log b)^2a/(pm)$ using $\\log b\\ge2$ and $u=a/(pm)$. Assembling the four contributions gives the exact lower bound, not merely an estimate up to constants.",
+    "checked": "CHECKED",
+    "uses": [
+      "ch1-place-thick"
+    ],
+    "faithfulness": "CHECKED: `lowColumns_lowBoxes_bounds`, the `N` and `u` substitutions, truncation cost, collision split and all three values of `chiK` are mapped at `JetExponentBound.lean:152-201`.",
+    "milestone_id": "fb2c2013-513b-495d-8b31-c3868cf3ac9e"
+  },
+  {
+    "label": "spine-window",
+    "title": "A good second scale exists in every long window",
+    "chapter": 1,
+    "lean": "IsPolar.exists_window_sub_mul_le",
+    "loc": "src/New/Endgame/OneSidedCriterion.lean:73",
+    "theorem_id": "0a504b13-2f3c-529d-9cc0-c111a7668dc7",
+    "statement": "If $E,E\\prime$ are polar, then for all large $t$ and every $0\\le X\\le e^t$ there is $u\\in[t,t^2]$ with $E(u)-XE\\prime(u)\\le e^{-t}$. This pointwise assertion is stronger than an assertion only about mean-square averages.",
+    "proof": "Apply `eventually_moment_le` to both polar functions and fix $R>3$. Put $k=\\lceil t^2/9\\rceil$ and use $0\\le X\\le e^t$ to obtain $t+tX+1\\le e^{2t}$ (`OneSidedCriterion.lean:73-79`). Suppose no such $u$ existed. Then $E(v)-XE'(v)>e^{-t}$ throughout the window, and adding two auxiliary exponentials makes the integrand nonnegative on all of $(0,\\infty)$; `setIntegral_nonneg` therefore gives a nonnegative integral (`OneSidedCriterion.lean:80-85`).\n\nNow split that integral into the two auxiliary terms and the signed term (`OneSidedCriterion.lean:86-90`). The moment lemma estimates each k-th moment by a constant times $k!/R^k$. Their real parts combine to exactly $k!(t+tX)/R^k$, while the signed term is negative by the contradiction hypothesis. Since $R>3$ and $k\\asymp t^2/9$, $k!/R^k$ dominates every polynomial factor $t^k$ with room to spare; `add_le_add_three` and `log_three_lt_d9` make the signed term larger in magnitude than the sum of the two auxiliary terms (`OneSidedCriterion.lean:88-95`). That contradicts nonnegativity.\n\nOutside the window the factors $(-Rv)e^{7t}$ and $(-v)e^{2t-t^2}$ ensure the sign of the integrand, using the exponential growth bound and $R>3$ (`OneSidedCriterion.lean:91-96`). Hence the pointwise upper bound must hold at some $u\\in[t,t^2]$. The extra generality $0\\le X\\le e^t$ is exactly what allows the later change of second scale.",
+    "checked": "CHECKED",
+    "uses": [
+      "ch1-moments",
+      "spine-polar"
+    ],
+    "faithfulness": "CHECKED: the nonnegativity contradiction, moment factorial comparison $k!/R^k$ and `add_le_add_three` are mapped at `OneSidedCriterion.lean:73-96`, including edge cases outside the window.",
+    "milestone_id": "ede8c87b-2d4d-4ec8-85b1-40bac27787b0"
+  },
+  {
+    "label": "spine-landau",
+    "title": "One-sided prime bounds give a zero-free half-plane",
+    "chapter": 1,
+    "lean": "entireL_ne_zero_of_primeError_le",
+    "loc": "src/New/Endgame/OneSidedCriterion.lean:28",
+    "theorem_id": "4cd11fc3-7c8c-4684-99f8-6b2f6da2de68",
+    "statement": "Let $\\beta>1/2$ and $a$ be a unit modulo $M$. Suppose every prime $d\\equiv a\\pmod M$ has $d\\equiv7\\pmod8$, is coprime to $M$, and satisfies $R_M(x)\\le x^{\\beta-1}$ for all large $x$. Then for every $\\chi\\bmod M$, $\\widetilde L(\\rho,\\chi)\\ne0$ whenever $\\Re\\rho>\\beta$.",
+    "proof": "Use the good quadratic twist at a bounded height to eliminate its $L$-zeros in the required half-strip. Apply Landau’s lemma to the polar prime error. If $\\widetilde L(\\rho,\\chi)=0$, the corresponding pole forces a logarithmic derivative to blow up along the real approach, contradicting the one-sided prime bound. The unit-class and mod-8 hypotheses are exactly those needed by this argument. See `OneSidedCriterion.lean:28-38`.",
+    "checked": "INFERRED",
+    "uses": [
+      "ch1-quad-twist",
+      "spine-polar"
+    ],
+    "faithfulness": "The implication and all hypotheses are preserved. The zero-density input and the final analytic estimates remain summarized.",
+    "milestone_id": "0405ce12-0c61-47fb-976b-834b2a3db741"
+  },
+  {
+    "label": "ch2-short-span",
+    "title": "Short ramified columns span",
+    "chapter": 2,
+    "lean": "Data.span_short_ramifiedColumns",
+    "loc": "src/New/Columns/ChainValuation.lean:251",
+    "theorem_id": "b2d623d2-4051-5e19-90f2-fe314862ea84",
+    "statement": "The ramified columns are spanned over $\\mathbb C$ by columns that are $\\exp(\\mathcal B)$-short, where $\\mathcal B=fa(\\log b)^3$. Here “short” means integral at every finite place and having all squared-norm conjugates bounded by $\\exp(\\mathcal B)$; it does not merely mean pointwise small at one embedding.",
+    "proof": "The ramifying operator has controlled cokernel and sends suitable integral representatives to short columns. Pull back a spanning set through this operator, then apply `span_isShort_eq_top` with the class automorphism trivial and the different and weight estimates supplied by the data. Finally use the scale inequalities to replace the resulting archimedean bound by $\\mathcal B$. This is `ChainValuation.lean:251-257`.",
+    "checked": "CHECKED",
+    "uses": [
+      "ch2-root"
+    ],
+    "faithfulness": "CHECKED (statement and the three named inputs in the source proof inspected).",
+    "milestone_id": "18cf97d7-b57c-49d1-9733-32e57ad83979"
+  },
+  {
+    "label": "ch2-sieve",
+    "title": "Positive-kernel sieve",
+    "chapter": 2,
+    "lean": "Filling.sieve",
+    "loc": "src/New/Filling/GlobalSieve.lean:172",
+    "theorem_id": "749a62a5-bd83-5198-975d-ac53960f1ec9",
+    "statement": "For admissible filling data, the real part of the Bessel-bandlimit quadratic form is bounded by a volume times main energy plus a frequency error. With $c_i=\\operatorname{vol}(\\mathcal O)\\prod_v\\operatorname{frameScaleSq}(v,i)^{-2}$, the right side is $$\\Bigl(\\prod_{i<n}c_i\\Bigr)\\left(e\\prod_v\\frac{1+b^{-10}}{\\deg_v}+\\frac{1}{\\operatorname{besselDegree}\\,b^{6kf+10}}\\right).$$ The quadratic form and the $T$-unit, frame, and Bessel conventions are exactly those of `GlobalSieve.lean:166-179`; positivity comes from the bandlimited Bessel kernels.",
+    "proof": "Apply `S.one_sided_poisson` to the Bessel-bandlimited system (`GlobalSieve.lean:184-190`). Nonnegativity comes from `hΛ` and the kernels, while `sum_frequencies_le` and the frame-scale normalizations provide the frequency-error hypothesis. At stage $i$, the pad-tuple coordinates and `frameScaleSq` determine the scale $c_i=vol(\\mathcal O)\\prod_v frameScaleSq(v,i)^{-2}$, exactly as in the one-sided Poisson formula (`GlobalSieve.lean:190-200`).\n\nThe frequency estimate is evaluated with $\\Gamma$ a power of $b$. `prod_range_succ` peels off the last coordinate and `Fin.cases` distinguishes the last frame from all earlier ones, while `denomIndex` identifies the local index. The scale product therefore becomes $\\prod_{i<n}c_i$, with no additional inequality hidden in the reindexing (`GlobalSieve.lean:201-208`).\n\nThe two error terms are now identified: the main Bessel energy, controlled by $e\\prod_v(1+b^{-10})/deg_v$, and the frequency remainder $b^{-(6kf+10)}/besselDegree$. They follow respectively from `IsAdmissible.prod_band_le_inv_deg`, `rd_le_b`, and `k_le_b` (`GlobalSieve.lean:209-210`). Consequently the real part of the quadratic form obeys the exact displayed bound, with no assertion of full square cancellation.",
+    "checked": "CHECKED",
+    "uses": [
+      "ch2-poisson"
+    ],
+    "faithfulness": "CHECKED: the Poisson specialization, scale products, frequency budget and final Bessel estimates are mapped at `GlobalSieve.lean:180-210`.",
+    "milestone_id": "b79790f0-d07f-4d72-8c5b-b9f67b35fa0e"
+  },
+  {
+    "label": "ch3-one-square",
+    "title": "Lift-descent square law",
+    "chapter": 3,
+    "lean": "one_square",
+    "loc": "src/New/Exchange/OneSquare.lean:59",
+    "theorem_id": "5ef8d20c-26aa-5aa9-a29e-7966fc157397",
+    "statement": "Around a square of theta edges, let $u$ be “lift then descent” and $v$ “descent then lift”. Under the edge, signature, rank, weight, and tame-character hypotheses of `OneSquare.lean:59-70`, there are $C,\\kappa$ and a nonzero $c_i$ with $|c_i|^2=C\\operatorname{lValueProd}_i$ such that $u$ and $v$ satisfy `SquareLaw` with scalar $\\kappa/c_i$ for every functional. **The declaration does not prove $\\kappa\\ne0$.**",
+    "proof": "\\paragraph{3. Step-by-step derivation}\n\n\\subparagraph{3.1 Fix the exchange data and define the family of test periods}\n\nApply `exchange_theorem` to $W,A,A'$ (`OneSquare.lean:71-72`, using\n`ExchangeTheorem.lean:16-21`).  This fixes, before $i$,\n\n\\par\\noindent\\hspace{1em}\\textbullet\\ the real datum $w$ on $(W,A)$ returned by exchange, with every moment finite;\n\\par\\noindent\\hspace{1em}\\textbullet\\ the polynomial real datum $v_*$ on $(A',W)$ used in the invocation, whose moments are also\n  finite; and\n\\par\\noindent\\hspace{1em}\\textbullet\\ $C$ and the family of exchange constants $c_i$ and partner identities.\n\nFor $j$, take a pair $(y_1,y_2)$ of forms of the types used at line 73, an index $i$, and a\nmatrix $x\\in X_i$ with `HasLeftInv xᵀ`.  Let $J$ be the type of all such tuples.  It is crucial\nthat $J$ is not a single fixed choice of forms: the scalar-line relation will be\nproved simultaneously for every $j\\in J$, which is what makes $\\kappa$ independent of $i$ and\nthe forms.\n\nFor $r$ a real datum on $(W,A)$, let $F_{j,r}$ be the exact integrand selected at lines 73-78:\nat $q=((g_1,g_2),h)$ it is\n$$y_1(g_1)y_2(g_2)\\,(\\beta_{j,1}(\\det g_1)\\beta_{j,2}(\\det g_2))^{-1}\\,\nK_{j,x}(r)(g_1\\oplus g_2,h),$$\nwhere $K_{j,x}$ is the doubled `pairTheta` for the point datum $\\delta_x$, and\n$\\beta_{j,1},\\beta_{j,2}$ are the two edge characters supplied to\n`exists_integrable_kernel_bound` at lines 37-38.  Naming these two characters does not alter\nthem or identify them with a literature convention.  Define\n$$\\Lambda_j(r)=\\int_{((g_1,g_2),h)}F_{j,r}\\,\n d((\\mu_1\\times\\mu_2)\\times\\mu_A).$$\nAlso define the fixed reference period\n$$A_j=\\int_{g\\in[U_2]}y_2(g)\\,(u_i(x)y_1)(g)\\,d\\mu_2(g).$$\nThis is exactly the vector appearing in `LinearMap.toSpanSingleton` at lines 81-82.\n\n\\subparagraph{3.2 The kernel estimate, including all constants and the measure mass}\n\nFirst expand `exists_integrable_kernel_bound` (lines 33-44).  Rapid decay of $y_1,y_2$ gives,\nafter choosing a sufficiently large common moment order, nonnegative constants $a_1,a_2$ with\n$$\\|y_1(g_1)\\|H_1(g_1)^B\\le |a_1|,\\qquad\n\\|y_2(g_2)\\|H_2(g_2)^B\\le a_2.$$\nThe chosen kernel-decay theorem supplies $B,N,C_0$ such that, whenever\n$\\operatorname{mom}_N(r)$ is finite,\n$$\\|K(r)(g_1\\oplus g_2,h)\\|\\le\n C_0\\,\\operatorname{mom}_N(r)_{\\mathrm{toReal}}\\,H_W(g_1\\oplus g_2)^B.$$\nHere the factor $H_A(h)^0$ in the source is $1$; no estimate in $h$ has been discarded.\nUse `Space.height_sum_le` (`ModularDataDecay.lean:49-50`) and the fact that the character\nfactors have modulus one.  Consequently, pointwise,\n$$\\begin{aligned}\n\\|F_{j,r}(q)\\|\n&\\le |C_0|\\,\\operatorname{mom}_N(r)_{\\mathrm{toReal}}\n (H_1(g_1)H_2(g_2))^B\\|y_1(g_1)\\|\\|y_2(g_2)\\|\\\\\n&\\le D_j\\,\\operatorname{mom}_N(r)_{\\mathrm{toReal}},\n\\qquad D_j=|C_0|\\,|a_1|\\,a_2.\n\\end{aligned} \\qquad\\text{(B)}$$\nContinuity of the forms and kernel, this constant bound, and finiteness of the quotient measure\nprove integrability by `Integrable.of_bound`.  This is why lines 40-44 return both integrability\nand the pointwise estimate, not merely a formal norm inequality.\n\nWrite $\\lambda_A=(\\mu_1\\times\\mu_2)\\times\\mu_A$ and\n$\\mathscr V=\\lambda_A.\\mathrm{real}(\\mathrm{univ})$.  The source has a finite-measure instance\n(`Reduction/Defs.lean:129-131`), not a blanket probability-measure assumption.  If\n$r,r',r'-r$ have finite $N_j$-moments, linearity in $r$ and (B) give\n$$\\begin{aligned}\n\\|\\Lambda_j(r')-\\Lambda_j(r)\\|\n&=\\left\\|\\int (F_{j,r'}-F_{j,r})\\,d\\lambda_A\\right\\|\\\\\n&\\le D_j\\,\\operatorname{mom}_{N_j}(r'-r)_{\\mathrm{toReal}}\\,\\mathscr V.\n\\end{aligned} \\qquad\\text{(L)}$$\nThe two integrals in the subtraction are integrable by the preceding paragraph.  The total mass\n$\\mathscr V$ is exactly the final constant in the chained `zero_smul_const` at line 86.  It is\nnot silently set to $1$ and is not absorbed into $c_i$.\n\n\\subparagraph{3.3 Approximate $w$ by polynomial vectors}\n\nBy `exists_tendsto_weightedNorm` (`MixedFockModel.lean:87-113`), there are polynomials $P_m$\nsuch that, for every $N$,\n$$\\operatorname{mom}_N(w-\\operatorname{polyVector}(P_m))\n \\longrightarrow 0\\quad\\text{in }[0,\\infty].$$\nEvery polynomial vector has finite moments.  Along a cofinal set of $m$, the moment of the\ndifference is finite, and (L) yields\n$$\\|\\Lambda_j(\\operatorname{polyVector}(P_m))-\\Lambda_j(w)\\|\n\\le D_j\\,\\operatorname{mom}_{N_j}(w-\\operatorname{polyVector}(P_m))_{\\mathrm{toReal}}\n \\mathscr V\\longrightarrow0.$$\n`ENNReal.tendsto_toReal` is applied at $0$, where finiteness is valid.  Hence, for each fixed\n$j$,\n$$\\Lambda_j(\\operatorname{polyVector}(P_m))\\longrightarrow\\Lambda_j(w).\n\\qquad\\text{(T)}$$\nThis is a norm estimate for Bochner integrals, not an assertion of pointwise dominated\nconvergence for the entire triple integral.\n\n\\subparagraph{3.4 Why every polynomial approximation lies on one complex line}\n\nThe variables coming from the two column blocks cover all variables of a polynomial on the\ndoubled space.  Thus `mem_rename_range_mul` (`SmoothMatrices.lean:86-93`) expresses every\npolynomial as a finite sum of products $PQ$, with $P$ depending only on the first block and $Q$\nonly on the second.  `Submodule.mul_induction_on` at lines 87-100 reduces the required claim to\none such product; additivity of `polyVector`, of the integrand, and of the integral handles the\nfinite sum.  The zero polynomial gives the zero multiple, so there is no unhandled base case.\n\nFor a product $PQ$, the calculation is as follows.\n\n\\par\\noindent\\textbf{1.} **Separate the doubled kernel.**  `integral_prod_symm` is justified by the integrability\n   obtained in §3.2.  The identity\n   $\\delta_x(z)=\\delta_{x_1}(z_1)\\delta_{x_2}(z_2)$ follows by extensionality and\n   `fromCols_toCols`.  `modKernel_sum_left` (`TwoLineTerms.lean:91-97`) then factors the doubled\n   kernel into the $(U_1,A)$ and $(U_2,A)$ kernels.  The character rewrites use `hE`; character\n   values are units, so the `field` simplifications cancel only nonzero character scalars.  No\n   quotient-measure factor appears in this seesaw identity.\n\\par\\noindent\\textbf{2.} **Identify the two lifts.**  After `lift` and `integral_prod_mul` are expanded, Fubini turns\n   the triple integral into the $A$-period of the lift with real polynomial $P$ times the lift\n   with real polynomial $Q$.  The additive branch uses `integral_add` with both summands known\n   integrable; this is why no polynomial summand disappears.\n\\par\\noindent\\textbf{3.} **Reduce variable polynomials to the fixed edge polynomials.**  The two applications of\n   `IsEdgeFamily.exists_lift_eq_realConv` (`SharpData.lean:423-428`) choose compactly supported\n   smooth $\\alpha_P,\\beta_Q$, independent of $i,x,y_1,y_2$, such that the variable-polynomial\n   lifts are real convolutions of the lifts for the fixed $\\Phi_1,\\Phi_2$.\n\\par\\noindent\\textbf{4.} **Extract one scalar.**  For a cusp kernel $e$, `petersson_realConv_realConv`\n   (`Petersson.lean:184-191`) states\n   $$\\langle R(\\alpha)F,R(\\beta)F'\\rangle\n   =\\mathcal I_e(\\alpha,\\beta)\\langle F,F'\\rangle,$$\n   where\n   $$\\mathcal I_e(\\alpha,\\beta)=\\int_x\\int_y\n   \\overline{\\alpha(x)}\\,\\beta(y)\\,\n   \\frac{\\overline{e(x^{-1}y)}}{e(1)}\\,dy\\,dx.$$\n   Lines 91-95 apply this with the displayed `star`/conjugate-form modifications; call the\n   resulting scalar $\\rho_{P,Q}$.  It depends on $P,Q$ and the fixed kernels, but not on\n   $i,x,y_1,y_2$.\n\\par\\noindent\\textbf{5.} **Use adjointness.**  `IsArrow.integral_mul_formLift_swap`\n   (`Arrow.lean:78-82`) converts the resulting fixed-data period on $A$ to $A_j$.  Therefore\n   $$\\Lambda_j(\\operatorname{polyVector}(PQ))=\\rho_{P,Q}A_j\n   \\qquad\\text{for every }j\\in J.$$\n\nSumming the products proves that for every $m$ there is one $r_m\\in\\mathbb C$ such that\n$$\\Lambda_j(\\operatorname{polyVector}(P_m))=r_mA_j\\qquad(\\forall j).$$\nIn geometric terms, the vector $\\Lambda(\\operatorname{polyVector}(P_m)):J\\to\\mathbb C$ lies in\n$\\mathbb C A$.  This is the precise content of the membership proof at lines 87-100.\n\n\\subparagraph{3.5 Closedness gives $\\kappa$, but gives no nonvanishing}\n\nThe range of\n$$z\\in\\mathbb C\\longmapsto zA\\in\\mathbb C^J$$\nis `LinearMap.toSpanSingleton ... .range` at lines 81-82.  It is one-dimensional (or zero), hence\nclosed in the product topology; completeness of the source space is not needed.  The source uses\n`closed_of_finiteDimensional.isSeqClosed`.  By (T), the vectors converge componentwise to\n$\\Lambda(w)$.  Closedness therefore gives some $\\kappa\\in\\mathbb C$ with\n$$\\boxed{\\Lambda_j(w)=\\kappa A_j\\qquad\\text{for every }j\\in J.} \\qquad\\text{(K)}$$\nThis is the relation `hκ` used at lines 119-120.\n\nIf $A=0$, the line is $\\{0\\}$, the conclusion is $0=0$, and any $\\kappa$ is a possible\nwitness.  If $A\\ne0$, a nonzero coordinate would determine $\\kappa$, but the theorem proves no\nsuch coordinate.  Thus (K) provides no argument for $\\kappa\\ne0$.  This is not a gap in the\nlimit proof; it is a genuine limitation of the statement.\n\n\\subparagraph{3.6 The nonzero exchange constant and the two transformation laws}\n\nFor each $i$, specialize the exchange output using `ht i` (lines 101-103).  It gives\n$c=c_i\\ne0$, the stated squared-norm formula, and, for every partner pair and every group point,\nthe identity `H` displayed in `ExchangeTheorem.lean:20-21`.  There is no division by $\\kappa$.\n\nFor equivariance, lines 104-111 use the elementary helper at lines 29-31.  In expanded language,\nif a form is $a$ times a lift of the translate of $f$, and the translated second form is $b$\ntimes a descent/lift of that form, then the final functional value is $ab$ times the value on\nthe composite lift/descent.  The scalar $ab$ is computed as follows:\n\n\\par\\noindent\\hspace{1em}\\textbullet\\ `pairWeil_modDatum_single` (`SharpData.lean:375-381`) transforms each point datum under the\n  chosen finite integral lift of $g$ and produces the determinant/character factor;\n\\par\\noindent\\hspace{1em}\\textbullet\\ `IsArrow.formRep_formLift_of_eq_smul` (`Arrow.lean:66-74`) pulls that factor through a lift or\n  descent;\n\\par\\noindent\\hspace{1em}\\textbullet\\ `hE`, its commuted version `e`, the rank equality `o` from `card_congr σ`, and\n  `t.apply_det` identify the product with $\\chi_i(\\det g)$.\n\nThe first path uses $h_1,h_2$ and the second uses $h_4,h_3$, in exactly the order at lines\n104-111.  Applying $\\ell$ and using linearity proves the first two fields of `SquareLaw`.\nThe matrix block identities $(gx)_j=g(x_j)$ and $(yg)_j=(y_j)g$ are the same block calculations\nused here; no extra normalizing determinant is introduced.\n\n\\subparagraph{3.7 Expand the exchange identity into finite point-data sums}\n\nIt remains to prove (SL).  Fix $i,f,\\ell$ and a partner pair $(\\Phi,\\Psi)$.  To prove an equality\nof forms, it suffices to pair with an arbitrary $z$ (`ext_inner_left`).  Set\n$$f'=\\operatorname{conjForm}z,\\qquad\n\\langle z,F\\rangle=\\int_{[U_2]}f'(g)F(g)\\,d\\mu_2(g),$$\nwhere the last equality is the source's Petersson/inner-product convention.  The conjugate form\nhas the required rapid decay by $h_2$, using\n`IsConjKernelPair.form_mem_rapidFunctions` (`SharpData.lean:409-411`).\n\nFor $x\\in X_i$, put $\\mathcal U_x=\\Lambda_{(f,f',i,x)}(w)$ whenever $x$ has the required support\nproperty.  By (K),\n$$\\mathcal U_x=\\kappa\\,B_x,\\qquad\nB_x=\\langle z,u_i(x)f\\rangle. \\qquad\\text{(U)}$$\nFor $y\\in Y_i$, let $\\mathcal D_y$ be the analogous triple integral over $U_1\\times U_2\\times A'$\nfor the point datum $\\delta_y$ and fixed polynomial datum $v_*$, and let\n$$D_y=\\langle z,v_i(y)f\\rangle.$$\nThe descent analogue of steps 1-5 of §3.4 gives\n$$\\mathcal D_y=D_y \\qquad\\text{(D)}$$\nwhenever $\\Psi(y)\\ne0$.  More explicitly, `integral_prod_symm` and\n`modKernel_sum_right` (`TwoLineTerms.lean:82-89`) separate the two row blocks; `fromRows_toRows`\nproves the point-indicator factorization; `hE` in its commuted form handles the character twist;\nand lines 127-130 use `h₃.coe_formLift`, `h₄.coe_formLift`, rapid decay, and\n`ThetaKernel.integral_lift_eq_integral_descent` (`DualPair/Lift.lean:114-120`) to convert the\n$A'$-period into $D_y$.\n\nWrite $K^U_x$ and $K^D_y$ for the point-data integrands whose triple integrals\nare $\\mathcal U_x$ and $\\mathcal D_y$; in particular, $K^U_x$ is the integrand\n$F_{(f,f',i,x),w}$ from §3.1, and $K^D_y$ is its $A'$-side analogue.\n\nThe exchange identity `H`, expanded by `modDatum_eq_sum`\n(`ModularDataDecay.lean:52-54`) on both data, gives at every fixed $(g_1,g_2)$\n$$\\int_h\\sum_x\\Phi(x)K^U_x((g_1,g_2),h)\\,d\\mu_A(h)\n=c_i\\int_{h'}\\sum_y\\Psi(y)K^D_y((g_1,g_2),h')\\,d\\mu_{A'}(h').\n\\qquad\\text{(E)}$$\nHere `thetaIntegral`, `pairTheta`, `map_sum`, and `map_smul` are unfolded exactly as at lines\n121-122.  Both sums are finite.  The coefficients and characters are left in the same order as\nin `H`; this is the equation called `K` in the compact proof.\n\n\\subparagraph{3.8 Integrate the finite sums: every nonzero-coefficient term is covered}\n\nThe helper at `OneSquare.lean:22-27` has hypothesis that $F_t$ is integrable **only when its\ncoefficient is nonzero**.  A zero-coefficient term is identically zero after scalar\nmultiplication and needs no regularity.  Integrability of the finite sum follows from\nintegrability of the remaining terms, and two applications of product integration give\n$$\\int_g\\int_h\\sum_t a_tF_t(g,h)\n=\\sum_t a_t\\int_{(g,h)}F_t. \\qquad\\text{(FI)}$$\nThis is ordinary finite additivity plus Fubini, not an interchange of an infinite sum and an\nintegral.\n\nFor the $A$-side, if $\\Phi(x)\\ne0$, partner support gives\n$x=\\operatorname{invLastRows}(\\sigma,k)$.  Then\n`hasLeftInv_invLastRows_transpose` (`PartnerAlgebra.lean:44-45`) supplies exactly the hypothesis\nin the test set $J$.  When the bound was selected at lines 73-78,\n`isPrimitiveMatrix_of_liftFn_ne_zero` (`ModularDataDecay.lean:36-47`) converted this residue-ring\nleft inverse into local primitivity on the support of the adelic lift; the same lines supply the\nSchwartz--Bruhat lift, the nonempty modulus places, and the disjointness of the star places.\nThus the previously selected kernel bound applies and gives integrability, and (U) evaluates its\nintegral.  Applying (FI) yields\n$$\\int_{g_1,g_2}\\int_h\\sum_x\\Phi(x)K^U_x\n=\\sum_x\\Phi(x)\\mathcal U_x\n=\\kappa\\sum_x\\Phi(x)B_x. \\qquad\\text{(I-U)}$$\n\nFor the $A'$-side, if $\\Psi(y)\\ne0$, partner support gives\n$y=\\operatorname{firstCols}(\\sigma,k)$.  The identity\n`invFirstRows_mul_firstCols` (`PartnerAlgebra.lean:38-41`) supplies a left inverse.  Now\n`pairTheta_modDatum_decay` (`ModularDataDecay.lean:56-67`), with nonempty modulus places from\n`ht`, plus the same rapid-decay argument as §3.2, proves integrability.  The hypothesis\n`weightedNorm_polyVector_ne_top` handles $v_*$.  `integral_prod_symm` and (D) evaluate every\nsuch term, so\n$$\\int_{g_1,g_2}\\int_{h'}\\sum_y\\Psi(y)K^D_y\n=\\sum_y\\Psi(y)D_y. \\qquad\\text{(I-D)}$$\n\nIntegrate (E) in $(g_1,g_2)$, use (I-U) and (I-D), and pull the constant $c_i$ out of the\nintegral.  The result is\n$$\\kappa\\sum_{x\\in X_i}\\Phi(x)\\langle z,u_i(x)f\\rangle\n=c_i\\sum_{y\\in Y_i}\\Psi(y)\\langle z,v_i(y)f\\rangle. \\qquad\\text{(S)}$$\nThese are lines 123-126: the rewrites `mul_smul_comm`, `Finset.mul_sum`,\n`integral_const_mul`, and `mul_left_comm _ c` only rearrange finite scalar products.  No term of\nthe exchange product has been dropped: off-support terms contribute zero, and every on-support\nterm receives exactly the integrability and evaluation argument above.\n\nSince $c_i\\ne0$, (S) is equivalent to\n$$\\sum_y\\Psi(y)\\langle z,v_i(y)f\\rangle=\n\\frac{\\kappa}{c_i}\\sum_x\\Phi(x)\\langle z,u_i(x)f\\rangle.$$\nThe only division here is by $c_i$.  As $z$ is arbitrary, `ext_inner_left` proves\n$$\\sum_y\\Psi(y)\\,v_i(y)f=\n\\frac{\\kappa}{c_i}\\sum_x\\Phi(x)\\,u_i(x)f.$$\nThe final lines 127-134 are the descent/inner-product expansion described after (D), together\nwith the row-block and character simplifications.  Applying $\\ell$ and\n`map_sum`/`map_smul` gives (SL), completing `SquareLaw`.\n\nIf $\\kappa=0$, (S) says only that the right-hand partner period vanishes (using $c_i\\ne0$), and\n(SL) has zero on its right.  It yields no nonzero comparison of the two paths and no statement\nthat $u_i$ or $v_i$ is injective or nonzero.\n\nThe complete source map and verification limits are archived at \\nolinkurl{deliver/phase5/ch3-one-square.report.md}.",
+    "checked": "CHECKED",
+    "uses": [
+      "ch3-exchange"
+    ],
+    "faithfulness": "CHECKED (self-review). OneSquare.lean:22-134 was checked, including weighted-norm approximation, closedness of the scalar line, both equivariance fields, support-dependent integrability, finite-sum Fubini, and division only by c different from zero. The sequential scalar may still vanish.",
+    "milestone_id": "fe8f73d0-debc-4a36-9b74-0e32a11d9667",
+    "phase4_report": "deliver/phase5/ch3-one-square.report.md"
+  },
+  {
+    "label": "ch3-sparse-cups",
+    "title": "Sparse thick letters bound cup products",
+    "chapter": 3,
+    "lean": "Lift.KummerChart.PairingSide.SidePairing.scaledCupBounds_sparse_thick",
+    "loc": "src/New/Lift/SparseThickLetters.lean:253",
+    "theorem_id": "e1118882-06d1-5aa7-909e-4e30ea5020a9",
+    "statement": "Assume the side-pairing is either unramified with $p\\ge7$ or has constant sign vector. Suppose $G+V\\le\\eta$, $b$ is sufficiently large relative to $p^J$ and $W$, no thick letter returns under the displayed two-step Frobenius composition, and $$4(J+1+\\text{different exponent}+\\log_p(2b))W\\le X.$$ Then the scaled cup bounds hold with constant $$10^4X(J+1),$$ for the two normalizations $c,c\\prime$ in the declaration.",
+    "proof": "Apply the cut-window cup bounds and then combine the two sizes of letter. Sparsity prevents a thick letter from recurring after the stated Frobenius moves, so each letter can be charged only once in each of the $J+1$ positions. The different and logarithmic cut costs fit inside $X$, giving the uniform factor $10^4X(J+1)$ rather than a bound growing with the number of all letters. This is `SparseThickLetters.lean:253-271`.",
+    "checked": "INFERRED",
+    "uses": [
+      "ch3-low-jumps"
+    ],
+    "faithfulness": "INFERRED: the no-return conversion and cut-window invocation are mapped at `SparseThickLetters.lean:253-271`. The explicit cut packing and geometric-sum normalization still need expansion.",
+    "milestone_id": "aee56e4e-e7b3-4157-9afc-e389c26c6d72"
+  },
+  {
+    "label": "ch3-height-nonneg",
+    "title": "Product formula nonnegativity",
+    "chapter": 3,
+    "lean": "HeightLe.nonneg",
+    "loc": "src/New/Heights/Heights.lean:65",
+    "theorem_id": "1c70778f-fd28-5163-a39a-27db9300cbec",
+    "statement": "If the constant family $1$, indexed by the $\\ell$-adic embeddings used in the proof, has height at most $c$, then $c\\ge0$. No assertion is made for an arbitrary family: nonnegativity comes from the product formula, not from positivity of individual local norms.",
+    "proof": "A height witness supplies a nonzero algebraic number $H$ with archimedean and $\\ell$-adic bounds. Adjoin $H$ to $\\mathbb Q$ to work in a number field. Bound the norm of $H$ by the product of all archimedean embeddings and compare the finite-place norms with the given $\\ell$-adic bounds. Their product is exactly the logarithmic product formula, so the total logarithmic height is zero; any upper bound $c$ is therefore nonnegative. See `Heights.lean:65-77`.",
+    "checked": "CHECKED",
+    "uses": [
+      "spine-product-formula"
+    ],
+    "faithfulness": "CHECKED (normalization and use of the product formula inspected).",
+    "milestone_id": "44ea8ef3-158e-4911-a4b3-2ae1f0f5d40d"
+  },
+  {
+    "label": "spine-A",
+    "title": "Theorem A: short forms",
+    "chapter": 2,
+    "lean": "Data.short_forms",
+    "loc": "src/New/Endgame/ShortAndEnough.lean:138",
+    "theorem_id": "3a093d8d-9319-5834-814e-bc6beaf20ebb",
+    "statement": "There are $q\\in\\mathbb Q_{>0}$ and $B=q\\pi$, a scalar multiple of the projected Poincaré map, such that: (a) a spanning set $S$ of integral ramified columns has $\\|\\Theta_1(B_s\\varphi)\\|_\\sigma^2\\le\\exp(h_{\\rm main}-m\\operatorname{rem}+\\mathcal B\\log b)$ for every $s,\\varphi,\\sigma$; and (b) families built from $B_s\\varphi$ with $s$ in a finite $t$ have index at most $\\#t\\,\\dim(\\mathrm{columns})\\,\\mathcal B$.",
+    "proof": "First choose the rational scalar using `exists_rat_log_eq_and_padic_norm_eq`, with exponent $\\lfloor allowedLoss(l)-gain(l)\\rfloor$ on nonsplit primes and $\\lfloor allowedLoss(l)\\rfloor$ at the level prime (`ShortAndEnough.lean:141-145`). Then $\\log q=\\sum_l\\lfloor allowedLoss(l)-\\mathbf 1_{nonsplit}(l)gain(l)\\rfloor\\log l$ and the $l$-adic norm of $q$ has exponent the negative of that integer. `D.seesaw.choose_spec` supplies $\\Psi$ and the spanning set $S$, while `D.span_short_ramifiedColumns` proves that the integral ramified columns span (`ShortAndEnough.lean:146-147`).\n\nFor length, scalar multiplication commutes with the projected Poincaré map and `normSqAt_goodProjTranslate_le` reduces to `weylNormSq_Bmu_le`. That lemma gives excess $B+h_0+2\\sum gain\\log p+\\mathcal B$ (`LocalStatement.lean:201-227`). Take $B=2\\log q+\\mathcal B$, substitute the definition of $\\log q$, then use `heightPerRow_le`, `Int.floor_le` and `sum_allowedLoss_mul_log_le` (`ShortAndEnough.lean:150-153`). The level budget and scale inequalities yield the exact bound $h_{main}-m\\,rem+\\mathcal B\\log b$. This explains how $q$ trades longer or shorter forms against smaller denominators.\n\nFor the index, `exists_indexDvd_Bmu_divisible` gives at each $\\ell$ a submodule of $p$-power index and a rescaling making every $B_\\mu$ value integral (`ShortAndEnough.lean:154-168`; `LocalStatement.lean:285-307`). `IndexDvd.sup` converts the local matrix into the form required by `Data.IndexLe`, and `goodProjTranslate_mem_integralForms` certifies all translates. The logarithm of the determinant loss is bounded by the corresponding allowed-loss exponent, so the total is at most $\\#t\\cdot finrank(Column)\\cdot\\mathcal B$ by `sum_allowedLoss_mul_log_le`. The final valuation computation at `ShortAndEnough.lean:165-168` supplies the determinant normalization.",
+    "checked": "CHECKED",
+    "uses": [
+      "ch1-height-row",
+      "ch2-seesaw",
+      "ch2-short-span",
+      "ch2-jet-exponent",
+      "ch2-jet-size"
+    ],
+    "faithfulness": "CHECKED: the rational normalization, length estimate and `IndexDvd` construction are mapped at `ShortAndEnough.lean:141-168`, including the one-level `weylNormSq_Bmu_le` and `exists_indexDvd_Bmu_divisible` inputs.",
+    "milestone_id": "8784dcdc-3a02-4077-abbf-ccb5c6b12eef"
+  },
+  {
+    "label": "ch2-energy",
+    "title": "Main-term energy bound",
+    "chapter": 2,
+    "lean": "Filling.energy_fixingSet_le",
+    "loc": "src/New/Filling/Moments.lean:105",
+    "theorem_id": "90c783f1-c538-572d-889d-0a1667fd22b1",
+    "statement": "For admissible filling data, let $\\mathfrak d$ be `mainEnergy`, $b$ the scale, $k$ the local dimension, and $Sg$ a set of chosen places. Then $$\\operatorname{energy}(\\operatorname{fixingSet}(Sg,D))\\le (1-b^{-4})(1+9b^{-4})\\mathfrak d\\,b^{-6k\\#Sg}.$$ The energy is the weighted second-moment sum over the fixing set, not an $L^2$ norm with an extra positivity assumption.",
+    "proof": "Apply the link-energy estimate, separating the pairs fixed at every chosen place from pairs with at least one difference. The common-frame terms give the main energy. The sieve supplies the saving $1-b^{-4}$ for a genuinely different pair, while tail bounds are absorbed into $1+9b^{-4}$. Multiplying over $\\#Sg$ independent chosen places gives $b^{-6k\\#Sg}$. This is `Moments.lean:105-130`; the induction using this bound is the subsequent `sum_le_of_positive_type`.",
+    "checked": "INFERRED",
+    "uses": [
+      "ch2-sieve"
+    ],
+    "faithfulness": "INFERRED: the decomposition into common and differing frames is mapped. The central `energy_le_of_linkEnergy_le` estimate at `CrudeEnergy.lean:180-187` and the subsequent pair-sum calculation at `Moments.lean:121-130` remain to be proved in prose.",
+    "milestone_id": "962b9124-5afb-4255-8ce8-0cb56c6966f3"
+  },
+  {
+    "label": "spine-volume",
+    "title": "Chain volume is a product of lift volumes",
+    "chapter": 3,
+    "lean": "Data.volume_iota_eq_prod_liftVolume",
+    "loc": "src/New/Rows/RowVolume.lean:37",
+    "theorem_id": "98ca9da9-b113-5720-b4d2-eaea2d0841ac",
+    "statement": "There is a constant function $c$, costing squares $m^2$, such that for every twist $\\vartheta$, the chain covolume $\\mathfrak z(\\vartheta)$ is nonzero and $\\mathfrak z(\\vartheta)=\\|c(\\vartheta)\\|^{r_D}\\prod_{j=1}^{m}\\lambda_j(\\vartheta)$, where $\\lambda_j$ is `liftVolume`.",
+    "proof": "\\paragraph{3. Step-by-step derivation}\n\n\\subparagraph{3.1 The abstract triangle, with types and quantifiers}\n\nFollowing `TriangleNorms.lean:11-33`, let $F_{i,n}$ be complex inner-product spaces, and let\n\n\\[\n a^t_{i,n}:F_{i,n}\\to F_{i,n+1},\\qquad\n d^t_{i,n}:F_{i,n+1}\\to F_{i+1,n}.\n\\]\n\nHere $t:I$ is the twist parameter. There are linear isometries $j_i:V\\to F_{i,0}$, positive natural weights $w(t,n)$, and a cost predicate $M(n,c)$. Suppressing $t$ when it is fixed, the weighted length-$n$ chain is\n\n\\[\n W_{i,n}=(w_{n-1}a_{i,n-1})\\circ\\cdots\\circ(w_0a_{i,0}),\n \\qquad W_{i,0}=\\mathrm{id}.\n\\]\n\n`IsTriangle` (`TriangleNorms.lean:20-27`) supplies the following.\n\n\\par\\noindent\\hspace{1em}\\textbullet\\ **Cost axioms.** $M(0,1)$, and $M(n,c)$, $M(n',c')$, $n+n'\\le N$ imply $M(N,cc')$.\n\\par\\noindent\\hspace{1em}\\textbullet\\ **Square law.** Whenever $i+n+1<m$, there are functions $\\beta$ and (under $G$) $\\tau$ such that, for all $t,z,y$ of the indicated spaces,\n  \\[\n  w_n\\langle z,a_{i+1,n}d_{i,n}y\\rangle\n  =\\overline{\\beta}^{-1}w_{n+2}\n    \\langle z,d_{i,n+1}a_{i,n+1}y\\rangle. \\qquad\\text{(SQ)}\n  \\]\n  Under $G$, $M(1,\\beta)$ and $M(0,\\tau)$. Also, for every $t,z$, there is an $x$ satisfying the two adjoint identities in `TriangleNorms.lean:25`: the first identifies $x$ as the adjoint image of $z$ under $a_{i,n+1}$, and the second is\n  \\[\n  \\langle d_{i,n}x,y\\rangle\n  =\\tau\\langle d_{i,n+1}z,a_{i+1,n}y\\rangle. \\qquad\\text{(AD)}\n  \\]\n\\par\\noindent\\hspace{1em}\\textbullet\\ **First-arrow laws.** For $i<m$, for every $t,y,z$,\n  \\[\n  \\langle z,a_{i,0}j_i y\\rangle\n  =\\langle d_{i,0}z,j_{i+1}y\\rangle, \\qquad\\text{(FA)}\n  \\]\n  and for every $t,y$ there is $v$ such that\n  \\[\n  j_{i+1}v=d_{i,0}a_{i,0}j_i y,\n  \\qquad v=0\\Longrightarrow y=0. \\qquad\\text{(NZ)}\n  \\]\n\nThe order “for every $t,y$, there is $v$” is used below: $v$ may depend on both $t$ and $y$.\n\n\\subparagraph{3.2 Descent through a weighted chain}\n\nWe first expand `IsTriangle.weightedChain_descent` (`TriangleNorms.lean:36-43`). For $i+n<m$, it produces $\\beta_n,\\eta_n$ such that\n\n\\[\n W_{i+1,n}(d_{i0}a_{i0}y)\n =q_n\\,d_{i,n}(W_{i,n+1}y),\n \\qquad q_n=\\frac{w_{n+1}}{w_1w_0\\overline{\\beta_n}}, \\qquad\\text{(D1)}\n\\]\nand\n\\[\n \\langle z,a_{i,n}W_{i,n}j_i y\\rangle\n =\\eta_n\\langle d_{i,n}z,W_{i+1,n}j_{i+1}y\\rangle. \\qquad\\text{(D2)}\n\\]\nMoreover, under $G$, $M(n,\\eta_n\\beta_n)$.\n\n**Base $n=0$.** Take $\\beta_0=\\eta_0=1$. Since $W_{i,1}=w_0a_{i,0}$ and $W_{i+1,0}=W_{i,0}=\\mathrm{id}$, (D1) is immediate. Equation (D2) is exactly (FA), and $M(0,1)$ gives the cost assertion.\n\n**Inductive step.** Assume (D1)-(D2) at length $n$, and apply (SQ)-(AD) to the next square, writing $b$ and $\\tau$ for their scalars. Set\n\n\\[\n \\beta_{n+1}=\\beta_n b,\\qquad \\eta_{n+1}=\\eta_n\\tau.\n\\]\n\nFor the vector identity, begin with the induction hypothesis, then use (SQ) as an equality of vectors (its $z$ is arbitrary), and finally use $W_{i,n+2}=w_{n+1}a_{i,n+1}W_{i,n+1}$:\n\n\\[\n\\begin{aligned}\n W_{i+1,n+1}(d_{i0}a_{i0}y)\n &=w_nq_n\\,a_{i+1,n}d_{i,n}(W_{i,n+1}y)\\\\\n &=q_n\\overline b^{-1}w_{n+2}\\,\n       d_{i,n+1}a_{i,n+1}(W_{i,n+1}y)\\\\\n &=\\frac{w_{n+2}}{w_1w_0\\overline{\\beta_n}\\,\\overline b}\\,\n       d_{i,n+1}(W_{i,n+2}y).\n\\end{aligned}\n\\]\nSince $\\overline{\\beta_nb}=\\overline{\\beta_n}\\,\\overline b$, this is (D1) at $n+1$. Only the nonzero weights are cancelled; the identity remains valid when $b=0$.\n\nFor the adjoint identity, let $x$ be the adjoint image of $z$ supplied by (AD). Conjugate symmetry, $W_{i,n+1}=w_na_{i,n}W_{i,n}$, the induction hypothesis, and (AD) give\n\n\\[\n\\begin{aligned}\n \\langle z,a_{i,n+1}W_{i,n+1}j_i y\\rangle\n &=w_n\\langle x,a_{i,n}W_{i,n}j_i y\\rangle\\\\\n &=w_n\\eta_n\\langle d_{i,n}x,W_{i+1,n}j_{i+1}y\\rangle\\\\\n &=w_n\\eta_n\\tau\\langle d_{i,n+1}z,\n             a_{i+1,n}W_{i+1,n}j_{i+1}y\\rangle\\\\\n &=\\eta_{n+1}\\langle d_{i,n+1}z,W_{i+1,n+1}j_{i+1}y\\rangle.\n\\end{aligned}\n\\]\nThe last step uses $W_{i+1,n+1}=w_na_{i+1,n}W_{i+1,n}$ and $w_n\\ne0$.\n\nFinally, $M(n,\\eta_n\\beta_n)$, $M(0,\\tau)$, and $M(1,b)$ imply $M(1,\\tau b)$ and then\n\n\\[\n M(n+1,(\\eta_n\\beta_n)(\\tau b))\n =M(n+1,\\eta_{n+1}\\beta_{n+1}).\n\\]\nThis proves both the formula and its cost bound.\n\n\\subparagraph{3.3 Injectivity, including zero descent scalars}\n\n`IsTriangle.eq_zero_of_weightedChain` (`TriangleNorms.lean:47-49`) is proved by the same induction, without assuming $\\beta_n\\ne0$.\n\nAt $n=0$, $W_{i,0}j_i y=0$ implies $y=0$ because $j_i$ is an isometry. For the successor, suppose $W_{i,n+1}j_i y=0$. Applying $d_{i,n}$ and using (D1) gives\n\n\\[\n W_{i+1,n}(d_{i0}a_{i0}j_i y)\n =q_n\\,d_{i,n}(W_{i,n+1}j_i y)=0.\n\\]\nIf $v$ is supplied by (NZ), this says $W_{i+1,n}j_{i+1}v=0$. The induction hypothesis gives $v=0$, and (NZ) then gives $y=0$. This argument is valid even if $q_n=0$; no scalar is divided out.\n\n\\subparagraph{3.4 The inner weighted-chain identity `K`}\n\nNow expand `IsTriangle.inner_weightedChain_eq` (`TriangleNorms.lean:54-66`). Besides the triangle, let $s:U\\to V$ be a function and let $S_{t,i}$ be endomorphisms of $U$. Assume, for each $i<m$, every $t$, every $x:V$, and every $y:U$,\n\n\\[\n w_0\\langle a_{i,0}j_i x,a_{i,0}j_i(sy)\\rangle\n =\\langle x,s(S_{t,i}y)\\rangle. \\qquad\\text{(HS)}\n\\]\n\nThe theorem says: for every $n,i$ with $i+n=m$, there is a function $\\kappa_n$ such that $M(n^2,\\kappa_n)$, and for every $t$ there is $T_{t,n,i}\\in\\operatorname{End}_{\\mathbb C}U$ with\n\n\\[\n \\det T_{t,n,i}=\\prod_{k=i}^{m-1}\\det S_{t,k}, \\qquad\\text{(DET)}\n\\]\nand, for all $x:V$ and $y:U$,\n\\[\n\\begin{aligned}\n &\\langle W_{i,n}j_i x,W_{i,n}j_i(sy)\\rangle\\\\\n &\\qquad =\\kappa_n(t)\\frac{w_0w_1^n}{w_n}\n      \\langle x,s(T_{t,n,i}y)\\rangle. \\qquad\\text{(G\\_n)}\n\\end{aligned}\n\\]\nThe scalar $\\kappa_n$ is chosen before the quantifier over $t$; $T$ may depend on $t$.\n\n**Base.** For $n=0$ (hence $i=m$), take $\\kappa_0=1$ and $T=\\mathrm{id}$. The product is empty, the weight is $w_0/w_0=1$, and (G0) is just preservation of inner products by $j_i$. The cost is $M(0,1)$.\n\n**Inductive setup.** Assume (G$n$) at $(n,i+1)$, with $\\kappa_n$ and $T_n$. Take $\\beta_n,\\eta_n$ from (D1)-(D2), and let $z_t(x)$ denote the vector $v$ supplied by (NZ) for the first arrow applied to $j_i x$. Thus\n\n\\[\n j_{i+1}(z_t(x))=d_{i0}a_{i0}j_i x.\n\\]\nDefine $X=W_{i,n}j_i x$, $Y=W_{i,n}j_i(sy)$, and\n\n\\[\n X'=W_{i+1,n}j_{i+1}(z_t(x)),\\qquad\n Y'=W_{i+1,n}j_{i+1}(sy),\\qquad\n R=d_{i,n}a_{i,n}X.\n\\]\nFrom (D1) and $W_{i,n+1}=w_na_{i,n}W_{i,n}$,\n\n\\[\n X'=q_nw_nR. \\qquad\\text{(R)}\n\\]\n\n**The case $\\beta_n=0$.** In this case $q_n=0$, and (R) together with injectivity from §3.3 gives $z_t(x)=0$. Property (NZ) then gives $x=0$. Hence both sides of the desired Gram identity vanish. This is why the proof needs no nonvanishing assumption on the square scalar.\n\n**The case $\\beta_n\\ne0$.** All weights are nonzero, so (R) gives $R=(q_nw_n)^{-1}X'$. Since the weights are real and $q_n=w_{n+1}/(w_1w_0\\overline{\\beta_n})$,\n\n\\[\n \\overline{(q_nw_n)^{-1}}\n =\\frac{w_0w_1\\beta_n}{w_nw_{n+1}}. \\qquad\\text{(SC)}\n\\]\nNow apply the chain definition, (D2), (R), and the induction hypothesis (G$n$):\n\n\\[\n\\begin{aligned}\n &\\langle W_{i,n+1}j_i x,W_{i,n+1}j_i(sy)\\rangle\\\\\n &=w_n^2\\langle a_{i,n}X,a_{i,n}Y\\rangle\\\\\n &=w_n^2\\eta_n\\langle R,Y'\\rangle\\\\\n &=\\eta_n\\beta_n\\frac{w_0w_1w_n}{w_{n+1}}\\langle X',Y'\\rangle\\\\\n &=\\eta_n\\beta_n\\kappa_n\n   \\frac{w_0^2w_1^{n+1}}{w_{n+1}}\n   \\langle z_t(x),s(T_ny)\\rangle. \\qquad\\text{(M1)}\n\\end{aligned}\n\\]\n(The real weight $w_n$ appears squared because it scales both arguments.)\n\nIt remains to identify the last pairing. Using (FA), the definition of $z_t(x)$, the isometry $j_{i+1}$, and (HS),\n\n\\[\n\\begin{aligned}\n \\langle z_t(x),s(T_ny)\\rangle\n &=\\langle j_{i+1}z_t(x),j_{i+1}s(T_ny)\\rangle\\\\\n &=\\langle d_{i0}a_{i0}j_i x,j_{i+1}s(T_ny)\\rangle\\\\\n &=\\langle a_{i0}j_i x,a_{i0}j_i s(T_ny)\\rangle,\\\\\n w_0\\langle z_t(x),s(T_ny)\\rangle\n &=\\langle x,s(S_{t,i}T_ny)\\rangle. \\qquad\\text{(M2)}\n\\end{aligned}\n\\]\nSubstitution of (M2) into (M1) yields exactly (G${}_{n+1}$) with\n\n\\[\n \\boxed{\\kappa_{n+1}=(\\eta_n\\beta_n)\\kappa_n,\\qquad T_{n+1}=S_{t,i}\\circ T_n.}\n\\]\nThe weight cancellation is explicit:\n\\[\n w_n^2\\cdot\\frac{w_0w_1\\beta_n}{w_nw_{n+1}}\n \\cdot\\frac{w_0w_1^n}{w_n}\\cdot\\frac1{w_0}\n =\\beta_n\\frac{w_0w_1^{n+1}}{w_{n+1}}.\n\\]\n\nThe cost input $M(n,\\eta_n\\beta_n)$ and induction input $M(n^2,\\kappa_n)$ give\n\n\\[\n M((n+1)^2,\\kappa_{n+1}),\n \\qquad n+n^2\\le(n+1)^2.\n\\]\nDeterminant multiplicativity gives\n\n\\[\n \\det T_{n+1}=\\det S_{t,i}\\det T_n\n =\\det S_{t,i}\\prod_{k=i+1}^{m-1}\\det S_{t,k}\n =\\prod_{k=i}^{m-1}\\det S_{t,k}.\n\\]\nThus both (DET) and (G$n$) follow. Taking $n=m$, $i=0$ is precisely the `K` produced at `RowVolume.lean:44-46`.\n\n**Cost interpretation.** The recurrence is $n+n^2\\le(n+1)^2$, not a count of exactly $m^2$ geometric turns. The guide’s “after $m^2$ turns” should be replaced by “the cost recurrence is padded to the uniform bound $m^2$.”\n\n\\subparagraph{3.5 Supplying the concrete Hecke hypothesis `hS`}\n\nAt `RowVolume.lean:39-46`, instantiate the triangle by `D.exists_isTriangle false` and set\n\n\\[\n S_{\\vartheta,i}=C_i\\bullet H_{\\vartheta,i},\n \\qquad H_{\\vartheta,i}=D.heckeOnGood\\ (D.spaceY\\ 0)\\ p_{\\vartheta,i}.\n\\]\nHere:\n\n\\par\\noindent\\hspace{1em}\\textbullet\\ $C_i$ comes from `D.hasSum_inner_triLift false` (`TriangleArrows.lean:77-82`), whose second summation formula has limit $w_0\\langle a x,a y\\rangle$;\n\\par\\noindent\\hspace{1em}\\textbullet\\ $A_j\\ne0$ and the auxiliary-lift summation formula come from `auxLift_injective_and_hasSum_inner` (`CharacterLiftNorm.lean:113-132`);\n\\par\\noindent\\hspace{1em}\\textbullet\\ `exists_common_hecke_rallis` (`GoodFormTransfer.lean:27-30`) takes the two `HasSum` formulas and returns one Hecke algebra element $p_{\\vartheta,i}$ expressing both bilinear forms.\n\nIts first conclusion (`e` in `RowVolume`) says, in the notation above,\n\n\\[\n w_0\\langle a_{i,0}j_i x,a_{i,0}j_i(sy)\\rangle\n =C_i\\langle x,s(H_{\\vartheta,i}y)\\rangle.\n\\]\nBy linearity of the inner product in its second argument, the right side is $\\langle x,s((C_i\\bullet H_{\\vartheta,i})y)\\rangle$. This is exactly (HS). The source expression `.trans (inner_smul_right ..).symm` at `RowVolume.lean:46` is precisely this rewriting, not an extra analytic step.\n\nThe second conclusion (`e'`) gives the corresponding single-lift pairing. It is used below. The analytic proofs of the two Rallis formulas remain named inputs; the blocker’s algebraic use of their exact statements is now explicit.\n\n\\subparagraph{3.6 From `K` to the displayed volume formula}\n\nThis section checks the normalization so that `K` is not left as an abstract identity disconnected from the theorem. Put\n\n\\[\n \\delta_\\vartheta=(D.auxPair\\ \\vartheta\\ 1).gramFactor,\n \\quad R_\\vartheta=Nat.card\\ (D.\\mathfrak m\\ \\vartheta\\ 0).ResRing,\n \\quad \\mathcal W=Nat.card\\ (WeylIndex\\ (D.Y\\ m)\\ D.columnsY).\n\\]\n\n`stdLevelIndex_lastResLevel_eq` (`ChainNorms.lean:19-37`) gives fixed $\\gamma$ and $l:\\mathbb Z$ such that\n\n\\[\n I_\\vartheta:=D.stdLevelIndex(D.lastResLevel\\ \\vartheta)\n =\\gamma R_\\vartheta^l\\delta_\\vartheta^m\n   \\frac{w_m}{w_0w_1^m}. \\qquad\\text{(IND)}\n\\]\n`inner_iotaAtLevel` (`ChainNorms.lean:42-47`) says\n\\[\n \\langle\\iota_\\vartheta x,\\iota_\\vartheta y\\rangle\n =I_\\vartheta\\mathcal W\\langle W_{0,m}x,W_{0,m}y\\rangle.\n\\]\nCombining this with `K` from §3.4 makes the reciprocal weights cancel:\n\\[\n I_\\vartheta\\mathcal W\\cdot k(\\vartheta)\\frac{w_0w_1^m}{w_m}\n =k(\\vartheta)\\gamma\\mathcal W R_\\vartheta^l\\delta_\\vartheta^m.\n \\qquad\\text{(CAN)}\n\\]\nHence the chain Gram form is multiplication of the $T_\\vartheta$ Gram form by\n\\[\n a_\\vartheta=k(\\vartheta)\\gamma\\mathcal W R_\\vartheta^l\\delta_\\vartheta^m.\n\\]\n\nThe determinant lemma `normDet_sq_eq_pow_mul_det` (`RowVolume.lean:15-19`) is just\n\\[\n u^*u=aS\\quad\\Longrightarrow\\quad \\det(u^*u)=a^{\\dim U}\\det S;\n\\]\nits proof compares Gram operators by testing against every pair of vectors. Applying it to $\\Theta_\\vartheta$, taking complex norms as the source does at `RowVolume.lean:52-54`, and using\n\\[\n \\det T_\\vartheta=\\prod_{i=0}^{m-1}\\det(C_iH_{\\vartheta,i}),\n \\qquad \\det(C_iH_{\\vartheta,i})=C_i^r\\det H_{\\vartheta,i},\n\\]\ngives\n\\[\n \\mathfrak z(\\vartheta)\n =|a_\\vartheta|^r\\prod_{i=0}^{m-1}|C_i|^r h_{\\vartheta,i},\n \\qquad h_{\\vartheta,i}=|\\det H_{\\vartheta,i}|. \\qquad\\text{(Z)}\n\\]\n\nFor a single lift, the second common-Hecke identity (`e'`) and the same determinant lemma give\n\\[\n \\lambda_{i+1}(\\vartheta)\n =|A_{i+1}\\delta_\\vartheta|^r h_{\\vartheta,i}. \\qquad\\text{(L)}\n\\]\nThe dimension exponent is the same $r$ by `finrank_rows_eq_finrank_goodForms` (`GoodFormTransfer.lean:114-118`), and the determinant on $W_{i+1}$ is identified with that on $Y_0$ by `det_heckeOnGood_eq` (`GoodFormTransfer.lean:91-98`). The lift index $i+1$ and twist $\\vartheta^{i+1}$ agree with `liftVolume`; the coefficient in (L) is exactly the `a'` coefficient supplied at `RowVolume.lean:41-43`.\n\nNow define, exactly as in `RowVolume.lean:47-50`,\n\\[\n \\rho=\\left(\\prod_{i=0}^{m-1}\\frac{C_i}{A_{i+1}}\\right)\\mathcal W\\gamma,\n \\qquad c(\\vartheta)=k(\\vartheta)\\rho R_\\vartheta^l.\n\\]\nTaking the product of (L) and comparing with (Z), with $A_j\\ne0$ from `CharacterLiftNorm.lean:113-115`, yields\n\\[\n\\begin{aligned}\n \\|c(\\vartheta)\\|^r\\prod_{i=0}^{m-1}\\lambda_{i+1}(\\vartheta)\n &=|k\\gamma\\mathcal W R^l|^r\n   \\left(\\prod_i|C_i|^r\\right)|\\delta|^{mr}\n   \\prod_i h_{\\vartheta,i}\\\\\n &=\\mathfrak z(\\vartheta).\n\\end{aligned}\n\\]\nThus the common $\\delta_\\vartheta^m$ cancels by comparison of the two explicit expressions, not by an unjustified assumption that some exchange scalar is nonzero. The factors $C_i/A_{i+1}$ in the source formula are now accounted for. The index change between $i=0,\\dots,m-1$ and $j=1,\\dots,m$ is the `prod_Ico_add'`/`prod_range` normalization at `RowVolume.lean:51,55`.\n\nThe cost also matches. Since $k$ costs $m^2$ squares, while $\\rho$ is twist-independent and $\\|R_\\vartheta^l\\|^2=R_\\vartheta^{2l}$, `CostsSquares.of_norm_sq_eq_mul_card_zpow` gives cost $0$ for $\\vartheta\\mapsto\\rho R_\\vartheta^l$ (`CostOfSquares.lean:31-38`). `CostsSquares.mul` (`CostOfSquares.lean:20-24`) therefore gives cost $m^2+0\\le m^2$ for $c$.\n\nFinally, `iotaAtLevel_injective` (`ChainNorms.lean:49-55`) and injectivity of the row subtype make $\\Theta_\\vartheta$ injective. By `normDet_eq_zero_iff_ker_ne_bot`, $\\mathfrak z(\\vartheta)\\ne0$. This nonvanishing does not depend on proving $k(\\vartheta)\\ne0$. Each `goodLift` is likewise injective by `auxLift_injective` (`CharacterLiftNorm.lean:145-148`), but this is not used to smuggle a nonvanishing assumption into the weighted-chain induction.\n\nThe complete source map and verification limits are archived at \\nolinkurl{deliver/phase5/spine-volume.report.md}.",
+    "checked": "CHECKED",
+    "uses": [
+      "ch3-exchange",
+      "ch3-one-square"
+    ],
+    "faithfulness": "CHECKED (self-review). TriangleNorms.lean:20-66 and RowVolume.lean:37-58 were checked, including both inductions, the beta=0 injectivity branch, the Hecke hypothesis, determinant product, cost recurrence, and normalization. No nonvanishing claim is made for the `one_square` scalar.",
+    "milestone_id": "23cb9244-eba0-4bef-848d-db0bafd497a8",
+    "phase4_report": "deliver/phase5/spine-volume.report.md"
+  },
+  {
+    "label": "spine-crude-rows",
+    "title": "Crude rows span",
+    "chapter": 3,
+    "lean": "Data.crude_rows",
+    "loc": "src/New/Exchange/CrudeRows.lean:191",
+    "theorem_id": "29498202-edd9-58f6-9d9c-f7d7a4db7e21",
+    "statement": "There are square-cost scalars $c(\\vartheta)$ such that rows $y$ with two properties span all rows: the rescaled row $(c(\\vartheta)/c(1))y$ is integral at the required finite places and embeddings, and every lift has Weyl norm squared at most $\\exp(x_1^2b^2)$ at every automorphism.",
+    "proof": "The square law moves periods along the two grids. Deep-level forms vanish on the relevant orthogonal complement, so path-turn identities propagate a spanning family from the first path to the last. The auxiliary forms obtained this way are crude but have uniform integral and archimedean bounds. Their only role is to complete the independent family in `heightLe_volume_rows`, so precision may be sacrificed for the large $\\exp(x_1^2b^2)$ bound.",
+    "checked": "INFERRED",
+    "uses": [
+      "ch3-one-square",
+      "ch3-exchange"
+    ],
+    "faithfulness": "The integral and norm conditions are preserved. The grid-path argument is not expanded.",
+    "milestone_id": "d82b0aac-a37d-40f5-a5e4-33b52dad3410"
+  },
+  {
+    "label": "ch3-twist",
+    "title": "One twist makes all Selmer groups short",
+    "chapter": 3,
+    "lean": "exists_mFoldTwist_selmerLengthLe",
+    "loc": "src/New/Selmer/TwistForRows.lean:14",
+    "theorem_id": "53bc5a8b-5679-5a9c-89a7-8f7a16844ca4",
+    "statement": "Given finitely many row representations and $M$, there is an $m$-fold anticyclotomic twist $\\tau$ such that, for every power $\\vartheta=\\tau^n$ in the lift range, the inverse avatar satisfies the auxiliary-twist bounds, every twisted row has a Selmer-length certificate modulo $\\ell^M$, and every ramified $L$-value ratio obeys $\\|\\iota_\\ell(\\operatorname{ratio})^{-1}\\|\\le\\exp(9\\operatorname{crudeUnit}\\log\\ell)$. The precise row and auxiliary-place conditions are in `TwistForRows.lean:14-19`.",
+    "proof": "Choose auxiliary places away from all bad places and build a universal family of equations for the twists. The anticyclotomic twisting theorem supplies a character satisfying the Selmer bounds and the ramified local-ratio estimates simultaneously. Ensure its first $m$ powers remain nontrivial at the required ramified places, then package it as an $m$-fold twist. This is the construction at `TwistForRows.lean:20-44`, with existence of fit families supplied downstream.",
+    "checked": "INFERRED",
+    "uses": [
+      "ch3-ribet",
+      "ch3-low-jumps",
+      "ch3-sparse-cups"
+    ],
+    "faithfulness": "INFERRED (construction and simultaneous bounds inspected; Selmer twisting theorem not expanded).",
+    "milestone_id": "d1c8fc2c-be69-4922-b69d-f86625bfd57f"
+  },
+  {
+    "label": "spine-B",
+    "title": "Theorem B: enough forms",
+    "chapter": 2,
+    "lean": "Data.enough_forms",
+    "loc": "src/New/Endgame/ShortAndEnough.lean:173",
+    "theorem_id": "aa0a3624-d531-5763-9b82-e9fb9c0d28f1",
+    "statement": "For admissible $D$, the column and row spaces are nonzero, and there is a finite set $t$ of group elements with $\\#t\\,\\dim(\\mathrm{columns})\\le5\\,r_D\\log(1+b^2)$ such that the ranges of the projected Poincaré maps indexed by $t$ span at least $(1-4/b^2)r_D$ dimensions. Here $r_D$ is `rowDim`.",
+    "proof": "The Poincaré second moment controls correlations of the translates. The positive-kernel sieve loses only the displayed logarithmic factor, and `sum_le_of_positive_type` turns the energy estimate into a codimension bound for the span. Nonvanishing of the target space is part of the same argument, so a later basis cannot be vacuous. This is the deduction at `ShortAndEnough.lean:173` from the filling and real-place packages.",
+    "checked": "INFERRED",
+    "uses": [
+      "ch2-poisson",
+      "ch2-sieve",
+      "ch2-energy"
+    ],
+    "faithfulness": "Statement and dimensional bounds match. The real-place and local second-moment inputs are only named, not reproved.",
+    "milestone_id": "fc5841e9-5481-405d-89ae-9252b5fe13af"
+  },
+  {
+    "label": "ch3-volume-rows",
+    "title": "Height of the twisted row determinant",
+    "chapter": 3,
+    "lean": "Data.heightLe_volume_rows",
+    "loc": "src/New/Endgame/LongForms.lean:39",
+    "theorem_id": "b33cb29e-4075-517b-b683-d9a56940b23a",
+    "statement": "Let $y_1,\\dots,y_n$ be independent rows with $n\\ge(1-4/b^2)r_D$, index at most $\\delta$, and untwisted covolume at most $e^V$ at every automorphism. For a fit family $\\theta_\\iota$, the ratios $\\mathfrak z(\\theta_\\iota)/\\mathfrak z(1)$ have height at most $$V+2\\delta+r_Db.$$ Here $\\mathfrak z$ is the chain covolume and $r_D$ the row dimension.",
+    "proof": "Use `crude_rows` to complete the independent family to a basis. Extend the index matrices by the scalar associated with each auxiliary row. Apply `one_determinant`: $V$ bounds all archimedean Gram determinants, $2\\delta$ pays the two integral recombinations, and the auxiliary scalar costs $r_Db$. Monotonicity of height and the scale inequalities give the displayed bound. This is exactly the assembly at `LongForms.lean:39-60`.",
+    "checked": "CHECKED",
+    "uses": [
+      "spine-crude-rows",
+      "ch3-one-determinant"
+    ],
+    "faithfulness": "CHECKED (the use of crude rows, one determinant and height monotonicity inspected).",
+    "milestone_id": "2568ed70-26fc-4002-94e5-1d51c03aaf27"
+  },
+  {
+    "label": "spine-fit",
+    "title": "Fit families of twists exist",
+    "chapter": 3,
+    "lean": "exists_isFitFamily",
+    "loc": "src/New/Selmer/FitTwistsExist.lean:24",
+    "theorem_id": "4172b7be-b91d-5c02-91cc-94b71d354231",
+    "statement": "For every admissible $D$, there is an $m$-fold twist family $\\theta_\\iota$, one for each isomorphism $\\iota:\\mathbb C\\simeq\\overline{\\mathbb Q}_\\ell$, satisfying the congruence and ratio conditions `IsFitFamily`. The family is chosen simultaneously for all $\\iota$, not independently one prime at a time.",
+    "proof": "Selmer-length bounds and first-order Ribet elements give congruences between lifts and auxiliary forms. The $p$-adic local-loss estimates show that lifting crystalline extension classes costs only the permitted amount. One anticyclotomic twist satisfies all conditions simultaneously, including small ramified $L$-value ratios; package these choices into `IsFitFamily`. See `FitTwistsExist.lean:24` and the TwistForRows/Ribet/Lift chain.",
+    "checked": "INFERRED",
+    "uses": [
+      "ch3-twist",
+      "ch3-ribet",
+      "ch3-low-jumps",
+      "ch3-sparse-cups"
+    ],
+    "faithfulness": "Existence and scope match. The local representation-theoretic and Kummer-chart proofs remain a high-level description.",
+    "milestone_id": "98a7dcff-c5a5-42c0-b194-0509357b0555"
+  },
+  {
+    "label": "spine-family",
+    "title": "Family lemma: Theorems A and B together",
+    "chapter": 2,
+    "lean": "Data.exists_family_covolumeSq_le",
+    "loc": "src/New/Endgame/LongForms.lean:78",
+    "theorem_id": "bfe6c85f-7cab-5621-9b4f-6be7ffa09ac2",
+    "statement": "There are $n\\ge(1-4/b^2)r_D$ independent rows $y_1,\\dots,y_n$ with index at most some $\\delta\\le5r_D\\log(1+b^2)\\mathcal B$ and, at every automorphism $\\sigma$, squared lift covolume at most $\\exp(n(h_{\\rm main}-m\\operatorname{rem}+\\mathcal B\\log b))$.",
+    "proof": "Apply Theorem B to get the translates, then take a basis of their span. Theorem A supplies short representatives of the same vectors, so this basis has the required index and covolume. Theorem B’s dimension bound is exactly the lower bound on $n$, and covolume of the span is bounded from the individual lengths by `covolumeSq_le`. This is the 15-line assembly at `LongForms.lean:83-97`.",
+    "checked": "CHECKED",
+    "uses": [
+      "spine-A",
+      "spine-B"
+    ],
+    "faithfulness": "Statement, basis construction, and both estimates match the source in both directions.",
+    "milestone_id": "a19e1b69-77c3-412e-b06d-1ef8a980e38e"
+  },
+  {
+    "label": "ch3-lift-ratio",
+    "title": "Cost of one lift",
+    "chapter": 3,
+    "lean": "Data.heightLe_liftVolume_ratio",
+    "loc": "src/New/Rows/LiftVolumeHeight.lean:103",
+    "theorem_id": "81dd0917-4258-548c-a616-4ebb759e98f1",
+    "statement": "For a fit family $\\theta_\\iota$ and lift $1\\le j\\le m$, write $\\lambda_j(\\vartheta)$ for `liftVolume`, $r_D$ for `rowDim`, $k$ for source rank, $\\mathsf U$ for `dirCost`, and $B_0=\\mathcal B/(mk)$. Then the family $\\lambda_j(1)/\\lambda_j(\\theta_\\iota)$ has height at most $$r_D\\,k\\bigl(B_0\\log b-\\mathsf U\\bigr).$$ Thus each lift repays the cost of the idle directions.",
+    "proof": "Use comparison forms to express the lift volume by the determinant of the compressed Gram operator. Archimedean bounds control this determinant; $p$-adic bounds are supplied by integrality of the comparison forms. The fit-family denominator bound clears the residual determinant at each prime. Factor the Hecke-value product and apply its height estimate, then identify $r_DkB_0\\log b$ with the per-row budget. This is `LiftVolumeHeight.lean:103-130`.",
+    "checked": "INFERRED",
+    "uses": [
+      "spine-fit"
+    ],
+    "faithfulness": "INFERRED (determinant factorization and final bound inspected; comparison-form estimates not expanded).",
+    "milestone_id": "ed32633c-04f0-4e7d-a799-8daae0703a4d"
+  },
+  {
+    "label": "spine-ratio-sq",
+    "title": "Height of the squared volume ratio",
+    "chapter": 3,
+    "lean": "Data.heightLe_volume_ratio_sq",
+    "loc": "src/New/Endgame/LongForms.lean:19",
+    "theorem_id": "5f9bb54e-9ddc-57a6-aeae-fcda719ab083",
+    "statement": "For a fit family $\\theta_\\iota$, the family $\\iota\\mapsto\\mathfrak z(1)^2/\\mathfrak z(\\theta_\\iota)^2$ has height at most $2r_D(2\\mathcal B\\log b-h_{\\rm main})$, where $\\mathcal B\\log b=f a(\\log b)^4$.",
+    "proof": "Factor $\\mathfrak z$ as in RowVolume. The per-lift height bound is $r_D(\\mathcal B\\log b-h_{\\rm main})$ after multiplying over all $m$ lifts, while the constants contribute one further $\\mathcal B\\log b$ after taking squares and powers. Heights multiply under products and powers, so these terms add to the displayed bound. Nonvanishing of $\\mathfrak z$ makes the ratios legitimate. See `LongForms.lean:24-32`.",
+    "checked": "CHECKED",
+    "uses": [
+      "spine-fit",
+      "spine-volume",
+      "ch3-lift-ratio"
+    ],
+    "faithfulness": "The factorization, per-lift products and constants are checked directly from the source calculation.",
+    "milestone_id": "9731c48f-af80-4be5-9875-fbad3778b2c5"
+  },
+  {
+    "label": "spine-C",
+    "title": "Theorem C: integral forms are long",
+    "chapter": 3,
+    "lean": "Data.integral_forms_long",
+    "loc": "src/New/Endgame/LongForms.lean:63",
+    "theorem_id": "7e9d17b1-6b8c-5db6-8aed-cf23a29bda50",
+    "statement": "Let $y_1,\\dots,y_n$ be independent rows with $n\\ge(1-4/b^2)r_D$, index at most $\\delta$, and untwisted covolume at most $e^V$. Then $r_D(h_{\\rm main}-3\\mathcal B\\log b)\\le V+2\\delta$.",
+    "proof": "Choose a fit family of twists. Form the pointwise identity $(\\mathfrak z(\\theta_\\iota)/\\mathfrak z(1))^2(\\mathfrak z(1)^2/\\mathfrak z(\\theta_\\iota)^2)=1$. The first factor has height at most $V+2\\delta+r_Db$ by `heightLe_volume_rows`; the second has height at most $2r_D(2\\mathcal B\\log b-h_{\\rm main})$ by the squared ratio lemma. Heights add, and the constant family $1$ has nonnegative height by the product formula. Rearrangement and $r_Db\\le r_D\\mathcal B\\log b$ give Theorem C.",
+    "checked": "CHECKED",
+    "uses": [
+      "spine-fit",
+      "spine-volume",
+      "ch3-volume-rows",
+      "spine-ratio-sq",
+      "ch3-height-nonneg"
+    ],
+    "faithfulness": "The product-of-heights argument and every constant match the source. The expensive input is the construction of fit families and the two height bounds, not an algebraic trick in this entry.",
+    "milestone_id": "60b2b8be-df39-4b10-a6e5-7edcd67af43c"
+  },
+  {
+    "label": "spine-star",
+    "title": "The main inequality $(\\star)$",
+    "chapter": 4,
+    "lean": "star_inequality",
+    "loc": "src/New/Main.lean:121",
+    "theorem_id": "4bd299e1-877a-5037-a78f-35924d1c0c69",
+    "statement": "For admissible data, $m\\operatorname{rem}\\le(\\log b)^2\\mathcal B$. The Prove2Me spine packages the same statement with a threshold below which every explicit $\\kappa$ works.",
+    "proof": "Take the family from Theorems A and B and put $d=r_D$, $L=\\mathcal B\\log b$, and $h=h_{\\rm main}-m\\operatorname{rem}+L$. Theorem C gives $d(h_{\\rm main}-3L)\\le dh+(d-n)(-h)+2\\delta$. Use $|h_{\\rm main}|+m|\\operatorname{rem}|\\le b^2x^{99}$ for $-h$, the bound $d-n\\le4d/b^2$, and the index bound $2\\delta\\le10d\\log(1+b^2)\\mathcal B$. Divide by $d>0$. Then $h_{\\rm main}$ cancels, leaving $m\\operatorname{rem}\\le4L+4x^{99}+10\\log(1+b^2)\\mathcal B$, which is at most $(\\log b)^2\\mathcal B$ by the scale inequalities. This is exactly `Main.lean:123-145`.",
+    "checked": "CHECKED",
+    "uses": [
+      "spine-family",
+      "spine-C",
+      "spine-crude"
+    ],
+    "faithfulness": "The algebra and error budget are checked directly, including the sign used to bound $(d-n)(-h)$ from above.",
+    "milestone_id": "1ff3a6d9-b455-45fa-aed9-8a2bf426d20c"
+  },
+  {
+    "label": "spine-one-sided",
+    "title": "One-sided bound for the prime error",
+    "chapter": 4,
+    "lean": "eventually_primeError_le_rpow",
+    "loc": "src/New/Main.lean:149",
+    "theorem_id": "87ce1f5d-723a-52bd-bf81-a8faaaa4f617",
+    "statement": "For a parameter record $P$ and $0<\\varepsilon<1/100$, for all sufficiently large $x$, $R_{N_0}(x)\\le x^{8\\varepsilon-1/2}$. The Lean exponent is $8\\varepsilon+2^{-1}-1$, which is the same number.",
+    "proof": "Apply $(\\star)$ to the data at $x$. With $t=10^6\\log x$, the window lemma finds $u=\\log x_1\\prime\\in[t,t^2]$ where $R_{N_0}(x_1\\prime)-cR_1(x_1\\prime)\\le e^{-t}$. `Data.remainder_eq` splits the first term into the desired error at $x$ and that window error. The first term is bounded by $f(\\log b)^5/(m\\#thick)$; since $m\\asymp\\sqrt x$, this is $O(x^{-1/2+8\\varepsilon})$. Finally replace $x_1$ by $x_1\\prime$ while preserving its scale inequalities. This is `Main.lean:151-168`.",
+    "checked": "INFERRED",
+    "uses": [
+      "spine-data",
+      "spine-star",
+      "spine-window",
+      "spine-polar"
+    ],
+    "faithfulness": "The structure and constants match. The identity `Data.remainder_eq` has no separate exact-name platform node; the parent Proved node is linked, and this correspondence gap is listed in `GAPS.md`.",
+    "milestone_id": "1cef0c79-3a0c-42c7-92ed-56b63d7198a7"
+  },
+  {
+    "label": "spine-grh",
+    "title": "GRH in zero-free half-plane form",
+    "chapter": 4,
+    "lean": "New.grh",
+    "loc": "src/New/Main.lean:174",
+    "theorem_id": "64487008-5d46-570d-90a2-6bfbb6e02bb9",
+    "statement": "For every positive $q$, every $\\chi\\bmod q$, and $\\Re\\rho>1/2$, except $(\\chi,\\rho)=(1,1)$, $L(\\rho,\\chi)\\ne0$. All characters, primitive or imprimitive, and all nonzero moduli are included.",
+    "proof": "Suppose $L(\\rho,\\chi)=0$. Set $\\varepsilon=(\\min(\\Re\\rho,1)-1/2)/51$, so $0<\\varepsilon<1/100$ and $8\\varepsilon+1/2<\\Re\\rho$. Change level to $N_0=18480q$, where the zero persists. Landau’s criterion at modulus $N_0$ and unit class $a=9240q-1$ applies because each prime $d$ in this class gives parameters $P$ to which the one-sided bound applies at $\\beta=8\\varepsilon+1/2>1/2$. The class squares to $1$, which is the arithmetic condition used by the prime-error package. Contradiction. See `Main.lean:174-192`.",
+    "checked": "CHECKED",
+    "uses": [
+      "spine-one-sided",
+      "spine-landau"
+    ],
+    "faithfulness": "The modulus, class, epsilon, pole exception, and change-of-level zero are checked from the source proof. The exact `GRHLean.New.grh` node is used, not merely a wrapper.",
+    "milestone_id": null
+  },
+  {
+    "label": "spine-grh-line",
+    "title": "Dirichlet zeros lie on the critical line",
+    "chapter": 4,
+    "lean": "New.zeros_on_line",
+    "loc": "src/New/Main.lean:194",
+    "theorem_id": "4bcb146e-fdf4-4c09-9e00-da78e7353fe7",
+    "statement": "For every positive $N$, every $\\chi\\bmod N$ and $s$ with $0<\\Re s<1$, $L(s,\\chi)=0$ implies $\\Re s=1/2$.",
+    "proof": "If $\\Re s>1/2$, the zero-free half-plane already gives a contradiction. If $\\Re s<1/2$, use the functional equation: the zero is reflected to a zero at $1-s$, whose real part is $1-\\Re s>1/2$. The gamma and $\\Gamma_\\mathbb R$ factors are nonzero on the relevant domain, so reflection cannot introduce or remove the asserted zero spuriously. Hence only $\\Re s=1/2$ remains. This is `New.zeros_on_line` applied to `New.grh`.",
+    "checked": "CHECKED",
+    "uses": [
+      "spine-grh"
+    ],
+    "faithfulness": "Statement and reflection mechanism match. Imprimitive characters are included; the primitive-only statement is a separate specialization.",
+    "milestone_id": "1cef0c79-3a0c-42c7-92ed-56b63d7198a7"
+  },
+  {
+    "label": "spine-rh-transfer",
+    "title": "Half-plane nonvanishing implies RH",
+    "chapter": 4,
+    "lean": "New.zeta_zeros_on_line",
+    "loc": "src/New/Main.lean:200",
+    "theorem_id": "10f3fb9e-7764-43af-9d3f-ed47af19201d",
+    "statement": "Every zeta zero in $0<\\Re s<1$ has real part $1/2$. The linked Prove2Me milestone states this conclusion as the implication from the same all-character zero-free half-plane.",
+    "proof": "Identify $\\zeta$ with the $L$-function of the trivial character modulo $1$. On the right of $1/2$, `New.grh` excludes zeros directly. On the left, reflect by the completed-zeta functional equation to $1-s$, then apply the same criterion. Critical-strip inequalities rule out both the pole at $1$ and nonpositive-integer exceptions; the even negative trivial zeros are already outside the strip. This is the specialization underlying `New.zeta_zeros_on_line`.",
+    "checked": "CHECKED",
+    "uses": [
+      "spine-grh"
+    ],
+    "faithfulness": "The critical-strip consequence and its proof match. The Lean theorem actually proves the slightly broader all-nontrivial-zero formulation used in the next entry.",
+    "milestone_id": "df44e6e5-a5a2-44f2-a443-41f634e40e76"
+  },
+  {
+    "label": "spine-rh-full",
+    "title": "Mathlib’s Riemann Hypothesis",
+    "chapter": 4,
+    "lean": "riemannHypothesis",
+    "loc": "src/Main.lean:4",
+    "theorem_id": "f1eccbd4-3af0-46da-b120-55b13cc8d8db",
+    "statement": "Every zero $s\\ne1$ of $\\zeta$, other than the trivial zeros $-2(n+1)$ with $n\\in\\mathbb N$, has $\\Re s=1/2$. This is Mathlib’s `RiemannHypothesis`; it is broader than the statement restricted a priori to the critical strip.",
+    "proof": "Apply `New.zeta_zeros_on_line` to `New.grh`. In the critical strip use the previous entry. Outside it, if a nontrivial zero lay on the left, reflection moves it to the right of $1/2$, where nonvanishing applies. The functional equation’s exclusions are precisely the pole at $1$ and nonpositive integers; among the latter, the even negative integers are the trivial zeros excluded by the statement, and the odd negative integers are handled by the zeta zero characterization and real-part arithmetic. The compact source discharges this case analysis at `Main.lean:202-204`.",
+    "checked": "CHECKED",
+    "uses": [
+      "spine-grh",
+      "spine-rh-transfer"
+    ],
+    "faithfulness": "Statement matches the five-theorem public interface and the full-Mathlib platform node. The outside-strip case split is summarized; a referee should inspect the final `grind` call and Mathlib lemmas named above.",
+    "milestone_id": null
+  },
+  {
+    "label": "spine-rh",
+    "title": "Critical-strip Riemann Hypothesis",
+    "chapter": 4,
+    "lean": "riemannZeta_eq_zero_re",
+    "loc": "src/Main.lean:6",
+    "theorem_id": "91a06865-1b6c-4a2f-a519-8a38daad5ecf",
+    "statement": "If $0<\\Re s<1$ and $\\zeta(s)=0$, then $\\Re s=1/2$. This is the exact statement of the existing `Riemann_hypothesis` milestone on Prove2Me.",
+    "proof": "Apply Mathlib’s full theorem from the previous entry. In the open strip $s$ cannot equal $1$ or any trivial zero $-2(n+1)$: the first fails $\\Re s<1$ and each second has negative real part, contradicting $\\Re s>0$. Hence the full theorem specializes verbatim to the critical-strip target.",
+    "checked": "CHECKED",
+    "uses": [
+      "spine-rh-full"
+    ],
+    "faithfulness": "Statement and specialization are checked. The platform node also has other accepted proofs, including one through `MasulloRH.zero_free_right`; this entry deliberately follows the compact Alpöge-Claude route instead.",
+    "milestone_id": "73566233-eff4-431b-a0fe-4efe7a40f032"
+  }
+]

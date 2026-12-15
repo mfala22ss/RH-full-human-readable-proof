@@ -1,0 +1,227 @@
+{
+  "ch1-behrend": {
+    "toy": "n=3, M=4, L=2",
+    "computation": "(LM)^n=512, and M^n/(nM^2)=4/3 = 1.333333",
+    "interpretation": "The order condition is satisfied by order 512, and the lower size guarantee exceeds one point."
+  },
+  "ch1-class-group": {
+    "toy": "h=3 and four pairs of ideal classes",
+    "computation": "Four pairs require four choices of second index. Three classes force two second indices to coincide.",
+    "interpretation": "This is the pigeonhole used in the actual construction, without doing ideal arithmetic by hand."
+  },
+  "ch1-place-thick": {
+    "toy": "Two possible residue classes, +1 and -1",
+    "computation": "The test 1+1=2 and 1-1=0 separates the class 1 from the class -1.",
+    "interpretation": "The thick condition is a congruence, not a density assertion."
+  },
+  "ch1-height-row": {
+    "toy": "w=0.2, G=0.3, m=5",
+    "computation": "m(w+G)=2.5, which cancels against the level term on the other side.",
+    "interpretation": "The level choice allows the same large correction to be moved rather than merely estimated twice."
+  },
+  "ch1-moments": {
+    "toy": "k=3 and R=4",
+    "computation": "k!/R^(k+1) = 6/4^4 = 0.0234375000",
+    "interpretation": "This is the factorial scale in the Laplace moment comparison."
+  },
+  "ch1-quad-twist": {
+    "toy": "eta=0.01 and x=1,000,000",
+    "computation": "x^(1-eta/2) = 1000000^0.995 = 933254.301",
+    "interpretation": "This is a scale illustration of the stated big-O saving, not a numerical zero-density certificate."
+  },
+  "spine-data": {
+    "toy": "a=0.0008, y=250000, n=7; density example A=1, n=2, W=100, H=2, Z=20, card=1",
+    "computation": "W = exp(200) = 7.225973768e86 approximately; h3 = 6.250000e22, hL = 1.576207920e75 approximately, h5 = 1.000006e6, hC = 1.796256e12, all <= W. Density: q = 0.5; A*n*2^n*W*H^2 = 3200, so q times it is 1600; A*Z = 20 <= 1600 <= card*W^4 = 100000000 <= card*W^6 = 1000000000000.",
+    "interpretation": "The first check uses a*y = 200, not 16. It verifies only the eventual scale inequalities, not a prime or Behrend witness. The second example tests D0 to D3 with exact finite data; its first density comparison is an inequality, not an equality of tower degree with card*W^4."
+  },
+  "spine-polar": {
+    "toy": "k=2 and s=3",
+    "computation": "∫_0^∞ v^2 exp(-3v) dv = 2!/3^3 = 0.074074074",
+    "interpretation": "A polynomial weight times an exponential gives the finite moments used by polar estimates."
+  },
+  "spine-window": {
+    "toy": "k=3 and R=4",
+    "computation": "k!/R^(k+1) = 0.0234375000",
+    "interpretation": "The explicit factorial moment is what makes the three-main-term comparison possible."
+  },
+  "spine-landau": {
+    "toy": "a residue of -2 with denominator s(1-s), evaluated at s=2 and s=3",
+    "computation": "At s=2: (-2)/(2(1-2)) = 1. At s=3: (-2)/(3(1-3)) = 1/3.",
+    "interpretation": "The example shows why the real-residue sign is an explicit hypothesis, not a formal consequence of the denominator."
+  },
+  "ch2-seesaw": {
+    "toy": "F(a,b)=ab on the square [0,1]^2",
+    "computation": "Integrating first in each order gives (∫a da)(∫b db) = (1/2)^2 = 0.25.",
+    "interpretation": "The factorization is elementary; the seesaw identity says when period data have the analogous compatibility."
+  },
+  "ch2-root": {
+    "toy": "A toy filtration jump of degree 2 at a cut exponent of 5",
+    "computation": "The jump contributes 5-2=3 to the post-cut exponent.",
+    "interpretation": "The example illustrates where degree bookkeeping enters, not the full MvPolynomial calculation."
+  },
+  "ch2-short-span": {
+    "toy": "One missing dimension among 20",
+    "computation": "The missing fraction is 0.050 = 5.0%.",
+    "interpretation": "Span and density are different statements: a spanning set must cover all 20 dimensions, not 95 percent."
+  },
+  "ch2-jet-exponent": {
+    "toy": "Forced divisibility 10, collision loss 2, nonsplit gain 7, truncation cost 1",
+    "computation": "net = 10-2+7-1 = 14",
+    "interpretation": "This tracks the four roles in the local exponent bound without proving them."
+  },
+  "ch2-jet-size": {
+    "toy": "r=4, e=2, l=3, and log(bigOmega/gProduct)=log 7 - 0.5",
+    "computation": "l<=r+e and the logarithmic error is e(0.5)=1.000.",
+    "interpretation": "This isolates the two logarithms in the increment estimate, with factorial inequalities supplying the bound in the proof."
+  },
+  "ch2-poisson": {
+    "toy": "i=2, Gamma=3, epsilon=0.01",
+    "computation": "(2i+1)Gamma epsilon = 0.15",
+    "interpretation": "Only the odd-numbered frequency-error charge enters at this induction stage."
+  },
+  "ch2-sieve": {
+    "toy": "Scale product at b=10 and one place of degree 2",
+    "computation": "(1+b^-10)/deg = 0.5000000001",
+    "interpretation": "The limiting loss factor is close to, but not exactly, one."
+  },
+  "ch2-energy": {
+    "toy": "Five independent savings of 1-10^(-4)",
+    "computation": "(1-10^(-4))^5 = 0.9995001",
+    "interpretation": "The multiplicative saving is very close to one, but still below one."
+  },
+  "spine-B": {
+    "toy": "b=10, rowDim=20, ColumnDim=5",
+    "computation": "4/b^2 = 0.04, so at least (1-4/b^2)20 = 19.2 dimensions remain. The translate budget is #t*5 <= 100*log(101) = 461.512052 approximately.",
+    "interpretation": "Almost spanning is enough for the required 16 or more-dimensional conclusion; exact spanning is not asserted."
+  },
+  "spine-A": {
+    "toy": "q=2^3*3^2=72",
+    "computation": "log q = 4.276666 = 1.0000 times the chosen exponent vector 2*log3+3*log2.",
+    "interpretation": "The example shows that one rational scalar can encode several prescribed prime valuations at once."
+  },
+  "spine-crude": {
+    "toy": "mainHeight=50, m=4, remainder=-6",
+    "computation": "|mainHeight|+m|remainder| = 50+4*6 = 74",
+    "interpretation": "The crude estimate handles the absolute value, so a negative remainder still has a cost that can absorb slack."
+  },
+  "spine-family": {
+    "toy": "rowDim=20, n=18, d=20",
+    "computation": "max(0,d-n) = 2, and (d-n)/d = 10.0%.",
+    "interpretation": "Only missing dimensions need to be charged; once they are bounded by a small fraction, the remaining family is almost full."
+  },
+  "ch3-exchange": {
+    "toy": "C0=12 and C=3",
+    "computation": "C0/C = 4",
+    "interpretation": "The final constant is a quotient, and nonzero constants on both sides are essential to conclude c is nonzero."
+  },
+  "ch3-one-square": {
+    "toy": "kappa=0 and partner coefficient c=2",
+    "computation": "kappa/c = 0, so the partner identity becomes sum_y Psi(y)L_prime(y) = 0.",
+    "interpretation": "The example makes the degeneracy explicit: nonzero c does not rescue the zero sequential scalar."
+  },
+  "ch3-ribet": {
+    "toy": "A block diagonal matrix with entries 2,3,5",
+    "computation": "Its determinant is 2*3*5 = 30",
+    "interpretation": "Block determinants factor, and valuation additivity is then read block by block."
+  },
+  "ch3-twist": {
+    "toy": "A budget of 3 and m=2 twist powers",
+    "computation": "The same twist is required to satisfy two inclusions at n=1 and n=2, not an independently chosen twist at each power.",
+    "interpretation": "Uniformity across powers is a stronger requirement than two separate existence statements."
+  },
+  "ch3-low-jumps": {
+    "toy": "Depth 3 with an error allowance of 2",
+    "computation": "The total depth-and-allowance charge is 5.",
+    "interpretation": "The example only locates the two terms in the eventual budget."
+  },
+  "ch3-sparse-cups": {
+    "toy": "A cut sequence with three weights 1,2,4",
+    "computation": "1+2+4 = 7 < 8 = 2^3",
+    "interpretation": "The finite geometric sum is dominated by the next power, the pattern used in the sparse-window estimate."
+  },
+  "spine-fit": {
+    "toy": "Two thread budgets B0=4 and B0=5",
+    "computation": "Selecting both requires max(4,5)=5, not 4+5.",
+    "interpretation": "The common budget must dominate every branch uniformly; later code constructs it with the explicit inequalities."
+  },
+  "ch3-lift-ratio": {
+    "toy": "rank=3 and beta=0.2",
+    "computation": "exp(rank*beta) = exp(0.6) = 1.822119",
+    "interpretation": "This is the exponential scale of the compressed determinant norm bounds."
+  },
+  "spine-volume": {
+    "toy": "kappa0=5, eta0*beta0=6, eta1*beta1=4; weights and beta may be zero",
+    "computation": "kappa1=6*5=30; kappa2=4*30=120. Costs: 0+0^2=0<=1, 1+1^2=2<=4, 2+2^2=6<=9. At beta_n=0: q_n=0, so chain injectivity gives z_t(x)=0 and then x=0 without division. Volume example: |c|^D*lambda_1*lambda_2 = 3^2*2*5=90.",
+    "interpretation": "The numerical recurrence uses the actual update kappa(n+1)=(eta_n beta_n)kappa_n and cost n+n^2<=(n+1)^2. The zero branch does not divide by beta_n. The final product illustrates that nonzero chain volume can come from the injectivity theorem and the volume formula, not from proving an exchange scalar nonzero."
+  },
+  "spine-ratio-sq": {
+    "toy": "rowDim=2, logB*budget=6, mainHeight=20",
+    "computation": "2*rowDim*(2*6-20) = -32",
+    "interpretation": "The displayed height is signed. Nonnegativity is invoked only after multiplying the two reciprocal families to get one."
+  },
+  "spine-crude-rows": {
+    "toy": "B false=4, B true=9",
+    "computation": "sqrt(B false*B true) = 6.0",
+    "interpretation": "This is the final square-root scale absorbed by the larger crude-row budget."
+  },
+  "ch3-one-determinant": {
+    "toy": "alpha=5, delta=2, k=3, g=4",
+    "computation": "alpha+2*delta+k*g = 21",
+    "interpretation": "The three terms are archimedean size, doubled index, and the k-fold determinant power respectively."
+  },
+  "ch3-volume-rows": {
+    "toy": "V=40, rowDim=2, b=6, delta=3",
+    "computation": "V+2*delta+rowDim*b = 58",
+    "interpretation": "This exact sum is later compared with the opposite-ratio height, not rounded to a single main term."
+  },
+  "ch3-height-nonneg": {
+    "toy": "q=12/5 with M=13",
+    "computation": "log(12/5)+log(2^-2)+log(3^-1)+log(5^1) = -0.000000000000",
+    "interpretation": "Prime support below 13 exactly covers 2, 3, and 5, so the sum cancels after field-norm normalization."
+  },
+  "spine-product-formula": {
+    "toy": "q=-6/5 with M=13",
+    "computation": "log|-6/5| = log(6/5); padic exponents at 2,3,5 are -1,-1,1. Their p-adic log sum is -0.182321556794, which cancels log(6/5).",
+    "interpretation": "The sign of q is handled by the real absolute value, while negative p-adic exponents matter as well as positive ones."
+  },
+  "spine-C": {
+    "toy": "rowDim=2, mainHeight=50, L=3, V=100, delta=10, rowDim*b<=6",
+    "computation": "0 <= 2(V+2delta+rowDim*b)+2rowDim(2L-mainHeight) = 76; hence rowDim*(mainHeight-3L) = 82 <= V+2delta = 120.",
+    "interpretation": "Even signed heights add correctly because the product of reciprocal families is the constant family one."
+  },
+  "spine-star": {
+    "toy": "d=2, mainHeight=50, m rem=10, L=3, n=1, delta=24, logB=3, budget=6",
+    "computation": "h=43; d(mainHeight-3L)=82 <= d*h+(d-n)(-h)+2delta=91. Then m rem=10 <= (logB)^2*budget=54.",
+    "interpretation": "This is the exact direction used at Main.lean:137-146: first compare Theorem C with the family h, then cancel d*h after division by d>0. The final displayed budget is checked numerically; no square-root or positivity claim is made for mainHeight or for the two errors separately."
+  },
+  "spine-one-sided": {
+    "toy": "epsilon=0.005",
+    "computation": "8*epsilon+2^-1-1 = -0.460 For log x = 2000 and toy phi(N0)=3840, log(3840)+(6 epsilon-1/2)log x = -931.746772 approximately, while log(x^(8 epsilon-1/2)) = -920. The window parameter is t0 = 2 times 10^9.",
+    "interpretation": "The target exponent is -0.46, so this toy exponent has square-root saving with a loss of 0.04."
+  },
+  "spine-grh": {
+    "toy": "Re(rho)=0.8",
+    "computation": "epsilon=(min(0.8,1)-0.5)/51 = 0.005882353; 8epsilon+0.5 = 0.547058824 < 0.8.",
+    "interpretation": "The computed epsilon satisfies both the positivity and the beta-plus-half inequality needed to contradict the proposed zero."
+  },
+  "spine-grh-line": {
+    "toy": "Re(s)=0.2",
+    "computation": "Reflecting gives Re(1-s)=0.8>0.5. Re(s)=0.5 is fixed by reflection.",
+    "interpretation": "This splits the open strip into right of half, left of half, and equality, without assuming a primitive character."
+  },
+  "spine-rh-transfer": {
+    "toy": "Modulus q=1",
+    "computation": "The principal character is excluded only at the pole s=1, which lies outside the open strip 0<Re(s)<1.",
+    "interpretation": "RH follows from the same half-plane criterion used for Dirichlet characters."
+  },
+  "spine-rh-full": {
+    "toy": "s=-2",
+    "computation": "The negative even integer -2 is excluded as a trivial zero. The pole at 1 is separately excluded.",
+    "interpretation": "These two exclusions give the full Mathlib formulation, wider than the open-strip formulation."
+  },
+  "spine-rh": {
+    "toy": "s=1/2+3i",
+    "computation": "It is not 1 and not a negative even integer, and its real part is already 1/2.",
+    "interpretation": "The critical-strip conclusion is a specialization of the full statement, not an extra functional-equation argument in this entry."
+  }
+}

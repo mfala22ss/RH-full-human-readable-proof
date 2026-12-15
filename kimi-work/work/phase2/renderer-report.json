@@ -1,0 +1,18 @@
+{
+  "entries": 45,
+  "status_counts": {
+    "CHECKED": 28,
+    "INFERRED": 17
+  },
+  "edge_counts": {
+    "platform-decomposition": 15,
+    "expository-only": 14,
+    "platform-import": 19,
+    "transitive": 9,
+    "module-internal": 2
+  },
+  "selected_induced_edges": 27,
+  "phase1_generator_executed": false,
+  "w2_drafts_published": false,
+  "compact_full_build_replayed": false
+}

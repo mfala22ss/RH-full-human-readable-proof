@@ -1,0 +1,8 @@
+307b1b0d596c71e29ebf22239aa28d9cbb5c82defc7cee36b8b93cc7808806f6  work/phase2/w4/sources/behrend.pdf
+2102c7b7fac0595499f9d6d89b90b71042e0752ca1305efa537c404b2ea353ee  work/phase2/w4/sources/bost.pdf
+cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5  work/phase2/w4/sources/gan-qiu-takeda.pdf
+b5dcf55fc5dbf13d8e38e47c2221bc9c5c1ab1046b270a8564723278d95c3d26  work/phase2/w4/sources/gaudron.pdf
+a2bb1b4b57ad60f569f0ae55a6c92c5abfb5c2e235df4654c67a7c798f0fb4c3  work/phase2/w4/sources/jutila.pdf
+e42438b3d59f439213b994f8beef2ff23f73a239b29c235928053b66d6afbf05  work/phase2/w4/sources/landau.pdf
+6f3bdd910b61a6e096aee7dbb474b8398824a1138cc1a86349d7f4b16aba38f7  work/phase2/w4/sources/mv-frontmatter.pdf
+2653a43844f6391bf8419cfad204f747703a82f1e72e2781ee037b4f3bc5ce5c  work/phase2/w4/sources/shapira.pdf

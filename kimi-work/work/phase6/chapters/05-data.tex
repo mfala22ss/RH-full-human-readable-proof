@@ -1,0 +1,36 @@
+\section{Admissible data exist at every large scale}
+
+\subsection{The record and its ingredients}
+
+The structure `Data P`, defined in `src/New/Data/AdmissibleData.lean:22-45`, packages the logarithms $\log X$, $\log B$ and $\log X_1$, a tower exponent $s$, ranks $m$ and $r$, thick places, two level primes, and a principal algebraic element whose product with its conjugate has ideal norm given by their product. It further records scale gaps, rank brackets, the sparsity relation and short prime windows. This is the common input to the analytic, automorphic and arithmetic blocks.
+
+The proof constructor uses several distinct facts. A prime-window theorem places primes $p\equiv1\pmod{M_\omega(s)^2}$ with logarithms in prescribed short intervals. Two powers chosen near exponentials control $m$ and $r$. A class-group pigeonhole finds the required principal ideal product. A simultaneous Behrend construction supplies enough thick places with no three-term relation under the relevant exponents. The final density calculation compares its lower cardinality bound with the required proportion of the cyclotomic tower degree.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.95\linewidth,height=.49\textheight,keepaspectratio]{spine.pdf}
+\caption{The compact proof spine used in this paper. Boxes without a grade label combine named inputs. The diagram is architectural, not a complete import graph.}
+\end{figure}
+
+The two auxiliary combinatorial steps themselves are straightforward. For `exists_three_term_free`, a Behrend sphere is injected into a cyclic coset using a mixed radix with ratio $LM$. The order condition prevents wraparound. If the displayed two-power relation held, base-$(LM)$ comparison would give a three-term relation in the sphere, and the squared-distance identity would force the outer points to coincide contrary to $i<j$. The Lean proof is at `DataExist.lean:20-36`; the Shapira comparison is verified as background with a different formulation.
+
+For `exists_mul_principal`, the class number $h$ gives at most $h$ possibilities for the first ideal in each of $h+1$ pairs. Two share a class. From $I_iJ_i$ and $I_jJ_j$ principal, the associated second ideals have the same class, hence so does $I_iJ_j$. This is the proof at `DataExist.lean:41-45`.
+
+The full constructor is the first of our EXPLAINED entries. In the derivation below, $a=\varepsilon/6$, $W=e^{ay}$, $Q=N_0d$, and $D$ has an arbitrary fixed class number $h$. The phase-specific labels (N), (K), (M), (S), (A), (B), (T), (D1) and (D3) identify the numerical inputs actually consumed, not universal axioms.
+
+\subsection{Proof of the constructor}
+%%INSERT:spine-data-proof
+
+\subsection{Numerical checks and limitations}
+
+For a scale-only check, take $a=0.0008$, $y=250000$ and $n=7$. Then $ay=200$, so the factor is $W=e^{200}$. To six significant figures, $W\approx7.225974\times10^{86}$. The bounds $10^{12}y^2=6.25\times10^{22}$, $(8019+2)10368^7y^8\approx1.576207920071\times10^{75}$, $2h+10^6$ with toy $h=3$, and $8019\cdot2^7\cdot7y$ are below it. The corresponding factorial and tower assertions are not being demonstrated numerically; only the eventual inequalities available to the constructor are checked.
+
+A second check tests the decisive density chain directly with $A=1,n=2,W=100,H=2,Z=20,\#T=1$. Define $q=H^n/(nH^2)=1/2$. Then
+$$An2^nWH^2=1\cdot2\cdot2^2\cdot100\cdot2^2=3200,$$
+so $qAn2^nWH^2=1600$. The inequalities (D0) to (D3) read here
+$$AZ=20\le1600\le \#T\cdot W^4=10^8\le\#T\cdot W^6=10^{12}.$$
+The first comparison is not an equality, and this check does not claim that $20=\#T W^4$, which would be false.
+
+If the large-$x$ or small-$\varepsilon$ condition is removed, the eventual dominance statements cannot be used. If the exact prime-window input is removed, the primes and their congruence properties disappear. If the class-number finiteness or Behrend order condition is removed, the two combinatorial constructions no longer yield witnesses. If scale positivity is removed, the last division by $\log b$ and later index and covolume bounds have no justification.
+
+The analytic prime-window declaration remains a named Lean input whose comparison with Montgomery and Vaughan Corollary 11.19 is pending. The mathematical constructor is nevertheless expanded at the declared dependency level. Exposition grade and bibliographic verification deliberately remain separate labels.

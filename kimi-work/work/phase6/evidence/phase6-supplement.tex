@@ -1,0 +1,1952 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs,booktabs,longtable,array,tabularx}
+\usepackage{graphicx,enumitem,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{unicode-math}
+\usepackage{fvextra}
+\setmainfont{TeX Gyre Pagella}
+\setmathfont{Latin Modern Math}
+\setmonofont{DejaVu Sans Mono}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\providecommand{\lean}[1]{}
+\providecommand{\uses}[1]{}
+\setlist{nosep,leftmargin=2.2em}
+\setdescription{font=\normalfont\bfseries}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{.4em}
+\setlength{\parindent}{1.7em}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Phase 4 to 6 derivations and evidence},pdfauthor={Meshaal Alenezi with AI assistance},pdfsubject={Phase 4 to 6 derivations and evidence},pdfkeywords={Lean, automorphic forms, heights, source audit}}
+\title[Phase 4 to 6 derivations and evidence]{Phase 4 to 6 derivations and evidence\\[5pt]
+\large Exact source versions, corrected grades, residuals and validation}
+\author{Meshaal Alenezi with AI assistance}
+\date{15 December 2026}
+\thanks{This supplement accompanies the unchanged accepted Phase 5 paper and blueprint. All new exposition verdicts are self-review, not independent referee approval. No Prove2Me write was made.}
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+\section*{How to read this record}
+\addcontentsline{toc}{section}{How to read this record}
+This is a combined evidence record, not a new proof or an independent referee report. Its three components are deliberately ordered so that earlier frozen evidence cannot be confused with the corrected current status.
+
+\begin{enumerate}
+\item The original accepted Phase 5 main paper, 135 pages, included unchanged as a PDF.
+\item The original accepted Phase 5 blueprint, 127 pages, also included unchanged.
+\item The present Phase 6 evidence supplement: source provenance, corrected grade audit, residual work, all 45 coverage rows, the current JustRH hypothesis comparison, and full new explanatory reports.
+\end{enumerate}
+
+External papers are read only in the exact obtained versions. Rubinstein's zeta v2 and shortened-outline v1.5.15 were not obtained, so no thirteen-hypothesis v2 audit is claimed. \texttt{docs/\allowbreak{}06} was not found and is not described as read. The remaining attribution tasks are explicitly pending.
+
+All new local Checks in this supplement use Lean 4.33.1 unless explicitly identified otherwise. The pinned compact project specifies Lean 4.35.0 and was not replayed globally. Failed and rejected small checks are included next to their corrections. No Prove2Me writes were made.
+
+\section{Source register}
+\paragraph{Phase 6 source register}
+
+\paragraph{Scope and caution}
+
+This register records texts read for the comparison, not independent referee approval. A named external section is not evidence that our prose matches Lean, nor that a different statement follows from a Lean declaration. All comparisons below keep our compact source fixed at \texttt{lsernau/\allowbreak{}grh-lean}, \texttt{grh-compact}, commit \texttt{\seqsplit{72fead102f663d5c7a407964a13dc0cf9d977207}}.
+
+\paragraph{Sources obtained and read}
+
+\subparagraph{Banks}
+
+William D. Banks, "The Alpöge-Claude proof of the Riemann Hypothesis".
+
+arXiv:2612.09198v1, 5 December 2026, 39 pages.
+
+\par\noindent\hspace{1em}\textbullet\ Retrieved before this continuation: \texttt{\seqsplit{.scratch/phase6/sources/banks-2612.09198.pdf}}, 804193 bytes.
+\par\noindent\hspace{1em}\textbullet\ Text extracted locally with \texttt{pdftotext -layout}.
+\par\noindent\hspace{1em}\textbullet\ Sections read: contents and Sections 1 to 10, with the proof outlines in Sections 7 and 8 read at the text level.
+\par\noindent\hspace{1em}\textbullet\ Its own scope statement says that Sections 3, 4 and 8 and Lemma 6.1 give complete deductions except for the sketch of Proposition 3.2. Theorem A, Theorem B and Theorem C are outlined, not proved in ordinary mathematics.
+\par\noindent\hspace{1em}\textbullet\ It also says that none of its exposition is itself certified by Lean and that its author did not run the full build or Comparator.
+
+\subparagraph{Rubinstein, shortened proof}
+
+Michael O. Rubinstein, "An outline of the shortened proof of the Riemann Hypothesis", version 1.5.14, 11 December 2026, 61 pages.
+
+\par\noindent\hspace{1em}\textbullet\ URL: \nolinkurl{https://www.math.uwaterloo.ca/~mrubinst/alpoge\_claude\_grh/outline\_versions/rh-outline-v1.5.14.pdf}.
+\par\noindent\hspace{1em}\textbullet\ PDF: \texttt{\seqsplit{.scratch/phase6/sources/rh-outline-v1.5.14.pdf}}, 759976 bytes, SHA-256 \texttt{\seqsplit{ce8e436734f1e83ce8b05957f4737827d98ebd0ff14b0c0679dbed3e17b41bcf}}.
+\par\noindent\hspace{1em}\textbullet\ TeX: \texttt{\seqsplit{.scratch/phase6/sources/rh-outline-v1.5.14.tex}}, 229162 bytes, SHA-256 \texttt{\seqsplit{ef2129d8811e67b5bca99182086467e707866deb6b84e340180bf9fe2fe4689a}}.
+\par\noindent\hspace{1em}\textbullet\ Sections read: outline and status, analytic reduction, mechanism, deduction from A, B and C, outlines of A, B and C, and the list of worked examples.
+\par\noindent\hspace{1em}\textbullet\ Its own status statement labels Theorem 4.1 as from Lean with an outline and Theorems A, B and C in Sections 11 to 14 as from Lean with no ordinary proof. This is not interchangeable with a complete paper proof.
+\par\noindent\hspace{1em}\textbullet\ The prior attempts to obtain the linked outline v1.5.15 PDF and TeX returned 404. Those newer texts were not read.
+
+\subparagraph{Rubinstein, original zeta account}
+
+Michael O. Rubinstein, "The Alpöge-Claude proof of the Riemann hypothesis explained for the Riemann zeta function", v1, 21 November 2026, 164 pages.
+
+\par\noindent\hspace{1em}\textbullet\ URL: \nolinkurl{https://www.math.uwaterloo.ca/~mrubinst/alpoge\_claude\_grh/zeta-paper.pdf}.
+\par\noindent\hspace{1em}\textbullet\ PDF: \texttt{\seqsplit{.scratch/phase6/sources/zeta-paper.pdf}}, 1627433 bytes, SHA-256 \texttt{\seqsplit{667d88b3c375adf0466678094f452ca966aef0f4d368f6340d2bd5328b7fb706}}.
+\par\noindent\hspace{1em}\textbullet\ TeX: \texttt{\seqsplit{.scratch/phase6/sources/zeta-paper.tex}}, 668443 bytes, SHA-256 \texttt{\seqsplit{72fdb4b3ab458670db577652547c74c9521b370d76a40f933beab2530ad1ff10}}.
+\par\noindent\hspace{1em}\textbullet\ Read: version and status statements, Section I.10 summary table, and the structural comparison with the shortened proof.
+\par\noindent\hspace{1em}\textbullet\ This v1 text follows the original two-prime, windows and lattice-slope architecture. Its main inequality (M) is not proved outright there. It is a background comparison, not a substitute for the later shortened-proof source.
+\par\noindent\hspace{1em}\textbullet\ The prior attempts to obtain the linked zeta v2 PDF and TeX returned 404. The index describes thirteen numbered hypotheses in that unavailable newer version. Their statements are not present in v1, and none of the thirteen has been read or audited here.
+\par\noindent\hspace{1em}\textbullet\ A web search for the exact v2 filenames returned no alternative copy. Ceramic returned a provider error; Linkup returned no results. No claims about the content of v2 are made.
+
+\subparagraph{Adriazola}
+
+Jimmie Adriazola, \texttt{RH-Alpöge-Reconstruction}, cloned revision \texttt{\seqsplit{4996191fc9c2e2e988efa2bd8fb6de4dca58b3eb}}, origin \nolinkurl{https://github.com/jimjamzola/RH-Alpöge-Reconstruction.git}.
+
+\par\noindent\hspace{1em}\textbullet\ JustRH manuscript TeX and PDF: \texttt{\seqsplit{.scratch/phase6/sources/adriazola/JustRH/}}.
+\par\noindent\hspace{1em}\textbullet\ The current TeX has 21 numbered \texttt{hypothesis} environments, including alternatives outside the older Theorem A dependency set. Corollary 17.19 also has an unnumbered branch condition and two alternative budget conditions. The manuscript has not been independently verified.
+\par\noindent\hspace{1em}\textbullet\ Read: Introduction and landmine table, all hypothesis declarations, the mass-formula Proposition 15.3 and its case at 2, Definition 16.1 and Proposition 16.4, Corollary 17.19, the current assembly, \texttt{docs/\allowbreak{}Landmine\_\allowbreak{}Triage.\allowbreak{}tex}, \texttt{\seqsplit{docs/Lean\_Pinning\_Ledger\_Sernau.md}}, and \texttt{\seqsplit{docs/Lean\_Pinning\_Second\_Pass\_Sernau.tex}}.
+\par\noindent\hspace{1em}\textbullet\ The older triage's list and current manuscript differ. Old landmine 15.3 is now a proved proposition, and the former finite-correction hypotheses are now a definition and a proved proposition. These version distinctions are recorded in \texttt{LANDMINES-AUDIT.\allowbreak{}md}.
+\par\noindent\hspace{1em}\textbullet\ The triage note refers to the original release at \texttt{40e56ba} and to a 297-page reconstruction at \texttt{b50dae1}. The second-pass note concerns the readable edition of our source commit. These are different objects, and their labels are kept distinct.
+\par\noindent\hspace{1em}\textbullet\ The second-pass note explicitly says that section matches are by role, not term by term. It identifies the no-windows, fixed-auxiliary-data, no-selection, no-node-gap, and one-twist-per-prime features of the shortened edition. It also states that the apparent one-shift versus every-shift quantifier issue must be settled before certification.
+
+\paragraph{Sources unavailable}
+
+\par\noindent\hspace{1em}\textbullet\ Rubinstein zeta paper v2, revised 9 December 2026: not obtained. The older v1 above is used only with its version label.
+\par\noindent\hspace{1em}\textbullet\ Rubinstein shortened outline v1.5.15, revised 11 December 2026: not obtained. The older v1.5.14 above is used only with its version label.
+\par\noindent\hspace{1em}\textbullet\ \texttt{docs/\allowbreak{}06}: absent from the repository and attachments after prior searches including hidden and ignored files. The inline eight-part standard supplied by the user is the working grading rule. No clause of \texttt{docs/\allowbreak{}06} is claimed to have been read.
+\par\noindent\hspace{1em}\textbullet\ A full primary text of Montgomery and Vaughan containing Corollary 11.19 and Lemma 15.1 was not obtained in Phase 5. The Phase 3 Lemma 15.1 statement is now recorded as a secondary comparison only; the requested primary comparisons remain pending.
+\par\noindent\hspace{1em}\textbullet\ \texttt{chktex}: unavailable, not passed.
+
+\texttt{\seqsplit{work/phase6/source-downloads.json}} records the new download attempts and hashes. The saved Banks file has not been re-downloaded or replaced.
+
+\section{Grade re-audit}
+\paragraph{Phase 6 re-audit of the fifteen EXPLAINED entries}
+
+\paragraph{Standard and outcome}
+
+The grading applies to exposition, not to whether Lean accepts a declaration. All eight requested components must contain substantive mathematics: plain statement, precisely identified objects and Lean locations, purpose, motivating idea before algebra, complete proof at the chosen dependency level, worked numerical example, failure analysis for the hypotheses actually used, and remaining background. Generic generated prose, an eventual example with no numerical calculation, or a source citation by itself does not satisfy a component.
+
+The audit read the entry text in \texttt{\seqsplit{deliver/phase5/entries-with-explanation-status.json}}, the corresponding proof declarations at the pinned compact commit, and the Phase 5 renderer fields for purpose, definitions, idea, examples, failures and background. The retained numerical examples are not confused with witnesses for the full theorem. They check only the finite calculation they display, with approximations such as $\exp(16)$ marked as approximations rather than exact decimal equalities in the new paper.
+
+\textbf{Corrected starting count: 9 EXPLAINED, 27 CHECKED, 9 INFERRED.} Six entries are returned from EXPLAINED to CHECKED because their current text does not yet provide the complete proof promised by the grade. This is not a change in mathematical truth or kernel status.
+
+\paragraph{Retained EXPLAINED}
+
+\begingroup\setlength{\tabcolsep}{2pt}\scriptsize
+\begin{longtable}{p{.18\linewidth}p{.76\linewidth}}
+\toprule
+Entry & Reason the eight parts are substantive\\
+\midrule\endhead
+\texttt{spine-data} & \texttt{DataExist.\allowbreak{}lean:52-108} is expanded: eventual bounds, two power-near constructions, modulus bounds, two prime-window uses, class-group choice, Behrend order, scale fields and final tower-degree density. Numerical scale and density checks are explicit, and the remaining prime-window attribution is separated.\\
+\texttt{spine-volume} & \texttt{TriangleNorms.\allowbreak{}lean:20-66} and \texttt{RowVolume.\allowbreak{}lean:37-58} are expanded through both inductions, the zero-scalar branch, the Hecke pairing, normalization, determinant product, cost recurrence and nonvanishing from injectivity. No hidden nonzero sequential scalar is used.\\
+\texttt{spine-star} & \texttt{New/\allowbreak{}Main.\allowbreak{}lean:121-146} is fully compared, including the exact sign of $h$, missing dimensions, index, positive-dimensional division and scale absorption. Its numerical example checks the actual first comparison and final budget.\\
+\texttt{spine-A} & \texttt{\seqsplit{ShortAndEnough.lean:138-168}} explains the rational scalar, the two length requirements and the \texttt{IndexDvd} construction, with each named input attached to the clause it discharges. The failure section correctly isolates the rational nonzero scalar and the index input.\\
+\texttt{spine-family} & \texttt{LongForms.\allowbreak{}lean:78-92} is a short assembly: exact-span replacement by the selected translate set, basis extraction from that span, representation through A, inheritance of the index, dimension and covariance bounds. At this declared dependency level no deeper step is hidden.\\
+\texttt{spine-C} & \texttt{LongForms.\allowbreak{}lean:63-71} supplies the fit family, reciprocal squared-volume identity, both height bounds, nonnegativity of the constant family and final scale rearrangement. The numerical example tests the signed height combination and illustrates why individual heights need not be positive.\\
+\texttt{spine-product-formula} & The finite prime-support argument is complete. The $-6/5$ example calculates all three prime exponents and the cancellation. Removing $q=0$ or a supporting prime is analyzed explicitly.\\
+\texttt{ch2-jet-size} & \texttt{SizeEstimates.\allowbreak{}lean:55-60} is a complete factorial and logarithm calculation: factorial divisibility, ascending-factorial bound, monotonicity and the harmless nonnegative normalization term. Its toy index example and boundary analysis are real calculations.\\
+\texttt{spine-rh} & The specialization is complete: in the open strip, $s=1$ is excluded by $\Re s<1$ and $-2(n+1)$ is excluded by $\Re s>0$, so \texttt{riemannHypothesis} gives $riemannZeta\_eq\_zero\_re$ exactly. This does not promote its more substantial ancestor entries by transitivity.\\
+\bottomrule
+\end{longtable}\endgroup\normalsize
+
+\paragraph{Returned to CHECKED}
+
+\begingroup\setlength{\tabcolsep}{2pt}\scriptsize
+\begin{longtable}{p{.15\linewidth}p{.40\linewidth}p{.39\linewidth}}
+\toprule
+Entry & What the current exposition still omits & Required repair before any later promotion\\
+\midrule\endhead
+\texttt{spine-polar} & The prose names the five \texttt{IsPolar} fields and the source lemma calls but does not display the actual finite-prime Laplace sum or the residue-limit calculation. "Applying it" is not the promised complete proof. & Supply the change-of-variables sum, the two-channel residue numerator, each denominator factor, and the meromorphic uniqueness argument, then recheck against \texttt{PrimeError.\allowbreak{}lean:69-111}.\\
+\texttt{spine-crude} & The proof compresses the entire remainder and weight algebra into "expand" and "absorb". It never exhibits the finite monomial bound nor the scale conversion used at \texttt{\seqsplit{ShortAndEnough.lean:74-82}}. & State the coefficient and exponent bounds, including sign, before applying $D.le\_of\_hasLogBound$.\\
+\texttt{spine-window} & The text gestures at $k\asymp t^2/9$ and factorial domination but does not write the actual integrand, the negative $e^{-t}$ contribution, or the inequalities that dominate the auxiliary tails. & Reconstruct the exact integral and its three contributions from \texttt{\seqsplit{OneSidedCriterion.lean:73-105}}, including the sign away from $[t,t^2]$.\\
+\texttt{ch3-height-nonneg} & The proof says "bound the norm" without recording field degree, norm valuation, finite support or the use of conjugate embeddings. & Expand \texttt{Heights.\allowbreak{}lean:65-77} into the archimedean and nonarchimedean calculations and state how algebraic finiteness makes the product finite.\\
+\texttt{spine-ratio-sq} & "Heights add" suppresses the cost of the common scalar and the arithmetic that turns $m$ one-lift bounds into the stated coefficient. & Expand \texttt{LongForms.\allowbreak{}lean:19-32}, including the $mD.B\_0$ identity, product of heights, constants and powers.\\
+\texttt{spine-grh} & The unit-class and parameter calculations are summarized as applicable. The change-of-level zero factor and the pole exception are named, not calculated. & Expand \texttt{New/\allowbreak{}Main.\allowbreak{}lean:174-190}, including $N\_0=18480q$, the class $9240q-1$, its square, the epsilon bounds, and the finite Euler-factor preservation of the zero.\\
+\bottomrule
+\end{longtable}\endgroup\normalsize
+
+\paragraph{Corrected status semantics}
+
+CHECKED remains a meaningful grade: the prose was matched to the source, but the delivered explanation does not yet meet the complete eight-part standard. No entry is raised merely because Banks, Rubinstein or Adriazola has a related outline. External material can guide a repair, but it cannot replace a source-matched proof.
+
+The next promotions, if any, must include the full eight parts in this phase rather than retroactively changing the verdict above. They are recorded separately in \texttt{RESIDUAL-WORK.\allowbreak{}md} and the corrected final entry table.
+
+\section{Current attribution ledger}
+\paragraph{Current attribution ledger}
+
+\texttt{VERIFIED} means a primary text was compared at a named theorem or page, not that the external theorem is substituted for the Lean proof. \texttt{PENDING} means a required comparison is incomplete. \texttt{NOT\_\allowbreak{}NEEDED} means the displayed derivation is expanded from the Lean source itself. These labels do not alter the mathematical exposition grades.
+
+\paragraph{PENDING}
+
+\subparagraph{\texttt{spine-data}}
+
+Compare \texttt{\seqsplit{exists\_prime\_modEq\_one\_log\_mem}} with the primary statement of Montgomery and Vaughan Corollary 11.19. Match eventual uniformity, $k>1$, $M^k\le W^A$, $4\mid M$, and $\log p\in[U,U+W]$. The expanded constructor at \texttt{DataExist.\allowbreak{}lean:52-108} remains valid at this declared input level. Lack of a full primary-book comparison must not be presented as a missing local algebraic derivation.
+
+\subparagraph{\texttt{spine-landau}}
+
+Compare \texttt{IsPolar.\allowbreak{}landau} with Montgomery and Vaughan Lemma 15.1, using the exact compact hypotheses from \texttt{\seqsplit{PolarLandau.lean:34-36,88-89}}:
+
+\par\noindent\hspace{1em}\textbullet\ $\beta>0$.
+\par\noindent\hspace{1em}\textbullet\ $E$ is measurable and $|E(v)|\le C e^v$ for every $v\ge0$.
+\par\noindent\hspace{1em}\textbullet\ $\Phi$ is meromorphic and equals $\int_0^\infty E(v)e^{(1-s)v}\,dv$ for $\Re s>2$.
+\par\noindent\hspace{1em}\textbullet\ $(s-1)\Phi(s)$ is analytic on $\Re s\ge1$.
+\par\noindent\hspace{1em}\textbullet\ For every $\rho$ with $\Re\rho>0$, the punctured limit of $(z-\rho)\Phi(z)$ is $r(\rho)$.
+\par\noindent\hspace{1em}\textbullet\ For every real $x>\beta$, $\Re r(x)\ge0$.
+\par\noindent\hspace{1em}\textbullet\ Eventually $E(v)\le e^{(\beta-1)v}$.
+\par\noindent\hspace{1em}\textbullet\ The conclusion is $r(\rho)=0$ whenever $\Re\rho>\beta$.
+
+Track the corrected measure $K e^{\beta v}-E(v)e^v$, its complex moment-generating function, endpoint supremum and residue normalization. The secondary formulations in Banks and Rubinstein do not discharge this exact primary-source comparison. No book wording is supplied from memory.
+
+\paragraph{VERIFIED background comparisons}
+
+\par\noindent\hspace{1em}\textbullet\ \texttt{ch1-behrend}: Shapira Theorem 1, author PDF pages 1-2, was compared with \texttt{DataExist.\allowbreak{}lean:20-36}. Its integer-set formulation differs from the cyclic-coset Lean statement, so the local sphere proof is used instead.
+\par\noindent\hspace{1em}\textbullet\ \texttt{ch1-quad-twist}: Jutila Theorem 2, page 193, was compared with the zero-density argument. Its character family, exponent and normalization differ from the Lean declaration, so no direct application is asserted.
+
+\paragraph{NOT\_NEEDED after direct expansion}
+
+\par\noindent\hspace{1em}\textbullet\ \texttt{ch3-exchange}: the compact top standard exchange, one-plane descent and equal-rank nonvanishing argument are expanded rather than replaced by Gan, Qiu and Takeda. Their work remains background, not a direct dropped-in premise.
+\par\noindent\hspace{1em}\textbullet\ Entries without a required external premise: their source declarations are cited at exact Lean locations rather than attributed to an invented theorem number. A no-citation label is not literature verification.
+
+\paragraph{Version correction}
+
+The old \texttt{\seqsplit{deliver/phase5/ATTRIBUTION.md}} still listed \texttt{ch3-exchange} under PENDING even though the accepted Phase 5 report and entry ledger later closed its local expansion and changed its attribution to NOT\_NEEDED. This file records the final position: only the two Montgomery and Vaughan comparisons above remain PENDING. The old file is preserved as evidence, not edited retroactively.
+
+\section{Residual work}
+\paragraph{Residual work after the grade correction}
+
+\paragraph{Outcome}
+
+\textbf{Current count: 11 EXPLAINED, 27 CHECKED, 7 INFERRED.} Starting from the corrected 9 / 27 / 9 count, \texttt{spine-B} and \texttt{spine-one-sided} were promoted from INFERRED to EXPLAINED after full eight-part local explanations. No other residual was promoted by an external analogy.
+
+Both promotions are self-review at their stated dependency level. The compact Lean 4.35.0 project was not replayed. The tiny new checks were compiled under Lean 4.33.1.
+
+\paragraph{\texttt{spine-B}}
+
+Source: \texttt{\seqsplit{src/New/Endgame/ShortAndEnough.lean:173-178}}, with \texttt{\seqsplit{src/New/Heights/OneDeterminant.lean:90-111}} and \texttt{\seqsplit{src/New/Filling/FillingTheorem.lean:22-47}}.
+
+\par\noindent\hspace{1em}\textbullet\ Phase 6 Attempt 1: \textbf{successful}. Expanded the logarithmic potential in \texttt{exists\_\allowbreak{}few\_\allowbreak{}translates}, the nonzero-dimensional proof, the $\eta=b^{-2}$ instantiation, and the range comparison needed for \texttt{Data.\allowbreak{}enough\_\allowbreak{}forms}.
+\par\noindent\hspace{1em}\textbullet\ The former missing crude energy block was not assumed complete. The accepted Phase 5 report at \texttt{\seqsplit{work/phase5/energy/RESOLUTION.md}} was rechecked for packet hypotheses, correlation/head-density normalization and the numerical sieve comparison.
+\par\noindent\hspace{1em}\textbullet\ Eight-part report: \texttt{spine-B.\allowbreak{}report.\allowbreak{}md}.
+\par\noindent\hspace{1em}\textbullet\ A new numerical check gives $100\log101\approx461.512052$ for the toy $b=10,D=20,C=5$ normalization. This value replaces the incorrect earlier scratch estimate. Lean compiles only the weaker explicit bound $100\log101<500$, proved via $101<\exp 5$; it does not certify the decimal approximation.
+
+\paragraph{\texttt{spine-one-sided}}
+
+Source: \texttt{\seqsplit{src/New/Main.lean:149-167}}, with the accepted Phase 5 expansion \texttt{\seqsplit{deliver/phase5/spine-data.report.md}} and source files \texttt{DataExist.\allowbreak{}lean}, \texttt{ShortAndEnough.\allowbreak{}lean}, \texttt{OneSidedCriterion.\allowbreak{}lean} and \texttt{Magnitudes.\allowbreak{}lean}.
+
+\par\noindent\hspace{1em}\textbullet\ Phase 6 Attempt 1: \textbf{successful}. Expanded the exact normalized identity by $maT$, the window modification of only \texttt{logX₁}, the star and window bounds, and the final exponent absorption.
+\par\noindent\hspace{1em}\textbullet\ Explicit verified details: $t_0=10^6\log x$, $D'.x_1=e^u$, $\#D'.tops=\operatorname{towerDeg}(D.s)$, and the paired second-scale terms cancel only after division by $aT$.
+\par\noindent\hspace{1em}\textbullet\ Eight-part report: \texttt{\seqsplit{spine-one-sided.report.md}}.
+\par\noindent\hspace{1em}\textbullet\ The actual source shows that the earlier \texttt{exists\_\allowbreak{}data} blocker has been replaced by an explicit constructor. Pending Montgomery and Vaughan attribution remains separate and does not make this exposition incomplete at that dependency level.
+
+\paragraph{Local checks and rejected checks}
+
+\texttt{python3 work/\allowbreak{}phase6/\allowbreak{}checks/\allowbreak{}numerical.\allowbreak{}py} writes \texttt{checks/\allowbreak{}numerical.\allowbreak{}json} and exits 0. It verifies the toy numerical inequalities. Two earlier scratch decimal estimates were corrected to the actual computed values.
+
+\texttt{lean work/\allowbreak{}phase6/\allowbreak{}checks/\allowbreak{}OneSidedChecks.\allowbreak{}lean} and \texttt{lean work/\allowbreak{}phase6/\allowbreak{}checks/\allowbreak{}SpineBChecks.\allowbreak{}lean} both exited 0 with empty diagnostics on the second Lean invocation for the latter. \texttt{OneSidedChecks.\allowbreak{}lean:21} proves a strict real-rpow comparison from $1<X$ and $-0.47<-0.46$.
+
+Rejected tooling attempts are retained rather than hidden:
+
+\par\noindent\textbf{1.} A direct IEEE-double comparison of $\exp(-940)$ and $\exp(-920)$ failed because both underflow to zero. The numerical script now compares logarithms and explicitly proves $\log(2\cdot3840)+2000(-0.47+0.46)<0$.
+\par\noindent\textbf{2.} A draft used \texttt{native\_\allowbreak{}decide} on \texttt{Real.\allowbreak{}log 101}. This is not a valid transcendental numerical proof and was removed before any acceptance. The final compiled proof uses \texttt{Real.\allowbreak{}log\_\allowbreak{}lt\_\allowbreak{}iff\_\allowbreak{}lt\_\allowbreak{}exp} and an elementary exponential comparison. A first usage of \texttt{Real.\allowbreak{}exp\_\allowbreak{}lt\_\allowbreak{}exp} did not rewrite the hypothesis as intended; \texttt{\seqsplit{SpineBChecks-attempt1.log}} preserves its error. There are no \texttt{sorry}, \texttt{admit}, or \texttt{native\_\allowbreak{}decide} commands in the final check files.
+
+These checks do not recompile compact source modules and do not certify any deep background theorem.
+
+\paragraph{Remaining seven residuals}
+
+No new failed proof attempt was made on the following entries during this local-first stage. Their existing blockers remain in \texttt{GAPS.\allowbreak{}md}, and any future attempt is capped by the user's limit rather than replaced with vague background.
+
+\begingroup\setlength{\tabcolsep}{2pt}\scriptsize
+\begin{longtable}{p{.18\linewidth}p{.76\linewidth}}
+\toprule
+Entry & Current exact blocker\\
+\midrule\endhead
+\texttt{ch2-root} & The multivariable polynomial and filtration calculation at \texttt{RootLemma.\allowbreak{}lean:121-143}, especially \texttt{hj} in \texttt{V} and the final use of \texttt{D}.\\
+\texttt{ch3-low-jumps} & Per-letter depth and cup-product bounds at \texttt{FewLowJumps.\allowbreak{}lean:35-163}, used at \texttt{\seqsplit{ExponentTheorems.lean:76-86}}.\\
+\texttt{ch3-sparse-cups} & Cut packing and geometric-sum normalization at \texttt{\seqsplit{SparseThickLetters.lean:261-271}}.\\
+\texttt{spine-crude-rows} & The delta formula and period/rescaling interactions in the final square-root cancellation at \texttt{CrudeRows.\allowbreak{}lean:211-247}.\\
+\texttt{ch3-twist} & Hypothesis preparation for $exists\_anticyclotomic\_twist$ at \texttt{TwistForRows.\allowbreak{}lean:20-44}; the global twisting theorem is a named input.\\
+\texttt{spine-fit} & Representation-row existence, odd-class Selmer bound and the common budget at \texttt{\seqsplit{FitTwistsExist.lean:27-65}}.\\
+\texttt{ch3-lift-ratio} & $norm\_det\_compressedGramOp\_arch\_le$ and its p-adic analogue at \texttt{\seqsplit{LiftVolumeHeight.lean:47-72,76-101}}.\\
+\bottomrule
+\end{longtable}\endgroup\normalsize
+
+An external exposition discussing Selmer groups, twisted determinants or Bessel estimates is not a closure proof for any of these local declarations.
+
+\appendix
+\section{Corrected grade audit and remaining gaps}\label{sec:grades}
+The grade labels below describe this paper's exposition only. They do not alter the proof status of a Lean declaration. The starting Phase 5 grades were re-audited before any paper assembly.
+
+\paragraph{Standard and outcome}
+
+The grading applies to exposition, not to whether Lean accepts a declaration. All eight requested components must contain substantive mathematics: plain statement, precisely identified objects and Lean locations, purpose, motivating idea before algebra, complete proof at the chosen dependency level, worked numerical example, failure analysis for the hypotheses actually used, and remaining background. Generic generated prose, an eventual example with no numerical calculation, or a source citation by itself does not satisfy a component.
+
+The audit read the entry text in \texttt{\seqsplit{deliver/phase5/entries-with-explanation-status.json}}, the corresponding proof declarations at the pinned compact commit, and the Phase 5 renderer fields for purpose, definitions, idea, examples, failures and background. The retained numerical examples are not confused with witnesses for the full theorem. They check only the finite calculation they display, with approximations such as $\exp(16)$ marked as approximations rather than exact decimal equalities in the new paper.
+
+\textbf{Corrected starting count: 9 EXPLAINED, 27 CHECKED, 9 INFERRED.} Six entries are returned from EXPLAINED to CHECKED because their current text does not yet provide the complete proof promised by the grade. This is not a change in mathematical truth or kernel status.
+
+\paragraph{Retained EXPLAINED}
+
+\begingroup\setlength{\tabcolsep}{2pt}\scriptsize
+\begin{longtable}{p{.18\linewidth}p{.76\linewidth}}
+\toprule
+Entry & Reason the eight parts are substantive\\
+\midrule\endhead
+\texttt{spine-data} & \texttt{DataExist.\allowbreak{}lean:52-108} is expanded: eventual bounds, two power-near constructions, modulus bounds, two prime-window uses, class-group choice, Behrend order, scale fields and final tower-degree density. Numerical scale and density checks are explicit, and the remaining prime-window attribution is separated.\\
+\texttt{spine-volume} & \texttt{TriangleNorms.\allowbreak{}lean:20-66} and \texttt{RowVolume.\allowbreak{}lean:37-58} are expanded through both inductions, the zero-scalar branch, the Hecke pairing, normalization, determinant product, cost recurrence and nonvanishing from injectivity. No hidden nonzero sequential scalar is used.\\
+\texttt{spine-star} & \texttt{New/\allowbreak{}Main.\allowbreak{}lean:121-146} is fully compared, including the exact sign of $h$, missing dimensions, index, positive-dimensional division and scale absorption. Its numerical example checks the actual first comparison and final budget.\\
+\texttt{spine-A} & \texttt{\seqsplit{ShortAndEnough.lean:138-168}} explains the rational scalar, the two length requirements and the \texttt{IndexDvd} construction, with each named input attached to the clause it discharges. The failure section correctly isolates the rational nonzero scalar and the index input.\\
+\texttt{spine-family} & \texttt{LongForms.\allowbreak{}lean:78-92} is a short assembly: exact-span replacement by the selected translate set, basis extraction from that span, representation through A, inheritance of the index, dimension and covariance bounds. At this declared dependency level no deeper step is hidden.\\
+\texttt{spine-C} & \texttt{LongForms.\allowbreak{}lean:63-71} supplies the fit family, reciprocal squared-volume identity, both height bounds, nonnegativity of the constant family and final scale rearrangement. The numerical example tests the signed height combination and illustrates why individual heights need not be positive.\\
+\texttt{spine-product-formula} & The finite prime-support argument is complete. The $-6/5$ example calculates all three prime exponents and the cancellation. Removing $q=0$ or a supporting prime is analyzed explicitly.\\
+\texttt{ch2-jet-size} & \texttt{SizeEstimates.\allowbreak{}lean:55-60} is a complete factorial and logarithm calculation: factorial divisibility, ascending-factorial bound, monotonicity and the harmless nonnegative normalization term. Its toy index example and boundary analysis are real calculations.\\
+\texttt{spine-rh} & The specialization is complete: in the open strip, $s=1$ is excluded by $\Re s<1$ and $-2(n+1)$ is excluded by $\Re s>0$, so \texttt{riemannHypothesis} gives $riemannZeta\_eq\_zero\_re$ exactly. This does not promote its more substantial ancestor entries by transitivity.\\
+\bottomrule
+\end{longtable}\endgroup\normalsize
+
+\paragraph{Returned to CHECKED}
+
+\begingroup\setlength{\tabcolsep}{2pt}\scriptsize
+\begin{longtable}{p{.15\linewidth}p{.40\linewidth}p{.39\linewidth}}
+\toprule
+Entry & What the current exposition still omits & Required repair before any later promotion\\
+\midrule\endhead
+\texttt{spine-polar} & The prose names the five \texttt{IsPolar} fields and the source lemma calls but does not display the actual finite-prime Laplace sum or the residue-limit calculation. "Applying it" is not the promised complete proof. & Supply the change-of-variables sum, the two-channel residue numerator, each denominator factor, and the meromorphic uniqueness argument, then recheck against \texttt{PrimeError.\allowbreak{}lean:69-111}.\\
+\texttt{spine-crude} & The proof compresses the entire remainder and weight algebra into "expand" and "absorb". It never exhibits the finite monomial bound nor the scale conversion used at \texttt{\seqsplit{ShortAndEnough.lean:74-82}}. & State the coefficient and exponent bounds, including sign, before applying $D.le\_of\_hasLogBound$.\\
+\texttt{spine-window} & The text gestures at $k\asymp t^2/9$ and factorial domination but does not write the actual integrand, the negative $e^{-t}$ contribution, or the inequalities that dominate the auxiliary tails. & Reconstruct the exact integral and its three contributions from \texttt{\seqsplit{OneSidedCriterion.lean:73-105}}, including the sign away from $[t,t^2]$.\\
+\texttt{ch3-height-nonneg} & The proof says "bound the norm" without recording field degree, norm valuation, finite support or the use of conjugate embeddings. & Expand \texttt{Heights.\allowbreak{}lean:65-77} into the archimedean and nonarchimedean calculations and state how algebraic finiteness makes the product finite.\\
+\texttt{spine-ratio-sq} & "Heights add" suppresses the cost of the common scalar and the arithmetic that turns $m$ one-lift bounds into the stated coefficient. & Expand \texttt{LongForms.\allowbreak{}lean:19-32}, including the $mD.B\_0$ identity, product of heights, constants and powers.\\
+\texttt{spine-grh} & The unit-class and parameter calculations are summarized as applicable. The change-of-level zero factor and the pole exception are named, not calculated. & Expand \texttt{New/\allowbreak{}Main.\allowbreak{}lean:174-190}, including $N\_0=18480q$, the class $9240q-1$, its square, the epsilon bounds, and the finite Euler-factor preservation of the zero.\\
+\bottomrule
+\end{longtable}\endgroup\normalsize
+
+\paragraph{Corrected status semantics}
+
+CHECKED remains a meaningful grade: the prose was matched to the source, but the delivered explanation does not yet meet the complete eight-part standard. No entry is raised merely because Banks, Rubinstein or Adriazola has a related outline. External material can guide a repair, but it cannot replace a source-matched proof.
+
+The next promotions, if any, must include the full eight parts in this phase rather than retroactively changing the verdict above. They are recorded separately in \texttt{RESIDUAL-WORK.\allowbreak{}md} and the corrected final entry table.
+
+\clearpage
+\section{Coverage against external expositions}\label{sec:coverage}
+This is a map of presentation, not another kernel verification or independent acceptance of the external texts. The literal labels used in the table retain their meanings from Chapter 3. "From Lean" and "outlined" never mean that an ordinary complete proof has been supplied.
+
+\begingroup\setlength{\tabcolsep}{2pt}\scriptsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{.14\linewidth}p{.10\linewidth}p{.23\linewidth}p{.21\linewidth}p{.25\linewidth}}
+
+
+Entry & Local & Rubinstein v1.5.14 & Banks v1 & Adriazola JustRH\\
+
+\midrule\endhead
+
+ch1-behrend & CHECKED & sec:seesaw, Behrend-type thick residues; construction invoked, not proved & §5.1, sparse set; adaptation attributed to Behrend, construction not proved & §5 and §18; weight-set selection, not the same cyclic-coset theorem\\
+
+ch1-class-group & CHECKED & not separately presented & not separately presented & not separately presented\\
+
+ch1-place-thick & CHECKED & sec:seesaw, places at residue -1; definition in the data & §5.1, b-places; definition in the data & §5, weights; different shift-indexed objects\\
+
+ch1-height-row & CHECKED & sec:thmA, normalization and equations Abudget and logN; from Lean & §7.1, size less divisibility accounting; outlined & §13 and §15; period and height accounting with different normalization\\
+
+ch1-moments & CHECKED & not separately presented & §3.2, Laplace positivity sketch; no separate moment estimate & §2, Taylor moment method; proved in JustRH for its window criterion\\
+
+ch1-quad-twist & CHECKED & sec:density, choice of prime theorem; from Lean, outlined & §3.2, choice of d inside Proposition 3.2; criterion only sketched & §4, Proposition 4.2; source proof for a different two-prime window choice\\
+
+spine-polar & CHECKED & sec:box, residue proposition; proved in the source & §3.1, Lemma 3.1; proved in the source, with classical transform inputs cited & §2, transform and residues; proved in JustRH, but for its different window sum\\
+
+ch2-seesaw & CHECKED & sec:seesaw, identity 11.1; from Lean & §7.1, equation 7.2; from Lean, outlined & §14, Hypothesis 14.2; landmine, matching only by role\\
+
+ch2-root & INFERRED & not separately presented & not separately presented & not separately presented\\
+
+ch2-jet-size & EXPLAINED & sec:norm and sec:thmA, Stirling matching; role covered, monotonicity not separate & §6.1, equation 6.1 and Stirling expansion; role covered, monotonicity not separate & §13, period-frame estimates; partly landmine, not our separate monotonicity lemma\\
+
+ch2-poisson & CHECKED & sec:thmB, repeated Poisson summation inside second moment; from Lean & §7.2 and §0 background, Poisson sieve; outlined & §14, Hypothesis 14.5; landmine on Bessel estimates, not the local Poisson induction\\
+
+spine-crude & CHECKED & sec:abc, scale estimates used in cancellation; no separate crude bound & §8, error-budget scale estimates; no separate crude bound & §3 and §18, error budgets; different architecture\\
+
+ch3-exchange & CHECKED & sec:thmC, exchange identity of Siegel-Weil type; from Lean & §7.3, the chain and equality of determinant ratios; outlined & §14, Hypothesis 14.2 and related Bessel-period arguments; role only, not compact exchange\\
+
+ch3-ribet & CHECKED & sec:thmC, denominator control by Selmer groups; from Lean & §7.3, Ribet method for denominators; outlined & §17, Hypotheses 17.5 and 17.9 and related work; landmines\\
+
+ch3-low-jumps & INFERRED & sec:thmC, local Galois and Hodge inputs; no separate jump estimate & §7.3 and §9.1, local defect bounds; outlined or commentary & §17, local attachment and Selmer inputs; Hypotheses 17.5 and 17.9 landmines\\
+
+ch3-one-determinant & CHECKED & sec:det and sec:thmC, Gram determinant comparison; supporting mechanism from Lean & §4, Proposition 4.1; proved in the source for a twisted lattice, not our determinant wrapper & §15, slope comparison; Hypothesis 15.1 landmine, not compact determinant algebra\\
+
+spine-product-formula & EXPLAINED & sec:det and sec:thmC, product formula mechanism; separate rational identity not stated & §4.1, HeightLe.nonneg\_of\_one proof; proved in the source & §1 and §15, product formula and slopes; different slope formulation\\
+
+spine-data & EXPLAINED & sec:seesaw, data at scale x; existence taken from Lean & §5 and §8.1, data and scale existence; named as a source declaration, construction not proved & §18, Hypothesis 18.3; landmine about simultaneous window selection, not our existence theorem\\
+
+ch2-jet-exponent & CHECKED & sec:thmA, inert-prime gain and local error; from Lean & §6.2 to §7.1, predicted divisibility and gains; heuristic or outlined & §8 to §12, Hypotheses 8.3, 10.1, 10.3, 10.6, 11.3, 12.3 and 12.6; landmines or alternative forms\\
+
+spine-window & CHECKED & sec:sqrt, second-scale estimate; proved from the stated main inequality and PNT, not this separate window lemma & §8.1, second cutoff; proved from Theorem A to C and PNT, not this separate window lemma & §2, sparse mesh sampling; proved in JustRH, with different quantifiers\\
+
+spine-landau & CHECKED & sec:box, one-sided criterion; proved using the choice theorem and goals & §3.2, Proposition 3.2; sketched only & §2, window criterion; proved in JustRH, not the same criterion\\
+
+ch2-short-span & CHECKED & sec:thmA, short source forms; from Lean & §7.1, short source forms; from Lean, outlined & §13, rank and source spread; partly proved there under different hypotheses, not the same span bound\\
+
+ch2-sieve & CHECKED & sec:thmB, Poisson summation and second moment; from Lean & §7.2, Poincare unfolding; outlined & §14, Bessel period input; Hypotheses 14.2 and 14.5 are landmines\\
+
+ch3-one-square & CHECKED & sec:thmC, motion one square at a time; from Lean, no separate square scalar statement & §7.3, chain factorization; outlined, no separate square scalar statement & §7 to §11; chain and jet inputs include landmines, not the compact SquareLaw declaration\\
+
+ch3-sparse-cups & INFERRED & sec:thmC, Selmer and local input discussion; no separate cup estimate & §7.3, Selmer and local loss discussion; outlined & §17, twisted-defect landmines, not the same cup-product estimate\\
+
+ch3-height-nonneg & CHECKED & sec:det and sec:thmC, product formula mechanism; no separate nonnegativity lemma & §4.1, HeightLe.nonneg\_of\_one; proved in the source & §15, height inputs; Hypotheses 15.1 and 15.5 are landmines, not this elementary lemma\\
+
+spine-A & EXPLAINED & sec:thmA, Theorem A; from Lean, not proved in the outline & §7.1, Theorem 7.1; from Lean, outlined & §3, §6 and §18; a different accounting assembly, conditional on landmines\\
+
+ch2-energy & CHECKED & sec:thmB, second-moment estimate; from Lean & §7.2, equations 7.5 and 7.6 and analytic bounds; outlined & §14, Hypothesis 14.5; landmine, plus supporting period propositions\\
+
+spine-volume & EXPLAINED & sec:thmC, chain to one-step determinant ratios; from Lean & §7.3, exists\_chainDeterminant\_one\_div\_eq; outlined & §13 and §15, period map and height bounds; landmines, different slope construction\\
+
+spine-crude-rows & INFERRED & sec:thmC, completing to a basis; from Lean & §7.3, auxiliary forms complete a basis; outlined & §13 and §15; source and height inputs include landmines, not our crude row family\\
+
+ch3-twist & INFERRED & sec:thmC, choice of m-fold twists; from Lean & §7.3, regular families of anticyclotomic twists; outlined & §17, Hypotheses 17.2, 17.3, 17.5, 17.9, 17.16 and 17.18; landmines\\
+
+spine-B & EXPLAINED & sec:thmB, Theorem B; from Lean, not proved in the outline & §7.2, Theorem 7.2; from Lean, outlined & §13.5 and §14.5; alternative or landmine forms, not a match to our Theorem B\\
+
+ch3-volume-rows & CHECKED & sec:thmC, covolume, index and completion; from Lean & §7.3 and Proposition 4.1; determinant comparison outlined & §15 and §17; height and twisted-defect landmines\\
+
+spine-fit & INFERRED & sec:thmC, family of twists, one for each place; from Lean & §7.3, regular families exist; outlined & §17 and §18; twist and selection landmines, different window family\\
+
+spine-family & EXPLAINED & sec:abc, family supplied by A and B; proved from those theorems & §8, family and covolume estimate in Proposition 8.1; proved from A, B and C & §13 and §18; source spread and selection are landmines, different mechanism\\
+
+ch3-lift-ratio & INFERRED & sec:thmC, one-lift comparison and Hecke values; from Lean & §7.3, one-lift determinant height; outlined & §15 to §17; height and twist landmines, not the same lift-volume family\\
+
+spine-ratio-sq & CHECKED & sec:thmC, determinant ratio height estimate; from Lean & §7.3, equation 7.8; outlined & §15 and §17; target height and twisted term landmines\\
+
+spine-C & EXPLAINED & sec:thmC, Theorem C; from Lean, not proved in the outline & §7.3, Theorem 7.3; from Lean, outlined & §15 and §17; lower-bound inputs remain landmines, not our covolume theorem\\
+
+spine-star & EXPLAINED & sec:abc, main inequality (M); proved from A, B and C & §8, Proposition 8.1; proved from A, B and C & §18, assembly proposition; conditional on landmines, different slope budget\\
+
+spine-one-sided & EXPLAINED & sec:sqrt, one-sided bound theorem; proved given (M) & §8.1 and Theorem 1.2; proved from Theorems A, B and C & §18, selection Hypothesis 18.3 and assembly; conditional landmine route, different windows\\
+
+spine-grh & CHECKED & sec:dirichlet, half-plane theorem; from Lean, reduction sketched & §3 and Theorem 1.1; proved from Theorem 1.2 and the functional equation & §2, zeta window criterion only; no Dirichlet half-plane statement\\
+
+spine-grh-line & CHECKED & sec:dirichlet plus functional equation; reduction to Dirichlet GRH sketched & §3, proof of Theorem 1.1; functional-equation conclusion proved & §2, zeta functional-equation conclusion; no all-character theorem\\
+
+spine-rh-transfer & CHECKED & sec:sqrt, deduction of RH from (M); proved conditionally, with the final functional-equation step & §3 and §10.1; RH conclusion proved from Theorem 1.2, exact Lean statements listed separately & §2 and §18; window criterion proved, main RH assembly conditional on landmines\\
+
+spine-rh-full & CHECKED & sec:sqrt, deduction of RH from (M); proved conditionally, with the final functional-equation step & §3 and §10.1; RH conclusion proved from Theorem 1.2, exact Lean statements listed separately & §2 and §18; window criterion proved, main RH assembly conditional on landmines\\
+
+spine-rh & EXPLAINED & sec:sqrt, deduction of RH from (M); proved conditionally, with the final functional-equation step & §3 and §10.1; RH conclusion proved from Theorem 1.2, exact Lean statements listed separately & §2 and §18; window criterion proved, main RH assembly conditional on landmines\\
+
+\end{longtable}\endgroup\normalsize
+
+The older Rubinstein zeta v1 follows the original two-prime, windows and lattice-slope architecture and does not prove (M). The shortened-outline availability limitation and the zeta v2 limitation are version restrictions, not mathematical results. Our mapping of Adriazola follows the current TeX checked out at the recorded revision, while citing the older triage only as a dated secondary source.
+
+\clearpage\section{Adriazola landmine comparison}\label{sec:landmines}
+\paragraph{Verdict and scope}
+
+\textbf{No manuscript landmine is certified as closed by this comparison.} This is not an assertion that a landmine is false, nor that a related Lean theorem is unproved. It means that the required statement-and-object identification has not been supplied. The compact source proves its own declarations, but not every differently quantified statement in another manuscript.
+
+The current manuscript contains \textbf{21 numbered \texttt{hypothesis} environments}. The older triage lists seventeen inputs used by a then-current Theorem A, namely 8.3, 10.6, 11.3, 12.3, 13.1, 14.2, 14.5, 15.1, 15.3, 15.5, 17.2, 17.3, 17.5, 17.9, 17.16, 17.18 and 18.3. It also says that 6.1, 10.1, 10.3, 12.6 and 13.5 are consequences or alternatives outside that dependency set. All 21 current environments are included here, together with the unnumbered condition in Corollary 17.19.
+
+Two version differences are explicit. In current TeX, old landmine 15.3 is \textbf{Proposition 15.3 with a proof}, not a hypothesis environment. Its case at 2 is discussed immediately after that proof. The former finite-correction hypotheses now appear as Definition 16.1 and Proposition 16.4, the latter with a proof, rather than as \texttt{hypothesis} environments. These manuscript changes do not certify other remaining hypotheses. The current Theorem A text has a reduced direct list but also uses supporting propositions and assumptions; no simple seventeen-versus-twenty-one status conversion is inferred.
+
+The exact \texttt{hypothesis} declarations were extracted from the current manuscript into \texttt{\seqsplit{justrh-hypotheses-source.txt}}. Proposition 15.3 and Corollary 17.19 were read separately. Section and internal label references below point back to that evidence. The triage-note risks are reported as the author's own assessment at its date, not as a current status table or independent certification.
+
+The second-pass Sernau comparison is expressly \textbf{by role}, not term by term. A declaration below is therefore only a candidate for a future detailed match. It is not cited as closure.
+
+\paragraph{Audit table}
+
+\begingroup\setlength{\tabcolsep}{2pt}\scriptsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.15\linewidth}}
+\toprule
+JustRH input & Exact manuscript statement & Compact text actually checked & Result for the manuscript\\
+\midrule\endhead
+6.1 \texttt{hyp:one-shift-arithmetic} & Two auxiliary primes, ranks, weight set, shift and nodes must exist simultaneously on each window mesh, with the one-shift arithmetic bound. & \texttt{\seqsplit{src/New/Data/DataExist.lean:49-108}} constructs large-scale compact data. \texttt{\seqsplit{src/New/Main.lean:149-167}} proves the eventual large-$x$ one-sided bound using $exists\_window\_sub\_mul\_le$. & OPEN MATCH. Different windows, mesh and selected shift. Large-scale existence in compact is not the simultaneous window assertion.\\
+8.3 \texttt{\seqsplit{hyp:inert-kernel-integrality}} & For the prescribed inert kernels, multiplication by the displayed exponential must give an integral power series in the chosen local coordinates. & \texttt{\seqsplit{src/New/Columns/LocalStatement.lean:106-143}} uses $thetaProducts\_normal\_form$, $norm\_jetSeries\_le$ and $norm\_schurJet\_le$ in compact's gauge formalism. & OPEN MATCH. The manuscript's length factor, frames, coordinate change and full source-lattice constants have not been identified with these declarations. Its triage note also identifies normalization as the critical point.\\
+10.1 \texttt{\seqsplit{hyp:chain-lattice-transfer}} & In a common coefficient model, the lifted class-sum map must satisfy the displayed inclusion whenever the shared-frame coefficient valuations meet the threshold. & \texttt{\seqsplit{src/New/Columns/LocalStatement.lean:50-101,106-143}} contains compact Hecke transfer and gauge raising in a different formalism. & OPEN MATCH. No identification of $H\_j(L)$, frame coefficients, exponents or common model with the compact objects was given.\\
+10.3 \texttt{hyp:chain-hecke} & A one-step Hecke operator must satisfy the displayed product relation, including exact units and even-minus-odd weight valuation. & \texttt{\seqsplit{src/New/Columns/LocalStatement.lean:50-101}}, especially the inductive product construction at lines 81-95, is a related Hecke-transfer computation. & OPEN MATCH. The displayed polynomial, its units, its normalization and its exact coefficient relation have not been compared term by term.\\
+10.6 \texttt{hyp:chain-endpoints} & At the selected shift, the source lattice and final pairing must satisfy the two displayed endpoint inclusions with losses $a,b$. & \texttt{\seqsplit{src/New/Columns/LocalStatement.lean:14-32,103-143}} and \texttt{\seqsplit{src/New/Columns/JetExponentBound.lean:168-204}} contain related compact gauge and local-loss statements. & OPEN MATCH. Source and final-pairing lattice identifications, endpoint inclusions and how $a,b$ enter the gain are not established. The triage calls this statement invented relative to the 297-page manuscript.\\
+11.3 \texttt{hyp:true-jet-model} & One local coefficient model must realize the polynomial transfers, prescribed length factor and integral remaining positions, and extend the corrected bound to the full source lattice. & \texttt{\seqsplit{src/New/Columns/LocalStatement.lean:103-143}}, \texttt{\seqsplit{src/New/TwistedHecke/RootLemma.lean:88-143}}, and \texttt{\seqsplit{src/New/TwistedHecke/ElementaryDivisors.lean:217}} are related local and Hecke computations. The root lemma is discussed separately below. & OPEN MATCH. The added full-source-lattice clause is exactly where the triage says to look first; it has not been derived from these declarations.\\
+12.3 \texttt{hyp:loss-hecke-layers} & Hecke layers must have the displayed nested inclusions and elementary-symmetric bounds for prescribed shares and weights. & \texttt{\seqsplit{src/New/TwistedHecke/ElementaryDivisors.lean:217}} and the marked-Hecke chain at \texttt{\seqsplit{src/New/Columns/LocalStatement.lean:145-180}} are the related machinery. & OPEN MATCH. The sets $C\_k$, weights $s\_v$, shares $\kappa\_v$, constants and exact layer bounds are not identified with compact's operators.\\
+12.6 \texttt{hyp:loss-realization} & At every mesh point the prescribed maps and local lattices must realize all losses uniformly, with the displayed total error budget. & \texttt{\seqsplit{src/New/Columns/JetExponentBound.lean:168-204}}, \texttt{\seqsplit{src/New/Endgame/ShortAndEnough.lean:138-168}}, and \texttt{\seqsplit{src/New/Data/DataExist.lean:49-108}} cover compact local losses, index and existence in a different architecture. & OPEN MATCH. It is an alternative aggregate realization statement, not closed by separate local estimates. No mesh or selected shift is present in the compact existence theorem.\\
+13.1 \texttt{hyp:period-maps} & Every word's composite period map must be defined over $F$, send the integral lattice into $C$, and have height at most $h\_u$ when nonzero. & \texttt{\seqsplit{src/New/Seesaw/SeesawTheorem.lean:135}} and \texttt{\seqsplit{src/New/Endgame/ShortAndEnough.lean:138-168}} describe existence, size and integrality of the normalized compact lift. & OPEN MATCH. The record $B\_u$, metric base $C$, field of definition and exact height $h\_u$ have not been compared. Calling both "period maps" does not certify these three clauses.\\
+13.5 \texttt{hyp:period-frame} & Normalized Bessel columns must realize the prescribed rows and Gram matrices and put the source-spread error uniformly into its allowance. & \texttt{\seqsplit{src/New/Filling/FillingTheorem.lean:22-47}} and \texttt{\seqsplit{src/New/Filling/Moments.lean:131-182}} supply compact spread and packet-energy calculations. & OPEN MATCH. The words, restricted types, Gram matrices, one-embedding assertion and source-spread allowance are different; this alternative form is not a direct consequence of the compact second moment.\\
+14.2 \texttt{hyp:bessel-transfer} & A single conjugate-linear identification must carry all theta-seesaw relations into inner Bessel periods, almost everywhere and for each word. & \texttt{\seqsplit{src/Lib/Weil/CompactLift/RallisFormula.lean:148-156}} and \texttt{\seqsplit{src/New/Seesaw/SeesawTheorem.lean:135}} were read for compact's seesaw relation. & OPEN MATCH. Compact's analytic hypotheses and proportionality relation have not been converted to the displayed identification of Bessel periods. The triage says low-to-medium risk, not closed.\\
+14.5 \texttt{hyp:bessel-estimates} & The Bessel diagonal and mixed bounds must hold together with multiplicity, cutoff and error estimates uniform on the selected windows. & \texttt{\seqsplit{src/New/Filling/FillingTheorem.lean:22-40}}, \texttt{\seqsplit{src/New/Filling/GlobalSieve.lean:92-207}}, and \texttt{\seqsplit{src/New/Filling/Moments.lean:131-182}} supply compact second-moment and energy estimates. & OPEN MATCH. The triage expressly flags a weaker $o(\sigma)$ budget versus the formal source's earlier error form and requires a match of all parameter names. No such match or implication is supplied here.\\
+15.1 \texttt{hyp:height-norms} & Three norm and frame inequalities, a target-slope estimate and a combined uniform error budget must hold whenever the period map is nonzero. & \texttt{\seqsplit{src/New/Heights/Heights.lean:65}}, \texttt{\seqsplit{src/New/Endgame/ShortAndEnough.lean:48-82,138-168}}, \texttt{\seqsplit{src/New/Rows/LiftVolumeHeight.lean:103-130}}, and \texttt{\seqsplit{src/New/Endgame/LongForms.lean:19-71}} are the related compact size and height calculations. & OPEN MATCH. This hypothesis consolidates several inputs and includes an incompletely described finite orbit term. The compact calculations cannot close it without identifying those inputs and the combined budget.\\
+Former 15.3 landmine, now Proposition 15.3 & The current manuscript proves the mass formula for the standard lattice using Gan, Hanke and Yu Propositions 4.4 and 4.5, equations 4.2 and 4.3, and explains the ramified place above 2 after the proof. & \texttt{\seqsplit{src/Lib/Adelic/Transference/MassBasic.lean:182-192}} defines the mass comparison used in compact and proves positivity of \texttt{mass}. & MANUSCRIPT PROOF PRESENT, LITERATURE CHECK PENDING. This is no longer a \texttt{hypothesis} environment. The applicability of the cited mass formula and the compact convention remain unverified independently, so this is not marked CERTIFIED.\\
+15.5 \texttt{hyp:height-base} & The concrete base lattice must be the stated orthogonal sum of stabilizer invariants, with Fock normalization, slope bound and prescribed hermitian dual index. & \texttt{\seqsplit{src/New/Filling/RowDimension.lean:15}} and \texttt{\seqsplit{src/New/Filling/Setup.lean:276}} supply compact mass-based row comparisons. & OPEN MATCH. The manuscript remark says the level of $M\_u$ is not yet stated. Without that definition, the displayed lattice identification cannot be compared with compact.\\
+17.2 \texttt{hyp:twisted-lattices} & Integral lattices must have the displayed good-eigenspace decomposition, dimension bound, trims and common scalar with logarithmic size control. & \texttt{\seqsplit{src/New/Selmer/FitTwistsExist.lean:24-65}} chooses compact twist families; \texttt{\seqsplit{src/New/Endgame/LongForms.lean:39-58}} controls row denominators. & OPEN MATCH. These are not the original sum decomposition or the new common integer $a\_0$ bound. The manuscript also notes unreviewed research inputs.\\
+17.3 \texttt{hyp:twisted-generators} & The two generator primes must satisfy a summed bound with finiteness, class-number, size and local terms. & \texttt{\seqsplit{src/New/Selmer/TwistForRows.lean:14-44}} bounds Selmer lengths and twisted value ratios in compact. & OPEN MATCH. Its family and one-prime-at-a-time source theorem do not directly give this original window sum or the cited generator-prime comparison. No bound from its unreviewed research note has been adopted.\\
+17.5 \texttt{hyp:twisted-attachments} & Retained eigensystems must have the exact integral, ramification, local-inertia, irreducibility, Hecke-string and split-prime Frobenius compatibilities listed in three clauses. & \texttt{\seqsplit{src/Lib/GaloisRep/Main/SphericalAllRanks.lean:16}} is the compact spherical compatibility interface; \texttt{\seqsplit{src/New/Selmer/HeckeString.lean:52}} addresses string roots. & OPEN MATCH. These candidate declarations do not, from their names alone, supply the manuscript's exact exceptional eigencharacters and local semisimplification. Each clause must be matched, not inferred from the broad attribution to Galois representations.\\
+17.9 \texttt{hyp:twisted-residual} & Local and residual generator terms at the chosen mesh points must be uniformly bounded by the displayed $yB\_0$ budgets. & \texttt{\seqsplit{src/New/Selmer/TwistForRows.lean:14-44}} and \texttt{\seqsplit{src/New/Selmer/FitTwistsExist.lean:24-65}} provide compact Selmer-length certificates and summed budgets. & OPEN MATCH. Compact's finite-level estimates are not the manuscript's separate generator-plus-residual decomposition. The triage calls this some of the deepest arithmetic in the list.\\
+17.16 \texttt{hyp:twisted-frame} & At every lift and twisted place a hermitian Hecke lattice and a nondegenerate fixed-dimension frame must identify the good eigenspace after scalar extension. & \texttt{\seqsplit{src/New/Rows/LiftVolumeHeight.lean:48-72,76-101}} verifies the compact comparison pairing's adjoint and nondegeneracy hypotheses. & OPEN MATCH. Those hypotheses support one compact determinant calculation, not the original small-level rank equality or all of the displayed frame data. The triage gives an original-release analogue, not a proof of this statement.\\
+17.18 \texttt{hyp:twisted-base-side} & There must exist a nonnegative $e\_{\rm geo}$ bounded below the target-slope expression with the displayed twisted discriminants. & \texttt{\seqsplit{src/New/Heights/Heights.lean:65}} and \texttt{\seqsplit{src/New/Endgame/LongForms.lean:63-71}} show compact nonnegativity and the compact lower bound from reciprocal height products. & OPEN MATCH. As written, arbitrary large $e\_{\rm geo}$ makes this hypothesis trivial. The content needed by Theorem A is the missing bound $e\_{\rm geo}\ll L\mathcal B$ from the triage, which is not in the hypothesis and is therefore not closed.\\
+18.3 \texttt{hyp:assembly-windows} & On each suitable window mesh one simultaneous choice of all objects must satisfy the assembly proposition and its strict error budget. & \texttt{\seqsplit{src/New/Data/DataExist.lean:49-108}}, \texttt{\seqsplit{src/New/Main.lean:121-167}} and \texttt{\seqsplit{src/New/Endgame/LongForms.lean:78-92}} prove existence and assembly at all sufficiently large compact scales. & OPEN MATCH. Compact has no mesh, no selected shift and no window-selection hypothesis. The triage's one-shift versus every-shift quantifier issue remains explicitly unresolved.\\
+Unnumbered branch condition, Corollary 17.19 & A common positive integer $a\_\#$ must satisfy $a\_\# M\_{j,w}\subseteq M\_{j,w}^\#$ and $\log a\_\#\le C\_\varepsilon yB\_0$. The current corollary alternatively permits either of two bounds on $\mathcal R\_{\rm eff}$ or $\mathcal R\_{\rm signed}$. & No declaration was found that has these exact manuscripts objects and this joint inclusion-plus-cost statement. & OPEN MATCH for every permitted branch. The older triage complained about missing quantifiers, but the current corollary states the local inclusions and bound. That wording repair still does not supply existence, and the alternative budget bounds are also inputs, not proofs of a common scalar.\\
+\bottomrule
+\end{longtable}\endgroup\normalsize
+
+\paragraph{Consequences for the paper}
+
+The paper may explain compact's analogous mechanisms and provide the exact local source paths above. It must not state that the original manuscript is certified, that the older seventeen Theorem A hypotheses follow from compact's proofs, or that the five extra hypotheses and unnumbered conditions are irrelevant as mathematical statements. They were outside the dependency set recorded by the older triage only in its accounting. Proposition 15.3 is a current manuscript proof with a still-unverified external literature match, not a remaining numbered hypothesis.
+
+Two additional explicit findings remain governing:
+
+\par\noindent\textbf{1.} The triage's node-gap issue is inherited from the original architecture. The shortened source uses a different gap, so disappearing from the compact formulation is not a proof of the original assertion.
+\par\noindent\textbf{2.} The original slope-based comparison and compact's Gram-covolume comparison play related roles but are not interchangeable. Banks Section 4 and Section 15 of JustRH are useful conceptual comparisons only.
+
+\paragraph{Independent-review status}
+
+The external triage says that it did not prove or refute implication between manuscript statements and their sources. Our comparison likewise remains self-review against the downloaded text and pinned Lean source. It does not certify either manuscript independently, and no local full replay of the compact 4.35.0 project is claimed.
+
+\section{Rubinstein v2: unavailable hypothesis list}
+\paragraph{Unavailable Rubinstein v2 hypothesis list}
+
+\paragraph{Status}
+
+The index to Michael Rubinstein's material says that zeta-paper \textbf{v2}, revised 9 December 2026, reduces its main inequality (M) to thirteen numbered hypotheses. The linked v2 PDF and TeX returned 404 in the prior source-acquisition pass. The exact filenames were also searched in this continuation: one search provider failed and the other returned no alternative copy.
+
+Accordingly:
+
+\par\noindent\hspace{1em}\textbullet\ the hypothesis statements have \textbf{not been read};
+\par\noindent\hspace{1em}\textbullet\ no list of thirteen is guessed from the older paper, from Adriazola's different landmines, or from another repository;
+\par\noindent\hspace{1em}\textbullet\ no closure, partial closure or numerical audit-of-thirteen count is claimed;
+\par\noindent\hspace{1em}\textbullet\ the deduplicated result is \textbf{0 of 13 audited, 13 not obtained}, not 0 of 13 closed.
+
+The obtained \textbf{v1} is a different version with a different status record. It gives partial derivations under named source inputs and does not prove (M). Its Section I.10 summary table is recorded in \texttt{SOURCES.\allowbreak{}md}. The obtained shortened-outline \textbf{v1.5.14} is also not a statement list for zeta v2.
+
+\paragraph{Required completion if the source becomes available}
+
+For each v2 hypothesis, record its exact section and full quantifiers, identify whether the text proves it, outlines it or takes it from Lean, match the definitions at the level of kernels, lattices, twists and normalizations, and then cite exact compact lines that imply it. If those ingredients differ, retain an open match instead of choosing compact's theorem automatically. A Lean proof of a similarly named theorem is not enough.
+
+No further attempts are counted as proof attempts on this blocked item. The failure is source unavailability, not a mathematical failed proof. \texttt{source-downloads.\allowbreak{}json} records the successful older downloads and the unsuccessful v1 links tried at the wrong parent URL before the correct relative URL was read from the official index.
+
+\section{Expanded data construction}
+\paragraph{Phase 4 report: \texttt{spine-data}}
+
+\paragraph{1. Chosen label and exact blocker}
+
+\textbf{Label:} \texttt{spine-data} (\texttt{exists\_\allowbreak{}data}).
+
+\textbf{Blocker analyzed:} the constructor obligations in
+\texttt{\seqsplit{src/New/Data/DataExist.lean:90-108}} of the pinned compact source, together with
+the preparatory scale estimates on which they depend (lines 52-89). In
+particular, this report expands:
+
+\par\noindent\hspace{1em}\textbullet\ the rank intervals and $s\le 32\log X$;
+\par\noindent\hspace{1em}\textbullet\ the five \texttt{Data.\allowbreak{}scale} inequalities;
+\par\noindent\hspace{1em}\textbullet\ the modulus and interval conditions for both uses of the prime-window theorem;
+\par\noindent\hspace{1em}\textbullet\ the order condition for the Behrend construction;
+\par\noindent\hspace{1em}\textbullet\ the exact logarithm normalizations in the conclusion; and
+\par\noindent\hspace{1em}\textbullet\ the final $\operatorname{towerDeg}(s)/\log b$ cardinality estimate.
+
+The commit was checked locally as
+\texttt{\seqsplit{72fead102f663d5c7a407964a13dc0cf9d977207}}. This is source/exposition analysis,
+not a new proof of RH or GRH and not a replay of the compact Lean 4.35.0
+project.
+
+\paragraph{2. Corrected plain statement and notation}
+
+\subparagraph{2.1 The actual compact statement}
+
+For a parameter record $P$, the source assumes
+\texttt{e0 : 0 < ε /\allowbreak{} 6} and \texttt{e1 : ε < 1 /\allowbreak{} 100}, equivalently
+$0<\varepsilon<1/100$. It proves, for \textbf{real} $X$ tending to infinity,
+$$
+\forall^{\mathrm{ev}}X,\quad \exists D:\mathrm{Data}\ P,
+$$
+such that
+$$
+D.x=X,\qquad \log D.x_1=X^{\varepsilon/6},\qquad
+(10^6\log X)^2\le \log D.x_1,
+$$
+$$
+\log\log D.b=\varepsilon\log X,\qquad
+\frac{\operatorname{towerDeg}(D.s)}{\log D.b}\le \#D.thick.
+$$
+Here the last line has the customary coercions from naturals to reals. There is
+a fixed choice of the dimensional parameter $n$ before the eventual quantifier;
+there is no claimed explicit numerical threshold for $X$, because the analytic
+prime-window input also supplies only an eventual threshold.
+
+The compact \texttt{Data P} does \textbf{not} store integer scales $X,X_1,b$. It stores real
+logarithms \texttt{logX}, \texttt{logX₁}, \texttt{logB}, and defines
+$$
+D.x=e^{D.logX},\qquad D.x_1=e^{D.logX_1},\qquad D.b=e^{D.logB}
+$$
+(\texttt{\seqsplit{AdmissibleData.lean:22-25,51-58}}). This matters for a literal reading of the
+proof and distinguishes it from the different data model in the less compressed
+source tree.
+
+Put, at a fixed sufficiently large $X$,
+$$
+y=\log X,\qquad a=\varepsilon/6,\qquad W=e^{ay}=X^a.
+$$
+The construction below sets
+$$
+D.logX=y,\qquad D.logX_1=W,\qquad D.logB=W^6.
+$$
+Consequently $D.x_1=e^W$, $D.b=e^{W^6}$, $\log D.b=W^6$, and
+$\log\log D.b=6ay=\varepsilon y$.
+
+For the remaining notation, write
+$$
+Q=N_0d,\qquad h=\operatorname{classNumber}(K),\qquad
+A=3^{\lfloor\log_3s\rfloor+5},
+$$
+where \texttt{Nat.\allowbreak{}log 3 s} is the natural logarithm, so
+$$
+\operatorname{towerDeg}(s)=A2^s,\qquad N_1(s)=N_0\operatorname{towerDeg}(s),
+\qquad M_\omega(s)=Q^{s+6}
+$$
+(\texttt{Different.\allowbreak{}lean:41-44,68}). Also put $H=2^k$ once $k$ has been chosen. Powers
+with a real exponent are real \texttt{rpow}; all other displayed powers below are
+ordinary natural or real powers as indicated by their bases.
+
+Two small corrections to the earlier prose are important:
+
+\par\noindent\hspace{1em}\textbullet\ \texttt{exists\_\allowbreak{}nat\_\allowbreak{}pow\_\allowbreak{}near} is a bracketing lemma, not a theorem asserting a
+  uniquely "nearest" power: for $z\ge1$ and $q>1$ it returns
+  $q^o\le z<q^{o+1}$.
+\par\noindent\hspace{1em}\textbullet\ In the compact proof, $P.c$ is the fixed real constant defined in
+  \texttt{\seqsplit{AdmissibleData.lean:15-17}}. In the accepted 4.33.1 port, \texttt{Data P κ} instead
+  takes an explicit $\kappa$ and the hypothesis
+  $64,N_0,d,\varphi(N_0)\le\kappa$. These statements are parallel, not textually
+  identical.
+
+\subparagraph{2.2 Quantifier order of the analytic input used below}
+
+For completeness, the exact statement of
+\texttt{\seqsplit{exists\_prime\_modEq\_one\_log\_mem}} (\texttt{\seqsplit{AuxiliaryPrimes.lean:69-71}}) is
+$$
+\forall^{\mathrm{ev}}W,\ \forall k>1,\ M^k\le W^B\longrightarrow
+\forall U\in[W,W^B],\ \exists p\ \text{prime},
+$$
+with
+$$
+p\equiv1\pmod{M^k},\qquad \log p\in[U,U+W].
+$$
+The modulus $M$ is positive and divisible by $4$. Thus one eventual statement
+supports all the windows at a fixed large $W$; no further asymptotic quantifier
+is hidden inside the constructor.
+
+\paragraph{3. Step-by-step derivation}
+
+\subparagraph{3.1 Fix $n$ and list the eventual numerical hypotheses}
+
+At \texttt{DataExist.\allowbreak{}lean:52}, choose a natural $n$ with
+$$
+n>\max\{99Q/a,6\}.
+$$
+Hence
+\[
+ n\ge7,\qquad 99Q<na. \\qquad\\text{(N)}
+\]
+This is fixed independently of $X$.
+
+For a natural $k$, \texttt{tendsto\_\allowbreak{}exp\_\allowbreak{}mul\_\allowbreak{}div\_\allowbreak{}rpow\_\allowbreak{}atTop k a e0} says
+$e^{ay}/y^k\to\infty$. Therefore, for every fixed $C$, eventually
+$Cy^k\le e^{ay}=W$ (lines 53-60). The rewrite through \texttt{map\_\allowbreak{}exp\_\allowbreak{}atTop} replaces
+$X$ by $e^y$. After the indicated simplifications, the hypotheses used at the
+constructor are exactly:
+$$
+\begin{aligned}
+10^{12}y^2&\le W &&(h3),\\
+(8019N_0+2)10368^n\,y^{n+1}&\le W &&(hL),\\
+y&\ge2 &&(\text{also }y\ge1,\ y>0),\\
+2h+10^6&\le W &&(h5),\\
+10^{12}P.c&\le ay &&(hf),\\
+8019\,2^n\,n\,y&\le W &&(hC).
+\end{aligned}
+\\qquad\\text{(E)}
+$$
+For example, $hC$ comes from exponent $k=1$, while $h3$ comes from $k=2$. The
+bound $hf$ is obtained by taking logarithms of
+$e^{10^{12}P.c}\le W=e^{ay}$. Since $W\ge10^6$ by $h5$,
+$$
+W>1,\qquad W^i\le W^j\quad(i\le j). \\qquad\\text{(W)}
+$$
+The source names this monotonicity fact \texttt{Y} at line 69. Also
+$a>0$ and $a<1/600$.
+
+Composing the prime-window statement with its window exponent parameter $B$
+set to $n$ and with $W=e^{ay}$ gives,
+eventually, a theorem \texttt{hg} for this same $W$ (lines 56 and 73-74). Its two uses
+are expanded below.
+
+\subparagraph{3.2 The ranks $m,r$, their intervals, and the bound on $s$}
+
+At lines 61-62, apply \texttt{exists\_\allowbreak{}nat\_\allowbreak{}pow\_\allowbreak{}near} twice. It returns $o,e$ such that
+$$
+2^o\le e^{y/2}<2^{o+1},\qquad
+3^e\le e^{5y}<3^{e+1}.
+$$
+Define
+$$
+m=2^{o+1},\qquad r=3^{e+1},\qquad s=22(o+1).
+$$
+Then immediately
+$$
+e^{y/2}\le m\le2e^{y/2},\qquad e^{5y}\le r\le3e^{5y}.
+$$
+For instance, $m=2\cdot2^o\le2e^{y/2}$ proves the upper $m$ bound. These are
+exactly \texttt{m\_\allowbreak{}mem} and \texttt{r\_\allowbreak{}mem}, discharged at line 101. The power fields
+\texttt{m\_\allowbreak{}pow} and \texttt{r\_\allowbreak{}pow} are the definitions of $m,r,s$; in particular
+$2^s=m^{22}$.
+
+To derive \texttt{s\_\allowbreak{}le}, take logarithms in $2^o\le e^{y/2}$:
+$$
+o\log2\le y/2.
+$$
+The source uses \texttt{log\_\allowbreak{}two\_\allowbreak{}gt\_\allowbreak{}d9}; the weaker explicit consequence $\log2>2/3$
+suffices. Hence $o\le3y/4$. Since $y\ge2$ gives $22\le11y$,
+$$
+s=22(o+1)\le22\left(\frac34y+1\right)
+ \le\frac{33}{2}y+11y=\frac{55}{2}y\le32y,
+$$
+which is the assertion \texttt{s8} at lines 63-64.
+
+I also need $W\le2^s$. Since $a<1/600<1/2$ and $y>0$,
+$$
+W=e^{ay}<e^{y/2}<m\le m^{22}=2^s;
+$$
+the middle inequality $m\le m^{22}$ uses $m\ge2$. This is precisely the
+side condition needed to apply the next power-near construction.
+
+\subparagraph{3.3 The Behrend side length, modulus bound, and $H<W$}
+
+At lines 65-68, apply \texttt{exists\_\allowbreak{}nat\_\allowbreak{}pow\_\allowbreak{}near} to $2^s/W\ge1$ with base $2^n>1$.
+After the source's field simplification, the resulting $k$ and $H=2^k$ satisfy
+$$
+H^n\le\frac{2^s}{W},\qquad
+\frac{2^s}{W}<2^nH^n,
+$$
+or, equivalently,
+$$
+H^nW\le2^s<W2^nH^n. \\qquad\\text{(K)}
+$$
+These are \texttt{k1} and \texttt{k2} (lines 66-67,74).
+
+Next, \texttt{s6} (lines 70-71) is the real inequality
+$$
+Q^{2(s+6)}\le W^n. \\qquad\\text{(M)}
+$$
+To see it without tactic notation, take logarithms. Using
+$\log Q\le Q$ (for $Q>0$), $s\le32y$, and $y\ge2$, we get
+$$
+2(s+6)\le64y+12\le70y<99y,
+$$
+and therefore
+$$
+\log(Q^{2(s+6)})=2(s+6)\log Q
+ \le2(s+6)Q<99Qy<nay=n\log W,
+$$
+where (N) supplied $99Q<na$. Applying
+\texttt{Real.\allowbreak{}pow\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}le\_\allowbreak{}log} proves (M). The parameters satisfy $Q>2$, so also
+$2^s\le Q^{2(s+6)}$; together with (M), this yields \texttt{s5}:
+$$
+2^s\le W^n. \\qquad\\text{(S)}
+$$
+Finally, (K), $W>1$, and (S) give
+$$
+H^n\le\frac{2^s}{W}<2^s\le W^n.
+$$
+Taking nonnegative $n$-th roots yields $H<W$. Only $H\le W$ is needed later,
+but the strict form at line 107 is justified as well.
+
+\subparagraph{3.4 Instantiate the prime-window theorem: the two principal-level primes}
+
+Since $M_\omega(s)^2=Q^{2(s+6)}$, (M) is exactly the modulus hypothesis for the
+prime-window input with modulus exponent $2(s+6)>1$. Thus, for every
+$U\in[W,W^n]$, there is a prime $p$ with
+$$
+p\equiv1\pmod{M_\omega(s)^2},\qquad \log p\in[U,U+W]. \\qquad\\text{(PW)}
+$$
+This is the normalized content of \texttt{hg}; the other saved hypothesis is
+$$
+W^2\le W^6. \\qquad\\text{(w2)}
+$$
+
+For $i\in\operatorname{Fin}(h+1)$, choose the disjoint starts
+$$
+U_i=10W^6+2iW.
+$$
+The source's preliminary inequality at lines 75-77 is
+$$
+2(i+1)W\le W^2.
+$$
+Indeed $i\le h$, and $h5$ gives
+$$
+2(i+1)\le2h+2\le2h+10^6\le W.
+$$
+Consequently
+$$
+U_i+W\le10W^6+2(i+1)W\le11W^6\le W^7\le W^n,
+$$
+using (w2), $W\ge11$, and $n\ge7$. Also $U_i\ge W$. Hence (PW) applies to every
+$U_i$ and yields $p_i$. The congruence modulus immediately gives
+\texttt{dvd\_\allowbreak{}g\_\allowbreak{}sub\_\allowbreak{}one}; it also gives $p_i\equiv1\pmod{N_1(s)d}$, because
+$N_1(s)d\mid M_\omega(s)\mid M_\omega(s)^2$.
+
+The logarithm bounds imply the required size interval. Since
+$0\le 2iW$ and $2(i+1)W\le W^2\le W^6$,
+$$
+10W^6\le U_i\le\log p_i\le U_i+W\le11W^6. \\qquad\\text{(G)}
+$$
+Exponentiating proves
+$e^{10W^6}\le p_i\le e^{11W^6}$, exactly \texttt{g\_\allowbreak{}mem} with
+$\log D.b=W^6$.
+
+If $i<j$, then $j\ge i+1$, so
+$$
+\log p_i\le10W^6+(2i+1)W
+ <10W^6+2(i+1)W\le U_j\le\log p_j.
+$$
+Thus $p_i<p_j$; in particular all the $p_i$ are distinct. This proves
+\texttt{g\_\allowbreak{}injective} for the two primes ultimately selected.
+
+For each $i$, the congruence modulo $N_1(s)d$ makes the quadratic character
+$\chi_K(p_i)$ equal to $1$. The local splitting alternative therefore cannot be
+inert: it supplies finite places $I_i,J_i$ of norms $p_i$ with
+$(p_i)=I_iJ_i$ (lines 79-82). Among these $h+1$ pairs,
+\texttt{exists\_\allowbreak{}mul\_\allowbreak{}principal} selects $i\ne j$ such that $I_iJ_j$ is principal
+(lines 41-45 and 83). A generator $\alpha$ satisfies, by multiplicativity of
+absolute ideal norm,
+$$
+\alpha\bar\alpha=N(I_iJ_j)=p_ip_j,
+$$
+which is the \texttt{norm\_\allowbreak{}piG} field. The distinctness argument above supplies the two
+distinct primes $p_i,p_j$. This is the arithmetic content behind the concise
+constructor simplification at lines 92-99; the separate class-group entry
+already gives the pigeonhole proof itself.
+
+\subparagraph{3.5 The second prime-window use (\texttt{exists\_\allowbreak{}prime\_\allowbreak{}window})}
+
+The \texttt{Data} field asks: for every
+$$
+U\in[100\log D.b,2^s]=[100W^6,2^s],
+$$
+find a prime congruent to $1$ modulo $M_\omega(s)^2$ whose logarithm lies in
+$[U,U+\sqrt{W^6}]$. Since $W^6\ge W$ and $2^s\le W^n$ by (S), such a $U$ belongs
+to $[W,W^n]$. Apply (PW). It only remains to enlarge the upper window endpoint:
+$$
+W^2\le W^6,\quad W\ge0\quad\Longrightarrow\quad W\le\sqrt{W^6}.
+$$
+Hence $U+W\le U+\sqrt{W^6}$. This is precisely the argument at lines 102-103;
+no square-root identity stronger than this monotonicity statement is needed.
+
+\subparagraph{3.6 The order condition and the Behrend set}
+
+Let
+$$
+\mathcal M=N_0A,\qquad L=324s.
+$$
+The generator used at lines 84-91 is the place attached to $\mathcal M+1$, and
+the Behrend side length is $H=2^k$. First note the elementary estimate
+$$
+A=3^5\,3^{\lfloor\log_3s\rfloor}\le243(s+1).
+$$
+Combining this with $s\le32y$ and $y\ge1$ gives the source's constant:
+$$
+A\le243(32y+1)=7776y+243\le8019y. \\qquad\\text{(A)}
+$$
+Similarly,
+$$
+L=324s\le324\cdot32y=10368y.
+$$
+
+The order input is \texttt{two\_\allowbreak{}pow\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}pow\_\allowbreak{}eq\_\allowbreak{}one}
+(\texttt{\seqsplit{QuadFieldSplitting.lean:86-88}}): if $q\in\mathbb{Z}$, $|q|>1$, and
+$q^o=1$ in $\mathbb{Z}/2^{s+1}\mathbb{Z}$, then
+$2^s\le(|q|+1)o$. Here $q=\mathcal M+1$, so $|q|+1=\mathcal M+2$.
+The defining property of \texttt{orderOf} and
+\texttt{\seqsplit{Parameters.placeClass\_placeOfInt}} supply the modular power equality.
+Thus it is enough to prove
+$$
+(\mathcal M+2)(LH)^n\le2^s. \\qquad\\text{(B)}
+$$
+From (A) and $y\ge1$,
+$$
+\mathcal M+2\le8019N_0y+2\le(8019N_0+2)y.
+$$
+Multiplying by $L^n$ and using the second part of (E) gives
+$$
+(\mathcal M+2)L^n
+ \le(8019N_0+2)10368^n\,y^{n+1}\le W.
+$$
+Multiplication by $H^n$ and the first half of (K) now prove (B):
+$$
+(\mathcal M+2)(LH)^n=(\mathcal M+2)L^nH^n\le WH^n\le2^s.
+$$
+After cancelling the positive factor $\mathcal M+2$, the order lemma gives
+$(LH)^n\le\operatorname{ord}(\varphi g)$, exactly the hypothesis of
+\texttt{exists\_\allowbreak{}three\_\allowbreak{}term\_\allowbreak{}free} at lines 86-91. Also $L>0$, since
+$s=22(o+1)>0$.
+
+That lemma returns a finite $T$ with the required three-term relation and
+$$
+\frac{H^n}{nH^2}\le\#T \\qquad\\text{(T)}
+$$
+as real numbers. Its elements have the form $(-1)(\mathcal M+1)^e$ after being
+read through \texttt{placeOfInt}. Reducing modulo a divisor of $\mathcal M$ therefore
+gives class $-1$, proving \texttt{thick\_\allowbreak{}eq\_\allowbreak{}neg\_\allowbreak{}one\_\allowbreak{}mod}; this is the witness-level
+content at lines 93-94, not a vacuous quantification over an unspecified set.
+
+\subparagraph{3.7 The five \texttt{Data.\allowbreak{}scale} inequalities and the four outer identities}
+
+Substitute $D.logX=y$, $D.logX_1=W$, $D.logB=W^6$. The scale fields at
+\texttt{\seqsplit{AdmissibleData.lean:29-30}} follow one by one:
+
+\par\noindent\textbf{1.} \textbf{The fixed parameter constant.} Since $\log W=ay$ and $ay\ge0$, (E) gives
+   $$
+   10^{12}P.c\le ay\le6ay=\log(W^6)=\log\log D.b.
+   $$
+\par\noindent\textbf{2.} \textbf{The comparison with $\log X$.} Since $6a=\varepsilon$,
+   $100\varepsilon<1$, and $y\ge0$,
+   $$
+   100\log\log D.b=100(6ay)=100\varepsilon y\le y=\log X.
+   $$
+\par\noindent\textbf{3.} \textbf{From $y$ to $W$.} From $h3$ and $y\ge2$,
+   $$
+   10^6y\le10^{12}y^2\le W=D.logX_1.
+   $$
+\par\noindent\textbf{4.} \textbf{From $W$ to $W^6$.} Since $W\ge10^6$ and $W\ge1$,
+   $$
+   10^6W\le W\cdot W\le W^6=D.logB
+   $$
+   (indeed $10^6\le W\le W^5$).
+\par\noindent\textbf{5.} \textbf{The iterated logarithm.} Because $\log D.x_1=W$,
+   $$
+   6\log\log D.x_1=6\log W=6ay=\log(W^6)=\log\log D.b,
+   $$
+   so the required inequality is actually an equality.
+
+The outer requested identities/inequalities are equally direct:
+
+\par\noindent\hspace{1em}\textbullet\ $D.x=e^y=X$;
+\par\noindent\hspace{1em}\textbullet\ $\log D.x_1=W=X^{\varepsilon/6}$ by $X=e^y$ and the \texttt{rpow} law;
+\par\noindent\hspace{1em}\textbullet\ $(10^6\log X)^2=10^{12}y^2\le W=\log D.x_1$, exactly $h3$;
+\par\noindent\hspace{1em}\textbullet\ $\log\log D.b=6ay=\varepsilon y=\varepsilon\log X$.
+
+The rank bounds and all the prime fields were proved above. Lines 92-104 are
+therefore an explicit witness, not an assertion that \texttt{grind} has chosen data
+abstractly.
+
+\subparagraph{3.8 The final thick-place density estimate}
+
+All terms below are read in $\mathbb{R}$. From (K),
+$$
+\operatorname{towerDeg}(s)=A2^s\le AW2^nH^n. \\qquad\\text{(D0)}
+$$
+By (A) and $hC$,
+$$
+An2^n\le8019y\,n2^n\le W. \\qquad\\text{(D1)}
+$$
+Also $H^2\le W^2$ and, by (W), $W^4\le W^6$ (the source's
+\texttt{Y 3 5}, multiplied by $W$). Define
+$$
+q=\frac{H^n}{nH^2}.
+$$
+We have $n>0$ and $H>0$, so the field identity
+$$
+AW2^nH^n=q\,(An2^nWH^2) \\qquad\\text{(D2)}
+$$
+is justified by explicitly cancelling the nonzero $nH^2$. Now use (T), (D1),
+and $H^2\le W^2$, with every factor nonnegative:
+$$
+\begin{aligned}
+\operatorname{towerDeg}(s)
+&\le q\,(An2^nWH^2)\\
+&\le(\#T)(W\cdot W\cdot W^2)\\
+&=(\#T)W^4\\
+&\le(\#T)W^6.
+\end{aligned}
+\\qquad\\text{(D3)}
+$$
+The first inequality is (D0) followed by (D2). The second simultaneously uses
+$q\le\#T$, $An2^n\le W$, and $H^2\le W^2$. Since
+$\log D.b=W^6>0$, dividing (D3) by $W^6$ gives
+$$
+\frac{\operatorname{towerDeg}(s)}{\log D.b}\le\#T,
+$$
+which is the final conclusion at lines 105-108. Since \texttt{towerDeg} and $W^6$ are
+positive, (D3) also forces this particular $T$ to be nonempty.
+
+\paragraph{4. Exact source map}
+
+Paths under the compact source are relative to
+\texttt{\seqsplit{.scratch/grh-lean/grh-compact/}}.
+
+\begingroup\setlength{\tabcolsep}{2pt}\scriptsize
+\begin{longtable}{p{.18\linewidth}p{.76\linewidth}}
+\toprule
+Mathematical step & Exact declaration and source range\\
+\midrule\endhead
+Stored logarithms and all constructor fields & \texttt{Data}, \texttt{\seqsplit{src/New/Data/AdmissibleData.lean:22-45}}; scale definitions at lines 51-58\\
+Fixed compact constant & \texttt{Parameters.\allowbreak{}c}, \texttt{\seqsplit{src/New/Data/AdmissibleData.lean:15-17}}\\
+$N\_1$, \texttt{towerDeg}, $M\_\omega$ & \texttt{\seqsplit{src/New/Data/Different.lean:39-44,67-72}}\\
+Reduction of a named place and the power-of-two divisor & $Parameters.placeClass\_placeOfInt$, $Parameters.two\_pow\_dvd\_N₁$, \texttt{\seqsplit{src/New/Data/Different.lean:192-202}}\\
+Power-bracketing input & $exists\_nat\_pow\_near$; used at \texttt{\seqsplit{src/New/Data/DataExist.lean:61-62,66-67}} (Mathlib's statement is $y^o\le z<y^{o+1}$)\\
+Eventual exponential dominance & $tendsto\_exp\_mul\_div\_rpow\_atTop$; instantiated at \texttt{DataExist.\allowbreak{}lean:52-60}\\
+Ranks and $s\le32y$ & $exists\_data$, \texttt{DataExist.\allowbreak{}lean:61-64}; fields packaged at lines 92,101\\
+$W,H$, $H^nW\le2^s<W2^nH^n$ & \texttt{DataExist.\allowbreak{}lean:65-69,74}\\
+Modulus $Q^{2(s+6)}\le W^n$ and $2^s\le W^n$ & \texttt{s6}, \texttt{s5}, \texttt{DataExist.\allowbreak{}lean:70-72}\\
+Exact prime-window input & $exists\_prime\_modEq\_one\_log\_mem$, \texttt{\seqsplit{src/Lib/Analytic/Primes/AuxiliaryPrimes.lean:65-71}}; its subsequent source proof is lines 72-119\\
+Specialization to modulus $M\_\omega^2$ & \texttt{DataExist.\allowbreak{}lean:73-74}, using \texttt{s6}; $W^2\le W^6$ is \texttt{w2} at line 73\\
+$h+1$ separated prime windows, splitting, principal product & \texttt{\seqsplit{DataExist.lean:75-83,92-99}}; norm and interval obligations at lines 95-99\\
+Class-group pigeonhole & $exists\_mul\_principal$, \texttt{DataExist.\allowbreak{}lean:38-45}; application at line 83\\
+General $U$ prime-window field & $Data.exists\_prime\_window$, \texttt{\seqsplit{AdmissibleData.lean:44-45}}; proof at \texttt{DataExist.\allowbreak{}lean:102-103}\\
+Behrend room and order condition & \texttt{DataExist.\allowbreak{}lean:84-91}; the arithmetic uses \texttt{k1}, \texttt{hL}, \texttt{s8}, and $y\ge1$\\
+Thick-set statement & $exists\_three\_term\_free$, \texttt{DataExist.\allowbreak{}lean:16-36}; application at lines 86-91 and packaging at lines 92-99\\
+Five scale inequalities and rank intervals & \texttt{DataExist.\allowbreak{}lean:100-101}\\
+Outer logarithm normalizations & $exists\_data$ statement at lines 47-51; construction and simplification at lines 92-104\\
+Final density & \texttt{DataExist.\allowbreak{}lean:105-108}, using \texttt{t2}, \texttt{towerDeg}, \texttt{k2}, \texttt{s8}, \texttt{hC}, \texttt{Y 3 5}, and $W^6=\log D.b$\\
+\bottomrule
+\end{longtable}\endgroup\normalsize
+
+I also checked the less compressed local file
+\texttt{\seqsplit{.scratch/grh-lean/grh/src/New/Reduction/Data/Existence.lean}}. Its independent,
+named \texttt{\seqsplit{Parameters.exists\_isSparse}} at lines 244-270 displays the same
+$H$-power-near and five-factor density calculation used in Section 3.8. Its
+surrounding data model is different, so it is corroborating source analysis,
+not a substitute for the compact derivation above.
+
+The saved accepted 4.33.1 file
+\texttt{\seqsplit{.scratch/rh-grh-readable/selected-proofs/f5346a24-7ff5-5fad-9fb2-b6877bb2067f.solution.lean}}
+is JSON with a \texttt{content} field. After decoding that field, its
+\texttt{exists\_\allowbreak{}data\_\allowbreak{}oai} is at decoded lines 996-1056. I compared it with the compact
+proof: the scale, window, Behrend, and density steps are the same, but it uses
+\texttt{Data P κ}, takes the explicit lower-bound hypothesis on $\kappa$, and inserts
+that hypothesis in the constructor (decoded line 1046). It should not be cited
+as though compact \texttt{Data P} itself had a $\kappa$ parameter.
+
+\subparagraph{Local symbolic/Lean check}
+
+\texttt{arithmetic\_\allowbreak{}checks.\allowbreak{}lean} in this member directory checks, using the active Lean
+4.33.1/Mathlib environment:
+
+\par\noindent\hspace{1em}\textbullet\ $A\le243(s+1)$ and $s\le32y$ imply $A\le8019y$;
+\par\noindent\hspace{1em}\textbullet\ $2(s+6)\le99y$ when $y\ge2$;
+\par\noindent\hspace{1em}\textbullet\ the $\mathcal M+2$ and $324s$ constant comparisons;
+\par\noindent\hspace{1em}\textbullet\ the full density field identity and chain (D0)-(D3); and
+\par\noindent\hspace{1em}\textbullet\ $\log(W^6)=6\log W$ and $\log W=ay$.
+
+Command run: \texttt{lean arithmetic\_\allowbreak{}checks.\allowbreak{}lean}. Exit status: \textbf{0}, with no output
+after cleanup. This is a check of the displayed elementary mathematics, not a
+kernel replay of \texttt{exists\_\allowbreak{}data}.
+
+\paragraph{5. Remaining gaps and external inputs}
+
+There is \textbf{no remaining arithmetic gap in the recorded lines 90-108 blocker}.
+The following limitations remain explicit and should not be erased by a status
+change:
+
+\par\noindent\textbf{1.} \textbf{Analytic input, not here re-derived.} I verified the statement and every
+   hypothesis normalization of \texttt{\seqsplit{exists\_prime\_modEq\_one\_log\_mem}}, but did not
+   expand its analytic proof at \texttt{\seqsplit{AuxiliaryPrimes.lean:72-119}}. The source cites
+   Montgomery-Vaughan Corollary 11.19. The locally saved audit does not supply
+   a checked theorem statement/page match for that attribution, so I make no
+   such literature-identification claim. The input used here is the exact local
+   Lean declaration in Section 2.2.
+\par\noindent\textbf{2.} \textbf{Behrend literature caveat.} The application above is to the fully
+   quantified local \texttt{exists\_\allowbreak{}three\_\allowbreak{}term\_\allowbreak{}free}, not directly to Shapira's
+   asymptotic theorem. The saved citation audit says those formulations differ;
+   this report does not invent a theorem/page equivalence. The local sphere proof
+   is the separately mapped \texttt{ch1-behrend} exposition entry.
+\par\noindent\textbf{3.} \textbf{No compact build replay.} The pinned source requests Lean 4.35.0, whereas
+   the standalone checks used Lean 4.33.1. The accepted 4.33.1 source was read as
+   corroboration, not treated as a compact build.
+\par\noindent\textbf{4.} \textbf{Version/data-model caveat.} The less compressed source and the accepted
+   $\kappa$-port must not be silently substituted for compact \texttt{Data P}.
+
+None of these is an unresolved step in the elementary constructor blocker; they
+are provenance, literature, and verification-scope limitations.
+
+\paragraph{6. Recommendation}
+
+\textbf{Recommend \texttt{CHECKED} for \texttt{spine-data}'s recorded Phase 4 exposition blocker.}
+The corrected statement, quantifier order, all rank/prime/scale inequalities,
+the Behrend order condition, both prime-window applications, the logarithm
+normalizations, and the final $\operatorname{towerDeg}/\log b$ chain are now
+derived explicitly and mapped to source lines. The recommendation relies on the
+clearly stated local analytic and Behrend declarations as inputs; it does \textbf{not}
+claim independent verification of their literature attributions, a compact Lean
+4.35.0 replay, or a new proof of RH/GRH.
+
+\section{Expanded chain-volume factorization}
+\paragraph{Phase 4 report: \texttt{spine-volume}}
+
+\paragraph{1. Chosen label and exact blocker}
+
+\textbf{Label:} \texttt{spine-volume} (\texttt{\seqsplit{Data.volume\_iota\_eq\_prod\_liftVolume}}).
+
+\textbf{Source reviewed:} pinned \texttt{grh-compact}, commit \texttt{\seqsplit{72fead102f663d5c7a407964a13dc0cf9d977207}} (confirmed with \texttt{git rev-parse HEAD}). The relevant declaration is \texttt{\seqsplit{src/New/Rows/RowVolume.lean:37-58}}.
+
+\textbf{Exact blocker.} At \texttt{RowVolume.\allowbreak{}lean:44-46}, the proof writes
+
+\begin{verbatim}
+choose _ k _ t K using
+  (exists_isTriangle ..).choose_spec.inner_weightedChain_eq ...
+\end{verbatim}
+
+The missing exposition is not the final determinant simplification. It is the proof of \texttt{K}: why an appropriately weighted chain has a Gram form whose determinant is the product of the first-arrow Hecke determinants, why its scalar costs at most $m^2$ squares, and how the concrete Hecke-Rallis pairing supplies the hypothesis \texttt{hS}. This requires expanding \texttt{\seqsplit{IsTriangle.weightedChain\_descent}} and \texttt{\seqsplit{IsTriangle.inner\_weightedChain\_eq}} in \texttt{\seqsplit{TriangleNorms.lean:36-43,54-66}}.
+
+This report derives that induction explicitly, including the zero-scalar branch, and then checks its specialization and the ensuing constant normalization. It does not reprove the analytic exchange theorem or \texttt{one\_\allowbreak{}square}.
+
+\paragraph{2. Corrected plain statement}
+
+Put $m=D.m$ and $r=D.rowDim=\dim_{\mathbb{C}}D.rows$. For $\vartheta:D.MFoldTwist$, define
+
+\[
+ \lambda_j(\vartheta)=D.liftVolume\ \vartheta\ j
+ =((D.goodLift\ (\vartheta.pow\ j)\ j).normDet:\mathbb{C})^2,
+\]
+\[
+ \Theta_\vartheta=D.iotaAtLevel\ \vartheta\circ D.rows.subtype,
+ \qquad
+ \mathfrak z(\vartheta)=((\Theta_\vartheta).normDet:\mathbb{C})^2.
+\]
+
+The theorem asserts that there is a \textbf{scalar-valued function} $c:D.MFoldTwist\to\mathbb{C}$ such that:
+
+\par\noindent\textbf{1.} $c$ satisfies \texttt{D.\allowbreak{}CostsSquares (m*m) c};
+\par\noindent\textbf{2.} for \textbf{every} $\vartheta:D.MFoldTwist$, $\mathfrak z(\vartheta)\ne0$; and
+\par\noindent\textbf{3.} for every such $\vartheta$,
+   \[
+   \mathfrak z(\vartheta)=\|c(\vartheta)\|^r
+       \prod_{j=1}^{m}\lambda_j(\vartheta).
+   \]
+
+Two wording corrections matter:
+
+\par\noindent\hspace{1em}\textbullet\ “A constant function $c$” should mean “a function giving a scalar $c(\vartheta)$,” \textbf{not} a function constant in $\vartheta$. The explicit $c$ below generally varies with $\vartheta$.
+\par\noindent\hspace{1em}\textbullet\ The statement does not say that the intermediate weighted-chain scalar $k(\vartheta)$ is nonzero, and no such nonvanishing is needed in the induction. In particular, it gives no new nonvanishing proof for the sequential scalar in \texttt{one\_\allowbreak{}square}.
+
+For clarity, \texttt{CostsSquares} is the quantitative assertion (\texttt{CostOfSquares.\allowbreak{}lean:14-18}) that for every fit family $\theta$,
+
+\[
+ D.HeightLe\;\bigl(m^2(2D.tD.x^{999})\bigr)\;
+ \left(\iota\mapsto\left\|c(\theta\iota)/c(1)\right\|^{-2}\right).
+\]
+
+The product over \texttt{Icc 1 m} in the formal statement is exactly the displayed $j=1,\dots,m$ product; no extra power $\vartheta^j$ should be inserted outside \texttt{liftVolume}, since that power is already in its definition (\texttt{RowVolume.\allowbreak{}lean:21-23}).
+
+\paragraph{3. Step-by-step derivation}
+
+\subparagraph{3.1 The abstract triangle, with types and quantifiers}
+
+Following \texttt{TriangleNorms.\allowbreak{}lean:11-33}, let $F_{i,n}$ be complex inner-product spaces, and let
+
+\[
+ a^t_{i,n}:F_{i,n}\to F_{i,n+1},\qquad
+ d^t_{i,n}:F_{i,n+1}\to F_{i+1,n}.
+\]
+
+Here $t:I$ is the twist parameter. There are linear isometries $j_i:V\to F_{i,0}$, positive natural weights $w(t,n)$, and a cost predicate $M(n,c)$. Suppressing $t$ when it is fixed, the weighted length-$n$ chain is
+
+\[
+ W_{i,n}=(w_{n-1}a_{i,n-1})\circ\cdots\circ(w_0a_{i,0}),
+ \qquad W_{i,0}=\mathrm{id}.
+\]
+
+\texttt{IsTriangle} (\texttt{TriangleNorms.\allowbreak{}lean:20-27}) supplies the following.
+
+\par\noindent\hspace{1em}\textbullet\ \textbf{Cost axioms.} $M(0,1)$, and $M(n,c)$, $M(n',c')$, $n+n'\le N$ imply $M(N,cc')$.
+\par\noindent\hspace{1em}\textbullet\ \textbf{Square law.} Whenever $i+n+1<m$, there are functions $\beta$ and (under $G$) $\tau$ such that, for all $t,z,y$ of the indicated spaces,
+  \[
+  w_n\langle z,a_{i+1,n}d_{i,n}y\rangle
+  =\overline{\beta}^{-1}w_{n+2}
+    \langle z,d_{i,n+1}a_{i,n+1}y\rangle. \\qquad\\text{(SQ)}
+  \]
+  Under $G$, $M(1,\beta)$ and $M(0,\tau)$. Also, for every $t,z$, there is an $x$ satisfying the two adjoint identities in \texttt{TriangleNorms.\allowbreak{}lean:25}: the first identifies $x$ as the adjoint image of $z$ under $a_{i,n+1}$, and the second is
+  \[
+  \langle d_{i,n}x,y\rangle
+  =\tau\langle d_{i,n+1}z,a_{i+1,n}y\rangle. \\qquad\\text{(AD)}
+  \]
+\par\noindent\hspace{1em}\textbullet\ \textbf{First-arrow laws.} For $i<m$, for every $t,y,z$,
+  \[
+  \langle z,a_{i,0}j_i y\rangle
+  =\langle d_{i,0}z,j_{i+1}y\rangle, \\qquad\\text{(FA)}
+  \]
+  and for every $t,y$ there is $v$ such that
+  \[
+  j_{i+1}v=d_{i,0}a_{i,0}j_i y,
+  \qquad v=0\Longrightarrow y=0. \\qquad\\text{(NZ)}
+  \]
+
+The order “for every $t,y$, there is $v$” is used below: $v$ may depend on both $t$ and $y$.
+
+\subparagraph{3.2 Descent through a weighted chain}
+
+We first expand \texttt{\seqsplit{IsTriangle.weightedChain\_descent}} (\texttt{TriangleNorms.\allowbreak{}lean:36-43}). For $i+n<m$, it produces $\beta_n,\eta_n$ such that
+
+\[
+ W_{i+1,n}(d_{i0}a_{i0}y)
+ =q_n\,d_{i,n}(W_{i,n+1}y),
+ \qquad q_n=\frac{w_{n+1}}{w_1w_0\overline{\beta_n}}, \\qquad\\text{(D1)}
+\]
+and
+\[
+ \langle z,a_{i,n}W_{i,n}j_i y\rangle
+ =\eta_n\langle d_{i,n}z,W_{i+1,n}j_{i+1}y\rangle. \\qquad\\text{(D2)}
+\]
+Moreover, under $G$, $M(n,\eta_n\beta_n)$.
+
+\textbf{Base $n=0$.} Take $\beta_0=\eta_0=1$. Since $W_{i,1}=w_0a_{i,0}$ and $W_{i+1,0}=W_{i,0}=\mathrm{id}$, (D1) is immediate. Equation (D2) is exactly (FA), and $M(0,1)$ gives the cost assertion.
+
+\textbf{Inductive step.} Assume (D1)-(D2) at length $n$, and apply (SQ)-(AD) to the next square, writing $b$ and $\tau$ for their scalars. Set
+
+\[
+ \beta_{n+1}=\beta_n b,\qquad \eta_{n+1}=\eta_n\tau.
+\]
+
+For the vector identity, begin with the induction hypothesis, then use (SQ) as an equality of vectors (its $z$ is arbitrary), and finally use $W_{i,n+2}=w_{n+1}a_{i,n+1}W_{i,n+1}$:
+
+\[
+\begin{aligned}
+ W_{i+1,n+1}(d_{i0}a_{i0}y)
+ &=w_nq_n\,a_{i+1,n}d_{i,n}(W_{i,n+1}y)\\
+ &=q_n\overline b^{-1}w_{n+2}\,
+       d_{i,n+1}a_{i,n+1}(W_{i,n+1}y)\\
+ &=\frac{w_{n+2}}{w_1w_0\overline{\beta_n}\,\overline b}\,
+       d_{i,n+1}(W_{i,n+2}y).
+\end{aligned}
+\]
+Since $\overline{\beta_nb}=\overline{\beta_n}\,\overline b$, this is (D1) at $n+1$. Only the nonzero weights are cancelled; the identity remains valid when $b=0$.
+
+For the adjoint identity, let $x$ be the adjoint image of $z$ supplied by (AD). Conjugate symmetry, $W_{i,n+1}=w_na_{i,n}W_{i,n}$, the induction hypothesis, and (AD) give
+
+\[
+\begin{aligned}
+ \langle z,a_{i,n+1}W_{i,n+1}j_i y\rangle
+ &=w_n\langle x,a_{i,n}W_{i,n}j_i y\rangle\\
+ &=w_n\eta_n\langle d_{i,n}x,W_{i+1,n}j_{i+1}y\rangle\\
+ &=w_n\eta_n\tau\langle d_{i,n+1}z,
+             a_{i+1,n}W_{i+1,n}j_{i+1}y\rangle\\
+ &=\eta_{n+1}\langle d_{i,n+1}z,W_{i+1,n+1}j_{i+1}y\rangle.
+\end{aligned}
+\]
+The last step uses $W_{i+1,n+1}=w_na_{i+1,n}W_{i+1,n}$ and $w_n\ne0$.
+
+Finally, $M(n,\eta_n\beta_n)$, $M(0,\tau)$, and $M(1,b)$ imply $M(1,\tau b)$ and then
+
+\[
+ M(n+1,(\eta_n\beta_n)(\tau b))
+ =M(n+1,\eta_{n+1}\beta_{n+1}).
+\]
+This proves both the formula and its cost bound.
+
+\subparagraph{3.3 Injectivity, including zero descent scalars}
+
+\texttt{\seqsplit{IsTriangle.eq\_zero\_of\_weightedChain}} (\texttt{TriangleNorms.\allowbreak{}lean:47-49}) is proved by the same induction, without assuming $\beta_n\ne0$.
+
+At $n=0$, $W_{i,0}j_i y=0$ implies $y=0$ because $j_i$ is an isometry. For the successor, suppose $W_{i,n+1}j_i y=0$. Applying $d_{i,n}$ and using (D1) gives
+
+\[
+ W_{i+1,n}(d_{i0}a_{i0}j_i y)
+ =q_n\,d_{i,n}(W_{i,n+1}j_i y)=0.
+\]
+If $v$ is supplied by (NZ), this says $W_{i+1,n}j_{i+1}v=0$. The induction hypothesis gives $v=0$, and (NZ) then gives $y=0$. This argument is valid even if $q_n=0$; no scalar is divided out.
+
+\subparagraph{3.4 The inner weighted-chain identity \texttt{K}}
+
+Now expand \texttt{\seqsplit{IsTriangle.inner\_weightedChain\_eq}} (\texttt{TriangleNorms.\allowbreak{}lean:54-66}). Besides the triangle, let $s:U\to V$ be a function and let $S_{t,i}$ be endomorphisms of $U$. Assume, for each $i<m$, every $t$, every $x:V$, and every $y:U$,
+
+\[
+ w_0\langle a_{i,0}j_i x,a_{i,0}j_i(sy)\rangle
+ =\langle x,s(S_{t,i}y)\rangle. \\qquad\\text{(HS)}
+\]
+
+The theorem says: for every $n,i$ with $i+n=m$, there is a function $\kappa_n$ such that $M(n^2,\kappa_n)$, and for every $t$ there is $T_{t,n,i}\in\operatorname{End}_{\mathbb{C}}U$ with
+
+\[
+ \det T_{t,n,i}=\prod_{k=i}^{m-1}\det S_{t,k}, \\qquad\\text{(DET)}
+\]
+and, for all $x:V$ and $y:U$,
+\[
+\begin{aligned}
+ &\langle W_{i,n}j_i x,W_{i,n}j_i(sy)\rangle\\
+ &\qquad =\kappa_n(t)\frac{w_0w_1^n}{w_n}
+      \langle x,s(T_{t,n,i}y)\rangle. \\qquad\\text{(G\_n)}
+\end{aligned}
+\]
+The scalar $\kappa_n$ is chosen before the quantifier over $t$; $T$ may depend on $t$.
+
+\textbf{Base.} For $n=0$ (hence $i=m$), take $\kappa_0=1$ and $T=\mathrm{id}$. The product is empty, the weight is $w_0/w_0=1$, and (G0) is just preservation of inner products by $j_i$. The cost is $M(0,1)$.
+
+\textbf{Inductive setup.} Assume (G$n$) at $(n,i+1)$, with $\kappa_n$ and $T_n$. Take $\beta_n,\eta_n$ from (D1)-(D2), and let $z_t(x)$ denote the vector $v$ supplied by (NZ) for the first arrow applied to $j_i x$. Thus
+
+\[
+ j_{i+1}(z_t(x))=d_{i0}a_{i0}j_i x.
+\]
+Define $X=W_{i,n}j_i x$, $Y=W_{i,n}j_i(sy)$, and
+
+\[
+ X'=W_{i+1,n}j_{i+1}(z_t(x)),\qquad
+ Y'=W_{i+1,n}j_{i+1}(sy),\qquad
+ R=d_{i,n}a_{i,n}X.
+\]
+From (D1) and $W_{i,n+1}=w_na_{i,n}W_{i,n}$,
+
+\[
+ X'=q_nw_nR. \\qquad\\text{(R)}
+\]
+
+\textbf{The case $\beta_n=0$.} In this case $q_n=0$, and (R) together with injectivity from §3.3 gives $z_t(x)=0$. Property (NZ) then gives $x=0$. Hence both sides of the desired Gram identity vanish. This is why the proof needs no nonvanishing assumption on the square scalar.
+
+\textbf{The case $\beta_n\ne0$.} All weights are nonzero, so (R) gives $R=(q_nw_n)^{-1}X'$. Since the weights are real and $q_n=w_{n+1}/(w_1w_0\overline{\beta_n})$,
+
+\[
+ \overline{(q_nw_n)^{-1}}
+ =\frac{w_0w_1\beta_n}{w_nw_{n+1}}. \\qquad\\text{(SC)}
+\]
+Now apply the chain definition, (D2), (R), and the induction hypothesis (G$n$):
+
+\[
+\begin{aligned}
+ &\langle W_{i,n+1}j_i x,W_{i,n+1}j_i(sy)\rangle\\
+ &=w_n^2\langle a_{i,n}X,a_{i,n}Y\rangle\\
+ &=w_n^2\eta_n\langle R,Y'\rangle\\
+ &=\eta_n\beta_n\frac{w_0w_1w_n}{w_{n+1}}\langle X',Y'\rangle\\
+ &=\eta_n\beta_n\kappa_n
+   \frac{w_0^2w_1^{n+1}}{w_{n+1}}
+   \langle z_t(x),s(T_ny)\rangle. \\qquad\\text{(M1)}
+\end{aligned}
+\]
+(The real weight $w_n$ appears squared because it scales both arguments.)
+
+It remains to identify the last pairing. Using (FA), the definition of $z_t(x)$, the isometry $j_{i+1}$, and (HS),
+
+\[
+\begin{aligned}
+ \langle z_t(x),s(T_ny)\rangle
+ &=\langle j_{i+1}z_t(x),j_{i+1}s(T_ny)\rangle\\
+ &=\langle d_{i0}a_{i0}j_i x,j_{i+1}s(T_ny)\rangle\\
+ &=\langle a_{i0}j_i x,a_{i0}j_i s(T_ny)\rangle,\\
+ w_0\langle z_t(x),s(T_ny)\rangle
+ &=\langle x,s(S_{t,i}T_ny)\rangle. \\qquad\\text{(M2)}
+\end{aligned}
+\]
+Substitution of (M2) into (M1) yields exactly (G${}_{n+1}$) with
+
+\[
+ \boxed{\kappa_{n+1}=(\eta_n\beta_n)\kappa_n,\qquad T_{n+1}=S_{t,i}\circ T_n.}
+\]
+The weight cancellation is explicit:
+\[
+ w_n^2\cdot\frac{w_0w_1\beta_n}{w_nw_{n+1}}
+ \cdot\frac{w_0w_1^n}{w_n}\cdot\frac1{w_0}
+ =\beta_n\frac{w_0w_1^{n+1}}{w_{n+1}}.
+\]
+
+The cost input $M(n,\eta_n\beta_n)$ and induction input $M(n^2,\kappa_n)$ give
+
+\[
+ M((n+1)^2,\kappa_{n+1}),
+ \qquad n+n^2\le(n+1)^2.
+\]
+Determinant multiplicativity gives
+
+\[
+ \det T_{n+1}=\det S_{t,i}\det T_n
+ =\det S_{t,i}\prod_{k=i+1}^{m-1}\det S_{t,k}
+ =\prod_{k=i}^{m-1}\det S_{t,k}.
+\]
+Thus both (DET) and (G$n$) follow. Taking $n=m$, $i=0$ is precisely the \texttt{K} produced at \texttt{RowVolume.\allowbreak{}lean:44-46}.
+
+\textbf{Cost interpretation.} The recurrence is $n+n^2\le(n+1)^2$, not a count of exactly $m^2$ geometric turns. The guide’s “after $m^2$ turns” should be replaced by “the cost recurrence is padded to the uniform bound $m^2$.”
+
+\subparagraph{3.5 Supplying the concrete Hecke hypothesis \texttt{hS}}
+
+At \texttt{RowVolume.\allowbreak{}lean:39-46}, instantiate the triangle by \texttt{D.\allowbreak{}exists\_\allowbreak{}isTriangle false} and set
+
+\[
+ S_{\vartheta,i}=C_i\bullet H_{\vartheta,i},
+ \qquad H_{\vartheta,i}=D.heckeOnGood\ (D.spaceY\ 0)\ p_{\vartheta,i}.
+\]
+Here:
+
+\par\noindent\hspace{1em}\textbullet\ $C_i$ comes from \texttt{D.\allowbreak{}hasSum\_\allowbreak{}inner\_\allowbreak{}triLift false} (\texttt{\seqsplit{TriangleArrows.lean:77-82}}), whose second summation formula has limit $w_0\langle a x,a y\rangle$;
+\par\noindent\hspace{1em}\textbullet\ $A_j\ne0$ and the auxiliary-lift summation formula come from \texttt{\seqsplit{auxLift\_injective\_and\_hasSum\_inner}} (\texttt{\seqsplit{CharacterLiftNorm.lean:113-132}});
+\par\noindent\hspace{1em}\textbullet\ \texttt{\seqsplit{exists\_common\_hecke\_rallis}} (\texttt{\seqsplit{GoodFormTransfer.lean:27-30}}) takes the two \texttt{HasSum} formulas and returns one Hecke algebra element $p_{\vartheta,i}$ expressing both bilinear forms.
+
+Its first conclusion (\texttt{e} in \texttt{RowVolume}) says, in the notation above,
+
+\[
+ w_0\langle a_{i,0}j_i x,a_{i,0}j_i(sy)\rangle
+ =C_i\langle x,s(H_{\vartheta,i}y)\rangle.
+\]
+By linearity of the inner product in its second argument, the right side is $\langle x,s((C_i\bullet H_{\vartheta,i})y)\rangle$. This is exactly (HS). The source expression \texttt{.\allowbreak{}trans (inner\_\allowbreak{}smul\_\allowbreak{}right .\allowbreak{}.\allowbreak{}).\allowbreak{}symm} at \texttt{RowVolume.\allowbreak{}lean:46} is precisely this rewriting, not an extra analytic step.
+
+The second conclusion (\texttt{e'}) gives the corresponding single-lift pairing. It is used below. The analytic proofs of the two Rallis formulas remain named inputs; the blocker’s algebraic use of their exact statements is now explicit.
+
+\subparagraph{3.6 From \texttt{K} to the displayed volume formula}
+
+This section checks the normalization so that \texttt{K} is not left as an abstract identity disconnected from the theorem. Put
+
+\[
+\begin{aligned}
+ \delta_\vartheta&=(D.auxPair\ \vartheta\ 1).gramFactor,\\
+ \quad R_\vartheta&=Nat.card\ (D.\mathfrak m\ \vartheta\ 0).ResRing,\\
+ \quad \mathcal W&=Nat.card\ (WeylIndex\ (D.Y\ m)\ D.columnsY).
+\end{aligned}
+\]
+
+\texttt{\seqsplit{stdLevelIndex\_lastResLevel\_eq}} (\texttt{ChainNorms.\allowbreak{}lean:19-37}) gives fixed $\gamma$ and $l:\mathbb{Z}$ such that
+
+\[
+ I_\vartheta:=D.stdLevelIndex(D.lastResLevel\ \vartheta)
+ =\gamma R_\vartheta^l\delta_\vartheta^m
+   \frac{w_m}{w_0w_1^m}. \\qquad\\text{(IND)}
+\]
+\texttt{inner\_\allowbreak{}iotaAtLevel} (\texttt{ChainNorms.\allowbreak{}lean:42-47}) says
+\[
+ \langle\iota_\vartheta x,\iota_\vartheta y\rangle
+ =I_\vartheta\mathcal W\langle W_{0,m}x,W_{0,m}y\rangle.
+\]
+Combining this with \texttt{K} from §3.4 makes the reciprocal weights cancel:
+\[
+ I_\vartheta\mathcal W\cdot k(\vartheta)\frac{w_0w_1^m}{w_m}
+ =k(\vartheta)\gamma\mathcal W R_\vartheta^l\delta_\vartheta^m.
+ \\qquad\\text{(CAN)}
+\]
+Hence the chain Gram form is multiplication of the $T_\vartheta$ Gram form by
+\[
+ a_\vartheta=k(\vartheta)\gamma\mathcal W R_\vartheta^l\delta_\vartheta^m.
+\]
+
+The determinant lemma \texttt{\seqsplit{normDet\_sq\_eq\_pow\_mul\_det}} (\texttt{RowVolume.\allowbreak{}lean:15-19}) is just
+\[
+ u^*u=aS\quad\Longrightarrow\quad \det(u^*u)=a^{\dim U}\det S;
+\]
+its proof compares Gram operators by testing against every pair of vectors. Applying it to $\Theta_\vartheta$, taking complex norms as the source does at \texttt{RowVolume.\allowbreak{}lean:52-54}, and using
+\[
+ \det T_\vartheta=\prod_{i=0}^{m-1}\det(C_iH_{\vartheta,i}),
+ \qquad \det(C_iH_{\vartheta,i})=C_i^r\det H_{\vartheta,i},
+\]
+gives
+\[
+ \mathfrak z(\vartheta)
+ =|a_\vartheta|^r\prod_{i=0}^{m-1}|C_i|^r h_{\vartheta,i},
+ \qquad h_{\vartheta,i}=|\det H_{\vartheta,i}|. \\qquad\\text{(Z)}
+\]
+
+For a single lift, the second common-Hecke identity (\texttt{e'}) and the same determinant lemma give
+\[
+ \lambda_{i+1}(\vartheta)
+ =|A_{i+1}\delta_\vartheta|^r h_{\vartheta,i}. \\qquad\\text{(L)}
+\]
+The dimension exponent is the same $r$ by \texttt{\seqsplit{finrank\_rows\_eq\_finrank\_goodForms}} (\texttt{\seqsplit{GoodFormTransfer.lean:114-118}}), and the determinant on $W_{i+1}$ is identified with that on $Y_0$ by \texttt{det\_\allowbreak{}heckeOnGood\_\allowbreak{}eq} (\texttt{\seqsplit{GoodFormTransfer.lean:91-98}}). The lift index $i+1$ and twist $\vartheta^{i+1}$ agree with \texttt{liftVolume}; the coefficient in (L) is exactly the \texttt{a'} coefficient supplied at \texttt{RowVolume.\allowbreak{}lean:41-43}.
+
+Now define, exactly as in \texttt{RowVolume.\allowbreak{}lean:47-50},
+\[
+ \rho=\left(\prod_{i=0}^{m-1}\frac{C_i}{A_{i+1}}\right)\mathcal W\gamma,
+ \qquad c(\vartheta)=k(\vartheta)\rho R_\vartheta^l.
+\]
+Taking the product of (L) and comparing with (Z), with $A_j\ne0$ from \texttt{\seqsplit{CharacterLiftNorm.lean:113-115}}, yields
+\[
+\begin{aligned}
+ \|c(\vartheta)\|^r\prod_{i=0}^{m-1}\lambda_{i+1}(\vartheta)
+ &=|k\gamma\mathcal W R^l|^r
+   \left(\prod_i|C_i|^r\right)|\delta|^{mr}
+   \prod_i h_{\vartheta,i}\\
+ &=\mathfrak z(\vartheta).
+\end{aligned}
+\]
+Thus the common $\delta_\vartheta^m$ cancels by comparison of the two explicit expressions, not by an unjustified assumption that some exchange scalar is nonzero. The factors $C_i/A_{i+1}$ in the source formula are now accounted for. The index change between $i=0,\dots,m-1$ and $j=1,\dots,m$ is the \texttt{prod\_\allowbreak{}Ico\_\allowbreak{}add'}/\texttt{prod\_\allowbreak{}range} normalization at \texttt{RowVolume.\allowbreak{}lean:51,55}.
+
+The cost also matches. Since $k$ costs $m^2$ squares, while $\rho$ is twist-independent and $\|R_\vartheta^l\|^2=R_\vartheta^{2l}$, \texttt{\seqsplit{CostsSquares.of\_norm\_sq\_eq\_mul\_card\_zpow}} gives cost $0$ for $\vartheta\mapsto\rho R_\vartheta^l$ (\texttt{CostOfSquares.\allowbreak{}lean:31-38}). \texttt{CostsSquares.\allowbreak{}mul} (\texttt{CostOfSquares.\allowbreak{}lean:20-24}) therefore gives cost $m^2+0\le m^2$ for $c$.
+
+Finally, \texttt{iotaAtLevel\_\allowbreak{}injective} (\texttt{ChainNorms.\allowbreak{}lean:49-55}) and injectivity of the row subtype make $\Theta_\vartheta$ injective. By \texttt{\seqsplit{normDet\_eq\_zero\_iff\_ker\_ne\_bot}}, $\mathfrak z(\vartheta)\ne0$. This nonvanishing does not depend on proving $k(\vartheta)\ne0$. Each \texttt{goodLift} is likewise injective by \texttt{auxLift\_\allowbreak{}injective} (\texttt{\seqsplit{CharacterLiftNorm.lean:145-148}}), but this is not used to smuggle a nonvanishing assumption into the weighted-chain induction.
+
+\paragraph{4. Exact source map}
+
+\begingroup\setlength{\tabcolsep}{2pt}\scriptsize
+\begin{longtable}{p{.18\linewidth}p{.76\linewidth}}
+\toprule
+Mathematical step & Exact pinned source\\
+\midrule\endhead
+Scalar $S=C\_iH$, two first-arrow summation inputs & \texttt{RowVolume.\allowbreak{}lean:39-43}\\
+\texttt{K}, its cost and determinant product & \texttt{RowVolume.\allowbreak{}lean:44-46}; \texttt{TriangleNorms.\allowbreak{}lean:51-66}\\
+Gram-to-determinant identity & \texttt{RowVolume.\allowbreak{}lean:15-19}\\
+Definitions of $\lambda\_j$, $\Theta$, $\mathfrak z$ & \texttt{RowVolume.\allowbreak{}lean:21-30}\\
+Explicit final $c$ and cost multiplication & \texttt{RowVolume.\allowbreak{}lean:47-50}; \texttt{\seqsplit{CostOfSquares.lean:14-24,31-38}}\\
+Single-lift and chain determinant identities & \texttt{RowVolume.\allowbreak{}lean:52-56}\\
+Final product/field normalization & \texttt{RowVolume.\allowbreak{}lean:55-58}\\
+Triangle axioms, including quantifier order & \texttt{TriangleNorms.\allowbreak{}lean:20-27}\\
+Weighted chain definition & \texttt{TriangleNorms.\allowbreak{}lean:29-31}; \texttt{LocalHomUnit.\allowbreak{}lean:87-90} (\texttt{compUpTo})\\
+Descent induction (D1)-(D2) and its cost & \texttt{TriangleNorms.\allowbreak{}lean:36-43}\\
+Chain injectivity and the zero-scalar-safe argument & \texttt{TriangleNorms.\allowbreak{}lean:45-49}\\
+Concrete triangle exists; first-arrow construction & \texttt{\seqsplit{TriangleArrows.lean:110-128}}\\
+Two uses of $one\_square$ inside the square-law construction & \texttt{\seqsplit{TriangleArrows.lean:129-188}}, especially \texttt{141-144}\\
+First-triangle-arrow Rallis sum & \texttt{\seqsplit{TriangleArrows.lean:74-106}}\\
+Common Hecke operator from two Rallis sums & \texttt{\seqsplit{GoodFormTransfer.lean:23-47}}\\
+Equality of Hecke determinants and dimensions & \texttt{\seqsplit{GoodFormTransfer.lean:91-98,114-118}}\\
+Auxiliary-lift sum and $A\_j\ne0$ & \texttt{\seqsplit{CharacterLiftNorm.lean:108-132}}\\
+Auxiliary-lift injectivity & \texttt{\seqsplit{CharacterLiftNorm.lean:145-148}}\\
+\texttt{gramFactor} and \texttt{rallisTerm} definitions & \texttt{\seqsplit{CharacterLiftNorm.lean:77-86}}\\
+Level-index/weight identity (IND) & \texttt{ChainNorms.\allowbreak{}lean:16-37}\\
+Chain pairing and injectivity & \texttt{ChainNorms.\allowbreak{}lean:39-55}\\
+Weights as finite general-linear-group orders & \texttt{\seqsplit{PairTensorData.lean:90-92}}\\
+Rows and row dimension & \texttt{\seqsplit{GoodIdempotent.lean:113-121}}\\
+\texttt{goodLift} definition & \texttt{FitTwists.\allowbreak{}lean:233-237}\\
+\bottomrule
+\end{longtable}\endgroup\normalsize
+
+The accepted snapshot \texttt{\seqsplit{selected-proofs/98ca9da9-b113-5720-b4d2-eaea2d0841ac.solution.lean}} was also inspected. Its extracted content has \texttt{TriangleNorms} at lines 1266-1296 and \texttt{RowVolume} at lines 1463-1484 (modulo the \texttt{GRHLean} namespace and renamed final theorem). It contains the same compact tactic proof, not an additional human derivation. Its submission record reports \texttt{ACCEPTED} on 2026-11-29; that is evidence about that accepted artifact, not a local compact replay.
+
+\paragraph{5. Verification, external inputs, and remaining caveats}
+
+\subparagraph{Verified directly in this report}
+
+\par\noindent\hspace{1em}\textbullet\ Both abstract inductions in \texttt{TriangleNorms.\allowbreak{}lean}, including scalar formulas, quantifier order, nonzero-weight cancellations, determinant recursion, and the $\beta_n=0$ branch.
+\par\noindent\hspace{1em}\textbullet\ The concrete deduction of (HS) from the first conclusion of \texttt{\seqsplit{exists\_common\_hecke\_rallis}}.
+\par\noindent\hspace{1em}\textbullet\ The cancellation (CAN), the explicit formula for $c$, the single-lift/chain normalization (L)/(Z), and the cost-$0$ residue-ring factor.
+\par\noindent\hspace{1em}\textbullet\ Local scalar checks in [\texttt{scalar-checks.\allowbreak{}lean}](scalar-checks.lean): the descent quotient update, the successor Gram-scalar cancellation, and $n+n^2\le(n+1)^2$. Running \texttt{lean scalar-checks.\allowbreak{}lean} with the VM’s Lean 4.33.1 exited \texttt{0}. File SHA-256: \texttt{\seqsplit{b513d2b3d37bb053060983350463483e7fd1b954c5471c804b4e64139ececea9}}.
+
+These checks support the displayed algebra; they do not by themselves establish human readability, and they are not a replay of the compact development.
+
+\subparagraph{Named inputs not reproved here}
+
+\par\noindent\textbf{1.} \texttt{D.\allowbreak{}exists\_\allowbreak{}isTriangle} itself (\texttt{\seqsplit{TriangleArrows.lean:113-188}}). Its proof invokes \texttt{one\_\allowbreak{}square} twice. The exposition blocker for that analytic result remains with \texttt{ch3-one-square}; the related custom exchange normalization remains with \texttt{ch3-exchange}.
+\par\noindent\textbf{2.} The Rallis summation formulas in \texttt{hasSum\_\allowbreak{}inner\_\allowbreak{}triLift} and \texttt{\seqsplit{auxLift\_injective\_and\_hasSum\_inner}}, the common-Hecke theorem, determinant/dimension transfer, and the level-index formula. Their exact statements and uses are mapped above, but their proofs are outside this entry’s blocker.
+\par\noindent\textbf{3.} \texttt{iotaAtLevel\_\allowbreak{}injective}, used for the separately stated nonvanishing of $\mathfrak z$.
+
+The possibly zero \texttt{one\_\allowbreak{}square} scalar remains allowed. Neither the descent induction nor the successor Gram induction assumes it is nonzero: the former needs no inversion of the square scalar, and the latter handles $\beta_n=0$ using injectivity. No conclusion that the sequential \texttt{one\_\allowbreak{}square} constant is nonzero follows.
+
+No new literature theorem/page match is asserted. In particular, the saved citation audit records Gan-Qiu-Takeda Theorem 1.2(ii) as related but not a drop-in match for the custom \texttt{one\_\allowbreak{}square} normalization; this report does not use that paper as a substitute for the source argument.
+
+The compact Lean 4.35.0 project was not built locally, and the large accepted 4.33.1 solution was not recompiled here. No shared artifact was edited and no platform action was taken.
+
+\paragraph{6. Recommendation}
+
+\textbf{Recommend \texttt{CHECKED} for \texttt{spine-volume}, as a local exposition status.} The precise residual identified in \texttt{GAPS.\allowbreak{}md}-the inner weighted-chain identity \texttt{K} at \texttt{RowVolume.\allowbreak{}lean:44}-has a complete source-mapped derivation above, including the previously opaque descent induction, Hecke hypothesis, zero-scalar case, determinant product, cost recurrence, and normalization used immediately afterward.
+
+This recommendation does \textbf{not} promote the entire dependency graph. \texttt{ch3-one-square} and \texttt{ch3-exchange} should remain \texttt{INFERRED} until their own analytic/numerical blockers are resolved. It also does not assert a new proof of RH or GRH, a compact kernel replay, or nonvanishing of the \texttt{one\_\allowbreak{}square} scalar. The replacement prose should specifically remove “after $m^2$ turns” in favour of the proved cost recurrence $n+n^2\le(n+1)^2$.
+
+\section{Theorem B: enough forms}
+\paragraph{Theorem B: enough forms}
+
+\textbf{Grade after Phase 6 review: EXPLAINED.} This is an eight-part explanation of \texttt{Data.\allowbreak{}enough\_\allowbreak{}forms}, with compact source \texttt{\seqsplit{src/New/Endgame/ShortAndEnough.lean:173-178}}. It is self-review against that source, not an independent kernel replay. No Prove2Me write was made.
+
+\paragraph{1. Plain statement}
+
+For admissible data $D$, both the column and row spaces have positive dimension. There is a finite set $t$ of level translates such that
+
+$$
+\#t\,\dim(\mathrm{Column})\le 5\,\dim(\mathrm{rows})\,\log(1+b^2)
+$$
+
+and the images of the projected Poincare maps indexed by $t$ span a space of dimension at least $(1-4/b^2)\dim(\mathrm{rows})$. The first estimate limits the index cost of these vectors. The second says that enough independent vectors survive for the volume comparison. It does not require exact spanning.
+
+\paragraph{2. Objects, definitions and proof roles}
+
+\par\noindent\hspace{1em}\textbullet\ \texttt{Data.\allowbreak{}Column} is the source space of algebraic forms on a definite unitary group. \texttt{Data.\allowbreak{}rows} is the target space of good forms on an indefinite group. \texttt{\seqsplit{D.columnCoords.nontrivial}} supplies nonzero columns; \texttt{D.\allowbreak{}finrank\_\allowbreak{}rows\_\allowbreak{}ne\_\allowbreak{}zero} is proved at \texttt{\seqsplit{src/New/Filling/FillingTheorem.lean:45-47}}.
+\par\noindent\hspace{1em}\textbullet\ $\texttt{Data.projectedPoincare}(s)=\operatorname{goodProjTranslate}(s)\circ\operatorname{poincare}\circ\operatorname{scaledInclusion}$, at \texttt{\seqsplit{ShortAndEnough.lean:116-121}}. Its range is the span contributed by translate $s$.
+\par\noindent\hspace{1em}\textbullet\ \texttt{D.\allowbreak{}ramifiedColumns\_\allowbreak{}fill\_\allowbreak{}rows c}, at \texttt{\seqsplit{FillingTheorem.lean:22-40}}, supplies \texttt{IsSpread} at parameter $b^{-2}$ for the projected Poincare map after the ramifying operator.
+\par\noindent\hspace{1em}\textbullet\ For a map $B:V\to W$, \texttt{IsSpread B η}, at \texttt{\seqsplit{src/New/Heights/OneDeterminant.lean:90-92}}, says that for every $F\subseteq W$ there is an $s$ such that
+  $$\dim(B_s^{-1}F)\le\left(\frac{1+\dim F/\dim W}{2}+\eta\right)\dim V.$$
+\par\noindent\hspace{1em}\textbullet\ \texttt{exists\_\allowbreak{}few\_\allowbreak{}translates}, at \texttt{\seqsplit{OneDeterminant.lean:97-111}}, converts that local spread estimate into a finite almost-spanning family with a logarithmic number of translates.
+
+The finite-dimensional norms, second-moment input behind \texttt{IsSpread}, and downstream index construction have separate roles. No statement about individual forms being short is inferred from Theorem B.
+
+\paragraph{3. Why the step is needed}
+
+Theorem A can control the length and index of translated forms, but those controls are useful at the main inequality only if sufficiently many of the vectors are independent. Theorem B gives both sides of that requirement at once: a bounded number of translates and a loss of at most $4/b^2$ of the dimension. Theorem A then supplies the representatives used by \texttt{\seqsplit{exists\_family\_covolumeSq\_le}}.
+
+\paragraph{4. Idea before algebra}
+
+Use a logarithmic potential rather than simply counting dimensions. A spread translate cuts down the missing codimension enough to reduce the potential by a full source dimension. A maximal chosen set therefore has bounded cardinality, while any unfilled codimension larger than the permitted proportion would permit another strict reduction. The actual second-moment theorem is needed to produce the local spread property; the greedy argument does not manufacture it.
+
+\paragraph{5. Full proof}
+
+\subparagraph{5.1 The abstract selection theorem}
+
+Let $C=\dim V$, $D=\dim W$, $0<\eta$, and suppose \texttt{IsSpread B η}. Put $T(t)=\sup_{s\in t}\operatorname{range}(B_s)$ and define
+
+$$
+\psi(F)=5D\log\left(1+\frac{\dim(W/F)}{D\eta}\right).
+$$
+
+The code selects a finite set for which $\#t\,C+\psi(T(t))$ is maximal (\texttt{\seqsplit{OneDeterminant.lean:100-104}}). The left-to-right convention in this paragraph is the code's refinement order, not an assertion of mathematical maximality among arbitrarily enlarged targets. At $t=\varnothing$, the cost is bounded by $5D\log(1+\eta^{-1})$, because $\dim(W/\bot)\le D$ and $\dim F\ge0$.
+
+Now suppose $T(t)$ still misses more than $4\eta D$ dimensions. Use \texttt{IsSpread} on $F=T(t)$. It supplies a translate with a nontrivial new contribution. The finite-rank identities for the quotient by $T(t)$, the kernel of $\operatorname{mkQ}\circ B_s$, and \texttt{range\_\allowbreak{}comp} convert the spread estimate into the potential decrease
+
+$$
+\psi\bigl(T(t)\sqcup\operatorname{range}(B_s)\bigr)-\psi(T(t))\le -C,
+$$
+
+which is exactly the assertion at lines 108-110. The argument \texttt{\seqsplit{quotientQuotientEquivQuotientSup}} is the quotient-space identification, and $\log u\le u-1$ is the logarithmic input. The potential is nonnegative, so this step is valid without assuming that the new translate is independent of all previous ones.
+
+Inserting $s$ increases the cardinality term by at most $C$ but decreases $\psi$ by at least $C$. This contradicts maximality (\texttt{\seqsplit{OneDeterminant.lean:104-111}}). Hence $\dim T(t)\ge(1-4\eta)D$. The original bound at the empty set then yields
+
+$$
+\#t\,C+\psi(T(t))\le5D\log(1+\eta^{-1}),
+$$
+
+and discarding the nonnegative $\psi(T(t))$ gives the cardinality estimate in \texttt{exists\_\allowbreak{}few\_\allowbreak{}translates}.
+
+\subparagraph{5.2 Nonzero target and source dimensions}
+
+\texttt{\seqsplit{D.columnCoords.nontrivial}} gives \texttt{finrank\_\allowbreak{}pos} for the columns. For rows, \texttt{D.\allowbreak{}finrank\_\allowbreak{}rows\_\allowbreak{}ne\_\allowbreak{}zero} applies the spread statement to the whole target. If the target had dimension zero, then after simplifying \texttt{finrank\_\allowbreak{}top} to zero, the preimage of this subspace would be the whole source. Spread at $\eta=b^{-2}$ would then bound the nonzero source dimension by $(1/2+b^{-2})$ times itself. The scale inequalities make $b^{-2}<1/2$, a contradiction (\texttt{\seqsplit{FillingTheorem.lean:45-47}}). Thus \texttt{0 < finrank rows}.
+
+\subparagraph{5.3 Instantiation at $\eta=b^{-2}$}
+
+Take $V$ to be the ramified columns and $W$ the rows, with $\eta=b^{-2}>0$. \texttt{D.\allowbreak{}ramifiedColumns\_\allowbreak{}fill\_\allowbreak{}rows 1} supplies the required spread property. At the unit scalar, composing the good projection, translation and Poincare map with the ramified-inclusion operator produces exactly the ranges used by \texttt{Data.\allowbreak{}projectedPoincare}, up to the inclusion needed for \texttt{finrank\_\allowbreak{}mono} at \texttt{\seqsplit{ShortAndEnough.lean:176-178}}. Therefore \texttt{exists\_\allowbreak{}few\_\allowbreak{}translates} gives $t$ with
+
+$$
+\#t\,C\le5D\log(1+(b^{-2})^{-1})=5D\log(1+b^2)
+$$
+
+and
+
+$$
+(1-4b^{-2})D\le\dim\left(\sup_{s\in t}\operatorname{range}(\operatorname{projectedPoincare}(s))\right).
+$$
+
+Together with the two positivity conclusions, this is exactly \texttt{Data.\allowbreak{}enough\_\allowbreak{}forms}.
+
+\paragraph{6. Worked real-number example}
+
+Set $b=10$, $D=20$ and $C=5$. Then $\eta=1/100$, so
+
+$$
+(1-4/b^2)D=(1-4/100)20=19.2.
+$$
+
+A spanning subspace of integer dimension at least $19.2$ must have dimension $20$. The translate budget is
+
+$$
+\#t\,C\le5\cdot20\log(101)=100\log101\approx461.512052.
+$$
+
+This does not claim that these dimensions arise from an actual admissible data record. It checks the normalization $4/b^2$ and the logarithm in $\log(1+\eta^{-1})$, which is not $\log\eta$ or $\log b$.
+
+\paragraph{7. What breaks without each hypothesis}
+
+\par\noindent\hspace{1em}\textbullet\ If $\eta=0$, then $\log(1+\eta^{-1})$ is undefined and a bound with $|4\eta|$ would demand exact spanning. The abstract proof cannot be used at that parameter.
+\par\noindent\hspace{1em}\textbullet\ Without \texttt{IsSpread}, there may be no translate with the required codimension decrease, so the potential argument stops immediately.
+\par\noindent\hspace{1em}\textbullet\ Without a nontrivial source space, the abstract selector does not start. Without the actual nontrivial columns check, the nonzero target conclusion is not justified.
+\par\noindent\hspace{1em}\textbullet\ Finite-dimensionality is needed for the rank, quotient and index identities. An analogous statement cannot be inferred for arbitrary infinite-dimensional modules.
+\par\noindent\hspace{1em}\textbullet\ If the ramifying operator does not supply all ramified columns, the computed ranges may be smaller. The spread hypothesis covers the full operator appearing in the statement, not merely the underlying Poincare map.
+
+\paragraph{8. Remaining background}
+
+The abstract linear-algebra selection and the final two-display instantiation are completely expanded above. The analytic basis-check behind \texttt{\seqsplit{D.ramifiedColumns\_fill\_rows}} remains an independent named input at \texttt{\seqsplit{FillingTheorem.lean:22-40}}, including \texttt{\seqsplit{Fits.exists\_translate\_finrank\_comap\_le}} and the mass-dimension inequality. The earlier blocker in the crude second-moment proof is no longer a summary: \texttt{CrudeEnergy.\allowbreak{}lean:180-191} and \texttt{Moments.\allowbreak{}lean:105-182} were expanded in Phase 5, with packet hypotheses, correlation/head-density normalization and the numerical sieve comparison checked in \texttt{\seqsplit{work/phase5/energy/RESOLUTION.md}}. No independent replay of compact Lean 4.35.0 is claimed.
+
+\paragraph{Attempt and validation}
+
+Phase 6 Attempt 1: successful at the requested assembly granularity. The missing \texttt{exists\_\allowbreak{}few\_\allowbreak{}translates} potential was expanded, and the previously missing energy block was reused from its accepted source-level report rather than assumed complete. The tiny real-number normalization check is compiled in \texttt{checks/\allowbreak{}SpineBChecks.\allowbreak{}lean}; that check does not recompile the compact module and does not upgrade this self-review to independent verification.
+
+\section{One-sided prime-error bound}
+\paragraph{The one-sided prime-error bound}
+
+\textbf{Grade after Phase 6 review: EXPLAINED.} This is an eight-part explanation of \texttt{\seqsplit{eventually\_primeError\_le\_rpow}}, at \texttt{\seqsplit{src/New/Main.lean:149-167}}, using the expanded Phase 5 data construction and the existing polar window lemma. It is self-review, not a replay of compact Lean 4.35.0 or independent referee approval.
+
+\paragraph{1. Plain statement}
+
+Let $P$ be a parameter record and $0<\varepsilon<1/100$. For all sufficiently large $x$,
+
+$$
+\operatorname{primeError}(P.d,P.N_0,x)\le x^{8\varepsilon-1/2}.
+$$
+
+This is an upper bound only. It is compatible with negative oscillations and is not an absolute-value estimate. The exponent in Lean, $8\varepsilon+2^{-1}-1$, equals $8\varepsilon-1/2$.
+
+\paragraph{2. Objects and exact Lean locations}
+
+\par\noindent\hspace{1em}\textbullet\ \texttt{primeError}, \texttt{\seqsplit{src/New/Endgame/PrimeError.lean:23-39}}, is the centered weighted prime remainder $R_M(x)$. Set $R_M=\operatorname{primeError}(P.d,M)$.
+\par\noindent\hspace{1em}\textbullet\ \texttt{exists\_\allowbreak{}data}, \texttt{\seqsplit{src/New/Data/DataExist.lean:49-108}}, supplies an admissible record $D$ with $D.x=x$, prescribed logarithmic scales and enough thick places.
+\par\noindent\hspace{1em}\textbullet\ \texttt{Data.\allowbreak{}remainder\_\allowbreak{}eq}, \texttt{\seqsplit{src/New/Endgame/ShortAndEnough.lean:86-112}}, is
+  $$\operatorname{rem}(D)=a\bigl(T(R_{N_0}(x)-R_{N_0}(x_1))+A R_1(x_1)\bigr),$$
+  where $a=D.a$, $T=\#D.\mathrm{thick}$ and $A=\#D.\mathrm{tops}$.
+\par\noindent\hspace{1em}\textbullet\ \texttt{star\_\allowbreak{}inequality}, \texttt{\seqsplit{src/New/Main.lean:121-146}}, bounds $m\operatorname{rem}$ by $(\log b)^2\mathcal B$ with $\mathcal B=fa(\log b)^3$.
+\par\noindent\hspace{1em}\textbullet\ \texttt{exists\_\allowbreak{}window\_\allowbreak{}sub\_\allowbreak{}mul\_\allowbreak{}le}, \texttt{\seqsplit{src/New/Endgame/OneSidedCriterion.lean:73-105}}, finds a second logarithmic scale at which $R_{N_0}(e^u)-XR_1(e^u)\le e^{-t}$ for every $0\le X\le e^t$.
+\par\noindent\hspace{1em}\textbullet\ \texttt{D.\allowbreak{}scale}, \texttt{Data.\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}hasLogBound} and the \texttt{HasLogLower} instances in \texttt{\seqsplit{src/New/Data/Magnitudes.lean:16-20,86-143}} supply positivity, scale separation and positive denominators. The \texttt{HasLogUpper} and \texttt{HasLogLower} abbreviations are quantified bounds with absolute value for the upper variant and positivity for the lower variant, not absolute values of the whole data package.
+
+\paragraph{3. Why this is the endpoint of the arithmetic construction}
+
+The volume comparison cannot immediately bound $R_{N_0}(x)$ alone: its remainder also contains errors at the larger second scale $x_1$. A different second scale must be chosen to make those errors small. The polar window lemma makes that possible without changing the primary scale $x$, so the main inequality can finally be converted into a bound at $x$ alone. Landau's criterion consumes precisely this one-sided estimate in the next entry.
+
+\paragraph{4. Idea before algebra}
+
+Choose data at a large $x$. Then lower $x_1$ within a long logarithmic window, preserving all other data. At one point in that window the two unwanted second-scale errors are exponentially small. Divide the remainder identity by $maT$, not by $m$ alone, so the normalized first term becomes exactly $R_{N_0}(x)$. The shared large term cancels algebraically, and the star bound is absorbed into the small exponent.
+
+\paragraph{5. Full proof}
+
+\subparagraph{5.1 Fix data and preserve all but their second scale}
+
+Use \texttt{exists\_\allowbreak{}data P} with $0<\varepsilon/6$ and $\varepsilon<1/100$ at \texttt{Main.\allowbreak{}lean:151}. In parallel, specialize \texttt{exists\_\allowbreak{}window\_\allowbreak{}sub\_\allowbreak{}mul\_\allowbreak{}le} to the polar prime error at $N_0$ and at $1$, and let the window parameter be
+
+$$
+t_0=10^6\log x,
+$$
+
+as explained in the source's scale guide at \texttt{Main.\allowbreak{}lean:89-94}. The filter expression at lines 151-154 supplies one sufficiently large $x$, an admissible $D$, and a window proposition $W$ for that parameter.
+
+Write $X_1=D.x_1=\exp(D.\operatorname{logX_1})$. The eventual inequalities in the constructor give $t_0\le\log X_1\le t_0^2$. Apply $W$ to
+
+$$
+X=\frac{\operatorname{towerDeg}(D.s)}{\#D.\mathrm{thick}}.
+$$
+
+The constructor's thick-place density and scale bounds discharge the required $0\le X\le e^{t_0}$ (\texttt{Main.\allowbreak{}lean:158}). The window returns $u\in[t_0,t_0^2]$ with
+
+$$
+R_{N_0}(e^u)-XR_1(e^u)\le e^{-t_0}=\exp(-10^6\log x).
+$$
+
+Now put $D'=\{D\text{ with }\operatorname{logX_1}=u\}$ (\texttt{Main.\allowbreak{}lean:159}). All other fields, including $m,a,T,A$ and $\log b$, are unchanged. Because $u$ lies inside the original window, the \texttt{scale} field is preserved by the bounds \texttt{b} and \texttt{l} in the source. In particular $D'.x_1=e^u$ and \texttt{D'.\allowbreak{}hasLogLower\_\allowbreak{}of\_\allowbreak{}le} still supplies the positivity used in the denominators. This modification depends on $x$ through $D$; there is no hidden independent choice of $u$ for all $x$.
+
+\subparagraph{5.2 Recover $R_{N_0}(x)$ exactly}
+
+\texttt{card\_\allowbreak{}placeClass\_\allowbreak{}eq} identifies $\#D'.\mathrm{tops}=\operatorname{towerDeg}(D.s)$; so \texttt{remainder\_\allowbreak{}eq} at $D'$ gives
+
+$$
+\operatorname{rem}(D')=a\left(T(R_{N_0}(x)-R_{N_0}(D'.x_1))+
+ \operatorname{towerDeg}(D.s)R_1(D'.x_1)\right).
+$$
+
+Division by $maT$ and rearrangement give the exact identity used by the \texttt{calc} at \texttt{Main.\allowbreak{}lean:161-163}:
+
+$$
+\begin{aligned}
+R_{N_0}(x)
+ &= \frac{m\operatorname{rem}(D')}{maT} \\
+ &\quad + \left(R_{N_0}(D'.x_1)-
+ \frac{\operatorname{towerDeg}(D.s)}{T}R_1(D'.x_1)\right).
+\end{aligned}
+$$
+
+The factors $aT$ cancel between $D'.x_1$ and $R_1(D'.x_1)$. The divisions are valid because $m$, $a$ and $T$ are positive, not merely nonnegative natural numbers. This is also why the final bound does not require a nonzero sequential exchange scalar.
+
+\subparagraph{5.3 Apply the window and star estimates}
+
+\texttt{star\_\allowbreak{}inequality} controls the first term, while the preceding window controls the bracket:
+
+$$
+R_{N_0}(x)
+ \le\frac{(\log b)^2\mathcal B}{maT}+\exp(-10^6\log x).
+ \\qquad\\text{(1)}
+$$
+
+At this stage both terms retain their exact signs. The bracket is replaced by an upper bound, not its absolute value and not a two-sided approximation.
+
+\subparagraph{5.4 The scale calculation}
+
+Since $\mathcal B=fa(\log b)^3$ and $f=\varphi(N_0)A$, the first term in (1) is
+
+$$
+\frac{f(\log b)^5}{mT}
+ =\frac{\varphi(N_0)A(\log b)^5}{mT}.
+$$
+
+The density relation $A/T\le\log b$ turns this into the source's displayed intermediate upper bound
+
+$$
+\frac{\varphi(N_0)(\log b)^6}{m}.
+$$
+
+With $m\ge\sqrt x$, this is at most $\varphi(N_0)(\log b)^6/\sqrt x$. The identity $\log\log b=\varepsilon\log x$ gives $\log b=x^\varepsilon$ (taking \texttt{rpow} in the real convention used in \texttt{exists\_\allowbreak{}data}). Hence the first factor is $\varphi(N_0)x^{6\varepsilon-1/2}$. For fixed $P$, \texttt{D'.\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}hasLogBound} compares this term and $\exp(-t_0)$ to $x^{8\varepsilon-1/2}$ using the positive gap $6\varepsilon<8\varepsilon$ and the super-polynomial decay of $\exp(-10^6\log x)$ (\texttt{Main.\allowbreak{}lean:166-167}). $P.\varphi(N_0)$ and all other parameter constants are bounded by $P.c$ through \texttt{c\_\allowbreak{}ge} at \texttt{Magnitudes.\allowbreak{}lean:21-22}. The output is exactly
+
+$$
+R_{N_0}(x)\le x^{8\varepsilon-1/2}.
+$$
+
+No lower bound on $R_{N_0}$ has been produced.
+
+\paragraph{6. Worked real-number example}
+
+Take $x=e^{2000}$, $\varepsilon=1/200=0.005$, and $\varphi(N_0)=3840$ for an initial-legality toy normalization. Then the target exponent is
+
+$$
+8\varepsilon-\frac12=-0.46.
+$$
+
+The intermediate non-window term has exponent $6\varepsilon-1/2=-0.47$. On the logarithmic scale it satisfies
+
+$$
+\log3840+2000(6\varepsilon-1/2)
+ =\log3840-940\approx-931.746772,
+$$
+
+whereas $\log(x^{-0.46})=-920$. The window term is $\exp(-t_0)$ with $t_0=10^6\cdot2000=2\times10^9$. This example checks only the scale calculation, not the existence of admissible data or a numerical RH computation. The decimal displayed for the logarithm is an approximation computed numerically; the exponent and window parameter are exact.
+
+\paragraph{7. What breaks without each hypothesis}
+
+\par\noindent\hspace{1em}\textbullet\ Without \texttt{exists\_\allowbreak{}data}, there may be no record whose scales, density of thick places and positivity permit this assembly. In particular, $T=0$ would invalidate the division by $maT$.
+\par\noindent\hspace{1em}\textbullet\ Without \texttt{Data.\allowbreak{}remainder\_\allowbreak{}eq}, the left-hand side in the normalized sum need not be the desired $R_{N_0}(x)$. The terms at $D'.x_1$ cannot just be discarded.
+\par\noindent\hspace{1em}\textbullet\ Without the window lemma \texttt{\seqsplit{IsPolar.exists\_window\_sub\_mul\_le}}, the second-scale bracket has no exponentially small upper bound. The star inequality alone does not close (1) with an uncontrolled bracket.
+\par\noindent\hspace{1em}\textbullet\ Without \texttt{star\_\allowbreak{}inequality}, the first normalized remainder term has no volume-derived bound.
+\par\noindent\hspace{1em}\textbullet\ Without the scale inequalities $A/T\le\log b$, $m\ge\sqrt x$, $\log b=x^\varepsilon$ and $\log X_1\in[t_0,t_0^2]$, moving $D'$ or absorbing the final terms need not be valid.
+\par\noindent\hspace{1em}\textbullet\ The condition $0<\varepsilon<1/100$ is separate from the assumption $0<\varepsilon/6$. Both are required by \texttt{exists\_\allowbreak{}data}; an unsupported larger epsilon cannot be inserted into the stated construction.
+
+\paragraph{8. Remaining background}
+
+The constructor at \texttt{DataExist.\allowbreak{}lean:52-108} was fully expanded in Phase 5, so the former blocker is no longer an unresolved local construction. Its prime-window attribution to Montgomery and Vaughan Corollary 11.19 remains pending independently of the mathematical exposition. The polar proof and full integral proof of the window lemma are separate CHECKED entries, not silently promoted by this assembly. This report relies on them as named inputs. A full proof of the scale-instance automation is outside this entry's dependency level; the exact inequalities consumed here were displayed and checked against \texttt{Magnitudes.\allowbreak{}lean}.
+
+\paragraph{Attempt and validation}
+
+Phase 6 Attempt 1: successful at the requested assembly granularity. The earlier summary's false continuation from the pre-upgrade \texttt{exists\_\allowbreak{}data} blocker was rejected, and the actual lines 151-167 were read. The normalization $maT$, the exact window parameter $t_0=10^6\log x$, and the preservation of all non-\texttt{logX₁} fields were checked against the Lean. This is not a third-party proof review and not a Lean 4.35.0 build. The numerical calculation is in \texttt{checks/\allowbreak{}numerical.\allowbreak{}py}; \texttt{\seqsplit{checks/OneSidedChecks.lean}} checks the exact finite exponent comparisons under Lean 4.33.1 only.
+
+\section{Errata to earlier exposition}
+\paragraph{Phase 6 corrections to earlier exposition}
+
+These are corrections noticed during Phase 6 review. The files in \texttt{deliver/\allowbreak{}phase5/\allowbreak{}} remain unchanged. This record distinguishes build acceptance of that package from independent mathematical review of every sentence in it.
+
+\paragraph{Numerical examples}
+
+\par\noindent\textbf{1.} \textbf{The admissible-data scale parameter.} The Phase 5 script used $a=0.0008$ and $y=250000$, hence $ay=200$, but printed $W=\exp(16)$ alongside the numerical value of $\exp(200)$. Phase 6 prints $W=\exp(200)$, approximately $7.225974\times10^{86}$. The error was in the exponent's printed label, not in the constructor proof.
+\par\noindent\textbf{2.} \textbf{A derived density comparison.} The first draft of the Phase 6 toy paragraph incorrectly asserted an intermediate numerical equality. With $A=1,n=2,H=2,W=100,Z=20$ and $\#T=1$, elementary substitution gives
+   $$An2^nWH^2=3200,\qquad qAn2^nWH^2=1600.$$
+   The correct comparison for the stated (D0) to (D3) chain is therefore
+   $$AZ=20\le1600\le\#T W^4=10^8\le\#T W^6=10^{12}.$$
+   The corrected comparison witnesses the intended inequalities. No theorem statement is changed.
+\par\noindent\textbf{3.} \textbf{Other scratch decimal values.} An intermediate scratch estimate of $100\log101$ was corrected numerically to $461.512052$ approximately, and the one-sided logarithm to $-931.746772$ approximately. Compiled checks do not claim to prove those decimal values; \texttt{checks/\allowbreak{}numerical.\allowbreak{}py} computes them and reports the approximation scope. Lean separately proves only the elementary inequalities compiled in the check files.
+\par\noindent\textbf{4.} \textbf{IEEE-double underflow.} A direct finite comparison of $\exp(-940)$ and $\exp(-920)$ failed because both rounded to zero. The numerical script now compares logarithms, proving
+   $$\log(2\cdot3840)+2000(-0.47+0.46)=-11.053625\ldots<0.$$
+   This failed numerical call is not counted as a failed residual proof attempt.
+
+\paragraph{Projection definition}
+
+An intermediate draft of \texttt{spine-B.\allowbreak{}report.\allowbreak{}md} gave an incomplete projected Poincare map, omitting \texttt{Data.\allowbreak{}scaledInclusion}. The corrected definition is
+
+$$\texttt{Data.projectedPoincare}(s)
+ =\operatorname{goodProjTranslate}(s)\circ\operatorname{poincare}
+ \circ\operatorname{scaledInclusion}$$
+
+at \texttt{\seqsplit{ShortAndEnough.lean:116-121}}. The proof already included the ramifying operator used by this inclusion, so the error was in the displayed definition, not the selection mechanism. It was fixed before the section was built into the paper.
+
+\paragraph{Status consistency and source versions}
+
+\par\noindent\hspace{1em}\textbullet\ The first coverage matrix preserved the Phase 5 grades. It now carries both \texttt{our\_\allowbreak{}grade\_\allowbreak{}phase5} and \texttt{current\_\allowbreak{}grade} fields. The printed column uses only the corrected current grade.
+\par\noindent\hspace{1em}\textbullet\ The current JustRH TeX contains 21 numbered \texttt{hypothesis} environments. The older triage uses a different dependency set and marks a mass-formula input as a hypothesis even though current TeX makes it Proposition 15.3 with a proof. Both are reported with version labels rather than forced into one count.
+\par\noindent\hspace{1em}\textbullet\ Text edited for line breaking preserves all definitions and equations. Display-label fixes and identifier escaping are typography changes, not proof changes.
+
+\section{Local proof-check records}
+
+The following numerical script was run successfully. Its two rejected small-check attempts and their causes are recorded in the residual report. The final two Lean files compile with empty logs under Lean 4.33.1. No \texttt{sorry}, \texttt{admit} or \texttt{native\_\allowbreak{}decide} occurs in them.
+
+
+\subsection*{\detokenize{checks/numerical.py}}
+\begin{Verbatim}[breaklines=true,breakanywhere=true]
+from decimal import Decimal, getcontext
+import math, json
+getcontext().prec = 50
+assert math.log(101) * 100 < 462
+left = math.log(3840) + 2000 * (6 * 0.005 - 0.5)
+right = 2000 * (8 * 0.005 - 0.5)
+assert left < right
+log_two_first_minus_target = math.log(2 * 3840) + 2000 * ((6 * 0.005 - 0.5) - (8 * 0.005 - 0.5))
+assert log_two_first_minus_target < 0
+data = {
+    'spine_data': {
+        'a': 0.0008, 'y': 250000, 'ay': 200,
+        'W': math.exp(200),
+        'h3': 1e12 * 250000 \textbf{ 2,
+        'hL': (8019 + 2) * 10368 } 7 * 250000 \textbf{ 8,
+        'hC': 8019 * 2 } 7 * 7 * 250000,
+        'density_first_comparison': {'A': 1, 'n': 2, 'H': 2, 'W': 100, 'Z': 20, 'card': 1,
+            'q': 0.5, 'An2nWH2': 3200, 'qAn2nWH2': 1600, 'cardW4': 100000000, 'cardW6': 1000000000000,
+            'verified': 20 <= 1600 <= 100000000 <= 1000000000000},
+        'source_review_erratum': 'ay is 200, not 16; the density comparison starts at 20 <= 1600, not an equality of tower degree with card*W^4'
+    },
+    'spine_B': {'cardinality_budget_value': 100 * math.log(101), 'log101_decimal_is_approximation': True},
+    'spine_one_sided': {
+        'epsilon': 0.005,
+        'logx': 2000,
+        'phi_N0_toy': 3840,
+        'log_phi_plus_6epsilon_minus_half_times_logx': left,
+        'target_log': right,
+        't0': 10**6 * 2000,
+        'twice_first_term_strictly_below_target': log_two_first_minus_target < 0,
+        'log_two_first_terms_minus_target_log': log_two_first_minus_target,
+        'direct_float_comparison_rejected_because_double_exponentials_underflow': True,
+        'scope': 'scale calculation only, not admissible-data or RH verification'
+    }
+}
+print(json.dumps(data, indent=2))
+
+\end{Verbatim}
+
+\subsection*{\detokenize{checks/numerical.json}}
+\begin{Verbatim}[breaklines=true,breakanywhere=true]
+{
+  "spine_data": {
+    "a": 0.0008,
+    "y": 250000,
+    "ay": 200,
+    "W": 7.225973768125749e+86,
+    "h3": 6.25e+22,
+    "hL": 1576207920071113123301425152000000000000000000000000000000000000000000000000,
+    "hC": 1796256000000,
+    "density_first_comparison": {
+      "A": 1,
+      "n": 2,
+      "H": 2,
+      "W": 100,
+      "Z": 20,
+      "card": 1,
+      "q": 0.5,
+      "An2nWH2": 3200,
+      "qAn2nWH2": 1600,
+      "cardW4": 100000000,
+      "cardW6": 1000000000000,
+      "verified": true
+    },
+    "source_review_erratum": "ay is 200, not 16; the density comparison starts at 20 <= 1600, not an equality of tower degree with card*W^4"
+  },
+  "spine_B": {
+    "cardinality_budget_value": 461.512051684126,
+    "log101_decimal_is_approximation": true
+  },
+  "spine_one_sided": {
+    "epsilon": 0.005,
+    "logx": 2000,
+    "phi_N0_toy": 3840,
+    "log_phi_plus_6epsilon_minus_half_times_logx": -931.7467723544182,
+    "target_log": -920.0,
+    "t0": 2000000000,
+    "twice_first_term_strictly_below_target": true,
+    "log_two_first_terms_minus_target_log": -11.05362517385819,
+    "direct_float_comparison_rejected_because_double_exponentials_underflow": true,
+    "scope": "scale calculation only, not admissible-data or RH verification"
+  }
+}
+
+\end{Verbatim}
+
+\subsection*{\detokenize{checks/SpineBChecks.lean}}
+\begin{Verbatim}[breaklines=true,breakanywhere=true]
+import Mathlib
+
+example : (0 : ℝ) < (10 : ℝ) := by norm_num
+
+example : (1 - 4 * ((10 : ℝ) ^ 2)⁻¹) * 20 = (19.2 : ℝ) := by norm_num
+
+example : 100 * Real.log 101 < 500 := by
+  have he : (101 : ℝ) < Real.exp 5 := by
+    calc
+      (101 : ℝ) < 2.7 ^ 5 := by norm_num
+      _ < (Real.exp 1) ^ 5 := by
+        gcongr
+        exact Real.exp_one_gt_d9.trans_le' (by norm_num)
+      _ = Real.exp 5 := by rw [← Real.exp_nat_mul]; norm_num
+  have hl := (Real.log_lt_iff_lt_exp (show (0 : ℝ) < 101 by norm_num)).mpr he
+  nlinarith
+
+\end{Verbatim}
+
+\subsection*{\detokenize{checks/OneSidedChecks.lean}}
+\begin{Verbatim}[breaklines=true,breakanywhere=true]
+import Mathlib
+
+example : (0 : ℝ) < (1 / 200 : ℝ) / 6 := by norm_num
+
+example : (1 / 200 : ℝ) < 1 / 100 := by norm_num
+
+example : 8 * (1 / 200 : ℝ) + 2⁻¹ - 1 = -0.46 := by norm_num
+
+example : 6 * (1 / 200 : ℝ) - 1 / 2 = -0.47 := by norm_num
+
+example (X : ℝ) (h : 1 < X) : X ^ (6 * (1 / 200 : ℝ) - 1 / 2) < X ^ (8 * (1 / 200 : ℝ) - 1 / 2) := by
+  rw [show 6 * (1 / 200 : ℝ) - 1 / 2 = -0.47 by norm_num,
+      show 8 * (1 / 200 : ℝ) - 1 / 2 = -0.46 by norm_num]
+  exact Real.rpow_lt_rpow_of_exponent_lt h (by norm_num)
+
+\end{Verbatim}
+
+\subsection*{\detokenize{checks/SpineBChecks-attempt1.log}}
+\begin{Verbatim}[breaklines=true,breakanywhere=true]
+work/phase6/checks/SpineBChecks.lean:15:2: error: Failed to find 101 < Real.exp 5 as the type of a parameter of Real.exp ?m.87 < Real.exp ?m.88 → ?m.87 < ?m.88.
+
+\end{Verbatim}
+
+\end{document}

@@ -1,0 +1,29 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+YMZVCQ+LMRoman10-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes      4  0
+HLAYAV+LMRoman8-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes      6  0
+YTWOMY+LMRomanCaps10-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes      8  0
+OCIUJT+LMRoman9-Bold-Identity-H      CID Type 0C       Identity-H       yes yes yes     10  0
+KWHZQS+LMRoman9-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     12  0
+OIKTKD+LMRoman10-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes     14  0
+FBUCJO+LMRoman8-Italic-Identity-H    CID Type 0C       Identity-H       yes yes yes     35  0
+JXUBQW+LMRoman7-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     37  0
+NTRQXQ+DejaVuSansMono                CID TrueType      Identity-H       yes yes yes     45  0
+QMGDRD+LatinModernMath-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes     53  0
+QFHPZL+DejaVuSans                    TrueType          WinAnsi          yes yes yes     64  0
+RJECIN+DejaVuSans                    TrueType          WinAnsi          yes yes yes     71  0
+VYJTSO+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     77  0
+UDOQXG+LMRoman10-BoldItalic-Identity-H CID Type 0C       Identity-H       yes yes yes     88  0
+TLBGKL+DejaVuSansMono-Oblique        CID TrueType      Identity-H       yes yes yes     90  0
+ROITUF+LMRoman10-Italic-Identity-H   CID Type 0C       Identity-H       yes yes yes     93  0
+LVMKVT+LMRoman9-Italic-Identity-H    CID Type 0C       Identity-H       yes yes yes     95  0
+DPFLII+LMSans10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    106  0
+ENTFNQ+CMMI10                        Type 1C           Builtin          yes yes yes    217  0
+TIIVNZ+LMSans8-Regular-Identity-H    CID Type 0C       Identity-H       yes yes yes    260  0
+UFMEBD+LMRoman7-Italic-Identity-H    CID Type 0C       Identity-H       yes yes yes    268  0
+DRCBOC+DejaVuSansMono-BoldOblique    CID TrueType      Identity-H       yes yes yes    273  0
+UGXLLF+LMRoman5-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    314  0
+DHGCAX+MSAM10                        Type 1C           Builtin          yes yes yes    361  0
+OKSWHL+LMRoman6-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    574  0
+OZFYNB+LMSans9-Regular-Identity-H    CID Type 0C       Identity-H       yes yes yes    576  0
+RYWWXI+LMRoman8-Bold-Identity-H      CID Type 0C       Identity-H       yes yes yes    590  0

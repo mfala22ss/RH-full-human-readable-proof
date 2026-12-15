@@ -1,0 +1,51 @@
+\section{The architecture before the machinery}
+
+\subsection{The lattice model}
+
+Start with a lattice $\Lambda$ in a Euclidean space of dimension $d$. Independent vectors $y_1,\ldots,y_d$ in $\Lambda$ span a parallelepiped whose volume cannot be smaller than a basis parallelepiped. Hadamard's inequality gives the upper bound
+$$\det(\langle y_i,y_j\rangle)_{i,j}\le \prod_{j=1}^d\|y_j\|^2.$$
+If the square of a basis covolume is at least $e^{dh}$ and every vector satisfies $\|y_j\|^2\le e^{h-\rho}$, then $dh\le d(h-\rho)$ and hence $\rho\le0$. Alpöge's proof is built on an enriched version of this one-dimensional fact.
+
+The enriched version carries three corrections. The $y_j$ are integral only up to an index, and a Gram determinant is quadratic, so this charges $2\delta$ when the index is $\delta$. The family need not be a full basis and is completed by auxiliary vectors at a cost for each additional dimension. Finally, the integrality measurement can use a twist adapted to the finite place, while archimedean sizes are measured in the untwisted picture. Those twists vary with the place and need not come from one simultaneously conjugated family.
+
+Banks Proposition 4.1 packages this as
+$$c+2\delta+\widetilde n(b_1+b_2)+b_3\ge0.$$
+Here $c$ is the covolume height of the selected family, $\delta$ its index, $\widetilde n$ the number of auxiliary vectors, $b_1$ their archimedean size, $b_2$ a scalar cost, and $b_3$ the height of a ratio between untwisted and twisted determinants. Banks writes a complete proof of this abstract result. Our compact implementation calls the corresponding determinant construction `one_determinant`. Its local checked entry is not promoted merely because Banks proves a related proposition.
+
+The proof requires $G(1)$, the untwisted Gram determinant, to be nonzero. In the compact source that nonvanishing comes from the maps being injective on the target. It is not inferred from a square scalar whose statement permits it to be zero. The finite-place determinants are integral after local recombination, and the height of the constant family one is nonnegative through the ordinary product formula. No positivity of individual height contributions is assumed.
+
+\subsection{The Chebyshev analogy}
+
+There is a more elementary model behind the same idea. A nonzero algebraic integer cannot be both very small at every archimedean place and highly divisible at many finite primes. Derivatives of functions with complex multiplication supply divisibility at primes inert in the chosen imaginary quadratic field. At an inert prime $p$, a derivative of order $j$ receives gain whose leading behavior is
+$$j(p^{-1}+p^{-3}+p^{-5}+\cdots),$$
+up to lower-order corrections. In the one-function model, the product formula bounds this divisibility by roughly $2\log j!$.
+
+The model fails in three instructive ways. First, ordinary elliptic derivatives have roughly twice too much size. Second, a single number can be zero, so a determinant and chain injectivity are needed. Third, direct size errors and the remainder gain arrive at the same order, so there is no saving yet. The actual proof uses a Gaussian weight, the Chowla and Selberg period, and a weight at partner places to match both the leading and constant terms. The number of lifts then multiplies the remainder faster than the errors.
+
+Banks Section 2.3 gives this model explicitly. Rubinstein sections 5 to 8 explain the corresponding Chebyshev, complex-multiplication, norm and determinant mechanisms. These sources guide an interpretation of the source construction; they do not replace its full formal definitions.
+
+\subsection{Where the prime sum arises}
+
+At an infinite place $\tau$, let $j$ be a differentiation order. The partner at $p^e$ is $-p^e\tau$. The partner is the Frobenius partner rather than an arbitrary residue. When $\tau$ is a top place and $e$ is odd, the condition $\tau\equiv1$ modulo $N_0$ and $-p^e\tau\equiv-1$ forces $p^e\equiv1$ modulo $N_0$.
+
+The exponential part of a local normal form couples a derivative at $\tau$ to a derivative at the partner. The derivative order controls how many times the coupling can appear. Instead of each $p$-power causing its own rounding, one local change of variable chooses the cheaper side of the coupling. This explains the residual weight
+$$\left(\frac{j}{p^e}-\kappa(-p^e\tau)\right)_+.$$
+For a top place with $j=a$ and partner in a thick place, $\kappa$ is proportional to $a/x$. Otherwise it is proportional to $a/x_1$. The resulting positive-part factors are
+$$b\left(\frac{x}{p^e}-1\right)_+,\qquad
+ a\left(\frac1{p^e}-\frac1{x_1}\right)_+,$$
+up to the exact integer-normalization conventions in the data. They implement two cutoffs $x$ and $x_1$, not just one artificial smoothing parameter.
+
+The Lean statement packages this activity as `primeSum`. Summation over tops, division by the natural normalization, and `mainAsk` separates the expected mean from the remainder. The eventual identity is
+$$\operatorname{rem}
+ =a\bigl(T(R_{N_0}(x)-R_{N_0}(x_1))+A R_1(x_1)\bigr),$$ 
+where $T$ is the number of thick places and $A$ the number of tops. This notation is used consistently in the sequel.
+
+\subsection{Scale separation}
+
+The parameter record $P$ stays fixed as $x$ tends to infinity. The parameter $\varepsilon$ satisfies $0<\varepsilon<1/100$. The constructor chooses $D$ with $D.x=x$, $\log\log b=\varepsilon\log x$, and $\log x_1=x^{\varepsilon/6}$. It also forces
+$$10^6(\log x)^2\le\log x_1.$$
+The rank $m$ lies in $[\sqrt x,2\sqrt x]$ and is a power of $2$. The rank $r$ is a power of $3$ in $[x^5,3x^5]$. An exponent $s$ determines the cyclotomic tower and $2^s=m^{22}$.
+
+These inequalities are not decorative. Positivity of a row dimension is needed for cancellation. The thick-place density bounds a ratio of tops to thick places by $\log b$. Large gaps are needed for powers and logarithms to be absorbed into one final error, and enough thick places are needed for the nonzero denominators used at the end. The eventual inequalities are not available at arbitrary finite $x$, and no numerical toy is represented as an admissible record.
+
+The constructor also chooses two distinct primes with the required principal-level congruence and a particular principal ideal product. Separate prime-window requirements control the level prime and its short logarithmic window. The quotient of those choices makes the finite-place gain and archimedean size meet at the main height. There is no separate independent numerical hypothesis for the level to be nonzero: it is prime by construction.

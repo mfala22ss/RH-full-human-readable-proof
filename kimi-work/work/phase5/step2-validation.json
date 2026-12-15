@@ -1,0 +1,33 @@
+{
+  "graph": {
+    "expected": 59,
+    "actual": 59,
+    "missing": [],
+    "unexpected": []
+  },
+  "links": {
+    "internal_links": 112,
+    "missing": []
+  },
+  "paper": {
+    "pages": 70,
+    "fonts": 44,
+    "nonembedded": []
+  },
+  "blueprint": {
+    "pages": 59,
+    "fonts": 11,
+    "nonembedded": []
+  },
+  "build_errors": {
+    "work/phase5/gates/paper-latexmk-1.log": [],
+    "work/phase5/gates/paper-latexmk-2.log": [],
+    "blueprint/build/pdf-phase5-1.log": [],
+    "blueprint/build/pdf-phase5-2.log": [],
+    "blueprint/build/web-phase5.log": []
+  },
+  "tex_sources": {
+    "unicode_dash": false,
+    "tex_double_dash": false
+  }
+}

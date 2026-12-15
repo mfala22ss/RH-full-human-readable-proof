@@ -38,6 +38,7 @@ each piece contributes, and the plan and agent prompt for the rest.
 | [`docs/09-checklist.md`](docs/09-checklist.md) (+ PDF) | The 5-stage method, what each phase did, and the done / open checklist |
 | [`derivations/`](derivations/README.md) | **One page per step**: statement, derivation, grade, Lean and Prove2Me links, full reports |
 | [`kimi-deliver/`](kimi-deliver/) | Kimi's phase 5 and 6 deliveries, unchanged (papers, reports, checks) |
+| [`kimi-work/`](kimi-work/) | Kimi's working folders: the phase 4 swarm's 8 reports with their Lean checks and transcripts, and `work/phase2` to `work/phase6` (build output, compiled Lean and third-party PDFs left out) |
 | [`phase6/SUMMARY.md`](phase6/SUMMARY.md) | Kimi's phase 6 result: 11 / 27 / 7, re-audit, 73-page paper, 306-page derivations |
 | [`kimi/PROMPT-phase7.md`](kimi/PROMPT-phase7.md) | **Next prompt** (new chat; attach docs/06 and Rubinstein v2) |
 | [`phase5/SUMMARY.md`](phase5/SUMMARY.md) | Kimi's phase 5 result: 15 / 21 / 9, residuals closed, caveats |

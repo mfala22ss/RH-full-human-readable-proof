@@ -1,0 +1,87 @@
+{
+  "ch1-quad-twist": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "ch2-root": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "ch3-exchange": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "ch3-ribet": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "ch3-low-jumps": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "spine-data": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "spine-landau": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "ch3-one-square": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "ch3-sparse-cups": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "ch2-energy": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "spine-volume": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "spine-crude-rows": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "ch3-twist": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "spine-B": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "spine-fit": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "ch3-lift-ratio": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ],
+  "spine-one-sided": [
+    "Attempt 1: trace the declaration’s final proof structure and required role, using the architecture comments where they state that role.",
+    "Attempt 2: inspect one-level declarations and exact proof calls, then state which hypotheses actually discharge each construction.",
+    "Attempt 3: calculate a toy instance and test the boundary hypotheses and source comparison. The listed background remains outstanding if the deep proof step is not thereby derived."
+  ]
+}
