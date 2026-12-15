@@ -1,0 +1,120 @@
+{
+  "status": "pass_with_recorded_limitations",
+  "grade_counts": {
+    "CHECKED": 27,
+    "INFERRED": 7,
+    "EXPLAINED": 11
+  },
+  "pages": {
+    "paper": 73,
+    "derivations": 306
+  },
+  "checks_passed": 34,
+  "checks": {
+    "grade_count": true,
+    "coverage_matches_current_grades": true,
+    "coverage_rows_45": true,
+    "phase5_preserved_byte_identical": true,
+    "blueprint_preserved_byte_identical": true,
+    "legacy_raw_report_preserved": true,
+    "no_forbidden_dash_in_new_rendered_text": true,
+    "main_page_target_60_to_90": true,
+    "evidence_page_sum": true,
+    "main_page_count_expected": true,
+    "derivations_page_count_expected": true,
+    "paper_no_overfull_boxes": true,
+    "paper_no_fatal_errors": true,
+    "paper_no_unresolved_references": true,
+    "paper_no_missing_characters": true,
+    "paper_no_mismatched_labels": true,
+    "supplement_no_overfull_boxes": true,
+    "supplement_no_fatal_errors": true,
+    "supplement_no_unresolved_references": true,
+    "supplement_no_missing_characters": true,
+    "supplement_no_mismatched_labels": true,
+    "cover_no_overfull_boxes": true,
+    "cover_no_fatal_errors": true,
+    "cover_no_unresolved_references": true,
+    "cover_no_missing_characters": true,
+    "cover_no_mismatched_labels": true,
+    "paper_fonts_embedded": true,
+    "derivations_fonts_embedded": true,
+    "SpineBChecks_no_placeholders": true,
+    "SpineBChecks_compiles_cleanly": true,
+    "OneSidedChecks_no_placeholders": true,
+    "OneSidedChecks_compiles_cleanly": true,
+    "justrh_hypotheses_count_21": true,
+    "docs06_read_not_claimed": true
+  },
+  "metrics": {
+    "paper": {
+      "overfull_hbox": 0,
+      "underfull_hbox": 118,
+      "overfull_vbox": 0,
+      "underfull_vbox": 1,
+      "fatal_errors": 0,
+      "unresolved_references": 0,
+      "missing_characters": 0,
+      "multiply_defined_labels": 0,
+      "infinite_glue_shrinkage_notices": 7
+    },
+    "supplement": {
+      "overfull_hbox": 0,
+      "underfull_hbox": 152,
+      "overfull_vbox": 0,
+      "underfull_vbox": 2,
+      "fatal_errors": 0,
+      "unresolved_references": 0,
+      "missing_characters": 0,
+      "multiply_defined_labels": 0,
+      "infinite_glue_shrinkage_notices": 8
+    },
+    "cover": {
+      "overfull_hbox": 0,
+      "underfull_hbox": 0,
+      "overfull_vbox": 0,
+      "underfull_vbox": 0,
+      "fatal_errors": 0,
+      "unresolved_references": 0,
+      "missing_characters": 0,
+      "multiply_defined_labels": 0,
+      "infinite_glue_shrinkage_notices": 0
+    }
+  },
+  "fonts": {
+    "paper": {
+      "rows": 13,
+      "all_embedded": true
+    },
+    "derivations": {
+      "rows": 59,
+      "all_embedded": true
+    }
+  },
+  "lean_checks": {
+    "SpineBChecks": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "OneSidedChecks": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "independent_review": false,
+  "compact_project_replayed": false,
+  "prove2me_writes": 0,
+  "chktex": "unavailable, not passed",
+  "limitations": [
+    "Seven entries remain INFERRED.",
+    "Unchanged raw legacy reports are not normalized to impose a new typography rule; no forbidden dash characters occur in new rendered paper text.",
+    "Rubinstein zeta v2 and outline v1.5.15 were not obtained; 0 of 13 v2 hypotheses read or audited, 13 not obtained.",
+    "Two Montgomery and Vaughan primary comparisons remain pending.",
+    "All grades and source comparisons are self-review, not independent referee approval.",
+    "No local replay of the pinned compact Lean 4.35.0 project. Small local checks use Lean 4.33.1.",
+    "Underfull warnings and long-table shrinkage notices are retained in the final logs; no fatal or overfull diagnostics remain.",
+    "docs/06 was not found or read; the inline eight-part standard was used."
+  ]
+}

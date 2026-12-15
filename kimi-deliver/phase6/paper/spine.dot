@@ -1,0 +1,25 @@
+digraph spine {
+  graph [rankdir=LR, bgcolor="white", pad="0.22", nodesep="0.26", ranksep="0.42"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, penwidth=0.8, fillcolor="#edf3f8", color="#334455"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#37474f"];
+  data [label="Admissible data\nscale gaps and thick places"];
+  A [label="Theorem A\nshort forms"];
+  B [label="Theorem B\nenough forms"];
+  C [label="Theorem C\nintegral forms are long"];
+  family [label="A and B basis\nupper covolume estimate"];
+  star [label="Star inequality\nm rem <= (log b)^2 budget"];
+  window [label="Polar window\nsmall second scale", style="dashed,rounded,filled"];
+  one [label="One-sided bound\nprimeError <= x^(8 epsilon-1/2)"];
+  zeros [label="Dirichlet half-plane\nand critical line"];
+  rh [label="Riemann hypothesis\ncritical strip"];
+  data -> A;
+  data -> B;
+  A -> family;
+  B -> family;
+  family -> star;
+  C -> star;
+  star -> one;
+  window -> one;
+  one -> zeros;
+  zeros -> rh;
+}

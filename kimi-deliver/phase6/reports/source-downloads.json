@@ -1,0 +1,52 @@
+[
+  {
+    "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/outline_versions/rh-outline-v1.5.14.pdf",
+    "status": 200,
+    "bytes": 759976,
+    "content_type": "application/pdf",
+    "saved": ".scratch/phase6/sources/rh-outline-v1.5.14.pdf",
+    "sha256": "ce8e436734f1e83ce8b05957f4737827d98ebd0ff14b0c0679dbed3e17b41bcf"
+  },
+  {
+    "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/outline_versions/rh-outline-v1.5.14.tex",
+    "status": 200,
+    "bytes": 229162,
+    "content_type": "text/x-tex",
+    "saved": ".scratch/phase6/sources/rh-outline-v1.5.14.tex",
+    "sha256": "ef2129d8811e67b5bca99182086467e707866deb6b84e340180bf9fe2fe4689a"
+  },
+  {
+    "url": "https://www.math.uwaterloo.ca/~mrubinst/zeta-paper.pdf",
+    "status": 404,
+    "saved": null
+  },
+  {
+    "url": "https://www.math.uwaterloo.ca/~mrubinst/zeta-paper.tex",
+    "status": 404,
+    "saved": null
+  },
+  {
+    "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper.pdf",
+    "status": 200,
+    "bytes": 1627433,
+    "content_type": "application/pdf",
+    "saved": ".scratch/phase6/sources/zeta-paper.pdf",
+    "sha256": "667d88b3c375adf0466678094f452ca966aef0f4d368f6340d2bd5328b7fb706"
+  },
+  {
+    "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper.tex",
+    "status": 200,
+    "bytes": 668443,
+    "content_type": "text/x-tex",
+    "saved": ".scratch/phase6/sources/zeta-paper.tex",
+    "sha256": "72fdb4b3ab458670db577652547c74c9521b370d76a40f933beab2530ad1ff10"
+  },
+  {
+    "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/outline_versions/rh-outline-v1.5.13.pdf",
+    "status": 200,
+    "bytes": 755834,
+    "content_type": "application/pdf",
+    "saved": ".scratch/phase6/sources/rh-outline-v1.5.13.pdf",
+    "sha256": "a207b022790c97f092e327135c696e0598eceb6cca8f1aa3bb67a102c25202c4"
+  }
+]

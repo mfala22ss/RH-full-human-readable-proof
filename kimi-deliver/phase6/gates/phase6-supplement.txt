@@ -1,0 +1,2344 @@
+                         PHASE 4 TO 6 DERIVATIONS AND EVIDENCE
+       EXACT SOURCE VERSIONS, CORRECTED GRADES, RESIDUALS AND
+                             VALIDATION
+
+                                 MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+
+
+                                                  Contents
+
+  How to read this record                                                                                   2
+  How to read this record                                                                                   2
+  1.   Source register                                                                                      2
+  2.   Grade re-audit                                                                                       4
+  3.   Current attribution ledger                                                                           5
+  4.   Residual work                                                                                        6
+  Appendix A.       Corrected grade audit and remaining gaps                                                7
+  Appendix B.      Coverage against external expositions                                                   10
+  Appendix C.       Adriazola landmine comparison                                                          13
+  Appendix D.       Rubinstein v2: unavailable hypothesis list                                             18
+  Appendix E.      Expanded data construction                                                              18
+  Appendix F.      Expanded chain-volume factorization                                                     25
+  Appendix G.       Theorem B: enough forms                                                                33
+  Appendix H.       One-sided prime-error bound                                                            36
+  Appendix I.      Errata to earlier exposition                                                            39
+  Appendix J.      Local proof-check records                                                               40
+  checks/numerical.py                                                                                      40
+  checks/numerical.json                                                                                    41
+  checks/SpineBChecks.lean                                                                                 41
+  checks/OneSidedChecks.lean                                                                               42
+  checks/SpineBChecks-attempt1.log                                                                         42
+
+
+
+
+   Date: 15 December 2026.
+   This supplement accompanies the unchanged accepted Phase 5 paper and blueprint. All new exposition verdicts
+are self-review, not independent referee approval. No Prove2Me write was made.
+                                                      1
+2                                MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+                                      How to read this record
+
+    This is a combined evidence record, not a new proof or an independent referee report. Its three
+components are deliberately ordered so that earlier frozen evidence cannot be confused with the
+corrected current status.
+(1) The original accepted Phase 5 main paper, 135 pages, included unchanged as a PDF.
+(2) The original accepted Phase 5 blueprint, 127 pages, also included unchanged.
+(3) The present Phase 6 evidence supplement: source provenance, corrected grade audit, resid-
+    ual work, all 45 coverage rows, the current JustRH hypothesis comparison, and full new ex-
+    planatory reports.
+   External papers are read only in the exact obtained versions. Rubinstein’s zeta v2 and
+shortened-outline v1.5.15 were not obtained, so no thirteen-hypothesis v2 audit is claimed.
+docs/06 was not found and is not described as read. The remaining attribution tasks are
+explicitly pending.
+    All new local Checks in this supplement use Lean 4.33.1 unless explicitly identified other-
+wise. The pinned compact project specifies Lean 4.35.0 and was not replayed globally. Failed and
+rejected small checks are included next to their corrections. No Prove2Me writes were made.
+
+
+                                          1. Source register
+
+Phase 6 source register.
+Scope and caution. This register records texts read for the comparison, not independent referee
+approval. A named external section is not evidence that our prose matches Lean, nor that a differ-
+ent statement follows from a Lean declaration. All comparisons below keep our compact source
+fixed at lsernau/grh-lean, grh-compact, commit 72fead102f663d5c7a407964a13dc0
+cf9d977207.
+Sources obtained and read.
+Banks. William D. Banks, ”The Alpöge-Claude proof of the Riemann Hypothesis”.
+     arXiv:2612.09198v1, 5 December 2026, 39 pages.
+  • Retrieved before this continuation: .scratch/phase6/sources/banks-2612.09198.p
+df, 804193 bytes.
+    • Text extracted locally with pdftotext -layout.
+   • Sections read: contents and Sections 1 to 10, with the proof outlines in Sections 7 and 8 read
+at the text level.
+  • Its own scope statement says that Sections 3, 4 and 8 and Lemma 6.1 give complete deductions
+except for the sketch of Proposition 3.2. Theorem A, Theorem B and Theorem C are outlined, not
+proved in ordinary mathematics.
+  • It also says that none of its exposition is itself certified by Lean and that its author did not run
+the full build or Comparator.
+Rubinstein, shortened proof. Michael O. Rubinstein, ”An outline of the shortened proof of the
+Riemann Hypothesis”, version 1.5.14, 11 December 2026, 61 pages.
+  •   URL:   https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/
+outline_versions/rh-outline-v1.5.14.pdf.
+  • PDF: .scratch/phase6/sources/rh-outline-v1.5.14.pdf, 759976 bytes, SHA-256
+ce8e436734f1e83ce8b05957f4737827d98ebd0ff14b0c0679dbed3e17b41bcf.
+  • TeX: .scratch/phase6/sources/rh-outline-v1.5.14.tex, 229162 bytes, SHA-256
+ef2129d8811e67b5bca99182086467e707866deb6b84e340180bf9fe2fe4689a.
+  • Sections read: outline and status, analytic reduction, mechanism, deduction from A, B and C,
+outlines of A, B and C, and the list of worked examples.
+                               PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                                 3
+
+
+   • Its own status statement labels Theorem 4.1 as from Lean with an outline and Theorems A, B
+and C in Sections 11 to 14 as from Lean with no ordinary proof. This is not interchangeable with
+a complete paper proof.
+  • The prior attempts to obtain the linked outline v1.5.15 PDF and TeX returned 404. Those newer
+texts were not read.
+Rubinstein, original zeta account. Michael O. Rubinstein, ”The Alpöge-Claude proof of the Rie-
+mann hypothesis explained for the Riemann zeta function”, v1, 21 November 2026, 164 pages.
+  •   URL:   https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/
+zeta-paper.pdf.
+  • PDF: .scratch/phase6/sources/zeta-paper.pdf, 1627433 bytes, SHA-256 667d88b
+3c375adf0466678094f452ca966aef0f4d368f6340d2bd5328b7fb706.
+  • TeX: .scratch/phase6/sources/zeta-paper.tex, 668443 bytes, SHA-256 72fdb4b3
+ab458670db577652547c74c9521b370d76a40f933beab2530ad1ff10.
+  • Read: version and status statements, Section I.10 summary table, and the structural compari-
+son with the shortened proof.
+  • This v1 text follows the original two-prime, windows and lattice-slope architecture. Its main
+inequality (M) is not proved outright there. It is a background comparison, not a substitute for
+the later shortened-proof source.
+   • The prior attempts to obtain the linked zeta v2 PDF and TeX returned 404. The index describes
+thirteen numbered hypotheses in that unavailable newer version. Their statements are not present
+in v1, and none of the thirteen has been read or audited here.
+  • A web search for the exact v2 filenames returned no alternative copy. Ceramic returned a
+provider error; Linkup returned no results. No claims about the content of v2 are made.
+Adriazola. Jimmie Adriazola, RH-Alpöge-Reconstruction, cloned revision 4996191fc
+9c2e2e988efa2bd8fb6de4dca58b3eb, origin https://github.com/jimjamzola/
+RH-Alpöge-Reconstruction.git.
+  • JustRH manuscript TeX and PDF: .scratch/phase6/sources/adriazola/JustRH/.
+  • The current TeX has 21 numbered hypothesis environments, including alternatives outside
+the older Theorem A dependency set. Corollary 17.19 also has an unnumbered branch condition
+and two alternative budget conditions. The manuscript has not been independently verified.
+   • Read: Introduction and landmine table, all hypothesis declarations, the mass-formula Propo-
+sition 15.3 and its case at 2, Definition 16.1 and Proposition 16.4, Corollary 17.19, the current as-
+sembly, docs/Landmine_Triage.tex, docs/Lean_Pinning_Ledger_Sernau.md, and do
+cs/Lean_Pinning_Second_Pass_Sernau.tex.
+   • The older triage’s list and current manuscript differ. Old landmine 15.3 is now a proved propo-
+sition, and the former finite-correction hypotheses are now a definition and a proved proposition.
+These version distinctions are recorded in LANDMINES-AUDIT.md.
+  • The triage note refers to the original release at 40e56ba and to a 297-page reconstruction at
+b50dae1. The second-pass note concerns the readable edition of our source commit. These are
+different objects, and their labels are kept distinct.
+   • The second-pass note explicitly says that section matches are by role, not term by term. It iden-
+tifies the no-windows, fixed-auxiliary-data, no-selection, no-node-gap, and one-twist-per-prime
+features of the shortened edition. It also states that the apparent one-shift versus every-shift quan-
+tifier issue must be settled before certification.
+Sources unavailable. • Rubinstein zeta paper v2, revised 9 December 2026: not obtained. The
+older v1 above is used only with its version label.
+  • Rubinstein shortened outline v1.5.15, revised 11 December 2026: not obtained. The older
+v1.5.14 above is used only with its version label.
+4                                   MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+  • docs/06: absent from the repository and attachments after prior searches including hidden
+and ignored files. The inline eight-part standard supplied by the user is the working grading rule.
+No clause of docs/06 is claimed to have been read.
+  • A full primary text of Montgomery and Vaughan containing Corollary 11.19 and Lemma 15.1
+was not obtained in Phase 5. The Phase 3 Lemma 15.1 statement is now recorded as a secondary
+comparison only; the requested primary comparisons remain pending.
+    • chktex: unavailable, not passed.
+   work/phase6/source-downloads.json records the new download attempts and hashes.
+The saved Banks file has not been re-downloaded or replaced.
+
+
+                                               2. Grade re-audit
+
+Phase 6 re-audit of the fifteen EXPLAINED entries.
+Standard and outcome. The grading applies to exposition, not to whether Lean accepts a decla-
+ration. All eight requested components must contain substantive mathematics: plain statement,
+precisely identified objects and Lean locations, purpose, motivating idea before algebra, complete
+proof at the chosen dependency level, worked numerical example, failure analysis for the hypothe-
+ses actually used, and remaining background. Generic generated prose, an eventual example with
+no numerical calculation, or a source citation by itself does not satisfy a component.
+     The audit read the entry text in deliver/phase5/entries-with-explanation-stat
+us.json, the corresponding proof declarations at the pinned compact commit, and the Phase 5
+renderer fields for purpose, definitions, idea, examples, failures and background. The retained
+numerical examples are not confused with witnesses for the full theorem. They check only the
+finite calculation they display, with approximations such as exp(16) marked as approximations
+rather than exact decimal equalities in the new paper.
+    Corrected starting count: 9 EXPLAINED, 27 CHECKED, 9 INFERRED. Six entries are re-
+turned from EXPLAINED to CHECKED because their current text does not yet provide the com-
+plete proof promised by the grade. This is not a change in mathematical truth or kernel status.
+Retained EXPLAINED.
+
+
+    Entry             Reason the eight parts are substantive
+    spine-data        DataExist.lean:52-108 is expanded: eventual bounds, two power-near constructions, modu-
+                      lus bounds, two prime-window uses, class-group choice, Behrend order, scale fields and final tower-
+                      degree density. Numerical scale and density checks are explicit, and the remaining prime-window
+                      attribution is separated.
+    spine-volume      TriangleNorms.lean:20-66 and RowVolume.lean:37-58 are expanded through both induc-
+                      tions, the zero-scalar branch, the Hecke pairing, normalization, determinant product, cost recurrence
+                      and nonvanishing from injectivity. No hidden nonzero sequential scalar is used.
+    spine-star        New/Main.lean:121-146 is fully compared, including the exact sign of ℎ, missing dimensions,
+                      index, positive-dimensional division and scale absorption. Its numerical example checks the actual
+                      first comparison and final budget.
+    spine-A           ShortAndEnough.lean:138-168 explains the rational scalar, the two length requirements and
+                      the IndexDvd construction, with each named input attached to the clause it discharges. The failure
+                      section correctly isolates the rational nonzero scalar and the index input.
+    spine-family      LongForms.lean:78-92 is a short assembly: exact-span replacement by the selected translate set,
+                      basis extraction from that span, representation through A, inheritance of the index, dimension and
+                      covariance bounds. At this declared dependency level no deeper step is hidden.
+    spine-C           LongForms.lean:63-71 supplies the fit family, reciprocal squared-volume identity, both height
+                      bounds, nonnegativity of the constant family and final scale rearrangement. The numerical example
+                      tests the signed height combination and illustrates why individual heights need not be positive.
+    spine-product-    The finite prime-support argument is complete. The −6/5 example calculates all three prime expo-
+    formula           nents and the cancellation. Removing 𝑞 = 0 or a supporting prime is analyzed explicitly.
+    ch2-jet-size      SizeEstimates.lean:55-60 is a complete factorial and logarithm calculation: factorial divisibil-
+                      ity, ascending-factorial bound, monotonicity and the harmless nonnegative normalization term. Its
+                      toy index example and boundary analysis are real calculations.
+    spine-rh          The specialization is complete: in the open strip, 𝑠 = 1 is excluded by ℜ𝑠 < 1 and −2(𝑛 + 1) is
+                      excluded by ℜ𝑠 > 0, so riemannHypothesis gives 𝑟𝑖𝑒𝑚𝑎𝑛𝑛𝑍𝑒𝑡𝑎_𝑒𝑞_𝑧𝑒𝑟𝑜_𝑟𝑒 exactly. This does
+                      not promote its more substantial ancestor entries by transitivity.
+                                       PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                                                   5
+
+
+Returned to CHECKED.
+
+  Entry               What the current exposition still omits             Required repair before any later promotion
+  spine-polar    The prose names the five IsPolar fields and the Supply the change-of-variables sum, the two-
+                 source lemma calls but does not display the actual channel residue numerator, each denominator fac-
+                 finite-prime Laplace sum or the residue-limit calcu- tor, and the meromorphic uniqueness argument,
+                 lation. ”Applying it” is not the promised complete then recheck against PrimeError.lean:69-111.
+                 proof.
+  spine-crude    The proof compresses the entire remainder and State the coefficient and exponent bounds, including
+                 weight algebra into ”expand” and ”absorb”. It never sign, before applying 𝐷.𝑙𝑒_𝑜𝑓_ℎ𝑎𝑠𝐿𝑜𝑔𝐵𝑜𝑢𝑛𝑑.
+                 exhibits the finite monomial bound nor the scale con-
+                 version used at ShortAndEnough.lean:74-82.
+  spine-window   The text gestures at 𝑘 ≍ 𝑡2 /9 and factorial domina- Reconstruct the exact integral and its three contribu-
+                 tion but does not write the actual integrand, the neg- tions from OneSidedCriterion.lean:73-105,
+                 ative 𝑒−𝑡 contribution, or the inequalities that domi- including the sign away from [𝑡, 𝑡2 ].
+                 nate the auxiliary tails.
+  ch3-height-    The proof says ”bound the norm” without recording Expand            Heights.lean:65-77          into    the
+  nonneg         field degree, norm valuation, finite support or the use archimedean and nonarchimedean calculations
+                 of conjugate embeddings.                                and state how algebraic finiteness makes the
+                                                                         product finite.
+  spine-ratio-sq ”Heights add” suppresses the cost of the common Expand LongForms.lean:19-32, including the
+                 scalar and the arithmetic that turns 𝑚 one-lift bounds 𝑚𝐷.𝐵_0 identity, product of heights, constants and
+                 into the stated coefficient.                            powers.
+  spine-grh      The unit-class and parameter calculations are sum- Expand New/Main.lean:174-190, including
+                 marized as applicable. The change-of-level zero fac- 𝑁_0 = 18480𝑞, the class 9240𝑞 − 1, its square,
+                 tor and the pole exception are named, not calculated. the epsilon bounds, and the finite Euler-factor
+                                                                         preservation of the zero.
+
+
+
+Corrected status semantics. CHECKED remains a meaningful grade: the prose was matched to
+the source, but the delivered explanation does not yet meet the complete eight-part standard.
+No entry is raised merely because Banks, Rubinstein or Adriazola has a related outline. External
+material can guide a repair, but it cannot replace a source-matched proof.
+    The next promotions, if any, must include the full eight parts in this phase rather than retroac-
+tively changing the verdict above. They are recorded separately in RESIDUAL-WORK.md and the
+corrected final entry table.
+
+                                           3. Current attribution ledger
+
+Current attribution ledger. VERIFIED means a primary text was compared at a named theorem or
+page, not that the external theorem is substituted for the Lean proof. PENDING means a required
+comparison is incomplete. NOT_NEEDED means the displayed derivation is expanded from the
+Lean source itself. These labels do not alter the mathematical exposition grades.
+PENDING.
+spine-data. Compare exists_prime_modEq_one_log_mem with the primary statement of
+Montgomery and Vaughan Corollary 11.19. Match eventual uniformity, 𝑘 > 1, 𝑀 𝑘 ≤ 𝑊 𝐴 , 4 ∣ 𝑀,
+and log 𝑝 ∈ [𝑈 , 𝑈 + 𝑊 ]. The expanded constructor at DataExist.lean:52-108 remains valid
+at this declared input level. Lack of a full primary-book comparison must not be presented as a
+missing local algebraic derivation.
+spine-landau. Compare IsPolar.landau with Montgomery and Vaughan Lemma 15.1, us-
+ing the exact compact hypotheses from PolarLandau.lean:34-36,88-89:
+  • 𝛽 > 0.
+  • 𝐸 is measurable and |𝐸(𝑣)| ≤ 𝐶𝑒𝑣 for every 𝑣 ≥ 0.
+                                               ∞
+  • Φ is meromorphic and equals ∫                  𝐸(𝑣)𝑒(1−𝑠)𝑣 𝑑𝑣 for ℜ𝑠 > 2.
+                                              0
+  • (𝑠 − 1)Φ(𝑠) is analytic on ℜ𝑠 ≥ 1.
+  • For every 𝜌 with ℜ𝜌 > 0, the punctured limit of (𝑧 − 𝜌)Φ(𝑧) is 𝑟(𝜌).
+  • For every real 𝑥 > 𝛽, ℜ𝑟(𝑥) ≥ 0.
+6                                   MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+    • Eventually 𝐸(𝑣) ≤ 𝑒(𝛽−1)𝑣 .
+    • The conclusion is 𝑟(𝜌) = 0 whenever ℜ𝜌 > 𝛽.
+    Track the corrected measure 𝐾𝑒𝛽𝑣 − 𝐸(𝑣)𝑒𝑣 , its complex moment-generating function, end-
+point supremum and residue normalization. The secondary formulations in Banks and Rubin-
+stein do not discharge this exact primary-source comparison. No book wording is supplied from
+memory.
+VERIFIED background comparisons. • ch1-behrend: Shapira Theorem 1, author PDF pages
+1-2, was compared with DataExist.lean:20-36. Its integer-set formulation differs from the
+cyclic-coset Lean statement, so the local sphere proof is used instead.
+  • ch1-quad-twist: Jutila Theorem 2, page 193, was compared with the zero-density argu-
+ment. Its character family, exponent and normalization differ from the Lean declaration, so no
+direct application is asserted.
+NOT_NEEDED after direct expansion. • ch3-exchange: the compact top standard exchange,
+one-plane descent and equal-rank nonvanishing argument are expanded rather than replaced by
+Gan, Qiu and Takeda. Their work remains background, not a direct dropped-in premise.
+  • Entries without a required external premise: their source declarations are cited at exact Lean
+locations rather than attributed to an invented theorem number. A no-citation label is not literature
+verification.
+Version correction. The old deliver/phase5/ATTRIBUTION.md still listed ch3-exchange
+under PENDING even though the accepted Phase 5 report and entry ledger later closed its local
+expansion and changed its attribution to NOT_NEEDED. This file records the final position: only
+the two Montgomery and Vaughan comparisons above remain PENDING. The old file is preserved
+as evidence, not edited retroactively.
+
+                                            4. Residual work
+
+Residual work after the grade correction.
+Outcome. Current count: 11 EXPLAINED, 27 CHECKED, 7 INFERRED. Starting from the cor-
+rected 9 / 27 / 9 count, spine-B and spine-one-sided were promoted from INFERRED to
+EXPLAINED after full eight-part local explanations. No other residual was promoted by an ex-
+ternal analogy.
+    Both promotions are self-review at their stated dependency level. The compact Lean 4.35.0
+project was not replayed. The tiny new checks were compiled under Lean 4.33.1.
+spine-B. Source: src/New/Endgame/ShortAndEnough.lean:173-178, with src/New/H
+eights/OneDeterminant.lean:90-111 and src/New/Filling/FillingTheorem.lea
+n:22-47.
+  • Phase 6 Attempt 1: successful. Expanded the logarithmic potential in exists_few_
+translates, the nonzero-dimensional proof, the 𝜂 = 𝑏−2 instantiation, and the range compari-
+son needed for Data.enough_forms.
+  • The former missing crude energy block was not assumed complete. The accepted Phase 5
+report at work/phase5/energy/RESOLUTION.md was rechecked for packet hypotheses, cor-
+relation/head-density normalization and the numerical sieve comparison.
+    • Eight-part report: spine-B.report.md.
+  • A new numerical check gives 100 log 101 ≈ 461.512052 for the toy 𝑏 = 10, 𝐷 = 20, 𝐶 = 5
+normalization. This value replaces the incorrect earlier scratch estimate. Lean compiles only the
+weaker explicit bound 100 log 101 < 500, proved via 101 < exp 5; it does not certify the decimal
+approximation.
+spine-one-sided. Source: src/New/Main.lean:149-167, with the accepted Phase 5
+expansion deliver/phase5/spine-data.report.md and source files DataExist.lean,
+ShortAndEnough.lean, OneSidedCriterion.lean and Magnitudes.lean.
+                                 PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                                               7
+
+
+ • Phase 6 Attempt 1: successful. Expanded the exact normalized identity by 𝑚𝑎𝑇, the window
+modification of only logX₁, the star and window bounds, and the final exponent absorption.
+  • Explicit verified details: 𝑡0 = 106 log 𝑥, 𝐷′ .𝑥1 = 𝑒𝑢 , #𝐷′ .𝑡𝑜𝑝𝑠 = towerDeg(𝐷.𝑠), and the
+paired second-scale terms cancel only after division by 𝑎𝑇.
+  • Eight-part report: spine-one-sided.report.md.
+  • The actual source shows that the earlier exists_data blocker has been replaced by an ex-
+plicit constructor. Pending Montgomery and Vaughan attribution remains separate and does not
+make this exposition incomplete at that dependency level.
+Local checks and rejected checks. python3 work/phase6/checks/numerical.py writes
+checks/numerical.json and exits 0. It verifies the toy numerical inequalities. Two earlier
+scratch decimal estimates were corrected to the actual computed values.
+    lean work/phase6/checks/OneSidedChecks.lean               and      lean work/phase6/
+checks/SpineBChecks.lean both exited 0 with empty diagnostics on the second Lean
+invocation for the latter. OneSidedChecks.lean:21 proves a strict real-rpow comparison from
+1 < 𝑋 and −0.47 < −0.46.
+   Rejected tooling attempts are retained rather than hidden:
+1. A direct IEEE-double comparison of exp(−940) and exp(−920) failed because both underflow
+to zero. The numerical script now compares logarithms and explicitly proves log(2 ⋅ 3840) +
+2000(−0.47 + 0.46) < 0.
+2. A draft used native_decide on Real.log 101. This is not a valid transcendental numerical
+proof and was removed before any acceptance. The final compiled proof uses Real.log_lt_
+iff_lt_exp and an elementary exponential comparison. A first usage of Real.exp_lt_exp
+did not rewrite the hypothesis as intended; SpineBChecks-attempt1.log preserves its error.
+There are no sorry, admit, or native_decide commands in the final check files.
+   These checks do not recompile compact source modules and do not certify any deep back-
+ground theorem.
+Remaining seven residuals. No new failed proof attempt was made on the following entries during
+this local-first stage. Their existing blockers remain in GAPS.md, and any future attempt is capped
+by the user’s limit rather than replaced with vague background.
+
+  Entry              Current exact blocker
+  ch2-root           The multivariable polynomial and filtration calculation at RootLemma.lean:121-143, especially
+                     hj in V and the final use of D.
+  ch3-low-jumps      Per-letter depth and cup-product bounds at FewLowJumps.lean:35-163, used at ExponentTheo
+                     rems.lean:76-86.
+  ch3-sparse-cups    Cut packing and geometric-sum normalization at SparseThickLetters.lean:261-271.
+  spine-crude-rows   The delta formula and period/rescaling interactions in the final square-root cancellation at
+                     CrudeRows.lean:211-247.
+  ch3-twist          Hypothesis preparation for 𝑒𝑥𝑖𝑠𝑡𝑠_𝑎𝑛𝑡𝑖𝑐𝑦𝑐𝑙𝑜𝑡𝑜𝑚𝑖𝑐_𝑡𝑤𝑖𝑠𝑡 at TwistForRows.lean:20-44; the
+                     global twisting theorem is a named input.
+  spine-fit          Representation-row existence, odd-class Selmer bound and the common budget at FitTwistsExis
+                     t.lean:27-65.
+  ch3-lift-ratio     𝑛𝑜𝑟𝑚_𝑑𝑒𝑡_𝑐𝑜𝑚𝑝𝑟𝑒𝑠𝑠𝑒𝑑𝐺𝑟𝑎𝑚𝑂𝑝_𝑎𝑟𝑐ℎ_𝑙𝑒 and its p-adic analogue at LiftVolumeHeight.lea
+                     n:47-72,76-101.
+
+
+
+
+    An external exposition discussing Selmer groups, twisted determinants or Bessel estimates is
+not a closure proof for any of these local declarations.
+
+
+                     Appendix A. Corrected grade audit and remaining gaps
+
+    The grade labels below describe this paper’s exposition only. They do not alter the proof status
+of a Lean declaration. The starting Phase 5 grades were re-audited before any paper assembly.
+8                                        MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+Standard and outcome. The grading applies to exposition, not to whether Lean accepts a decla-
+ration. All eight requested components must contain substantive mathematics: plain statement,
+precisely identified objects and Lean locations, purpose, motivating idea before algebra, complete
+proof at the chosen dependency level, worked numerical example, failure analysis for the hypothe-
+ses actually used, and remaining background. Generic generated prose, an eventual example with
+no numerical calculation, or a source citation by itself does not satisfy a component.
+     The audit read the entry text in deliver/phase5/entries-with-explanation-stat
+us.json, the corresponding proof declarations at the pinned compact commit, and the Phase 5
+renderer fields for purpose, definitions, idea, examples, failures and background. The retained
+numerical examples are not confused with witnesses for the full theorem. They check only the
+finite calculation they display, with approximations such as exp(16) marked as approximations
+rather than exact decimal equalities in the new paper.
+    Corrected starting count: 9 EXPLAINED, 27 CHECKED, 9 INFERRED. Six entries are re-
+turned from EXPLAINED to CHECKED because their current text does not yet provide the com-
+plete proof promised by the grade. This is not a change in mathematical truth or kernel status.
+Retained EXPLAINED.
+
+    Entry                 Reason the eight parts are substantive
+    spine-data            DataExist.lean:52-108 is expanded: eventual bounds, two power-near constructions, modu-
+                          lus bounds, two prime-window uses, class-group choice, Behrend order, scale fields and final tower-
+                          degree density. Numerical scale and density checks are explicit, and the remaining prime-window
+                          attribution is separated.
+    spine-volume          TriangleNorms.lean:20-66 and RowVolume.lean:37-58 are expanded through both induc-
+                          tions, the zero-scalar branch, the Hecke pairing, normalization, determinant product, cost recurrence
+                          and nonvanishing from injectivity. No hidden nonzero sequential scalar is used.
+    spine-star            New/Main.lean:121-146 is fully compared, including the exact sign of ℎ, missing dimensions,
+                          index, positive-dimensional division and scale absorption. Its numerical example checks the actual
+                          first comparison and final budget.
+    spine-A               ShortAndEnough.lean:138-168 explains the rational scalar, the two length requirements and
+                          the IndexDvd construction, with each named input attached to the clause it discharges. The failure
+                          section correctly isolates the rational nonzero scalar and the index input.
+    spine-family          LongForms.lean:78-92 is a short assembly: exact-span replacement by the selected translate set,
+                          basis extraction from that span, representation through A, inheritance of the index, dimension and
+                          covariance bounds. At this declared dependency level no deeper step is hidden.
+    spine-C               LongForms.lean:63-71 supplies the fit family, reciprocal squared-volume identity, both height
+                          bounds, nonnegativity of the constant family and final scale rearrangement. The numerical example
+                          tests the signed height combination and illustrates why individual heights need not be positive.
+    spine-product-        The finite prime-support argument is complete. The −6/5 example calculates all three prime expo-
+    formula               nents and the cancellation. Removing 𝑞 = 0 or a supporting prime is analyzed explicitly.
+    ch2-jet-size          SizeEstimates.lean:55-60 is a complete factorial and logarithm calculation: factorial divisibil-
+                          ity, ascending-factorial bound, monotonicity and the harmless nonnegative normalization term. Its
+                          toy index example and boundary analysis are real calculations.
+    spine-rh              The specialization is complete: in the open strip, 𝑠 = 1 is excluded by ℜ𝑠 < 1 and −2(𝑛 + 1) is
+                          excluded by ℜ𝑠 > 0, so riemannHypothesis gives 𝑟𝑖𝑒𝑚𝑎𝑛𝑛𝑍𝑒𝑡𝑎_𝑒𝑞_𝑧𝑒𝑟𝑜_𝑟𝑒 exactly. This does
+                          not promote its more substantial ancestor entries by transitivity.
+
+
+Returned to CHECKED.
+
+    Entry             What the current exposition still omits               Required repair before any later promotion
+    spine-polar       The prose names the five IsPolar fields and the Supply the change-of-variables sum, the two-
+                      source lemma calls but does not display the actual channel residue numerator, each denominator fac-
+                      finite-prime Laplace sum or the residue-limit calcu- tor, and the meromorphic uniqueness argument,
+                      lation. ”Applying it” is not the promised complete then recheck against PrimeError.lean:69-111.
+                      proof.
+    spine-crude       The proof compresses the entire remainder and State the coefficient and exponent bounds, including
+                      weight algebra into ”expand” and ”absorb”. It never sign, before applying 𝐷.𝑙𝑒_𝑜𝑓_ℎ𝑎𝑠𝐿𝑜𝑔𝐵𝑜𝑢𝑛𝑑.
+                      exhibits the finite monomial bound nor the scale con-
+                      version used at ShortAndEnough.lean:74-82.
+    spine-window      The text gestures at 𝑘 ≍ 𝑡2 /9 and factorial domina- Reconstruct the exact integral and its three contribu-
+                      tion but does not write the actual integrand, the neg- tions from OneSidedCriterion.lean:73-105,
+                      ative 𝑒−𝑡 contribution, or the inequalities that domi- including the sign away from [𝑡, 𝑡2 ].
+                      nate the auxiliary tails.
+                                       PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                                                  9
+
+
+  Entry               What the current exposition still omits            Required repair before any later promotion
+  ch3-height-    The proof says ”bound the norm” without recording Expand            Heights.lean:65-77        into     the
+  nonneg         field degree, norm valuation, finite support or the use archimedean and nonarchimedean calculations
+                 of conjugate embeddings.                                and state how algebraic finiteness makes the
+                                                                         product finite.
+  spine-ratio-sq ”Heights add” suppresses the cost of the common Expand LongForms.lean:19-32, including the
+                 scalar and the arithmetic that turns 𝑚 one-lift bounds 𝑚𝐷.𝐵_0 identity, product of heights, constants and
+                 into the stated coefficient.                            powers.
+  spine-grh      The unit-class and parameter calculations are sum- Expand New/Main.lean:174-190, including
+                 marized as applicable. The change-of-level zero fac- 𝑁_0 = 18480𝑞, the class 9240𝑞 − 1, its square,
+                 tor and the pole exception are named, not calculated. the epsilon bounds, and the finite Euler-factor
+                                                                         preservation of the zero.
+
+
+
+Corrected status semantics. CHECKED remains a meaningful grade: the prose was matched to
+the source, but the delivered explanation does not yet meet the complete eight-part standard.
+No entry is raised merely because Banks, Rubinstein or Adriazola has a related outline. External
+material can guide a repair, but it cannot replace a source-matched proof.
+    The next promotions, if any, must include the full eight parts in this phase rather than retroac-
+tively changing the verdict above. They are recorded separately in RESIDUAL-WORK.md and the
+corrected final entry table.
+10                                          MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+                                Appendix B. Coverage against external expositions
+
+    This is a map of presentation, not another kernel verification or independent acceptance of the
+external texts. The literal labels used in the table retain their meanings from Chapter 3. ”From
+Lean” and ”outlined” never mean that an ordinary complete proof has been supplied.
+     Entry              Local         Rubinstein v1.5.14             Banks v1                     Adriazola JustRH
+     ch1-behrend        CHECKED   sec:seesaw,        Behrend-type §5.1, sparse set; adaptation §5 and §18; weight-set selection,
+                                  thick residues; construction attributed to Behrend, con- not the same cyclic-coset theorem
+                                  invoked, not proved              struction not proved
+     ch1-class-group    CHECKED not separately presented           not separately presented      not separately presented
+     ch1-place-thick    CHECKED sec:seesaw, places at residue - §5.1, b-places; definition in §5, weights; different shift-
+                                  1; definition in the data        the data                      indexed objects
+     ch1-height-row     CHECKED sec:thmA, normalization and §7.1, size less divisibility ac- §13 and §15; period and height
+                                  equations Abudget and logN; counting; outlined                 accounting with different nor-
+                                  from Lean                                                      malization
+     ch1-moments        CHECKED not separately presented           §3.2, Laplace positivity §2, Taylor moment method;
+                                                                   sketch; no separate moment proved in JustRH for its window
+                                                                   estimate                      criterion
+     ch1-quad-twist     CHECKED sec:density, choice of prime §3.2, choice of d inside §4, Proposition 4.2; source proof
+                                  theorem; from Lean, outlined Proposition 3.2; criterion for a different two-prime window
+                                                                   only sketched                 choice
+     spine-polar        CHECKED sec:box, residue proposition; §3.1, Lemma 3.1; proved in §2, transform and residues;
+                                  proved in the source             the source, with classical proved in JustRH, but for its
+                                                                   transform inputs cited        different window sum
+     ch2-seesaw         CHECKED sec:seesaw, identity 11.1; from §7.1, equation 7.2; from §14, Hypothesis 14.2; landmine,
+                                  Lean                             Lean, outlined                matching only by role
+     ch2-root           INFERRED not separately presented          not separately presented      not separately presented
+     ch2-jet-size       EXPLAINED sec:norm and sec:thmA, Stir- §6.1, equation 6.1 and Stir- §13, period-frame estimates;
+                                  ling matching; role covered, ling expansion; role cov- partly landmine, not our sepa-
+                                  monotonicity not separate        ered, monotonicity not sep- rate monotonicity lemma
+                                                                   arate
+     ch2-poisson        CHECKED sec:thmB, repeated Poisson §7.2 and §0 background, §14, Hypothesis 14.5; landmine
+                                  summation inside second Poisson sieve; outlined                on Bessel estimates, not the local
+                                  moment; from Lean                                              Poisson induction
+     spine-crude        CHECKED sec:abc, scale estimates used in §8, error-budget scale esti- §3 and §18, error budgets; differ-
+                                  cancellation; no separate crude mates; no separate crude ent architecture
+                                  bound                            bound
+     ch3-exchange       CHECKED sec:thmC, exchange identity of §7.3, the chain and equality §14, Hypothesis 14.2 and re-
+                                  Siegel-Weil type; from Lean      of determinant ratios; out- lated Bessel-period arguments;
+                                                                   lined                         role only, not compact exchange
+     ch3-ribet          CHECKED sec:thmC, denominator con- §7.3, Ribet method for de- §17, Hypotheses 17.5 and 17.9
+                                  trol by Selmer groups; from nominators; outlined               and related work; landmines
+                                  Lean
+     ch3-low-jumps      INFERRED sec:thmC, local Galois and §7.3 and §9.1, local defect §17, local attachment and Selmer
+                                  Hodge inputs; no separate bounds; outlined or com- inputs; Hypotheses 17.5 and 17.9
+                                  jump estimate                    mentary                       landmines
+     ch3-one-           CHECKED sec:det and sec:thmC, Gram §4, Proposition 4.1; proved §15, slope comparison; Hypoth-
+     determinant                  determinant comparison; sup- in the source for a twisted esis 15.1 landmine, not compact
+                                  porting mechanism from Lean lattice, not our determinant determinant algebra
+                                                                   wrapper
+     spine-product-     EXPLAINED sec:det and sec:thmC, product §4.1,            HeightLe.non- §1 and §15, product formula and
+     formula                      formula mechanism; separate neg_of_one proof; proved slopes; different slope formula-
+                                  rational identity not stated     in the source                 tion
+     spine-data         EXPLAINED sec:seesaw, data at scale x; ex- §5 and §8.1, data and §18, Hypothesis 18.3; landmine
+                                  istence taken from Lean          scale existence;      named about simultaneous window se-
+                                                                   as a source declaration, lection, not our existence theorem
+                                                                   construction not proved
+     ch2-jet-exponent   CHECKED sec:thmA, inert-prime gain §6.2 to §7.1, predicted divis- §8 to §12, Hypotheses 8.3, 10.1,
+                                  and local error; from Lean       ibility and gains; heuristic 10.3, 10.6, 11.3, 12.3 and 12.6;
+                                                                   or outlined                   landmines or alternative forms
+     spine-window       CHECKED sec:sqrt, second-scale estimate; §8.1, second cutoff; proved §2, sparse mesh sampling;
+                                  proved from the stated main from Theorem A to C and proved in JustRH, with different
+                                  inequality and PNT, not this PNT, not this separate win- quantifiers
+                                  separate window lemma            dow lemma
+     spine-landau       CHECKED sec:box, one-sided criterion; §3.2,          Proposition    3.2; §2, window criterion; proved in
+                                  proved using the choice theo- sketched only                    JustRH, not the same criterion
+                                  rem and goals
+                                     PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                                                    11
+
+Entry             Local         Rubinstein v1.5.14             Banks v1                    Adriazola JustRH
+ch2-short-span    CHECKED   sec:thmA, short source forms; §7.1, short source forms; §13, rank and source spread;
+                            from Lean                       from Lean, outlined            partly proved there under dif-
+                                                                                           ferent hypotheses, not the same
+                                                                                           span bound
+ch2-sieve         CHECKED sec:thmB, Poisson summation §7.2, Poincare unfolding; §14, Bessel period input; Hy-
+                            and second moment; from outlined                               potheses 14.2 and 14.5 are land-
+                            Lean                                                           mines
+ch3-one-square    CHECKED sec:thmC, motion one square §7.3, chain factorization; §7 to §11; chain and jet inputs in-
+                            at a time; from Lean, no sep- outlined,        no    separate clude landmines, not the compact
+                            arate square scalar statement square scalar statement          SquareLaw declaration
+ch3-sparse-cups   INFERRED sec:thmC, Selmer and local in- §7.3, Selmer and local loss §17, twisted-defect landmines,
+                            put discussion; no separate discussion; outlined               not the same cup-product esti-
+                            cup estimate                                                   mate
+ch3-height-       CHECKED sec:det and sec:thmC, product §4.1,              HeightLe.non- §15, height inputs; Hypotheses
+nonneg                      formula mechanism; no sepa- neg_of_one;           proved in 15.1 and 15.5 are landmines, not
+                            rate nonnegativity lemma        the source                     this elementary lemma
+spine-A           EXPLAINED sec:thmA, Theorem A; from §7.1, Theorem 7.1; from §3, §6 and §18; a different ac-
+                            Lean, not proved in the outline Lean, outlined                 counting assembly, conditional
+                                                                                           on landmines
+ch2-energy        CHECKED sec:thmB, second-moment es- §7.2, equations 7.5 and 7.6 §14, Hypothesis 14.5; landmine,
+                            timate; from Lean               and analytic bounds; out- plus supporting period proposi-
+                                                            lined                          tions
+spine-volume      EXPLAINED sec:thmC, chain to one-step §7.3, exists_chainDetermi- §13 and §15, period map and
+                            determinant ratios; from Lean nant_one_div_eq; outlined height bounds; landmines, differ-
+                                                                                           ent slope construction
+spine-crude-rows INFERRED sec:thmC, completing to a ba- §7.3, auxiliary forms com- §13 and §15; source and height in-
+                            sis; from Lean                  plete a basis; outlined        puts include landmines, not our
+                                                                                           crude row family
+ch3-twist         INFERRED sec:thmC, choice of m-fold §7.3, regular families of §17, Hypotheses 17.2, 17.3, 17.5,
+                            twists; from Lean               anticyclotomic         twists; 17.9, 17.16 and 17.18; landmines
+                                                            outlined
+spine-B           EXPLAINED sec:thmB, Theorem B; from §7.2, Theorem 7.2; from §13.5 and §14.5; alternative or
+                            Lean, not proved in the outline Lean, outlined                 landmine forms, not a match to
+                                                                                           our Theorem B
+ch3-volume-rows CHECKED sec:thmC, covolume, index §7.3 and Proposition 4.1; de- §15 and §17; height and twisted-
+                            and completion; from Lean       terminant comparison out- defect landmines
+                                                            lined
+spine-fit         INFERRED sec:thmC, family of twists, one §7.3, regular families exist; §17 and §18; twist and selec-
+                            for each place; from Lean       outlined                       tion landmines, different win-
+                                                                                           dow family
+spine-family      EXPLAINED sec:abc, family supplied by A §8, family and covolume es- §13 and §18; source spread and
+                            and B; proved from those the- timate in Proposition 8.1; selection are landmines, different
+                            orems                           proved from A, B and C         mechanism
+ch3-lift-ratio    INFERRED sec:thmC, one-lift comparison §7.3, one-lift determinant §15 to §17; height and twist land-
+                            and Hecke values; from Lean height; outlined                   mines, not the same lift-volume
+                                                                                           family
+spine-ratio-sq    CHECKED sec:thmC, determinant ratio §7.3, equation 7.8; outlined §15 and §17; target height and
+                            height estimate; from Lean                                     twisted term landmines
+spine-C           EXPLAINED sec:thmC, Theorem C; from §7.3, Theorem 7.3; from §15 and §17; lower-bound inputs
+                            Lean, not proved in the outline Lean, outlined                 remain landmines, not our covol-
+                                                                                           ume theorem
+spine-star        EXPLAINED sec:abc, main inequality (M); §8, Proposition 8.1; proved §18, assembly proposition; con-
+                            proved from A, B and C          from A, B and C                ditional on landmines, different
+                                                                                           slope budget
+spine-one-sided   EXPLAINED sec:sqrt, one-sided bound the- §8.1 and Theorem 1.2; §18, selection Hypothesis 18.3
+                            orem; proved given (M)          proved from Theorems A, B and assembly; conditional land-
+                                                            and C                          mine route, different windows
+spine-grh         CHECKED sec:dirichlet, half-plane theo- §3 and Theorem 1.1; proved §2, zeta window criterion only;
+                            rem; from Lean, reduction from Theorem 1.2 and the no Dirichlet half-plane statement
+                            sketched                        functional equation
+spine-grh-line    CHECKED sec:dirichlet plus functional §3, proof of Theorem 1.1; §2, zeta functional-equation con-
+                            equation; reduction to Dirich- functional-equation conclu- clusion; no all-character theorem
+                            let GRH sketched                sion proved
+spine-rh-transfer CHECKED sec:sqrt, deduction of RH §3 and §10.1; RH conclusion §2 and §18; window criterion
+                            from (M); proved con- proved from Theorem 1.2, proved, main RH assembly con-
+                            ditionally, with the final exact Lean statements listed ditional on landmines
+                            functional-equation step        separately
+12                                     MESHAAL ALENEZI WITH AI ASSISTANCE
+
+     Entry           Local       Rubinstein v1.5.14         Banks v1                Adriazola JustRH
+     spine-rh-full   CHECKED   sec:sqrt, deduction of RH §3 and §10.1; RH conclusion §2 and §18; window criterion
+                               from (M); proved con- proved from Theorem 1.2, proved, main RH assembly con-
+                               ditionally, with the final exact Lean statements listed ditional on landmines
+                               functional-equation step   separately
+     spine-rh        EXPLAINED sec:sqrt, deduction of RH §3 and §10.1; RH conclusion §2 and §18; window criterion
+                               from (M); proved con- proved from Theorem 1.2, proved, main RH assembly con-
+                               ditionally, with the final exact Lean statements listed ditional on landmines
+                               functional-equation step   separately
+
+
+    The older Rubinstein zeta v1 follows the original two-prime, windows and lattice-slope ar-
+chitecture and does not prove (M). The shortened-outline availability limitation and the zeta v2
+limitation are version restrictions, not mathematical results. Our mapping of Adriazola follows
+the current TeX checked out at the recorded revision, while citing the older triage only as a dated
+secondary source.
+                                     PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                                                 13
+
+
+                               Appendix C. Adriazola landmine comparison
+
+Verdict and scope. No manuscript landmine is certified as closed by this comparison. This is
+not an assertion that a landmine is false, nor that a related Lean theorem is unproved. It means
+that the required statement-and-object identification has not been supplied. The compact source
+proves its own declarations, but not every differently quantified statement in another manuscript.
+     The current manuscript contains 21 numbered hypothesis environments. The older triage
+lists seventeen inputs used by a then-current Theorem A, namely 8.3, 10.6, 11.3, 12.3, 13.1, 14.2,
+14.5, 15.1, 15.3, 15.5, 17.2, 17.3, 17.5, 17.9, 17.16, 17.18 and 18.3. It also says that 6.1, 10.1, 10.3, 12.6
+and 13.5 are consequences or alternatives outside that dependency set. All 21 current environ-
+ments are included here, together with the unnumbered condition in Corollary 17.19.
+     Two version differences are explicit. In current TeX, old landmine 15.3 is Proposition 15.3 with
+a proof, not a hypothesis environment. Its case at 2 is discussed immediately after that proof.
+The former finite-correction hypotheses now appear as Definition 16.1 and Proposition 16.4, the
+latter with a proof, rather than as hypothesis environments. These manuscript changes do
+not certify other remaining hypotheses. The current Theorem A text has a reduced direct list
+but also uses supporting propositions and assumptions; no simple seventeen-versus-twenty-one
+status conversion is inferred.
+    The exact hypothesis declarations were extracted from the current manuscript into justrh
+-hypotheses-source.txt. Proposition 15.3 and Corollary 17.19 were read separately. Section
+and internal label references below point back to that evidence. The triage-note risks are reported
+as the author’s own assessment at its date, not as a current status table or independent certification.
+    The second-pass Sernau comparison is expressly by role, not term by term. A declaration
+below is therefore only a candidate for a future detailed match. It is not cited as closure.
+Audit table.
+
+  JustRH input       Exact manuscript statement         Compact text actually checked                Result for the
+                                                                                                     manuscript
+  6.1            Two auxiliary primes, ranks, weight   src/New/Data/DataExist.lean:49-108 OPEN MATCH.
+  hyp:one-shift- set, shift and nodes must exist       constructs large-scale compact data. src/New/ Different windows,
+  arithmetic     simultaneously on each window         Main.lean:149-167 proves the eventual         mesh and selected
+                 mesh, with the one-shift arithmetic   large-𝑥 one-sided bound using                 shift. Large-scale
+                 bound.                                𝑒𝑥𝑖𝑠𝑡𝑠_𝑤𝑖𝑛𝑑𝑜𝑤_𝑠𝑢𝑏_𝑚𝑢𝑙_𝑙𝑒.                     existence in
+                                                                                                     compact is not the
+                                                                                                     simultaneous
+                                                                                                     window assertion.
+  8.3 hyp:inert-ke For the prescribed inert kernels,   src/New/Columns/LocalStatement.lea OPEN MATCH.
+  rnel-integrali multiplication by the displayed       n:106-143 uses                                The manuscript’s
+  ty               exponential must give an integral   𝑡ℎ𝑒𝑡𝑎𝑃 𝑟𝑜𝑑𝑢𝑐𝑡𝑠_𝑛𝑜𝑟𝑚𝑎𝑙_𝑓𝑜𝑟𝑚,                   length factor,
+                   power series in the chosen local    𝑛𝑜𝑟𝑚_𝑗𝑒𝑡𝑆𝑒𝑟𝑖𝑒𝑠_𝑙𝑒 and 𝑛𝑜𝑟𝑚_𝑠𝑐ℎ𝑢𝑟𝐽𝑒𝑡_𝑙𝑒 frames, coordinate
+                   coordinates.                        in compact’s gauge formalism.                 change and full
+                                                                                                     source-lattice
+                                                                                                     constants have not
+                                                                                                     been identified
+                                                                                                     with these
+                                                                                                     declarations. Its
+                                                                                                     triage note also
+                                                                                                     identifies
+                                                                                                     normalization as
+                                                                                                     the critical point.
+  10.1 hyp:chain-l In a common coefficient model, the src/New/Columns/LocalStatement.lea OPEN MATCH. No
+  attice-transfe lifted class-sum map must satisfy the n:50-101,106-143 contains compact Hecke identification of
+  r                displayed inclusion whenever the    transfer and gauge raising in a different     𝐻_𝑗(𝐿), frame
+                   shared-frame coefficient valuations formalism.                                    coefficients,
+                   meet the threshold.                                                               exponents or
+                                                                                                     common model
+                                                                                                     with the compact
+                                                                                                     objects was given.
+14                                          MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+     JustRH input        Exact manuscript statement            Compact text actually checked                  Result for the
+                                                                                                              manuscript
+     10.3 hyp:chain-     A one-step Hecke operator must        src/New/Columns/LocalStatement.lea            OPEN MATCH.
+     hecke               satisfy the displayed product         n:50-101, especially the inductive product    The displayed
+                         relation, including exact units and   construction at lines 81-95, is a related     polynomial, its
+                         even-minus-odd weight valuation.      Hecke-transfer computation.                   units, its
+                                                                                                             normalization and
+                                                                                                             its exact coefficient
+                                                                                                             relation have not
+                                                                                                             been compared
+                                                                                                             term by term.
+     10.6 hyp:chain- At the selected shift, the source       src/New/Columns/LocalStatement.lea OPEN MATCH.
+     endpoints        lattice and final pairing must satisfy n:14-32,103-143 and src/New/Columns/ Source and
+                      the two displayed endpoint             JetExponentBound.lean:168-204 contain final-pairing lattice
+                      inclusions with losses 𝑎, 𝑏.           related compact gauge and local-loss            identifications,
+                                                             statements.                                     endpoint inclusions
+                                                                                                             and how 𝑎, 𝑏 enter
+                                                                                                             the gain are not
+                                                                                                             established. The
+                                                                                                             triage calls this
+                                                                                                             statement invented
+                                                                                                             relative to the
+                                                                                                             297-page
+                                                                                                             manuscript.
+     11.3 hyp:true-   One local coefficient model must       src/New/Columns/LocalStatement.lea OPEN MATCH.
+     jet-model        realize the polynomial transfers,      n:103-143, src/New/TwistedHecke/Root The added
+                      prescribed length factor and integral Lemma.lean:88-143, and src/New/Twist full-source-lattice
+                      remaining positions, and extend the edHecke/ElementaryDivisors.lean:21 clause is exactly
+                      corrected bound to the full source     7 are related local and Hecke computations.     where the triage
+                      lattice.                               The root lemma is discussed separately below. says to look first; it
+                                                                                                             has not been
+                                                                                                             derived from these
+                                                                                                             declarations.
+     12.3 hyp:loss-   Hecke layers must have the             src/New/TwistedHecke/ElementaryDiv OPEN MATCH.
+     hecke-layers     displayed nested inclusions and        isors.lean:217 and the marked-Hecke             The sets 𝐶_𝑘,
+                      elementary-symmetric bounds for        chain at src/New/Columns/LocalStateme weights 𝑠_𝑣, shares
+                      prescribed shares and weights.         nt.lean:145-180 are the related machinery. 𝜅_𝑣, constants and
+                                                                                                             exact layer bounds
+                                                                                                             are not identified
+                                                                                                             with compact’s
+                                                                                                             operators.
+     12.6 hyp:loss-   At every mesh point the prescribed src/New/Columns/JetExponentBound.l OPEN MATCH. It
+     realization      maps and local lattices must realize ean:168-204, src/New/Endgame/ShortAn is an alternative
+                      all losses uniformly, with the         dEnough.lean:138-168, and src/New/Da aggregate
+                      displayed total error budget.          ta/DataExist.lean:49-108 cover                  realization
+                                                             compact local losses, index and existence in a  statement, not
+                                                             different architecture.                         closed by separate
+                                                                                                             local estimates. No
+                                                                                                             mesh or selected
+                                                                                                             shift is present in
+                                                                                                             the compact
+                                                                                                             existence theorem.
+     13.1 hyp:period- Every word’s composite period map src/New/Seesaw/SeesawTheorem.lean: OPEN MATCH.
+     maps             must be defined over 𝐹, send the       135 and src/New/Endgame/ShortAndEnou The record 𝐵_𝑢,
+                      integral lattice into 𝐶, and have      gh.lean:138-168 describe existence, size        metric base 𝐶, field
+                      height at most ℎ_𝑢 when nonzero.       and integrality of the normalized compact lift. of definition and
+                                                                                                             exact height ℎ_𝑢
+                                                                                                             have not been
+                                                                                                             compared. Calling
+                                                                                                             both ”period
+                                                                                                             maps” does not
+                                                                                                             certify these three
+                                                                                                             clauses.
+                                     PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                                                   15
+
+
+JustRH input        Exact manuscript statement          Compact text actually checked                  Result for the
+                                                                                                       manuscript
+13.5 hyp:period- Normalized Bessel columns must         src/New/Filling/FillingTheorem.lea OPEN MATCH.
+frame            realize the prescribed rows and        n:22-47 and src/New/Filling/Moments. The words,
+                 Gram matrices and put the              lean:131-182 supply compact spread and        restricted types,
+                 source-spread error uniformly into     packet-energy calculations.                   Gram matrices,
+                 its allowance.                                                                       one-embedding
+                                                                                                      assertion and
+                                                                                                      source-spread
+                                                                                                      allowance are
+                                                                                                      different; this
+                                                                                                      alternative form is
+                                                                                                      not a direct
+                                                                                                      consequence of the
+                                                                                                      compact second
+                                                                                                      moment.
+14.2 hyp:bessel- A single conjugate-linear              src/Lib/Weil/CompactLift/RallisFor OPEN MATCH.
+transfer         identification must carry all          mula.lean:148-156 and src/New/Seesaw Compact’s analytic
+                 theta-seesaw relations into inner      /SeesawTheorem.lean:135 were read for         hypotheses and
+                 Bessel periods, almost everywhere      compact’s seesaw relation.                    proportionality
+                 and for each word.                                                                   relation have not
+                                                                                                      been converted to
+                                                                                                      the displayed
+                                                                                                      identification of
+                                                                                                      Bessel periods. The
+                                                                                                      triage says
+                                                                                                      low-to-medium
+                                                                                                      risk, not closed.
+14.5 hyp:bessel- The Bessel diagonal and mixed          src/New/Filling/FillingTheorem.lea OPEN MATCH.
+estimates        bounds must hold together with         n:22-40, src/New/Filling/GlobalSieve The triage
+                 multiplicity, cutoff and error         .lean:92-207, and src/New/Filling/Mo expressly flags a
+                 estimates uniform on the selected      ments.lean:131-182 supply compact             weaker 𝑜(𝜎)
+                 windows.                               second-moment and energy estimates.           budget versus the
+                                                                                                      formal source’s
+                                                                                                      earlier error form
+                                                                                                      and requires a
+                                                                                                      match of all
+                                                                                                      parameter names.
+                                                                                                      No such match or
+                                                                                                      implication is
+                                                                                                      supplied here.
+15.1 hyp:height- Three norm and frame inequalities, a src/New/Heights/Heights.lean:65, src OPEN MATCH.
+norms            target-slope estimate and a            /New/Endgame/ShortAndEnough.lean:4 This hypothesis
+                 combined uniform error budget          8-82,138-168, src/New/Rows/LiftVolum consolidates several
+                 must hold whenever the period map eHeight.lean:103-130, and src/New/En inputs and includes
+                 is nonzero.                            dgame/LongForms.lean:19-71 are the            an incompletely
+                                                        related compact size and height calculations. described finite
+                                                                                                      orbit term. The
+                                                                                                      compact
+                                                                                                      calculations cannot
+                                                                                                      close it without
+                                                                                                      identifying those
+                                                                                                      inputs and the
+                                                                                                      combined budget.
+Former 15.3      The current manuscript proves the      src/Lib/Adelic/Transference/MassBa MANUSCRIPT
+landmine, now    mass formula for the standard lattice sic.lean:182-192 defines the mass              PROOF PRESENT,
+Proposition 15.3 using Gan, Hanke and Yu                comparison used in compact and proves         LITERATURE
+                 Propositions 4.4 and 4.5, equations    positivity of mass.                           CHECK
+                 4.2 and 4.3, and explains the ramified                                               PENDING. This is
+                 place above 2 after the proof.                                                       no longer a
+                                                                                                      hypothesis
+                                                                                                      environment. The
+                                                                                                      applicability of the
+                                                                                                      cited mass formula
+                                                                                                      and the compact
+                                                                                                      convention remain
+                                                                                                      unverified
+                                                                                                      independently, so
+                                                                                                      this is not marked
+                                                                                                      CERTIFIED.
+16                                         MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+     JustRH input       Exact manuscript statement           Compact text actually checked                 Result for the
+                                                                                                           manuscript
+     15.5 hyp:height- The concrete base lattice must be the src/New/Filling/RowDimension.lean: OPEN MATCH.
+     base             stated orthogonal sum of stabilizer 15 and src/New/Filling/Setup.lean:27 The manuscript
+                      invariants, with Fock normalization, 6 supply compact mass-based row               remark says the
+                      slope bound and prescribed            comparisons.                                 level of 𝑀_𝑢 is not
+                      hermitian dual index.                                                              yet stated. Without
+                                                                                                         that definition, the
+                                                                                                         displayed lattice
+                                                                                                         identification
+                                                                                                         cannot be
+                                                                                                         compared with
+                                                                                                         compact.
+     17.2             Integral lattices must have the       src/New/Selmer/FitTwistsExist.lean OPEN MATCH.
+     hyp:twisted-     displayed good-eigenspace             :24-65 chooses compact twist families; src/N These are not the
+     lattices         decomposition, dimension bound,       ew/Endgame/LongForms.lean:39-58              original sum
+                      trims and common scalar with          controls row denominators.                   decomposition or
+                      logarithmic size control.                                                          the new common
+                                                                                                         integer 𝑎_0 bound.
+                                                                                                         The manuscript
+                                                                                                         also notes
+                                                                                                         unreviewed
+                                                                                                         research inputs.
+     17.3             The two generator primes must         src/New/Selmer/TwistForRows.lean:1 OPEN MATCH. Its
+     hyp:twisted-     satisfy a summed bound with           4-44 bounds Selmer lengths and twisted value family and one-
+     generators       finiteness, class-number, size and    ratios in compact.                           prime-at-a-time
+                      local terms.                                                                       source theorem do
+                                                                                                         not directly give
+                                                                                                         this original
+                                                                                                         window sum or the
+                                                                                                         cited
+                                                                                                         generator-prime
+                                                                                                         comparison. No
+                                                                                                         bound from its
+                                                                                                         unreviewed
+                                                                                                         research note has
+                                                                                                         been adopted.
+     17.5             Retained eigensystems must have       src/Lib/GaloisRep/Main/SphericalAl OPEN MATCH.
+     hyp:twisted-     the exact integral, ramification,     lRanks.lean:16 is the compact spherical      These candidate
+     attachments      local-inertia, irreducibility,        compatibility interface; src/New/Selmer/He declarations do not,
+                      Hecke-string and split-prime          ckeString.lean:52 addresses string roots. from their names
+                      Frobenius compatibilities listed in                                                alone, supply the
+                      three clauses.                                                                     manuscript’s exact
+                                                                                                         exceptional
+                                                                                                         eigencharacters
+                                                                                                         and local
+                                                                                                         semisimplification.
+                                                                                                         Each clause must
+                                                                                                         be matched, not
+                                                                                                         inferred from the
+                                                                                                         broad attribution to
+                                                                                                         Galois
+                                                                                                         representations.
+     17.9             Local and residual generator terms src/New/Selmer/TwistForRows.lean:1 OPEN MATCH.
+     hyp:twisted-     at the chosen mesh points must be     4-44 and src/New/Selmer/FitTwistsExi Compact’s
+     residual         uniformly bounded by the displayed st.lean:24-65 provide compact                   finite-level
+                      𝑦𝐵_0 budgets.                         Selmer-length certificates and summed        estimates are not
+                                                            budgets.                                     the manuscript’s
+                                                                                                         separate generator-
+                                                                                                         plus-residual
+                                                                                                         decomposition.
+                                                                                                         The triage calls this
+                                                                                                         some of the deepest
+                                                                                                         arithmetic in the
+                                                                                                         list.
+                                       PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                                                        17
+
+
+ JustRH input        Exact manuscript statement            Compact text actually checked                    Result for the
+                                                                                                            manuscript
+ 17.16               At every lift and twisted place a     src/New/Rows/LiftVolumeHeight.lean                OPEN MATCH.
+ hyp:twisted-        hermitian Hecke lattice and a         :48-72,76-101 verifies the compact                Those hypotheses
+ frame               nondegenerate fixed-dimension         comparison pairing’s adjoint and                  support one
+                     frame must identify the good          nondegeneracy hypotheses.                         compact
+                     eigenspace after scalar extension.                                                      determinant
+                                                                                                             calculation, not the
+                                                                                                             original small-level
+                                                                                                             rank equality or all
+                                                                                                             of the displayed
+                                                                                                             frame data. The
+                                                                                                             triage gives an
+                                                                                                             original-release
+                                                                                                             analogue, not a
+                                                                                                             proof of this
+                                                                                                             statement.
+ 17.18               There must exist a nonnegative         src/New/Heights/Heights.lean:65 and OPEN MATCH. As
+ hyp:twisted-        𝑒_geo bounded below the                src/New/Endgame/LongForms.lean:63- written, arbitrary
+ base-side           target-slope expression with the       71 show compact nonnegativity and the            large 𝑒_geo makes
+                     displayed twisted discriminants.       compact lower bound from reciprocal height       this hypothesis
+                                                            products.                                        trivial. The content
+                                                                                                             needed by
+                                                                                                             Theorem A is the
+                                                                                                             missing bound
+                                                                                                             𝑒_geo ≪ 𝐿ℬ from
+                                                                                                             the triage, which is
+                                                                                                             not in the
+                                                                                                             hypothesis and is
+                                                                                                             therefore not
+                                                                                                             closed.
+ 18.3                On each suitable window mesh one src/New/Data/DataExist.lean:49-108, OPEN MATCH.
+ hyp:assembly-       simultaneous choice of all objects     src/New/Main.lean:121-167 and src/Ne Compact has no
+ windows             must satisfy the assembly              w/Endgame/LongForms.lean:78-92 prove mesh, no selected
+                     proposition and its strict error       existence and assembly at all sufficiently large shift and no
+                     budget.                                compact scales.                                  window-selection
+                                                                                                             hypothesis. The
+                                                                                                             triage’s one-shift
+                                                                                                             versus every-shift
+                                                                                                             quantifier issue
+                                                                                                             remains explicitly
+                                                                                                             unresolved.
+ Unnumbered          A common positive integer 𝑎_#          No declaration was found that has these exact OPEN MATCH for
+ branch condition,   must satisfy                           manuscripts objects and this joint               every permitted
+ Corollary 17.19     𝑎_#𝑀_𝑗, 𝑤 ⊆ 𝑀_𝑗, 𝑤# and                inclusion-plus-cost statement.                   branch. The older
+                     log 𝑎_# ≤ 𝐶_𝜀𝑦𝐵_0. The current                                                          triage complained
+                     corollary alternatively permits either                                                  about missing
+                     of two bounds on ℛ_eff or                                                               quantifiers, but the
+                     ℛ_signed.                                                                               current corollary
+                                                                                                             states the local
+                                                                                                             inclusions and
+                                                                                                             bound. That
+                                                                                                             wording repair still
+                                                                                                             does not supply
+                                                                                                             existence, and the
+                                                                                                             alternative budget
+                                                                                                             bounds are also
+                                                                                                             inputs, not proofs
+                                                                                                             of a common scalar.
+
+
+
+Consequences for the paper. The paper may explain compact’s analogous mechanisms and pro-
+vide the exact local source paths above. It must not state that the original manuscript is certified,
+that the older seventeen Theorem A hypotheses follow from compact’s proofs, or that the five
+extra hypotheses and unnumbered conditions are irrelevant as mathematical statements. They
+were outside the dependency set recorded by the older triage only in its accounting. Proposition
+15.3 is a current manuscript proof with a still-unverified external literature match, not a remaining
+numbered hypothesis.
+18                                 MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+      Two additional explicit findings remain governing:
+1. The triage’s node-gap issue is inherited from the original architecture. The shortened source
+uses a different gap, so disappearing from the compact formulation is not a proof of the original
+assertion.
+2. The original slope-based comparison and compact’s Gram-covolume comparison play related
+roles but are not interchangeable. Banks Section 4 and Section 15 of JustRH are useful conceptual
+comparisons only.
+Independent-review status. The external triage says that it did not prove or refute implication be-
+tween manuscript statements and their sources. Our comparison likewise remains self-review
+against the downloaded text and pinned Lean source. It does not certify either manuscript inde-
+pendently, and no local full replay of the compact 4.35.0 project is claimed.
+
+                       Appendix D. Rubinstein v2: unavailable hypothesis list
+
+Unavailable Rubinstein v2 hypothesis list.
+Status. The index to Michael Rubinstein’s material says that zeta-paper v2, revised 9 December
+2026, reduces its main inequality (M) to thirteen numbered hypotheses. The linked v2 PDF and
+TeX returned 404 in the prior source-acquisition pass. The exact filenames were also searched in
+this continuation: one search provider failed and the other returned no alternative copy.
+      Accordingly:
+     • the hypothesis statements have not been read;
+  • no list of thirteen is guessed from the older paper, from Adriazola’s different landmines, or
+from another repository;
+     • no closure, partial closure or numerical audit-of-thirteen count is claimed;
+     • the deduplicated result is 0 of 13 audited, 13 not obtained, not 0 of 13 closed.
+   The obtained v1 is a different version with a different status record. It gives partial derivations
+under named source inputs and does not prove (M). Its Section I.10 summary table is recorded in
+SOURCES.md. The obtained shortened-outline v1.5.14 is also not a statement list for zeta v2.
+Required completion if the source becomes available. For each v2 hypothesis, record its exact sec-
+tion and full quantifiers, identify whether the text proves it, outlines it or takes it from Lean, match
+the definitions at the level of kernels, lattices, twists and normalizations, and then cite exact com-
+pact lines that imply it. If those ingredients differ, retain an open match instead of choosing com-
+pact’s theorem automatically. A Lean proof of a similarly named theorem is not enough.
+     No further attempts are counted as proof attempts on this blocked item. The failure is source
+unavailability, not a mathematical failed proof. source-downloads.json records the success-
+ful older downloads and the unsuccessful v1 links tried at the wrong parent URL before the correct
+relative URL was read from the official index.
+
+                              Appendix E. Expanded data construction
+
+Phase 4 report: spine-data.
+1. Chosen label and exact blocker. Label: spine-data (exists_data).
+   Blocker analyzed: the constructor obligations in src/New/Data/DataExist.lean:90-
+108 of the pinned compact source, together with the preparatory scale estimates on which they
+depend (lines 52-89). In particular, this report expands:
+     • the rank intervals and 𝑠 ≤ 32 log 𝑋;
+     • the five Data.scale inequalities;
+     • the modulus and interval conditions for both uses of the prime-window theorem;
+     • the order condition for the Behrend construction;
+                                 PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                          19
+
+
+  • the exact logarithm normalizations in the conclusion; and
+  • the final towerDeg(𝑠)/ log 𝑏 cardinality estimate.
+    The commit was checked locally as 72fead102f663d5c7a407964a13dc0cf9d977207.
+This is source/exposition analysis, not a new proof of RH or GRH and not a replay of the compact
+Lean 4.35.0 project.
+2. Corrected plain statement and notation.
+2.1 The actual compact statement. For a parameter record 𝑃, the source assumes e0 : 0 < ε /
+6 and e1 : ε < 1 / 100, equivalently 0 < 𝜀 < 1/100. It proves, for real 𝑋 tending to infinity,
+
+                                           ∀ev 𝑋,   ∃𝐷 ∶ Data 𝑃 ,
+
+such that
+                  𝐷.𝑥 = 𝑋,         log 𝐷.𝑥1 = 𝑋 𝜀/6 ,       (106 log 𝑋)2 ≤ log 𝐷.𝑥1 ,
+
+                                                     towerDeg(𝐷.𝑠)
+                     log log 𝐷.𝑏 = 𝜀 log 𝑋,                        ≤ #𝐷.𝑡ℎ𝑖𝑐𝑘.
+                                                        log 𝐷.𝑏
+Here the last line has the customary coercions from naturals to reals. There is a fixed choice of
+the dimensional parameter 𝑛 before the eventual quantifier; there is no claimed explicit numerical
+threshold for 𝑋, because the analytic prime-window input also supplies only an eventual thresh-
+old.
+   The compact Data P does not store integer scales 𝑋, 𝑋1 , 𝑏. It stores real logarithms logX,
+logX₁, logB, and defines
+
+                     𝐷.𝑥 = 𝑒𝐷.𝑙𝑜𝑔𝑋 ,          𝐷.𝑥1 = 𝑒𝐷.𝑙𝑜𝑔𝑋1 ,       𝐷.𝑏 = 𝑒𝐷.𝑙𝑜𝑔𝐵
+
+(AdmissibleData.lean:22-25,51-58). This matters for a literal reading of the proof and
+distinguishes it from the different data model in the less compressed source tree.
+   Put, at a fixed sufficiently large 𝑋,
+
+                           𝑦 = log 𝑋,          𝑎 = 𝜀/6,      𝑊 = 𝑒𝑎𝑦 = 𝑋 𝑎 .
+
+The construction below sets
+
+                       𝐷.𝑙𝑜𝑔𝑋 = 𝑦,           𝐷.𝑙𝑜𝑔𝑋1 = 𝑊 ,          𝐷.𝑙𝑜𝑔𝐵 = 𝑊 6 .
+                                       6
+Consequently 𝐷.𝑥1 = 𝑒𝑊 , 𝐷.𝑏 = 𝑒𝑊 , log 𝐷.𝑏 = 𝑊 6 , and log log 𝐷.𝑏 = 6𝑎𝑦 = 𝜀𝑦.
+   For the remaining notation, write
+
+                     𝑄 = 𝑁0 𝑑,       ℎ = classNumber(𝐾),              𝐴 = 3⌊log3 𝑠⌋+5 ,
+
+where Nat.log 3 s is the natural logarithm, so
+
+             towerDeg(𝑠) = 𝐴2𝑠 ,            𝑁1 (𝑠) = 𝑁0 towerDeg(𝑠),          𝑀𝜔 (𝑠) = 𝑄𝑠+6
+
+(Different.lean:41-44,68). Also put 𝐻 = 2𝑘 once 𝑘 has been chosen. Powers with a real
+exponent are real rpow; all other displayed powers below are ordinary natural or real powers as
+indicated by their bases.
+   Two small corrections to the earlier prose are important:
+  • exists_nat_pow_near is a bracketing lemma, not a theorem asserting a uniquely ”nearest”
+power: for 𝑧 ≥ 1 and 𝑞 > 1 it returns 𝑞 𝑜 ≤ 𝑧 < 𝑞 𝑜+1 .
+  • In the compact proof, 𝑃 .𝑐 is the fixed real constant defined in AdmissibleData.lean:
+15-17. In the accepted 4.33.1 port, Data P κ instead takes an explicit 𝜅 and the hypothesis
+64, 𝑁0 , 𝑑, 𝜑(𝑁0 ) ≤ 𝜅. These statements are parallel, not textually identical.
+20                                MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+2.2 Quantifier order of the analytic input used below. For completeness, the exact statement of ex
+ists_prime_modEq_one_log_mem (AuxiliaryPrimes.lean:69-71) is
+                     ∀ev 𝑊 , ∀𝑘 > 1, 𝑀 𝑘 ≤ 𝑊 𝐵 ⟶ ∀𝑈 ∈ [𝑊 , 𝑊 𝐵 ], ∃𝑝 prime,
+with
+                           𝑝 ≡ 1 (mod 𝑀 𝑘 ),      log 𝑝 ∈ [𝑈 , 𝑈 + 𝑊 ].
+The modulus 𝑀 is positive and divisible by 4. Thus one eventual statement supports all the win-
+dows at a fixed large 𝑊; no further asymptotic quantifier is hidden inside the constructor.
+3. Step-by-step derivation.
+3.1 Fix 𝑛 and list the eventual numerical hypotheses. At DataExist.lean:52, choose a natural
+𝑛 with
+                                        𝑛 > max{99𝑄/𝑎, 6}.
+Hence
+                                 𝑛 ≥ 7,    99𝑄 < 𝑛𝑎.𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝑁 )
+This is fixed independently of 𝑋.
+    For a natural 𝑘, tendsto_exp_mul_div_rpow_atTop k a e0 says 𝑒𝑎𝑦 /𝑦𝑘 → ∞. There-
+fore, for every fixed 𝐶, eventually 𝐶𝑦𝑘 ≤ 𝑒𝑎𝑦 = 𝑊 (lines 53-60). The rewrite through map_exp_
+atTop replaces 𝑋 by 𝑒𝑦 . After the indicated simplifications, the hypotheses used at the constructor
+are exactly:
+                                    1012 𝑦2 ≤ 𝑊 (ℎ3),
+                 (8019𝑁0 + 2)10368𝑛 𝑦𝑛+1 ≤ 𝑊 (ℎ𝐿),
+                                            𝑦≥2       (also 𝑦 ≥ 1, 𝑦 > 0),
+                                            6
+                                                                                 𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐸)
+                                   2ℎ + 10 ≤ 𝑊 (ℎ5),
+                                    1012 𝑃 .𝑐 ≤ 𝑎𝑦 (ℎ𝑓),
+                             8019 2𝑛 𝑛 𝑦 ≤ 𝑊 (ℎ𝐶).
+For example, ℎ𝐶 comes from exponent 𝑘 = 1, while ℎ3 comes from 𝑘 = 2. The bound ℎ𝑓 is
+                                    12
+obtained by taking logarithms of 𝑒10 𝑃 .𝑐 ≤ 𝑊 = 𝑒𝑎𝑦 . Since 𝑊 ≥ 106 by ℎ5,
+                           𝑊 > 1,          𝑊𝑖 ≤ 𝑊𝑗      (𝑖 ≤ 𝑗).𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝑊 )
+The source names this monotonicity fact Y at line 69. Also 𝑎 > 0 and 𝑎 < 1/600.
+    Composing the prime-window statement with its window exponent parameter 𝐵 set to 𝑛 and
+with 𝑊 = 𝑒𝑎𝑦 gives, eventually, a theorem hg for this same 𝑊 (lines 56 and 73-74). Its two uses
+are expanded below.
+3.2 The ranks 𝑚, 𝑟, their intervals, and the bound on 𝑠. At lines 61-62, apply exists_nat_pow_
+near twice. It returns 𝑜, 𝑒 such that
+                                2𝑜 ≤ 𝑒𝑦/2 < 2𝑜+1 ,           3𝑒 ≤ 𝑒5𝑦 < 3𝑒+1 .
+Define
+                              𝑚 = 2𝑜+1 ,        𝑟 = 3𝑒+1 ,       𝑠 = 22(𝑜 + 1).
+Then immediately
+                              𝑒𝑦/2 ≤ 𝑚 ≤ 2𝑒𝑦/2 ,  𝑒5𝑦 ≤ 𝑟 ≤ 3𝑒5𝑦 .
+For instance, 𝑚 = 2 ⋅ 2𝑜 ≤ 2𝑒𝑦/2 proves the upper 𝑚 bound. These are exactly m_mem and r_
+mem, discharged at line 101. The power fields m_pow and r_pow are the definitions of 𝑚, 𝑟, 𝑠; in
+particular 2𝑠 = 𝑚22 .
+     To derive s_le, take logarithms in 2𝑜 ≤ 𝑒𝑦/2 :
+                                                𝑜 log 2 ≤ 𝑦/2.
+The source uses log_two_gt_d9; the weaker explicit consequence log 2 > 2/3 suffices. Hence
+𝑜 ≤ 3𝑦/4. Since 𝑦 ≥ 2 gives 22 ≤ 11𝑦,
+                                        3        33        55
+                    𝑠 = 22(𝑜 + 1) ≤ 22 ( 𝑦 + 1) ≤ 𝑦 + 11𝑦 = 𝑦 ≤ 32𝑦,
+                                        4        2          2
+                               PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                          21
+
+
+which is the assertion s8 at lines 63-64.
+    I also need 𝑊 ≤ 2𝑠 . Since 𝑎 < 1/600 < 1/2 and 𝑦 > 0,
+                                 𝑊 = 𝑒𝑎𝑦 < 𝑒𝑦/2 < 𝑚 ≤ 𝑚22 = 2𝑠 ;
+the middle inequality 𝑚 ≤ 𝑚22 uses 𝑚 ≥ 2. This is precisely the side condition needed to apply
+the next power-near construction.
+3.3 The Behrend side length, modulus bound, and 𝐻 < 𝑊. At lines 65-68, apply exists_nat_
+pow_near to 2𝑠 /𝑊 ≥ 1 with base 2𝑛 > 1. After the source’s field simplification, the resulting 𝑘
+and 𝐻 = 2𝑘 satisfy
+                                         2𝑠      2𝑠
+                                   𝐻𝑛 ≤ ,            < 2𝑛 𝐻 𝑛 ,
+                                         𝑊       𝑊
+or, equivalently,
+                              𝐻 𝑛 𝑊 ≤ 2𝑠 < 𝑊 2𝑛 𝐻 𝑛 .𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐾)
+These are k1 and k2 (lines 66-67,74).
+    Next, s6 (lines 70-71) is the real inequality
+                                    𝑄2(𝑠+6) ≤ 𝑊 𝑛 .𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝑀 )
+To see it without tactic notation, take logarithms. Using log 𝑄 ≤ 𝑄 (for 𝑄 > 0), 𝑠 ≤ 32𝑦, and
+𝑦 ≥ 2, we get
+                                 2(𝑠 + 6) ≤ 64𝑦 + 12 ≤ 70𝑦 < 99𝑦,
+and therefore
+               log(𝑄2(𝑠+6) ) = 2(𝑠 + 6) log 𝑄 ≤ 2(𝑠 + 6)𝑄 < 99𝑄𝑦 < 𝑛𝑎𝑦 = 𝑛 log 𝑊 ,
+where (N) supplied 99𝑄 < 𝑛𝑎. Applying Real.pow_le_of_le_log proves (M). The parame-
+ters satisfy 𝑄 > 2, so also 2𝑠 ≤ 𝑄2(𝑠+6) ; together with (M), this yields s5:
+                                       2𝑠 ≤ 𝑊 𝑛 .𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝑆)
+Finally, (K), 𝑊 > 1, and (S) give
+                                          2𝑠
+                                       𝐻𝑛 ≤  < 2𝑠 ≤ 𝑊 𝑛 .
+                                          𝑊
+Taking nonnegative 𝑛-th roots yields 𝐻 < 𝑊. Only 𝐻 ≤ 𝑊 is needed later, but the strict form at
+line 107 is justified as well.
+3.4 Instantiate the prime-window theorem: the two principal-level primes. Since 𝑀𝜔 (𝑠)2 =
+𝑄2(𝑠+6) , (M) is exactly the modulus hypothesis for the prime-window input with modulus
+exponent 2(𝑠 + 6) > 1. Thus, for every 𝑈 ∈ [𝑊 , 𝑊 𝑛 ], there is a prime 𝑝 with
+                 𝑝≡1      (mod 𝑀𝜔 (𝑠)2 ),       log 𝑝 ∈ [𝑈 , 𝑈 + 𝑊 ].𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝑃 𝑊 )
+This is the normalized content of hg; the other saved hypothesis is
+                                     𝑊 2 ≤ 𝑊 6 .𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝑤2)
+
+    For 𝑖 ∈ Fin(ℎ + 1), choose the disjoint starts
+                                         𝑈𝑖 = 10𝑊 6 + 2𝑖𝑊 .
+The source’s preliminary inequality at lines 75-77 is
+                                            2(𝑖 + 1)𝑊 ≤ 𝑊 2 .
+Indeed 𝑖 ≤ ℎ, and ℎ5 gives
+                                2(𝑖 + 1) ≤ 2ℎ + 2 ≤ 2ℎ + 106 ≤ 𝑊 .
+Consequently
+                       𝑈𝑖 + 𝑊 ≤ 10𝑊 6 + 2(𝑖 + 1)𝑊 ≤ 11𝑊 6 ≤ 𝑊 7 ≤ 𝑊 𝑛 ,
+using (w2), 𝑊 ≥ 11, and 𝑛 ≥ 7. Also 𝑈𝑖 ≥ 𝑊. Hence (PW) applies to every 𝑈𝑖 and yields 𝑝𝑖 .
+The congruence modulus immediately gives dvd_g_sub_one; it also gives 𝑝𝑖 ≡ 1 (mod 𝑁1 (𝑠)𝑑),
+because 𝑁1 (𝑠)𝑑 ∣ 𝑀𝜔 (𝑠) ∣ 𝑀𝜔 (𝑠)2 .
+22                                  MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+    The logarithm bounds imply the required size interval. Since 0 ≤ 2𝑖𝑊 and 2(𝑖 + 1)𝑊 ≤ 𝑊 2 ≤
+𝑊 6,
+                     10𝑊 6 ≤ 𝑈𝑖 ≤ log 𝑝𝑖 ≤ 𝑈𝑖 + 𝑊 ≤ 11𝑊 6 .𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐺)
+                               6                6
+Exponentiating proves 𝑒10𝑊 ≤ 𝑝𝑖 ≤ 𝑒11𝑊 , exactly g_mem with log 𝐷.𝑏 = 𝑊 6 .
+     If 𝑖 < 𝑗, then 𝑗 ≥ 𝑖 + 1, so
+                   log 𝑝𝑖 ≤ 10𝑊 6 + (2𝑖 + 1)𝑊 < 10𝑊 6 + 2(𝑖 + 1)𝑊 ≤ 𝑈𝑗 ≤ log 𝑝𝑗 .
+Thus 𝑝𝑖 < 𝑝𝑗 ; in particular all the 𝑝𝑖 are distinct. This proves g_injective for the two primes
+ultimately selected.
+      For each 𝑖, the congruence modulo 𝑁1 (𝑠)𝑑 makes the quadratic character 𝜒𝐾 (𝑝𝑖 ) equal to 1.
+The local splitting alternative therefore cannot be inert: it supplies finite places 𝐼𝑖 , 𝐽𝑖 of norms
+𝑝𝑖 with (𝑝𝑖 ) = 𝐼𝑖 𝐽𝑖 (lines 79-82). Among these ℎ + 1 pairs, exists_mul_principal selects
+𝑖 ≠ 𝑗 such that 𝐼𝑖 𝐽𝑗 is principal (lines 41-45 and 83). A generator 𝛼 satisfies, by multiplicativity of
+absolute ideal norm,
+                                          𝛼𝛼̄ = 𝑁 (𝐼𝑖 𝐽𝑗 ) = 𝑝𝑖 𝑝𝑗 ,
+which is the norm_piG field. The distinctness argument above supplies the two distinct primes
+𝑝𝑖 , 𝑝𝑗 . This is the arithmetic content behind the concise constructor simplification at lines 92-99;
+the separate class-group entry already gives the pigeonhole proof itself.
+3.5 The second prime-window use (exists_prime_window). The Data field asks: for every
+                                    𝑈 ∈ [100 log 𝐷.𝑏, 2𝑠 ] = [100𝑊 6 , 2𝑠 ],
+                                                                           √
+find a prime congruent to 1 modulo 𝑀𝜔 (𝑠)2 whose logarithm lies in [𝑈 , 𝑈 + 𝑊 6 ]. Since 𝑊 6 ≥ 𝑊
+and 2𝑠 ≤ 𝑊 𝑛 by (S), such a 𝑈 belongs to [𝑊 , 𝑊 𝑛 ]. Apply (PW). It only remains to enlarge the
+upper window endpoint:
+                                                             √
+                            𝑊 2 ≤ 𝑊 6, 𝑊 ≥ 0 ⟹ 𝑊 ≤ 𝑊 6.
+                    √
+Hence 𝑈 + 𝑊 ≤ 𝑈 + 𝑊 6 . This is precisely the argument at lines 102-103; no square-root identity
+stronger than this monotonicity statement is needed.
+3.6 The order condition and the Behrend set. Let
+                                         ℳ = 𝑁0 𝐴,         𝐿 = 324𝑠.
+The generator used at lines 84-91 is the place attached to ℳ + 1, and the Behrend side length is
+𝐻 = 2𝑘 . First note the elementary estimate
+                                       𝐴 = 35 3⌊log3 𝑠⌋ ≤ 243(𝑠 + 1).
+Combining this with 𝑠 ≤ 32𝑦 and 𝑦 ≥ 1 gives the source’s constant:
+                        𝐴 ≤ 243(32𝑦 + 1) = 7776𝑦 + 243 ≤ 8019𝑦.𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐴)
+Similarly,
+                                      𝐿 = 324𝑠 ≤ 324 ⋅ 32𝑦 = 10368𝑦.
+    The order input is two_pow_le_of_pow_eq_one (QuadFieldSplitting.lean:86-8
+8): if 𝑞 ∈ ℤ, |𝑞| > 1, and 𝑞 𝑜 = 1 in ℤ/2𝑠+1 ℤ, then 2𝑠 ≤ (|𝑞|+1)𝑜. Here 𝑞 = ℳ+1, so |𝑞|+1 = ℳ+2.
+The defining property of orderOf and Parameters.placeClass_placeOfInt supply the
+modular power equality. Thus it is enough to prove
+                                    (ℳ + 2)(𝐿𝐻)𝑛 ≤ 2𝑠 .𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐵)
+From (A) and 𝑦 ≥ 1,
+                          ℳ + 2 ≤ 8019𝑁0 𝑦 + 2 ≤ (8019𝑁0 + 2)𝑦.
+                   𝑛
+Multiplying by 𝐿 and using the second part of (E) gives
+                             (ℳ + 2)𝐿𝑛 ≤ (8019𝑁0 + 2)10368𝑛 𝑦𝑛+1 ≤ 𝑊 .
+Multiplication by 𝐻 𝑛 and the first half of (K) now prove (B):
+                            (ℳ + 2)(𝐿𝐻)𝑛 = (ℳ + 2)𝐿𝑛 𝐻 𝑛 ≤ 𝑊 𝐻 𝑛 ≤ 2𝑠 .
+                               PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                            23
+
+
+After cancelling the positive factor ℳ + 2, the order lemma gives (𝐿𝐻)𝑛 ≤ ord(𝜑𝑔), exactly the
+hypothesis of exists_three_term_free at lines 86-91. Also 𝐿 > 0, since 𝑠 = 22(𝑜 + 1) > 0.
+    That lemma returns a finite 𝑇 with the required three-term relation and
+                                      𝐻𝑛
+                                           ≤ #𝑇𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝑇 )
+                                      𝑛𝐻 2
+as real numbers. Its elements have the form (−1)(ℳ + 1)𝑒 after being read through placeOfInt.
+Reducing modulo a divisor of ℳ therefore gives class −1, proving thick_eq_neg_one_mod;
+this is the witness-level content at lines 93-94, not a vacuous quantification over an unspecified
+set.
+3.7 The five Data.scale inequalities and the four outer identities. Substitute 𝐷.𝑙𝑜𝑔𝑋 = 𝑦,
+𝐷.𝑙𝑜𝑔𝑋1 = 𝑊, 𝐷.𝑙𝑜𝑔𝐵 = 𝑊 6 . The scale fields at AdmissibleData.lean:29-30 follow one by
+one:
+1. The fixed parameter constant. Since log 𝑊 = 𝑎𝑦 and 𝑎𝑦 ≥ 0, (E) gives
+                           1012 𝑃 .𝑐 ≤ 𝑎𝑦 ≤ 6𝑎𝑦 = log(𝑊 6 ) = log log 𝐷.𝑏.
+
+2. The comparison with log 𝑋. Since 6𝑎 = 𝜀, 100𝜀 < 1, and 𝑦 ≥ 0,
+                         100 log log 𝐷.𝑏 = 100(6𝑎𝑦) = 100𝜀𝑦 ≤ 𝑦 = log 𝑋.
+
+3. From 𝑦 to 𝑊. From ℎ3 and 𝑦 ≥ 2,
+                                  106 𝑦 ≤ 1012 𝑦2 ≤ 𝑊 = 𝐷.𝑙𝑜𝑔𝑋1 .
+
+4. From 𝑊 to 𝑊 6 . Since 𝑊 ≥ 106 and 𝑊 ≥ 1,
+                                 106 𝑊 ≤ 𝑊 ⋅ 𝑊 ≤ 𝑊 6 = 𝐷.𝑙𝑜𝑔𝐵
+(indeed 106 ≤ 𝑊 ≤ 𝑊 5 ).
+5. The iterated logarithm. Because log 𝐷.𝑥1 = 𝑊,
+                     6 log log 𝐷.𝑥1 = 6 log 𝑊 = 6𝑎𝑦 = log(𝑊 6 ) = log log 𝐷.𝑏,
+so the required inequality is actually an equality.
+    The outer requested identities/inequalities are equally direct:
+  • 𝐷.𝑥 = 𝑒𝑦 = 𝑋;
+  • log 𝐷.𝑥1 = 𝑊 = 𝑋 𝜀/6 by 𝑋 = 𝑒𝑦 and the rpow law;
+  • (106 log 𝑋)2 = 1012 𝑦2 ≤ 𝑊 = log 𝐷.𝑥1 , exactly ℎ3;
+  • log log 𝐷.𝑏 = 6𝑎𝑦 = 𝜀𝑦 = 𝜀 log 𝑋.
+   The rank bounds and all the prime fields were proved above. Lines 92-104 are therefore an
+explicit witness, not an assertion that grind has chosen data abstractly.
+3.8 The final thick-place density estimate. All terms below are read in ℝ. From (K),
+                         towerDeg(𝑠) = 𝐴2𝑠 ≤ 𝐴𝑊 2𝑛 𝐻 𝑛 .𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐷0)
+By (A) and ℎ𝐶,
+                              𝐴𝑛2𝑛 ≤ 8019𝑦 𝑛2𝑛 ≤ 𝑊 .𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐷1)
+Also 𝐻 2 ≤ 𝑊 2 and, by (W), 𝑊 4 ≤ 𝑊 6 (the source’s Y 3 5, multiplied by 𝑊). Define
+                                                  𝐻𝑛
+                                             𝑞=        .
+                                                  𝑛𝐻 2
+We have 𝑛 > 0 and 𝐻 > 0, so the field identity
+                            𝐴𝑊 2𝑛 𝐻 𝑛 = 𝑞 (𝐴𝑛2𝑛 𝑊 𝐻 2 )𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐷2)
+24                                        MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+is justified by explicitly cancelling the nonzero 𝑛𝐻 2 . Now use (T), (D1), and 𝐻 2 ≤ 𝑊 2 , with
+every factor nonnegative:
+                                towerDeg(𝑠) ≤ 𝑞 (𝐴𝑛2𝑛 𝑊 𝐻 2 )
+                                                 ≤ (#𝑇 )(𝑊 ⋅ 𝑊 ⋅ 𝑊 2 )
+                                                                      𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐷3)
+                                                 = (#𝑇 )𝑊 4
+                                                 ≤ (#𝑇 )𝑊 6 .
+The first inequality is (D0) followed by (D2). The second simultaneously uses 𝑞 ≤ #𝑇, 𝐴𝑛2𝑛 ≤ 𝑊,
+and 𝐻 2 ≤ 𝑊 2 . Since log 𝐷.𝑏 = 𝑊 6 > 0, dividing (D3) by 𝑊 6 gives
+                                                   towerDeg(𝑠)
+                                                               ≤ #𝑇 ,
+                                                     log 𝐷.𝑏
+which is the final conclusion at lines 105-108. Since towerDeg and 𝑊 6 are positive, (D3) also
+forces this particular 𝑇 to be nonempty.
+4. Exact source map. Paths under the compact source are relative to .scratch/grh-lean/grh
+-compact/.
+
+     Mathematical step      Exact declaration and source range
+     Stored logarithms and Data, src/New/Data/AdmissibleData.lean:22-45; scale definitions at lines 51-58
+     all constructor fields
+     Fixed compact constant Parameters.c, src/New/Data/AdmissibleData.lean:15-17
+     𝑁_1, towerDeg, 𝑀_𝜔 src/New/Data/Different.lean:39-44,67-72
+     Reduction of a named 𝑃 𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠.𝑝𝑙𝑎𝑐𝑒𝐶𝑙𝑎𝑠𝑠_𝑝𝑙𝑎𝑐𝑒𝑂𝑓𝐼𝑛𝑡, 𝑃 𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠.𝑡𝑤𝑜_𝑝𝑜𝑤_𝑑𝑣𝑑_𝑁1 , src/New/Data/Dif
+     place and the power-of- ferent.lean:192-202
+     two divisor
+     Power-bracketing input 𝑒𝑥𝑖𝑠𝑡𝑠_𝑛𝑎𝑡_𝑝𝑜𝑤_𝑛𝑒𝑎𝑟; used at src/New/Data/DataExist.lean:61-62,66-67 (Mathlib’s
+                                statement is 𝑦𝑜 ≤ 𝑧 < 𝑦𝑜+1 )
+     Eventual exponential 𝑡𝑒𝑛𝑑𝑠𝑡𝑜_𝑒𝑥𝑝_𝑚𝑢𝑙_𝑑𝑖𝑣_𝑟𝑝𝑜𝑤_𝑎𝑡𝑇 𝑜𝑝; instantiated at DataExist.lean:52-60
+     dominance
+     Ranks and 𝑠 ≤ 32𝑦          𝑒𝑥𝑖𝑠𝑡𝑠_𝑑𝑎𝑡𝑎, DataExist.lean:61-64; fields packaged at lines 92,101
+     𝑊 , 𝐻, 𝐻 𝑛 𝑊 ≤ 2𝑠 < DataExist.lean:65-69,74
+     𝑊 2𝑛 𝐻 𝑛
+     Modulus 𝑄2(𝑠+6) ≤ s6, s5, DataExist.lean:70-72
+     𝑊 𝑛 and 2𝑠 ≤ 𝑊 𝑛
+     Exact prime-window 𝑒𝑥𝑖𝑠𝑡𝑠_𝑝𝑟𝑖𝑚𝑒_𝑚𝑜𝑑𝐸𝑞_𝑜𝑛𝑒_𝑙𝑜𝑔_𝑚𝑒𝑚, src/Lib/Analytic/Primes/AuxiliaryPrimes.le
+     input                      an:65-71; its subsequent source proof is lines 72-119
+     Specialization to modu- DataExist.lean:73-74, using s6; 𝑊 2 ≤ 𝑊 6 is w2 at line 73
+     lus 𝑀_𝜔2
+     ℎ + 1 separated prime DataExist.lean:75-83,92-99; norm and interval obligations at lines 95-99
+     windows,        splitting,
+     principal product
+     Class-group pigeonhole 𝑒𝑥𝑖𝑠𝑡𝑠_𝑚𝑢𝑙_𝑝𝑟𝑖𝑛𝑐𝑖𝑝𝑎𝑙, DataExist.lean:38-45; application at line 83
+     General     𝑈      prime- 𝐷𝑎𝑡𝑎.𝑒𝑥𝑖𝑠𝑡𝑠_𝑝𝑟𝑖𝑚𝑒_𝑤𝑖𝑛𝑑𝑜𝑤, AdmissibleData.lean:44-45; proof at DataExist.
+     window field               lean:102-103
+     Behrend room and or- DataExist.lean:84-91; the arithmetic uses k1, hL, s8, and 𝑦 ≥ 1
+     der condition
+     Thick-set statement        𝑒𝑥𝑖𝑠𝑡𝑠_𝑡ℎ𝑟𝑒𝑒_𝑡𝑒𝑟𝑚_𝑓𝑟𝑒𝑒, DataExist.lean:16-36; application at lines 86-91 and packaging at
+                                lines 92-99
+     Five scale inequalities DataExist.lean:100-101
+     and rank intervals
+     Outer logarithm nor- 𝑒𝑥𝑖𝑠𝑡𝑠_𝑑𝑎𝑡𝑎 statement at lines 47-51; construction and simplification at lines 92-104
+     malizations
+     Final density              DataExist.lean:105-108, using t2, towerDeg, k2, s8, hC, Y 3 5, and 𝑊 6 = log 𝐷.𝑏
+
+
+
+     I also checked the less compressed local file .scratch/grh-lean/grh/src/New/Reduc
+tion/Data/Existence.lean. Its independent, named Parameters.exists_isSparse at
+lines 244-270 displays the same 𝐻-power-near and five-factor density calculation used in Section
+3.8. Its surrounding data model is different, so it is corroborating source analysis, not a substitute
+for the compact derivation above.
+   The saved accepted 4.33.1 file .scratch/rh-grh-readable/selected-proofs/f534
+6a24-7ff5-5fad-9fb2-b6877bb2067f.solution.lean is JSON with a content field.
+                               PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                                25
+
+
+After decoding that field, its exists_data_oai is at decoded lines 996-1056. I compared it with
+the compact proof: the scale, window, Behrend, and density steps are the same, but it uses Data
+P κ, takes the explicit lower-bound hypothesis on 𝜅, and inserts that hypothesis in the constructor
+(decoded line 1046). It should not be cited as though compact Data P itself had a 𝜅 parameter.
+Local symbolic/Lean check. arithmetic_checks.lean in this member directory checks, using
+the active Lean 4.33.1/Mathlib environment:
+  • 𝐴 ≤ 243(𝑠 + 1) and 𝑠 ≤ 32𝑦 imply 𝐴 ≤ 8019𝑦;
+  • 2(𝑠 + 6) ≤ 99𝑦 when 𝑦 ≥ 2;
+  • the ℳ + 2 and 324𝑠 constant comparisons;
+  • the full density field identity and chain (D0)-(D3); and
+  • log(𝑊 6 ) = 6 log 𝑊 and log 𝑊 = 𝑎𝑦.
+    Command run: lean arithmetic_checks.lean. Exit status: 0, with no output after
+cleanup. This is a check of the displayed elementary mathematics, not a kernel replay of exists_
+data.
+5. Remaining gaps and external inputs. There is no remaining arithmetic gap in the recorded
+lines 90-108 blocker. The following limitations remain explicit and should not be erased by a
+status change:
+1. Analytic input, not here re-derived. I verified the statement and every hypothesis normal-
+ization of exists_prime_modEq_one_log_mem, but did not expand its analytic proof at Au
+xiliaryPrimes.lean:72-119. The source cites Montgomery-Vaughan Corollary 11.19. The
+locally saved audit does not supply a checked theorem statement/page match for that attribu-
+tion, so I make no such literature-identification claim. The input used here is the exact local Lean
+declaration in Section 2.2.
+2. Behrend literature caveat. The application above is to the fully quantified local exists_
+three_term_free, not directly to Shapira’s asymptotic theorem. The saved citation audit says
+those formulations differ; this report does not invent a theorem/page equivalence. The local
+sphere proof is the separately mapped ch1-behrend exposition entry.
+3. No compact build replay. The pinned source requests Lean 4.35.0, whereas the standalone
+checks used Lean 4.33.1. The accepted 4.33.1 source was read as corroboration, not treated as a
+compact build.
+4. Version/data-model caveat. The less compressed source and the accepted 𝜅-port must not be
+silently substituted for compact Data P.
+     None of these is an unresolved step in the elementary constructor blocker; they are provenance,
+literature, and verification-scope limitations.
+6. Recommendation. Recommend CHECKED for spine-data’s recorded Phase 4 exposition
+blocker. The corrected statement, quantifier order, all rank/prime/scale inequalities, the Behrend
+order condition, both prime-window applications, the logarithm normalizations, and the final
+towerDeg / log 𝑏 chain are now derived explicitly and mapped to source lines. The recommenda-
+tion relies on the clearly stated local analytic and Behrend declarations as inputs; it does not claim
+independent verification of their literature attributions, a compact Lean 4.35.0 replay, or a new
+proof of RH/GRH.
+
+
+
+
+                        Appendix F. Expanded chain-volume factorization
+
+Phase 4 report: spine-volume.
+1. Chosen label and exact blocker. Label: spine-volume (Data.volume_iota_eq_prod_li
+ftVolume).
+26                               MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+   Source reviewed: pinned grh-compact, commit 72fead102f663d5c7a407964a13dc0c
+f9d977207 (confirmed with git rev-parse HEAD). The relevant declaration is src/New/R
+ows/RowVolume.lean:37-58.
+     Exact blocker. At RowVolume.lean:44-46, the proof writes
+choose _ k _ t K using
+  (exists_isTriangle ..).choose_spec.inner_weightedChain_eq ...
+    The missing exposition is not the final determinant simplification. It is the proof of K: why an
+appropriately weighted chain has a Gram form whose determinant is the product of the first-arrow
+Hecke determinants, why its scalar costs at most 𝑚2 squares, and how the concrete Hecke-Rallis
+pairing supplies the hypothesis hS. This requires expanding IsTriangle.weightedChain_d
+escent and IsTriangle.inner_weightedChain_eq in TriangleNorms.lean:36-43,5
+4-66.
+     This report derives that induction explicitly, including the zero-scalar branch, and then checks
+its specialization and the ensuing constant normalization. It does not reprove the analytic ex-
+change theorem or one_square.
+2. Corrected plain statement. Put 𝑚 = 𝐷.𝑚 and 𝑟 = 𝐷.𝑟𝑜𝑤𝐷𝑖𝑚 = dimℂ 𝐷.𝑟𝑜𝑤𝑠. For 𝜗 ∶
+𝐷.𝑀 𝐹 𝑜𝑙𝑑𝑇 𝑤𝑖𝑠𝑡, define
+
+
+              𝜆𝑗 (𝜗) = 𝐷.𝑙𝑖𝑓𝑡𝑉 𝑜𝑙𝑢𝑚𝑒 𝜗 𝑗 = ((𝐷.𝑔𝑜𝑜𝑑𝐿𝑖𝑓𝑡 (𝜗.𝑝𝑜𝑤 𝑗) 𝑗).𝑛𝑜𝑟𝑚𝐷𝑒𝑡 ∶ ℂ)2 ,
+
+            Θ𝜗 = 𝐷.𝑖𝑜𝑡𝑎𝐴𝑡𝐿𝑒𝑣𝑒𝑙 𝜗 ∘ 𝐷.𝑟𝑜𝑤𝑠.𝑠𝑢𝑏𝑡𝑦𝑝𝑒,            𝔷(𝜗) = ((Θ𝜗 ).𝑛𝑜𝑟𝑚𝐷𝑒𝑡 ∶ ℂ)2 .
+
+     The theorem asserts that there is a scalar-valued function 𝑐 ∶ 𝐷.𝑀 𝐹 𝑜𝑙𝑑𝑇 𝑤𝑖𝑠𝑡 → ℂ such that:
+1. 𝑐 satisfies D.CostsSquares (m*m) c;
+2. for every 𝜗 ∶ 𝐷.𝑀 𝐹 𝑜𝑙𝑑𝑇 𝑤𝑖𝑠𝑡, 𝔷(𝜗) ≠ 0; and
+3. for every such 𝜗,
+                                                        𝑚
+                                                    𝑟
+                                       𝔷(𝜗) = ‖𝑐(𝜗)‖ ∏ 𝜆𝑗 (𝜗).
+                                                        𝑗=1
+
+     Two wording corrections matter:
+   • “A constant function 𝑐” should mean “a function giving a scalar 𝑐(𝜗),” not a function constant
+in 𝜗. The explicit 𝑐 below generally varies with 𝜗.
+  • The statement does not say that the intermediate weighted-chain scalar 𝑘(𝜗) is nonzero, and
+no such nonvanishing is needed in the induction. In particular, it gives no new nonvanishing proof
+for the sequential scalar in one_square.
+    For clarity, CostsSquares is the quantitative assertion (CostOfSquares.lean:14-18)
+that for every fit family 𝜃,
+
+                                                                           −2
+                       𝐷.𝐻𝑒𝑖𝑔ℎ𝑡𝐿𝑒 (𝑚2 (2𝐷.𝑡𝐷.𝑥999 )) (𝜄 ↦ ‖𝑐(𝜃𝜄)/𝑐(1)‖ ) .
+
+    The product over Icc 1 m in the formal statement is exactly the displayed 𝑗 = 1, … , 𝑚 prod-
+uct; no extra power 𝜗𝑗 should be inserted outside liftVolume, since that power is already in its
+definition (RowVolume.lean:21-23).
+3. Step-by-step derivation.
+3.1 The abstract triangle, with types and quantifiers. Following TriangleNorms.lean:11-33,
+let 𝐹𝑖,𝑛 be complex inner-product spaces, and let
+
+
+                          𝑎𝑡𝑖,𝑛 ∶ 𝐹𝑖,𝑛 → 𝐹𝑖,𝑛+1 ,    𝑡
+                                                    𝑑𝑖,𝑛 ∶ 𝐹𝑖,𝑛+1 → 𝐹𝑖+1,𝑛 .
+                                   PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                                27
+
+
+    Here 𝑡 ∶ 𝐼 is the twist parameter. There are linear isometries 𝑗𝑖 ∶ 𝑉 → 𝐹𝑖,0 , positive natural
+weights 𝑤(𝑡, 𝑛), and a cost predicate 𝑀 (𝑛, 𝑐). Suppressing 𝑡 when it is fixed, the weighted length-𝑛
+chain is
+
+                           𝑊𝑖,𝑛 = (𝑤𝑛−1 𝑎𝑖,𝑛−1 ) ∘ ⋯ ∘ (𝑤0 𝑎𝑖,0 ),            𝑊𝑖,0 = id.
+
+      IsTriangle (TriangleNorms.lean:20-27) supplies the following.
+  • Cost axioms. 𝑀 (0, 1), and 𝑀 (𝑛, 𝑐), 𝑀 (𝑛′ , 𝑐′ ), 𝑛 + 𝑛′ ≤ 𝑁 imply 𝑀 (𝑁 , 𝑐𝑐′ ).
+   • Square law. Whenever 𝑖 + 𝑛 + 1 < 𝑚, there are functions 𝛽 and (under 𝐺) 𝜏 such that, for all
+𝑡, 𝑧, 𝑦 of the indicated spaces,
+                                                   −1
+                    𝑤𝑛 ⟨𝑧, 𝑎𝑖+1,𝑛 𝑑𝑖,𝑛 𝑦⟩ = 𝛽 𝑤𝑛+2 ⟨𝑧, 𝑑𝑖,𝑛+1 𝑎𝑖,𝑛+1 𝑦⟩.𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝑆𝑄)
+Under 𝐺, 𝑀 (1, 𝛽) and 𝑀 (0, 𝜏 ). Also, for every 𝑡, 𝑧, there is an 𝑥 satisfying the two adjoint identities
+in TriangleNorms.lean:25: the first identifies 𝑥 as the adjoint image of 𝑧 under 𝑎𝑖,𝑛+1 , and
+the second is
+                         ⟨𝑑𝑖,𝑛 𝑥, 𝑦⟩ = 𝜏 ⟨𝑑𝑖,𝑛+1 𝑧, 𝑎𝑖+1,𝑛 𝑦⟩.𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐴𝐷)
+  • First-arrow laws. For 𝑖 < 𝑚, for every 𝑡, 𝑦, 𝑧,
+                                ⟨𝑧, 𝑎𝑖,0 𝑗𝑖 𝑦⟩ = ⟨𝑑𝑖,0 𝑧, 𝑗𝑖+1 𝑦⟩, 𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐹 𝐴)
+and for every 𝑡, 𝑦 there is 𝑣 such that
+                        𝑗𝑖+1 𝑣 = 𝑑𝑖,0 𝑎𝑖,0 𝑗𝑖 𝑦,        𝑣 = 0 ⟹ 𝑦 = 0.𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝑁 𝑍)
+
+      The order “for every 𝑡, 𝑦, there is 𝑣” is used below: 𝑣 may depend on both 𝑡 and 𝑦.
+3.2 Descent through a weighted chain. We first expand IsTriangle.weightedChain_desce
+nt (TriangleNorms.lean:36-43). For 𝑖 + 𝑛 < 𝑚, it produces 𝛽𝑛 , 𝜂𝑛 such that
+
+                                                                         𝑤𝑛+1
+                𝑊𝑖+1,𝑛 (𝑑𝑖0 𝑎𝑖0 𝑦) = 𝑞𝑛 𝑑𝑖,𝑛 (𝑊𝑖,𝑛+1 𝑦),         𝑞𝑛 =            , 𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐷1)
+                                                                        𝑤1 𝑤0 𝛽𝑛
+and
+                        ⟨𝑧, 𝑎𝑖,𝑛 𝑊𝑖,𝑛 𝑗𝑖 𝑦⟩ = 𝜂𝑛 ⟨𝑑𝑖,𝑛 𝑧, 𝑊𝑖+1,𝑛 𝑗𝑖+1 𝑦⟩.𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐷2)
+Moreover, under 𝐺, 𝑀 (𝑛, 𝜂𝑛 𝛽𝑛 ).
+   Base 𝑛 = 0. Take 𝛽0 = 𝜂0 = 1. Since 𝑊𝑖,1 = 𝑤0 𝑎𝑖,0 and 𝑊𝑖+1,0 = 𝑊𝑖,0 = id, (D1) is immediate.
+Equation (D2) is exactly (FA), and 𝑀 (0, 1) gives the cost assertion.
+    Inductive step. Assume (D1)-(D2) at length 𝑛, and apply (SQ)-(AD) to the next square,
+writing 𝑏 and 𝜏 for their scalars. Set
+
+                                        𝛽𝑛+1 = 𝛽𝑛 𝑏,          𝜂𝑛+1 = 𝜂𝑛 𝜏 .
+    For the vector identity, begin with the induction hypothesis, then use (SQ) as an equality of
+vectors (its 𝑧 is arbitrary), and finally use 𝑊𝑖,𝑛+2 = 𝑤𝑛+1 𝑎𝑖,𝑛+1 𝑊𝑖,𝑛+1 :
+
+                         𝑊𝑖+1,𝑛+1 (𝑑𝑖0 𝑎𝑖0 𝑦) = 𝑤𝑛 𝑞𝑛 𝑎𝑖+1,𝑛 𝑑𝑖,𝑛 (𝑊𝑖,𝑛+1 𝑦)
+                                                         −1
+                                                   = 𝑞𝑛 𝑏 𝑤𝑛+2 𝑑𝑖,𝑛+1 𝑎𝑖,𝑛+1 (𝑊𝑖,𝑛+1 𝑦)
+                                                        𝑤𝑛+2
+                                                   =            𝑑𝑖,𝑛+1 (𝑊𝑖,𝑛+2 𝑦).
+                                                     𝑤1 𝑤0 𝛽𝑛 𝑏
+Since 𝛽𝑛 𝑏 = 𝛽𝑛 𝑏, this is (D1) at 𝑛+1. Only the nonzero weights are cancelled; the identity remains
+valid when 𝑏 = 0.
+   For the adjoint identity, let 𝑥 be the adjoint image of 𝑧 supplied by (AD). Conjugate symmetry,
+𝑊𝑖,𝑛+1 = 𝑤𝑛 𝑎𝑖,𝑛 𝑊𝑖,𝑛 , the induction hypothesis, and (AD) give
+28                                   MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+
+                       ⟨𝑧, 𝑎𝑖,𝑛+1 𝑊𝑖,𝑛+1 𝑗𝑖 𝑦⟩ = 𝑤𝑛 ⟨𝑥, 𝑎𝑖,𝑛 𝑊𝑖,𝑛 𝑗𝑖 𝑦⟩
+                                                = 𝑤𝑛 𝜂𝑛 ⟨𝑑𝑖,𝑛 𝑥, 𝑊𝑖+1,𝑛 𝑗𝑖+1 𝑦⟩
+                                                = 𝑤𝑛 𝜂𝑛 𝜏 ⟨𝑑𝑖,𝑛+1 𝑧, 𝑎𝑖+1,𝑛 𝑊𝑖+1,𝑛 𝑗𝑖+1 𝑦⟩
+                                                = 𝜂𝑛+1 ⟨𝑑𝑖,𝑛+1 𝑧, 𝑊𝑖+1,𝑛+1 𝑗𝑖+1 𝑦⟩.
+The last step uses 𝑊𝑖+1,𝑛+1 = 𝑤𝑛 𝑎𝑖+1,𝑛 𝑊𝑖+1,𝑛 and 𝑤𝑛 ≠ 0.
+     Finally, 𝑀 (𝑛, 𝜂𝑛 𝛽𝑛 ), 𝑀 (0, 𝜏 ), and 𝑀 (1, 𝑏) imply 𝑀 (1, 𝜏 𝑏) and then
+
+                                𝑀 (𝑛 + 1, (𝜂𝑛 𝛽𝑛 )(𝜏 𝑏)) = 𝑀 (𝑛 + 1, 𝜂𝑛+1 𝛽𝑛+1 ).
+This proves both the formula and its cost bound.
+3.3 Injectivity, including zero descent scalars. IsTriangle.eq_zero_of_weightedChain
+(TriangleNorms.lean:47-49) is proved by the same induction, without assuming 𝛽𝑛 ≠ 0.
+   At 𝑛 = 0, 𝑊𝑖,0 𝑗𝑖 𝑦 = 0 implies 𝑦 = 0 because 𝑗𝑖 is an isometry. For the successor, suppose
+𝑊𝑖,𝑛+1 𝑗𝑖 𝑦 = 0. Applying 𝑑𝑖,𝑛 and using (D1) gives
+
+                                 𝑊𝑖+1,𝑛 (𝑑𝑖0 𝑎𝑖0 𝑗𝑖 𝑦) = 𝑞𝑛 𝑑𝑖,𝑛 (𝑊𝑖,𝑛+1 𝑗𝑖 𝑦) = 0.
+If 𝑣 is supplied by (NZ), this says 𝑊𝑖+1,𝑛 𝑗𝑖+1 𝑣 = 0. The induction hypothesis gives 𝑣 = 0, and
+(NZ) then gives 𝑦 = 0. This argument is valid even if 𝑞𝑛 = 0; no scalar is divided out.
+3.4 The inner weighted-chain identity K. Now expand IsTriangle.inner_weightedChain_
+eq (TriangleNorms.lean:54-66). Besides the triangle, let 𝑠 ∶ 𝑈 → 𝑉 be a function and let
+𝑆𝑡,𝑖 be endomorphisms of 𝑈. Assume, for each 𝑖 < 𝑚, every 𝑡, every 𝑥 ∶ 𝑉, and every 𝑦 ∶ 𝑈,
+
+                          𝑤0 ⟨𝑎𝑖,0 𝑗𝑖 𝑥, 𝑎𝑖,0 𝑗𝑖 (𝑠𝑦)⟩ = ⟨𝑥, 𝑠(𝑆𝑡,𝑖 𝑦)⟩.𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐻𝑆)
+
+   The theorem says: for every 𝑛, 𝑖 with 𝑖 + 𝑛 = 𝑚, there is a function 𝜅𝑛 such that 𝑀 (𝑛2 , 𝜅𝑛 ),
+and for every 𝑡 there is 𝑇𝑡,𝑛,𝑖 ∈ Endℂ 𝑈 with
+
+                                               𝑚−1
+                                 det 𝑇𝑡,𝑛,𝑖 = ∏ det 𝑆𝑡,𝑘 , 𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐷𝐸𝑇 )
+                                                𝑘=𝑖
+and, for all 𝑥 ∶ 𝑉 and 𝑦 ∶ 𝑈,
+                                          ⟨𝑊𝑖,𝑛 𝑗𝑖 𝑥, 𝑊𝑖,𝑛 𝑗𝑖 (𝑠𝑦)⟩
+                                                         𝑤 𝑤𝑛
+                                               = 𝜅𝑛 (𝑡) 0 1 ⟨𝑥, 𝑠(𝑇𝑡,𝑛,𝑖 𝑦)⟩.
+                                                           𝑤𝑛
+                                     𝑞𝑞𝑢𝑎𝑑
+                                 𝑡𝑒𝑥𝑡(𝐺_𝑛)
+The scalar 𝜅𝑛 is chosen before the quantifier over 𝑡; 𝑇 may depend on 𝑡.
+    Base. For 𝑛 = 0 (hence 𝑖 = 𝑚), take 𝜅0 = 1 and 𝑇 = id. The product is empty, the weight is
+𝑤0 /𝑤0 = 1, and (G0) is just preservation of inner products by 𝑗𝑖 . The cost is 𝑀 (0, 1).
+     Inductive setup. Assume (G𝑛) at (𝑛, 𝑖 + 1), with 𝜅𝑛 and 𝑇𝑛 . Take 𝛽𝑛 , 𝜂𝑛 from (D1)-(D2), and
+let 𝑧𝑡 (𝑥) denote the vector 𝑣 supplied by (NZ) for the first arrow applied to 𝑗𝑖 𝑥. Thus
+
+                                            𝑗𝑖+1 (𝑧𝑡 (𝑥)) = 𝑑𝑖0 𝑎𝑖0 𝑗𝑖 𝑥.
+Define 𝑋 = 𝑊𝑖,𝑛 𝑗𝑖 𝑥, 𝑌 = 𝑊𝑖,𝑛 𝑗𝑖 (𝑠𝑦), and
+
+                𝑋 ′ = 𝑊𝑖+1,𝑛 𝑗𝑖+1 (𝑧𝑡 (𝑥)),        𝑌 ′ = 𝑊𝑖+1,𝑛 𝑗𝑖+1 (𝑠𝑦),        𝑅 = 𝑑𝑖,𝑛 𝑎𝑖,𝑛 𝑋.
+From (D1) and 𝑊𝑖,𝑛+1 = 𝑤𝑛 𝑎𝑖,𝑛 𝑊𝑖,𝑛 ,
+                                PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                               29
+
+
+
+                                       𝑋 ′ = 𝑞𝑛 𝑤𝑛 𝑅.𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝑅)
+   The case 𝛽𝑛 = 0. In this case 𝑞𝑛 = 0, and (R) together with injectivity from §3.3 gives 𝑧𝑡 (𝑥) = 0.
+Property (NZ) then gives 𝑥 = 0. Hence both sides of the desired Gram identity vanish. This is
+why the proof needs no nonvanishing assumption on the square scalar.
+    The case 𝛽𝑛 ≠ 0. All weights are nonzero, so (R) gives 𝑅 = (𝑞𝑛 𝑤𝑛 )−1 𝑋 ′ . Since the weights
+are real and 𝑞𝑛 = 𝑤𝑛+1 /(𝑤1 𝑤0 𝛽𝑛 ),
+
+                                          𝑤0 𝑤1 𝛽𝑛
+                                (𝑞𝑛 𝑤𝑛 )−1 =       .𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝑆𝐶)
+                                          𝑤𝑛 𝑤𝑛+1
+Now apply the chain definition, (D2), (R), and the induction hypothesis (G𝑛):
+
+                                        ⟨𝑊𝑖,𝑛+1 𝑗𝑖 𝑥, 𝑊𝑖,𝑛+1 𝑗𝑖 (𝑠𝑦)⟩
+                                         = 𝑤𝑛2 ⟨𝑎𝑖,𝑛 𝑋, 𝑎𝑖,𝑛 𝑌 ⟩
+                                         = 𝑤𝑛2 𝜂𝑛 ⟨𝑅, 𝑌 ′ ⟩
+                                                 𝑤 𝑤 𝑤
+                                         = 𝜂𝑛 𝛽𝑛 0 1 𝑛 ⟨𝑋 ′ , 𝑌 ′ ⟩
+                                                   𝑤𝑛+1
+                                                      𝑤02 𝑤1𝑛+1
+                                         = 𝜂𝑛 𝛽𝑛 𝜅𝑛             ⟨𝑧𝑡 (𝑥), 𝑠(𝑇𝑛 𝑦)⟩.
+                                                       𝑤𝑛+1
+                                𝑞𝑞𝑢𝑎𝑑
+                         𝑡𝑒𝑥𝑡(𝑀 1)
+(The real weight 𝑤𝑛 appears squared because it scales both arguments.)
+   It remains to identify the last pairing. Using (FA), the definition of 𝑧𝑡 (𝑥), the isometry 𝑗𝑖+1 ,
+and (HS),
+
+                               ⟨𝑧𝑡 (𝑥), 𝑠(𝑇𝑛 𝑦)⟩ = ⟨𝑗𝑖+1 𝑧𝑡 (𝑥), 𝑗𝑖+1 𝑠(𝑇𝑛 𝑦)⟩
+                                                  = ⟨𝑑𝑖0 𝑎𝑖0 𝑗𝑖 𝑥, 𝑗𝑖+1 𝑠(𝑇𝑛 𝑦)⟩
+                                                  = ⟨𝑎𝑖0 𝑗𝑖 𝑥, 𝑎𝑖0 𝑗𝑖 𝑠(𝑇𝑛 𝑦)⟩,
+                            𝑤0 ⟨𝑧𝑡 (𝑥), 𝑠(𝑇𝑛 𝑦)⟩ = ⟨𝑥, 𝑠(𝑆𝑡,𝑖 𝑇𝑛 𝑦)⟩.
+                                          𝑞𝑞𝑢𝑎𝑑
+                                   𝑡𝑒𝑥𝑡(𝑀 2)
+Substitution of (M2) into (M1) yields exactly (G𝑛+1 ) with
+
+                              𝜅𝑛+1 = (𝜂𝑛 𝛽𝑛 )𝜅𝑛 ,          𝑇𝑛+1 = 𝑆𝑡,𝑖 ∘ 𝑇𝑛 .
+The weight cancellation is explicit:
+                                      𝑤0 𝑤1 𝛽𝑛 𝑤0 𝑤1𝑛 1       𝑤 𝑤𝑛+1
+                              𝑤𝑛2 ⋅           ⋅      ⋅    = 𝛽𝑛 0 1 .
+                                      𝑤𝑛 𝑤𝑛+1   𝑤𝑛     𝑤0      𝑤𝑛+1
+
+    The cost input 𝑀 (𝑛, 𝜂𝑛 𝛽𝑛 ) and induction input 𝑀 (𝑛2 , 𝜅𝑛 ) give
+
+                           𝑀 ((𝑛 + 1)2 , 𝜅𝑛+1 ),          𝑛 + 𝑛2 ≤ (𝑛 + 1)2 .
+Determinant multiplicativity gives
+
+                                                             𝑚−1                𝑚−1
+                 det 𝑇𝑛+1 = det 𝑆𝑡,𝑖 det 𝑇𝑛 = det 𝑆𝑡,𝑖 ∏ det 𝑆𝑡,𝑘 = ∏ det 𝑆𝑡,𝑘 .
+                                                            𝑘=𝑖+1                 𝑘=𝑖
+Thus both (DET) and (G𝑛) follow. Taking 𝑛 = 𝑚, 𝑖 = 0 is precisely the K produced at
+RowVolume.lean:44-46.
+30                                  MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+    Cost interpretation. The recurrence is 𝑛 + 𝑛2 ≤ (𝑛 + 1)2 , not a count of exactly 𝑚2 geometric
+turns. The guide’s “after 𝑚2 turns” should be replaced by “the cost recurrence is padded to the
+uniform bound 𝑚2 .”
+3.5 Supplying the concrete Hecke hypothesis hS. At RowVolume.lean:39-46, instantiate the
+triangle by D.exists_isTriangle false and set
+
+
+                    𝑆𝜗,𝑖 = 𝐶𝑖 • 𝐻𝜗,𝑖 ,       𝐻𝜗,𝑖 = 𝐷.ℎ𝑒𝑐𝑘𝑒𝑂𝑛𝐺𝑜𝑜𝑑 (𝐷.𝑠𝑝𝑎𝑐𝑒𝑌 0) 𝑝𝜗,𝑖 .
+Here:
+ • 𝐶𝑖 comes from D.hasSum_inner_triLift false (TriangleArrows.lean:77-82),
+whose second summation formula has limit 𝑤0 ⟨𝑎𝑥, 𝑎𝑦⟩;
+  • 𝐴𝑗 ≠ 0 and the auxiliary-lift summation formula come from auxLift_injective_and_h
+asSum_inner (CharacterLiftNorm.lean:113-132);
+  • exists_common_hecke_rallis (GoodFormTransfer.lean:27-30) takes the two
+HasSum formulas and returns one Hecke algebra element 𝑝𝜗,𝑖 expressing both bilinear forms.
+       Its first conclusion (e in RowVolume) says, in the notation above,
+
+
+                                 𝑤0 ⟨𝑎𝑖,0 𝑗𝑖 𝑥, 𝑎𝑖,0 𝑗𝑖 (𝑠𝑦)⟩ = 𝐶𝑖 ⟨𝑥, 𝑠(𝐻𝜗,𝑖 𝑦)⟩.
+By linearity of the inner product in its second argument, the right side is ⟨𝑥, 𝑠((𝐶𝑖 • 𝐻𝜗,𝑖 )𝑦)⟩.
+This is exactly (HS). The source expression .trans (inner_smul_right ..).symm at
+RowVolume.lean:46 is precisely this rewriting, not an extra analytic step.
+   The second conclusion (e') gives the corresponding single-lift pairing. It is used below. The
+analytic proofs of the two Rallis formulas remain named inputs; the blocker’s algebraic use of their
+exact statements is now explicit.
+3.6 From K to the displayed volume formula. This section checks the normalization so that K is not
+left as an abstract identity disconnected from the theorem. Put
+
+                            𝛿𝜗 = (𝐷.𝑎𝑢𝑥𝑃 𝑎𝑖𝑟 𝜗 1).𝑔𝑟𝑎𝑚𝐹 𝑎𝑐𝑡𝑜𝑟,
+                           𝑅𝜗 = 𝑁 𝑎𝑡.𝑐𝑎𝑟𝑑 (𝐷.𝔪 𝜗 0).𝑅𝑒𝑠𝑅𝑖𝑛𝑔,
+                            𝒲 = 𝑁 𝑎𝑡.𝑐𝑎𝑟𝑑 (𝑊 𝑒𝑦𝑙𝐼𝑛𝑑𝑒𝑥 (𝐷.𝑌 𝑚) 𝐷.𝑐𝑜𝑙𝑢𝑚𝑛𝑠𝑌 ).
+
+   stdLevelIndex_lastResLevel_eq (ChainNorms.lean:19-37) gives fixed 𝛾 and 𝑙 ∶ ℤ
+such that
+
+                                                                            𝑤𝑚
+             𝐼𝜗 ∶= 𝐷.𝑠𝑡𝑑𝐿𝑒𝑣𝑒𝑙𝐼𝑛𝑑𝑒𝑥(𝐷.𝑙𝑎𝑠𝑡𝑅𝑒𝑠𝐿𝑒𝑣𝑒𝑙 𝜗) = 𝛾𝑅𝜗𝑙 𝛿𝜗𝑚                   .𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐼𝑁 𝐷)
+                                                                           𝑤0 𝑤1𝑚
+inner_iotaAtLevel (ChainNorms.lean:42-47) says
+                                    ⟨𝜄𝜗 𝑥, 𝜄𝜗 𝑦⟩ = 𝐼𝜗 𝒲⟨𝑊0,𝑚 𝑥, 𝑊0,𝑚 𝑦⟩.
+Combining this with K from §3.4 makes the reciprocal weights cancel:
+                                         𝑤0 𝑤1𝑚
+                          𝐼𝜗 𝒲 ⋅ 𝑘(𝜗)           = 𝑘(𝜗)𝛾𝒲𝑅𝜗𝑙 𝛿𝜗𝑚 .𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐶𝐴𝑁 )
+                                          𝑤𝑚
+Hence the chain Gram form is multiplication of the 𝑇𝜗 Gram form by
+                                             𝑎𝜗 = 𝑘(𝜗)𝛾𝒲𝑅𝜗𝑙 𝛿𝜗𝑚 .
+
+       The determinant lemma normDet_sq_eq_pow_mul_det (RowVolume.lean:15-19) is
+just
+                               𝑢∗ 𝑢 = 𝑎𝑆       ⟹      det(𝑢∗ 𝑢) = 𝑎dim 𝑈 det 𝑆;
+                                     PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                    31
+
+
+its proof compares Gram operators by testing against every pair of vectors. Applying it to Θ𝜗 ,
+taking complex norms as the source does at RowVolume.lean:52-54, and using
+                                   𝑚−1
+                        det 𝑇𝜗 = ∏ det(𝐶𝑖 𝐻𝜗,𝑖 ),           det(𝐶𝑖 𝐻𝜗,𝑖 ) = 𝐶𝑖𝑟 det 𝐻𝜗,𝑖 ,
+                                    𝑖=0
+gives
+                                     𝑚−1
+                       𝔷(𝜗) = |𝑎𝜗 |𝑟 ∏ |𝐶𝑖 |𝑟 ℎ𝜗,𝑖 ,      ℎ𝜗,𝑖 = | det 𝐻𝜗,𝑖 |.𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝑍)
+                                     𝑖=0
+
+    For a single lift, the second common-Hecke identity (e') and the same determinant lemma
+give
+                                𝜆𝑖+1 (𝜗) = |𝐴𝑖+1 𝛿𝜗 |𝑟 ℎ𝜗,𝑖 .𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(𝐿)
+The dimension exponent is the same 𝑟 by finrank_rows_eq_finrank_goodForms (Good
+FormTransfer.lean:114-118), and the determinant on 𝑊𝑖+1 is identified with that on 𝑌0
+by det_heckeOnGood_eq (GoodFormTransfer.lean:91-98). The lift index 𝑖 + 1 and
+twist 𝜗𝑖+1 agree with liftVolume; the coefficient in (L) is exactly the a' coefficient supplied
+at RowVolume.lean:41-43.
+     Now define, exactly as in RowVolume.lean:47-50,
+                                          𝑚−1
+                                               𝐶𝑖
+                                𝜌 = (∏             ) 𝒲𝛾,       𝑐(𝜗) = 𝑘(𝜗)𝜌𝑅𝜗𝑙 .
+                                          𝑖=0
+                                              𝐴𝑖+1
+Taking the product of (L) and comparing with (Z), with 𝐴𝑗 ≠ 0 from CharacterLiftNorm.l
+ean:113-115, yields
+                                 𝑚−1
+                         ‖𝑐(𝜗)‖𝑟 ∏ 𝜆𝑖+1 (𝜗) = |𝑘𝛾𝒲𝑅𝑙 |𝑟 (∏ |𝐶𝑖 |𝑟 ) |𝛿|𝑚𝑟 ∏ ℎ𝜗,𝑖
+                                  𝑖=0                            𝑖                 𝑖
+                                                = 𝔷(𝜗).
+Thus the common 𝛿𝜗𝑚 cancels by comparison of the two explicit expressions, not by an unjustified
+assumption that some exchange scalar is nonzero. The factors 𝐶𝑖 /𝐴𝑖+1 in the source formula are
+now accounted for. The index change between 𝑖 = 0, … , 𝑚 − 1 and 𝑗 = 1, … , 𝑚 is the prod_Ico_
+add'/prod_range normalization at RowVolume.lean:51,55.
+     The cost also matches. Since 𝑘 costs 𝑚2 squares, while 𝜌 is twist-independent and
+‖𝑅𝜗𝑙 ‖2 = 𝑅𝜗2𝑙 , CostsSquares.of_norm_sq_eq_mul_card_zpow gives cost 0 for 𝜗 ↦ 𝜌𝑅𝜗𝑙
+(CostOfSquares.lean:31-38). CostsSquares.mul (CostOfSquares.lean:20-24)
+therefore gives cost 𝑚2 + 0 ≤ 𝑚2 for 𝑐.
+    Finally, iotaAtLevel_injective (ChainNorms.lean:49-55) and injectivity of the row
+subtype make Θ𝜗 injective. By normDet_eq_zero_iff_ker_ne_bot, 𝔷(𝜗) ≠ 0. This nonvan-
+ishing does not depend on proving 𝑘(𝜗) ≠ 0. Each goodLift is likewise injective by auxLift_
+injective (CharacterLiftNorm.lean:145-148), but this is not used to smuggle a nonva-
+nishing assumption into the weighted-chain induction.
+4. Exact source map.
+
+   Mathematical step     Exact pinned source
+   Scalar 𝑆 = 𝐶_𝑖𝐻, RowVolume.lean:39-43
+   two first-arrow summa-
+   tion inputs
+   K, its cost and determi- RowVolume.lean:44-46; TriangleNorms.lean:51-66
+   nant product
+   Gram-to-determinant RowVolume.lean:15-19
+   identity
+   Definitions of 𝜆_𝑗, Θ, 𝔷 RowVolume.lean:21-30
+   Explicit final 𝑐 and cost RowVolume.lean:47-50; CostOfSquares.lean:14-24,31-38
+   multiplication
+   Single-lift and chain de- RowVolume.lean:52-56
+   terminant identities
+32                                    MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+     Mathematical step   Exact pinned source
+     Final product/field nor- RowVolume.lean:55-58
+     malization
+     Triangle axioms, in- TriangleNorms.lean:20-27
+     cluding         quantifier
+     order
+     Weighted chain defini- TriangleNorms.lean:29-31; LocalHomUnit.lean:87-90 (compUpTo)
+     tion
+     Descent         induction TriangleNorms.lean:36-43
+     (D1)-(D2) and its cost
+     Chain injectivity and TriangleNorms.lean:45-49
+     the       zero-scalar-safe
+     argument
+     Concrete triangle exists; TriangleArrows.lean:110-128
+     first-arrow construction
+     Two         uses         of TriangleArrows.lean:129-188, especially 141-144
+     𝑜𝑛𝑒_𝑠𝑞𝑢𝑎𝑟𝑒          inside
+     the square-law con-
+     struction
+     First-triangle-arrow        TriangleArrows.lean:74-106
+     Rallis sum
+     Common Hecke op- GoodFormTransfer.lean:23-47
+     erator from two Rallis
+     sums
+     Equality of Hecke de- GoodFormTransfer.lean:91-98,114-118
+     terminants and dimen-
+     sions
+     Auxiliary-lift sum and CharacterLiftNorm.lean:108-132
+     𝐴_𝑗 ≠ 0
+     Auxiliary-lift injectivity CharacterLiftNorm.lean:145-148
+     gramFactor             and CharacterLiftNorm.lean:77-86
+     rallisTerm         defini-
+     tions
+     Level-index/weight          ChainNorms.lean:16-37
+     identity (IND)
+     Chain pairing and injec- ChainNorms.lean:39-55
+     tivity
+     Weights       as     finite PairTensorData.lean:90-92
+     general-linear-group
+     orders
+     Rows and row dimen- GoodIdempotent.lean:113-121
+     sion
+     goodLift definition         FitTwists.lean:233-237
+
+
+
+    The accepted snapshot selected-proofs/98ca9da9-b113-5720-b4d2-eaea2d084
+1ac.solution.lean was also inspected. Its extracted content has TriangleNorms at lines
+1266-1296 and RowVolume at lines 1463-1484 (modulo the GRHLean namespace and renamed
+final theorem). It contains the same compact tactic proof, not an additional human derivation. Its
+submission record reports ACCEPTED on 2026-11-29; that is evidence about that accepted artifact,
+not a local compact replay.
+5. Verification, external inputs, and remaining caveats.
+Verified directly in this report. • Both abstract inductions in TriangleNorms.lean, including
+scalar formulas, quantifier order, nonzero-weight cancellations, determinant recursion, and the
+𝛽𝑛 = 0 branch.
+  • The concrete deduction of (HS) from the first conclusion of exists_common_hecke_rall
+is.
+  • The cancellation (CAN), the explicit formula for 𝑐, the single-lift/chain normalization
+(L)/(Z), and the cost-0 residue-ring factor.
+  • Local scalar checks in [scalar-checks.lean](scalar-checks.lean): the descent quotient
+update, the successor Gram-scalar cancellation, and 𝑛 + 𝑛2 ≤ (𝑛 + 1)2 . Running lean scalar-
+checks.lean with the VM’s Lean 4.33.1 exited 0. File SHA-256: b513d2b3d37bb053060983
+350463483e7fd1b954c5471c804b4e64139ececea9.
+                              PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                             33
+
+
+    These checks support the displayed algebra; they do not by themselves establish human read-
+ability, and they are not a replay of the compact development.
+Named inputs not reproved here. 1. D.exists_isTriangle itself (TriangleArrows.lean:
+113-188). Its proof invokes one_square twice. The exposition blocker for that analytic result
+remains with ch3-one-square; the related custom exchange normalization remains with ch3-
+exchange.
+2. The Rallis summation formulas in hasSum_inner_triLift and auxLift_injective_an
+d_hasSum_inner, the common-Hecke theorem, determinant/dimension transfer, and the level-
+index formula. Their exact statements and uses are mapped above, but their proofs are outside
+this entry’s blocker.
+3. iotaAtLevel_injective, used for the separately stated nonvanishing of 𝔷.
+    The possibly zero one_square scalar remains allowed. Neither the descent induction nor
+the successor Gram induction assumes it is nonzero: the former needs no inversion of the square
+scalar, and the latter handles 𝛽𝑛 = 0 using injectivity. No conclusion that the sequential one_
+square constant is nonzero follows.
+    No new literature theorem/page match is asserted. In particular, the saved citation audit
+records Gan-Qiu-Takeda Theorem 1.2(ii) as related but not a drop-in match for the custom one_
+square normalization; this report does not use that paper as a substitute for the source argument.
+   The compact Lean 4.35.0 project was not built locally, and the large accepted 4.33.1 solution
+was not recompiled here. No shared artifact was edited and no platform action was taken.
+6. Recommendation. Recommend CHECKED for spine-volume, as a local exposition status.
+The precise residual identified in GAPS.md-the inner weighted-chain identity K at RowVolume.
+lean:44-has a complete source-mapped derivation above, including the previously opaque de-
+scent induction, Hecke hypothesis, zero-scalar case, determinant product, cost recurrence, and
+normalization used immediately afterward.
+    This recommendation does not promote the entire dependency graph. ch3-one-square
+and ch3-exchange should remain INFERRED until their own analytic/numerical blockers are
+resolved. It also does not assert a new proof of RH or GRH, a compact kernel replay, or nonva-
+nishing of the one_square scalar. The replacement prose should specifically remove “after 𝑚2
+turns” in favour of the proved cost recurrence 𝑛 + 𝑛2 ≤ (𝑛 + 1)2 .
+
+
+                             Appendix G. Theorem B: enough forms
+
+Theorem B: enough forms. Grade after Phase 6 review: EXPLAINED. This is an eight-part ex-
+planation of Data.enough_forms, with compact source src/New/Endgame/ShortAndEnou
+gh.lean:173-178. It is self-review against that source, not an independent kernel replay. No
+Prove2Me write was made.
+1. Plain statement. For admissible data 𝐷, both the column and row spaces have positive dimen-
+sion. There is a finite set 𝑡 of level translates such that
+
+
+                          #𝑡 dim(Column) ≤ 5 dim(rows) log(1 + 𝑏2 )
+
+    and the images of the projected Poincare maps indexed by 𝑡 span a space of dimension at least
+(1 − 4/𝑏2 ) dim(rows). The first estimate limits the index cost of these vectors. The second says
+that enough independent vectors survive for the volume comparison. It does not require exact
+spanning.
+2. Objects, definitions and proof roles. • Data.Column is the source space of algebraic forms
+on a definite unitary group. Data.rows is the target space of good forms on an indefinite group.
+D.columnCoords.nontrivial supplies nonzero columns; D.finrank_rows_ne_zero is
+proved at src/New/Filling/FillingTheorem.lean:45-47.
+34                              MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+  • Data.projectedPoincare(𝑠) = goodProjTranslate(𝑠) ∘ poincare ∘ scaledInclusion, at Sho
+rtAndEnough.lean:116-121. Its range is the span contributed by translate 𝑠.
+  • D.ramifiedColumns_fill_rows c, at FillingTheorem.lean:22-40, supplies
+IsSpread at parameter 𝑏−2 for the projected Poincare map after the ramifying operator.
+  • For a map 𝐵 ∶ 𝑉 → 𝑊, IsSpread B η, at src/New/Heights/OneDeterminant.lean:
+90-92, says that for every 𝐹 ⊆ 𝑊 there is an 𝑠 such that
+                                            1 + dim 𝐹 / dim 𝑊
+                         dim(𝐵𝑠−1 𝐹 ) ≤ (                     + 𝜂) dim 𝑉 .
+                                                    2
+  • exists_few_translates, at OneDeterminant.lean:97-111, converts that local
+spread estimate into a finite almost-spanning family with a logarithmic number of translates.
+   The finite-dimensional norms, second-moment input behind IsSpread, and downstream in-
+dex construction have separate roles. No statement about individual forms being short is inferred
+from Theorem B.
+3. Why the step is needed. Theorem A can control the length and index of translated forms, but
+those controls are useful at the main inequality only if sufficiently many of the vectors are inde-
+pendent. Theorem B gives both sides of that requirement at once: a bounded number of translates
+and a loss of at most 4/𝑏2 of the dimension. Theorem A then supplies the representatives used by
+exists_family_covolumeSq_le.
+4. Idea before algebra. Use a logarithmic potential rather than simply counting dimensions. A
+spread translate cuts down the missing codimension enough to reduce the potential by a full
+source dimension. A maximal chosen set therefore has bounded cardinality, while any unfilled
+codimension larger than the permitted proportion would permit another strict reduction. The
+actual second-moment theorem is needed to produce the local spread property; the greedy argu-
+ment does not manufacture it.
+5. Full proof.
+5.1 The abstract selection theorem. Let 𝐶 = dim 𝑉, 𝐷 = dim 𝑊, 0 < 𝜂, and suppose IsSpread B
+η. Put 𝑇 (𝑡) = sup𝑠∈𝑡 range(𝐵𝑠 ) and define
+
+                                                      dim(𝑊 /𝐹 )
+                               𝜓(𝐹 ) = 5𝐷 log (1 +               ).
+                                                         𝐷𝜂
+    The code selects a finite set for which #𝑡 𝐶 + 𝜓(𝑇 (𝑡)) is maximal (OneDeterminant.lea
+n:100-104). The left-to-right convention in this paragraph is the code’s refinement order, not
+an assertion of mathematical maximality among arbitrarily enlarged targets. At 𝑡 = ∅, the cost is
+bounded by 5𝐷 log(1 + 𝜂−1 ), because dim(𝑊 /⊥) ≤ 𝐷 and dim 𝐹 ≥ 0.
+    Now suppose 𝑇 (𝑡) still misses more than 4𝜂𝐷 dimensions. Use IsSpread on 𝐹 = 𝑇 (𝑡). It
+supplies a translate with a nontrivial new contribution. The finite-rank identities for the quotient
+by 𝑇 (𝑡), the kernel of mkQ ∘𝐵𝑠 , and range_comp convert the spread estimate into the potential
+decrease
+
+                              𝜓(𝑇 (𝑡) ⊔ range(𝐵𝑠 )) − 𝜓(𝑇 (𝑡)) ≤ −𝐶,
+    which is exactly the assertion at lines 108-110. The argument quotientQuotientEquivQuo
+tientSup is the quotient-space identification, and log 𝑢 ≤ 𝑢 − 1 is the logarithmic input. The po-
+tential is nonnegative, so this step is valid without assuming that the new translate is independent
+of all previous ones.
+    Inserting 𝑠 increases the cardinality term by at most 𝐶 but decreases 𝜓 by at least 𝐶. This
+contradicts maximality (OneDeterminant.lean:104-111). Hence dim 𝑇 (𝑡) ≥ (1 − 4𝜂)𝐷. The
+original bound at the empty set then yields
+
+                                #𝑡 𝐶 + 𝜓(𝑇 (𝑡)) ≤ 5𝐷 log(1 + 𝜂−1 ),
+                              PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                             35
+
+
+   and discarding the nonnegative 𝜓(𝑇 (𝑡)) gives the cardinality estimate in exists_few_
+translates.
+5.2 Nonzero target and source dimensions. D.columnCoords.nontrivial gives finrank_
+pos for the columns. For rows, D.finrank_rows_ne_zero applies the spread statement to the
+whole target. If the target had dimension zero, then after simplifying finrank_top to zero, the
+preimage of this subspace would be the whole source. Spread at 𝜂 = 𝑏−2 would then bound the
+nonzero source dimension by (1/2 + 𝑏−2 ) times itself. The scale inequalities make 𝑏−2 < 1/2, a
+contradiction (FillingTheorem.lean:45-47). Thus 0 < finrank rows.
+5.3 Instantiation at 𝜂 = 𝑏−2 . Take 𝑉 to be the ramified columns and 𝑊 the rows, with 𝜂 = 𝑏−2 > 0.
+D.ramifiedColumns_fill_rows 1 supplies the required spread property. At the unit scalar,
+composing the good projection, translation and Poincare map with the ramified-inclusion operator
+produces exactly the ranges used by Data.projectedPoincare, up to the inclusion needed for
+finrank_mono at ShortAndEnough.lean:176-178. Therefore exists_few_translates
+gives 𝑡 with
+
+
+                          #𝑡 𝐶 ≤ 5𝐷 log(1 + (𝑏−2 )−1 ) = 5𝐷 log(1 + 𝑏2 )
+
+   and
+
+
+                    (1 − 4𝑏−2 )𝐷 ≤ dim (sup range(projectedPoincare(𝑠))) .
+                                          𝑠∈𝑡
+
+   Together with the two positivity conclusions, this is exactly Data.enough_forms.
+6. Worked real-number example. Set 𝑏 = 10, 𝐷 = 20 and 𝐶 = 5. Then 𝜂 = 1/100, so
+
+
+                              (1 − 4/𝑏2 )𝐷 = (1 − 4/100)20 = 19.2.
+
+   A spanning subspace of integer dimension at least 19.2 must have dimension 20. The translate
+budget is
+
+
+                       #𝑡 𝐶 ≤ 5 ⋅ 20 log(101) = 100 log 101 ≈ 461.512052.
+
+   This does not claim that these dimensions arise from an actual admissible data record. It
+checks the normalization 4/𝑏2 and the logarithm in log(1 + 𝜂−1 ), which is not log 𝜂 or log 𝑏.
+7. What breaks without each hypothesis. • If 𝜂 = 0, then log(1 + 𝜂−1 ) is undefined and a bound
+with |4𝜂| would demand exact spanning. The abstract proof cannot be used at that parameter.
+  • Without IsSpread, there may be no translate with the required codimension decrease, so
+the potential argument stops immediately.
+  • Without a nontrivial source space, the abstract selector does not start. Without the actual
+nontrivial columns check, the nonzero target conclusion is not justified.
+   • Finite-dimensionality is needed for the rank, quotient and index identities. An analogous
+statement cannot be inferred for arbitrary infinite-dimensional modules.
+  • If the ramifying operator does not supply all ramified columns, the computed ranges may be
+smaller. The spread hypothesis covers the full operator appearing in the statement, not merely the
+underlying Poincare map.
+8. Remaining background. The abstract linear-algebra selection and the final two-display instan-
+tiation are completely expanded above. The analytic basis-check behind D.ramifiedColumn
+s_fill_rows remains an independent named input at FillingTheorem.lean:22-40, in-
+cluding Fits.exists_translate_finrank_comap_le and the mass-dimension inequality.
+The earlier blocker in the crude second-moment proof is no longer a summary: CrudeEnergy.
+36                              MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+lean:180-191 and Moments.lean:105-182 were expanded in Phase 5, with packet hypothe-
+ses, correlation/head-density normalization and the numerical sieve comparison checked in work
+/phase5/energy/RESOLUTION.md. No independent replay of compact Lean 4.35.0 is claimed.
+Attempt and validation. Phase 6 Attempt 1: successful at the requested assembly granularity. The
+missing exists_few_translates potential was expanded, and the previously missing energy
+block was reused from its accepted source-level report rather than assumed complete. The tiny
+real-number normalization check is compiled in checks/SpineBChecks.lean; that check does
+not recompile the compact module and does not upgrade this self-review to independent verifi-
+cation.
+
+                           Appendix H. One-sided prime-error bound
+
+The one-sided prime-error bound. Grade after Phase 6 review: EXPLAINED. This is an eight-
+part explanation of eventually_primeError_le_rpow, at src/New/Main.lean:149-1
+67, using the expanded Phase 5 data construction and the existing polar window lemma. It is
+self-review, not a replay of compact Lean 4.35.0 or independent referee approval.
+1. Plain statement. Let 𝑃 be a parameter record and 0 < 𝜀 < 1/100. For all sufficiently large 𝑥,
+
+                               primeError(𝑃 .𝑑, 𝑃 .𝑁0 , 𝑥) ≤ 𝑥8𝜀−1/2 .
+    This is an upper bound only. It is compatible with negative oscillations and is not an absolute-
+value estimate. The exponent in Lean, 8𝜀 + 2−1 − 1, equals 8𝜀 − 1/2.
+2. Objects and exact Lean locations. • primeError, src/New/Endgame/PrimeError.lea
+n:23-39, is the centered weighted prime remainder 𝑅𝑀 (𝑥). Set 𝑅𝑀 = primeError(𝑃 .𝑑, 𝑀 ).
+  • exists_data, src/New/Data/DataExist.lean:49-108, supplies an admissible record
+𝐷 with 𝐷.𝑥 = 𝑥, prescribed logarithmic scales and enough thick places.
+     • Data.remainder_eq, src/New/Endgame/ShortAndEnough.lean:86-112, is
+                         rem(𝐷) = 𝑎(𝑇 (𝑅𝑁0 (𝑥) − 𝑅𝑁0 (𝑥1 )) + 𝐴𝑅1 (𝑥1 )),
+where 𝑎 = 𝐷.𝑎, 𝑇 = #𝐷.thick and 𝐴 = #𝐷.tops.
+  • star_inequality, src/New/Main.lean:121-146, bounds 𝑚 rem by (log 𝑏)2 ℬ with ℬ =
+𝑓𝑎(log 𝑏)3 .
+  • exists_window_sub_mul_le, src/New/Endgame/OneSidedCriterion.lean:73-1
+05, finds a second logarithmic scale at which 𝑅𝑁0 (𝑒𝑢 ) − 𝑋𝑅1 (𝑒𝑢 ) ≤ 𝑒−𝑡 for every 0 ≤ 𝑋 ≤ 𝑒𝑡 .
+  • D.scale, Data.le_of_hasLogBound and the HasLogLower instances in src/New/Dat
+a/Magnitudes.lean:16-20,86-143 supply positivity, scale separation and positive denomi-
+nators. The HasLogUpper and HasLogLower abbreviations are quantified bounds with absolute
+value for the upper variant and positivity for the lower variant, not absolute values of the whole
+data package.
+3. Why this is the endpoint of the arithmetic construction. The volume comparison cannot im-
+mediately bound 𝑅𝑁0 (𝑥) alone: its remainder also contains errors at the larger second scale 𝑥1 .
+A different second scale must be chosen to make those errors small. The polar window lemma
+makes that possible without changing the primary scale 𝑥, so the main inequality can finally be
+converted into a bound at 𝑥 alone. Landau’s criterion consumes precisely this one-sided estimate
+in the next entry.
+4. Idea before algebra. Choose data at a large 𝑥. Then lower 𝑥1 within a long logarithmic window,
+preserving all other data. At one point in that window the two unwanted second-scale errors are
+exponentially small. Divide the remainder identity by 𝑚𝑎𝑇, not by 𝑚 alone, so the normalized first
+term becomes exactly 𝑅𝑁0 (𝑥). The shared large term cancels algebraically, and the star bound is
+absorbed into the small exponent.
+5. Full proof.
+                                PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                            37
+
+
+5.1 Fix data and preserve all but their second scale. Use exists_data P with 0 < 𝜀/6 and 𝜀 <
+1/100 at Main.lean:151. In parallel, specialize exists_window_sub_mul_le to the polar
+prime error at 𝑁0 and at 1, and let the window parameter be
+
+                                             𝑡0 = 106 log 𝑥,
+    as explained in the source’s scale guide at Main.lean:89-94. The filter expression at lines
+151-154 supplies one sufficiently large 𝑥, an admissible 𝐷, and a window proposition 𝑊 for that
+parameter.
+    Write 𝑋1 = 𝐷.𝑥1 = exp(𝐷. logX1 ). The eventual inequalities in the constructor give 𝑡0 ≤
+log 𝑋1 ≤ 𝑡20 . Apply 𝑊 to
+
+                                              towerDeg(𝐷.𝑠)
+                                       𝑋=                   .
+                                                 #𝐷.thick
+   The constructor’s thick-place density and scale bounds discharge the required 0 ≤ 𝑋 ≤ 𝑒𝑡0
+(Main.lean:158). The window returns 𝑢 ∈ [𝑡0 , 𝑡20 ] with
+
+                          𝑅𝑁0 (𝑒𝑢 ) − 𝑋𝑅1 (𝑒𝑢 ) ≤ 𝑒−𝑡0 = exp(−106 log 𝑥).
+
+     Now put 𝐷′ = {𝐷 with logX1 = 𝑢} (Main.lean:159). All other fields, including 𝑚, 𝑎, 𝑇 , 𝐴
+and log 𝑏, are unchanged. Because 𝑢 lies inside the original window, the scale field is preserved
+by the bounds b and l in the source. In particular 𝐷′ .𝑥1 = 𝑒𝑢 and D'.hasLogLower_of_le
+still supplies the positivity used in the denominators. This modification depends on 𝑥 through 𝐷;
+there is no hidden independent choice of 𝑢 for all 𝑥.
+5.2 Recover 𝑅𝑁0 (𝑥) exactly. card_placeClass_eq identifies #𝐷′ .tops = towerDeg(𝐷.𝑠); so
+remainder_eq at 𝐷′ gives
+
+              rem(𝐷′ ) = 𝑎 (𝑇 (𝑅𝑁0 (𝑥) − 𝑅𝑁0 (𝐷′ .𝑥1 )) + towerDeg(𝐷.𝑠)𝑅1 (𝐷′ .𝑥1 )) .
+
+   Division by 𝑚𝑎𝑇 and rearrangement give the exact identity used by the calc at Main.
+lean:161-163:
+
+                                𝑚 rem(𝐷′ )
+                    𝑅𝑁0 (𝑥) =
+                                   𝑚𝑎𝑇
+                                                     towerDeg(𝐷.𝑠)
+                                + (𝑅𝑁0 (𝐷′ .𝑥1 ) −                 𝑅1 (𝐷′ .𝑥1 )) .
+                                                           𝑇
+    The factors 𝑎𝑇 cancel between 𝐷′ .𝑥1 and 𝑅1 (𝐷′ .𝑥1 ). The divisions are valid because 𝑚, 𝑎 and
+𝑇 are positive, not merely nonnegative natural numbers. This is also why the final bound does not
+require a nonzero sequential exchange scalar.
+5.3 Apply the window and star estimates. star_inequality controls the first term, while the
+preceding window controls the bracket:
+
+                                   (log 𝑏)2 ℬ
+                       𝑅𝑁0 (𝑥) ≤              + exp(−106 log 𝑥).𝑞𝑞𝑢𝑎𝑑𝑡𝑒𝑥𝑡(1)
+                                      𝑚𝑎𝑇
+    At this stage both terms retain their exact signs. The bracket is replaced by an upper bound,
+not its absolute value and not a two-sided approximation.
+5.4 The scale calculation. Since ℬ = 𝑓𝑎(log 𝑏)3 and 𝑓 = 𝜑(𝑁0 )𝐴, the first term in (1) is
+
+                                    𝑓(log 𝑏)5   𝜑(𝑁0 )𝐴(log 𝑏)5
+                                              =                 .
+                                       𝑚𝑇             𝑚𝑇
+38                               MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+   The density relation 𝐴/𝑇 ≤ log 𝑏 turns this into the source’s displayed intermediate upper
+bound
+
+                                          𝜑(𝑁0 )(log 𝑏)6
+                                                         .
+                                                 𝑚
+               √                                 √
+     With 𝑚 ≥ 𝑥, this is at most 𝜑(𝑁0 )(log 𝑏)6 / 𝑥. The identity log log 𝑏 = 𝜀 log 𝑥 gives log 𝑏 = 𝑥𝜀
+(taking rpow in the real convention used in exists_data). Hence the first factor is 𝜑(𝑁0 )𝑥6𝜀−1/2 .
+For fixed 𝑃, D'.le_of_hasLogBound compares this term and exp(−𝑡0 ) to 𝑥8𝜀−1/2 using the pos-
+itive gap 6𝜀 < 8𝜀 and the super-polynomial decay of exp(−106 log 𝑥) (Main.lean:166-167).
+𝑃 .𝜑(𝑁0 ) and all other parameter constants are bounded by 𝑃 .𝑐 through c_ge at Magnitudes.
+lean:21-22. The output is exactly
+
+                                         𝑅𝑁0 (𝑥) ≤ 𝑥8𝜀−1/2 .
+     No lower bound on 𝑅𝑁0 has been produced.
+6. Worked real-number example. Take 𝑥 = 𝑒2000 , 𝜀 = 1/200 = 0.005, and 𝜑(𝑁0 ) = 3840 for an
+initial-legality toy normalization. Then the target exponent is
+
+                                                 1
+                                          8𝜀 −     = −0.46.
+                                                 2
+     The intermediate non-window term has exponent 6𝜀 − 1/2 = −0.47. On the logarithmic scale
+it satisfies
+
+                   log 3840 + 2000(6𝜀 − 1/2) = log 3840 − 940 ≈ −931.746772,
+     whereas log(𝑥−0.46 ) = −920. The window term is exp(−𝑡0 ) with 𝑡0 = 106 ⋅ 2000 = 2 × 109 .
+This example checks only the scale calculation, not the existence of admissible data or a numer-
+ical RH computation. The decimal displayed for the logarithm is an approximation computed
+numerically; the exponent and window parameter are exact.
+7. What breaks without each hypothesis. • Without exists_data, there may be no record
+whose scales, density of thick places and positivity permit this assembly. In particular, 𝑇 = 0
+would invalidate the division by 𝑚𝑎𝑇.
+  • Without Data.remainder_eq, the left-hand side in the normalized sum need not be the
+desired 𝑅𝑁0 (𝑥). The terms at 𝐷′ .𝑥1 cannot just be discarded.
+  • Without the window lemma IsPolar.exists_window_sub_mul_le, the second-scale
+bracket has no exponentially small upper bound. The star inequality alone does not close (1)
+with an uncontrolled bracket.
+  • Without star_inequality, the first normalized remainder term has no volume-derived
+bound.
+                                                   √
+  • Without the scale inequalities 𝐴/𝑇 ≤ log 𝑏, 𝑚 ≥ 𝑥, log 𝑏 = 𝑥𝜀 and log 𝑋1 ∈ [𝑡0 , 𝑡20 ], moving
+𝐷′ or absorbing the final terms need not be valid.
+  • The condition 0 < 𝜀 < 1/100 is separate from the assumption 0 < 𝜀/6. Both are required by
+exists_data; an unsupported larger epsilon cannot be inserted into the stated construction.
+8. Remaining background. The constructor at DataExist.lean:52-108 was fully expanded in
+Phase 5, so the former blocker is no longer an unresolved local construction. Its prime-window
+attribution to Montgomery and Vaughan Corollary 11.19 remains pending independently of the
+mathematical exposition. The polar proof and full integral proof of the window lemma are sep-
+arate CHECKED entries, not silently promoted by this assembly. This report relies on them as
+named inputs. A full proof of the scale-instance automation is outside this entry’s dependency
+level; the exact inequalities consumed here were displayed and checked against Magnitudes.
+lean.
+                               PHASE 4 TO 6 DERIVATIONS AND EVIDENCE                             39
+
+
+Attempt and validation. Phase 6 Attempt 1: successful at the requested assembly granularity. The
+earlier summary’s false continuation from the pre-upgrade exists_data blocker was rejected,
+and the actual lines 151-167 were read. The normalization 𝑚𝑎𝑇, the exact window parameter
+𝑡0 = 106 log 𝑥, and the preservation of all non-logX₁ fields were checked against the Lean. This
+is not a third-party proof review and not a Lean 4.35.0 build. The numerical calculation is in
+checks/numerical.py; checks/OneSidedChecks.lean checks the exact finite exponent
+comparisons under Lean 4.33.1 only.
+
+                            Appendix I. Errata to earlier exposition
+
+Phase 6 corrections to earlier exposition. These are corrections noticed during Phase 6 review. The
+files in deliver/phase5/ remain unchanged. This record distinguishes build acceptance of that
+package from independent mathematical review of every sentence in it.
+Numerical examples. 1. The admissible-data scale parameter. The Phase 5 script used 𝑎 = 0.0008
+and 𝑦 = 250000, hence 𝑎𝑦 = 200, but printed 𝑊 = exp(16) alongside the numerical value of
+exp(200). Phase 6 prints 𝑊 = exp(200), approximately 7.225974 × 1086 . The error was in the
+exponent’s printed label, not in the constructor proof.
+2. A derived density comparison. The first draft of the Phase 6 toy paragraph incorrectly asserted
+an intermediate numerical equality. With 𝐴 = 1, 𝑛 = 2, 𝐻 = 2, 𝑊 = 100, 𝑍 = 20 and #𝑇 = 1,
+elementary substitution gives
+                           𝐴𝑛2𝑛 𝑊 𝐻 2 = 3200,       𝑞𝐴𝑛2𝑛 𝑊 𝐻 2 = 1600.
+The correct comparison for the stated (D0) to (D3) chain is therefore
+                       𝐴𝑍 = 20 ≤ 1600 ≤ #𝑇 𝑊 4 = 108 ≤ #𝑇 𝑊 6 = 1012 .
+The corrected comparison witnesses the intended inequalities. No theorem statement is changed.
+3. Other scratch decimal values. An intermediate scratch estimate of 100 log 101 was corrected
+numerically to 461.512052 approximately, and the one-sided logarithm to −931.746772 approxi-
+mately. Compiled checks do not claim to prove those decimal values; checks/numerical.py
+computes them and reports the approximation scope. Lean separately proves only the elementary
+inequalities compiled in the check files.
+4. IEEE-double underflow. A direct finite comparison of exp(−940) and exp(−920) failed because
+both rounded to zero. The numerical script now compares logarithms, proving
+                     log(2 ⋅ 3840) + 2000(−0.47 + 0.46) = −11.053625 … < 0.
+This failed numerical call is not counted as a failed residual proof attempt.
+Projection definition. An intermediate draft of spine-B.report.md gave an incomplete pro-
+jected Poincare map, omitting Data.scaledInclusion. The corrected definition is
+
+
+      Data.projectedPoincare(𝑠) = goodProjTranslate(𝑠) ∘ poincare ∘ scaledInclusion
+
+    at ShortAndEnough.lean:116-121. The proof already included the ramifying operator
+used by this inclusion, so the error was in the displayed definition, not the selection mechanism.
+It was fixed before the section was built into the paper.
+Status consistency and source versions. • The first coverage matrix preserved the Phase 5 grades.
+It now carries both our_grade_phase5 and current_grade fields. The printed column uses
+only the corrected current grade.
+  • The current JustRH TeX contains 21 numbered hypothesis environments. The older triage
+uses a different dependency set and marks a mass-formula input as a hypothesis even though
+current TeX makes it Proposition 15.3 with a proof. Both are reported with version labels rather
+than forced into one count.
+  • Text edited for line breaking preserves all definitions and equations. Display-label fixes and
+identifier escaping are typography changes, not proof changes.
+40                             MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+                            Appendix J. Local proof-check records
+
+    The following numerical script was run successfully. Its two rejected small-check attempts and
+their causes are recorded in the residual report. The final two Lean files compile with empty logs
+under Lean 4.33.1. No sorry, admit or native_decide occurs in them.
+
+
+checks/numerical.py.
+
+from decimal import Decimal, getcontext
+import math, json
+getcontext().prec = 50
+assert math.log(101) * 100 < 462
+left = math.log(3840) + 2000 * (6 * 0.005 - 0.5)
+right = 2000 * (8 * 0.005 - 0.5)
+assert left < right
+log_two_first_minus_target = math.log(2 * 3840) + 2000 * ((6 * 0.005 -
+ ↪  0.5) - (8 * 0.005 - 0.5))
+assert log_two_first_minus_target < 0
+data = {
+    'spine_data': {
+         'a': 0.0008, 'y': 250000, 'ay': 200,
+         'W': math.exp(200),
+         'h3': 1e12 * 250000 \textbf{ 2,
+         'hL': (8019 + 2) * 10368 } 7 * 250000 \textbf{ 8,
+         'hC': 8019 * 2 } 7 * 7 * 250000,
+         'density_first_comparison': {'A': 1, 'n': 2, 'H': 2, 'W': 100,
+          ↪  'Z': 20, 'card': 1,
+             'q': 0.5, 'An2nWH2': 3200, 'qAn2nWH2': 1600, 'cardW4':
+              ↪  100000000, 'cardW6': 1000000000000,
+             'verified': 20 <= 1600 <= 100000000 <= 1000000000000},
+         'source_review_erratum': 'ay is 200, not 16; the density
+          ↪  comparison starts at 20 <= 1600, not an equality of tower
+          ↪  degree with card*W^4'
+    },
+    'spine_B': {'cardinality_budget_value': 100 * math.log(101),
+     ↪   'log101_decimal_is_approximation': True},
+    'spine_one_sided': {
+         'epsilon': 0.005,
+         'logx': 2000,
+         'phi_N0_toy': 3840,
+         'log_phi_plus_6epsilon_minus_half_times_logx': left,
+         'target_log': right,
+         't0': 10**6 * 2000,
+         'twice_first_term_strictly_below_target':
+          ↪  log_two_first_minus_target < 0,
+         'log_two_first_terms_minus_target_log':
+          ↪  log_two_first_minus_target,
+         'direct_float_comparison_rejected_because_double_exponentials_ ⌋
+          ↪  underflow': True,
+         'scope': 'scale calculation only, not admissible-data or RH
+          ↪  verification'
+    }
+}
+print(json.dumps(data, indent=2))
+                            PHASE 4 TO 6 DERIVATIONS AND EVIDENCE       41
+
+
+checks/numerical.json.
+{
+    "spine_data": {
+      "a": 0.0008,
+      "y": 250000,
+      "ay": 200,
+      "W": 7.225973768125749e+86,
+      "h3": 6.25e+22,
+      "hL": 157620792007111312330142515200000000000000000000000000000000 ⌋
+       ↪   0000000000000000,
+      "hC": 1796256000000,
+      "density_first_comparison": {
+         "A": 1,
+         "n": 2,
+         "H": 2,
+         "W": 100,
+         "Z": 20,
+         "card": 1,
+         "q": 0.5,
+         "An2nWH2": 3200,
+         "qAn2nWH2": 1600,
+         "cardW4": 100000000,
+         "cardW6": 1000000000000,
+         "verified": true
+      },
+      "source_review_erratum": "ay is 200, not 16; the density
+       ↪   comparison starts at 20 <= 1600, not an equality of tower
+       ↪   degree with card*W^4"
+    },
+    "spine_B": {
+      "cardinality_budget_value": 461.512051684126,
+      "log101_decimal_is_approximation": true
+    },
+    "spine_one_sided": {
+      "epsilon": 0.005,
+      "logx": 2000,
+      "phi_N0_toy": 3840,
+      "log_phi_plus_6epsilon_minus_half_times_logx": -931.7467723544182,
+      "target_log": -920.0,
+      "t0": 2000000000,
+      "twice_first_term_strictly_below_target": true,
+      "log_two_first_terms_minus_target_log": -11.05362517385819,
+      "direct_float_comparison_rejected_because_double_exponentials_unde ⌋
+       ↪   rflow": true,
+      "scope": "scale calculation only, not admissible-data or RH
+       ↪   verification"
+    }
+}
+
+
+checks/SpineBChecks.lean.
+import Mathlib
+
+example : (0 : ℝ) < (10 : ℝ) := by norm_num
+42                         MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+
+example : (1 - 4 * ((10 : ℝ) ^ 2)⁻¹) * 20 = (19.2 : ℝ) := by norm_num
+
+example : 100 * Real.log 101 < 500 := by
+  have he : (101 : ℝ) < Real.exp 5 := by
+     calc
+       (101 : ℝ) < 2.7 ^ 5 := by norm_num
+       _ < (Real.exp 1) ^ 5 := by
+         gcongr
+         exact Real.exp_one_gt_d9.trans_le' (by norm_num)
+       _ = Real.exp 5 := by rw [← Real.exp_nat_mul]; norm_num
+  have hl := (Real.log_lt_iff_lt_exp (show (0 : ℝ) < 101 by
+   ↪   norm_num)).mpr he
+  nlinarith
+
+
+checks/OneSidedChecks.lean.
+import Mathlib
+
+example : (0 : ℝ) < (1 / 200 : ℝ) / 6 := by norm_num
+
+example : (1 / 200 : ℝ) < 1 / 100 := by norm_num
+
+example : 8 * (1 / 200 : ℝ) + 2⁻¹ - 1 = -0.46 := by norm_num
+
+example : 6 * (1 / 200 : ℝ) - 1 / 2 = -0.47 := by norm_num
+
+example (X : ℝ) (h : 1 < X) : X ^ (6 * (1 / 200 : ℝ) - 1 / 2) < X ^ (8
+ ↪  * (1 / 200 : ℝ) - 1 / 2) := by
+  rw [show 6 * (1 / 200 : ℝ) - 1 / 2 = -0.47 by norm_num,
+      show 8 * (1 / 200 : ℝ) - 1 / 2 = -0.46 by norm_num]
+  exact Real.rpow_lt_rpow_of_exponent_lt h (by norm_num)
+
+
+checks/SpineBChecks-attempt1.log.
+work/phase6/checks/SpineBChecks.lean:15:2: error: Failed to find 101 <
+ ↪  Real.exp 5 as the type of a parameter of Real.exp ?m.87 < Real.exp
+ ↪  ?m.88 → ?m.87 < ?m.88.
+

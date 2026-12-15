@@ -36,6 +36,8 @@ each piece contributes, and the plan and agent prompt for the rest.
 | [`docs/10-plan-and-status.md`](docs/10-plan-and-status.md) (+ PDF) | The plan, the seven steps, grades by phase, other write-ups, open issues, tools |
 | [`openmath-chats/`](openmath-chats/) | Exports of the Open Math chats that ran phases 1 to 6 |
 | [`docs/09-checklist.md`](docs/09-checklist.md) (+ PDF) | The 5-stage method, what each phase did, and the done / open checklist |
+| [`derivations/`](derivations/README.md) | **One page per step**: statement, derivation, grade, Lean and Prove2Me links, full reports |
+| [`kimi-deliver/`](kimi-deliver/) | Kimi's phase 5 and 6 deliveries, unchanged (papers, reports, checks) |
 | [`phase6/SUMMARY.md`](phase6/SUMMARY.md) | Kimi's phase 6 result: 11 / 27 / 7, re-audit, 73-page paper, 306-page derivations |
 | [`kimi/PROMPT-phase7.md`](kimi/PROMPT-phase7.md) | **Next prompt** (new chat; attach docs/06 and Rubinstein v2) |
 | [`phase5/SUMMARY.md`](phase5/SUMMARY.md) | Kimi's phase 5 result: 15 / 21 / 9, residuals closed, caveats |
@@ -95,14 +97,17 @@ figures (15 Dec 2026, 14:48 UTC) unless marked otherwise.
 ### 2. Derive
 
 - **What.** For each step, a written mathematical derivation that follows the Lean proof.
-- **How many.** 38 of 45 are CHECKED or EXPLAINED. The 7 still INFERRED are 4.2 `ch2-root`,
-  5.3 `ch3-low-jumps`, 5.7 `ch3-sparse-cups`, 5.10 `spine-crude-rows`, 5.11 `ch3-twist`,
-  5.13 `spine-fit`, 5.14 `ch3-lift-ratio`.
-- **Largest derivations (words).** 5.1 `ch3-exchange` 31,741; 4.10 `ch2-energy` 3,245;
-  3.6 `ch1-quad-twist` 3,081; 5.2 `ch3-ribet` 2,888; 5.9 `spine-volume` 2,682;
-  5.6 `ch3-one-square` 2,594; 3.10 `spine-landau` 2,398; 3.8 `spine-data` 2,150.
+- **How many.** 38 of 45 are CHECKED or EXPLAINED. The 7 still INFERRED are 4.2 [`ch2-root`](derivations/4.2-ch2-root.md),
+  5.3 [`ch3-low-jumps`](derivations/5.3-ch3-low-jumps.md), 5.7 [`ch3-sparse-cups`](derivations/5.7-ch3-sparse-cups.md), 5.10 [`spine-crude-rows`](derivations/5.10-spine-crude-rows.md), 5.11 [`ch3-twist`](derivations/5.11-ch3-twist.md),
+  5.13 [`spine-fit`](derivations/5.13-spine-fit.md), 5.14 [`ch3-lift-ratio`](derivations/5.14-ch3-lift-ratio.md).
+- **Largest derivations (words).** 5.1 [`ch3-exchange`](derivations/5.1-ch3-exchange.md) 31,741; 4.10 [`ch2-energy`](derivations/4.10-ch2-energy.md) 3,245;
+  3.6 [`ch1-quad-twist`](derivations/3.6-ch1-quad-twist.md) 3,081; 5.2 [`ch3-ribet`](derivations/5.2-ch3-ribet.md) 2,888; 5.9 [`spine-volume`](derivations/5.9-spine-volume.md) 2,682;
+  5.6 [`ch3-one-square`](derivations/5.6-ch3-one-square.md) 2,594; 3.10 [`spine-landau`](derivations/3.10-spine-landau.md) 2,398; 3.8 [`spine-data`](derivations/3.8-spine-data.md) 2,150.
 - **Why.** A derivation is what lets a reader check a step without running Lean.
-- **Where.** Kimi's workspace (`deliver/phase5`, phase 6 output). Not yet copied into this repo.
+- **Where.** One page per step in [`derivations/`](derivations/README.md), generated unchanged from Kimi's
+  phase 6 entries file; each page links its Lean source, its Prove2Me node and any full report. Kimi's
+  complete phase 5 and phase 6 deliveries (reports, checks, `paper.pdf` 73 pp, `derivations.pdf` 306 pp)
+  are in [`kimi-deliver/`](kimi-deliver/), copied 16 Dec 2026; Kimi's own SHA256SUMS verify for both.
 
 ### 3. Explain
 

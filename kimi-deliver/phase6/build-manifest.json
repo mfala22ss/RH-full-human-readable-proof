@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "CHECKED": 27,
+    "INFERRED": 7,
+    "EXPLAINED": 11
+  },
+  "chapter_sources": [
+    "deliver/phase6/chapters/01-introduction.tex",
+    "deliver/phase6/chapters/02-architecture.tex",
+    "deliver/phase6/chapters/03-relation.tex",
+    "deliver/phase6/chapters/04-analytic.tex",
+    "deliver/phase6/chapters/05-data.tex",
+    "deliver/phase6/chapters/06-upper-bound.tex",
+    "deliver/phase6/chapters/06b-analytic-components.tex",
+    "deliver/phase6/chapters/06c-arithmetic-components.tex",
+    "deliver/phase6/chapters/07-lower-bound.tex",
+    "deliver/phase6/chapters/08-final-bound.tex",
+    "deliver/phase6/chapters/09-conclusion.tex"
+  ],
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207"
+}

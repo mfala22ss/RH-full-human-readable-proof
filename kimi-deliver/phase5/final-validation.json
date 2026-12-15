@@ -1,0 +1,58 @@
+{
+  "grades": {
+    "EXPLAINED": 15,
+    "CHECKED": 21,
+    "INFERRED": 9
+  },
+  "attribution_pending": [
+    "spine-data",
+    "spine-landau"
+  ],
+  "explained_upgrades": [
+    "spine-data",
+    "spine-volume",
+    "spine-star"
+  ],
+  "pdf_pages": {
+    "paper": 135,
+    "blueprint": 127
+  },
+  "graph": {
+    "expected": 59,
+    "actual": 59,
+    "missing": [],
+    "unexpected": []
+  },
+  "internal_links": {
+    "count": 184,
+    "missing": []
+  },
+  "build_errors": {
+    "work/phase5/gates/final-paper-1.log": [],
+    "work/phase5/gates/final-paper-2.log": [],
+    "blueprint/build/final-1.log": [],
+    "blueprint/build/final-2.log": [],
+    "blueprint/build/final-web.log": []
+  },
+  "missing_characters": {
+    "work/phase5/gates/final-paper-1.log": 0,
+    "work/phase5/gates/final-paper-2.log": 0,
+    "blueprint/build/final-1.log": 0,
+    "blueprint/build/final-2.log": 0,
+    "blueprint/build/final-web.log": 0
+  },
+  "fonts": {
+    "paper": {
+      "count": 27,
+      "nonembedded": []
+    },
+    "blueprint": {
+      "count": 17,
+      "nonembedded": []
+    }
+  },
+  "chktex": "UNAVAILABLE: not installed in this VM",
+  "self_review": true,
+  "lean_version": "4.33.1",
+  "compact_replay": "not run"
+}

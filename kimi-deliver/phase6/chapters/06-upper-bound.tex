@@ -1,0 +1,41 @@
+\section{The upper bound: short forms and enough translates}
+
+\subsection{Jet size and the level-prime discount}
+
+The basic derivative size is encoded by
+$$\operatorname{st}(l)=\log(l!)-l\log(\Omega/g).$$
+If $l\le r+e$, factorial divisibility gives $(r+e)!=l!\cdot l!\text{ ascending}$, and `ascFactorial_le_pow_add` bounds the missing ascending factorial by $(r+e+1)^e$. Taking logarithms proves
+$$\operatorname{st}(l)\le\operatorname{st}(r)
+ +e\bigl(\log(r+e+1)-\log(\Omega/g)\bigr).$$
+This is `Data.jetSize_le_add`, `SizeEstimates.lean:55-61`. It uses positivity of the period and the level-prime product when monotonicity and log decomposition are applied.
+
+The next size correction is `heightPerRow_le`. Expanding Stirling's formula and the level-prime window gives the estimate
+$$h_0\le h_{\rm main}-m\operatorname{rem}+\mathcal B,$$
+with $\mathcal B=fa(\log b)^3$. The per-lift excess and the chosen level pay precisely the correction needed to match the main amount. This is not an approximation to the main height by a positive small real number; it is an exact inequality with error charged to the scale budget.
+
+Rubinstein Section 12 derives the same kind of match through the period and the logarithm of the level. Banks Section 7.1 states the upper bound and the subsequent divisibility estimate. Their explanations are clear on the role of this discount but do not provide ordinary complete proofs of all of Theorem A's inputs.
+
+\subsection{Normalization by one rational number}
+
+Choose a positive rational $q$ by `exists_rat_log_eq_and_padic_norm_eq`, at `ShortAndEnough.lean:19-26`. Its logarithm is the sum of chosen integer coefficients times $\log\ell$, and its $\ell$-adic absolute value satisfies the corresponding inverse power law at each finitely supported prime. The exponent schedule is $\lfloor allowedLoss(l)-gain(l)\rfloor$ at nonsplit primes and $\lfloor allowedLoss(l)\rfloor$ at the level prime.
+%%INSERT:spine-A-proof
+
+For example, choose exponents $3$ at $2$ and $2$ at $3$. Then $q=2^3 3^2=72$, with
+$$\log q=3\log2+2\log3\approx4.276666119.$$
+The example demonstrates the global and local views of one scalar. It is not a choice made independently at each automorphism: the positive rational is fixed under every automorphism of $\mathbb C$.
+
+The needed nonzero property is chosen, not inferred from a period sequence. This allows archimedean lengths to be reduced by exactly the rational scalar squared while finite-place inclusions are checked at its local norms. The result is Theorem A in the shorthand of this paper.
+
+\subsection{The second moment and the greedy potential}
+
+Theorem B has a different ingredient: it needs enough independent directions for a family to almost span. The filling development supplies an `IsSpread` estimate from Poincare unfolding and second moments. The older Phase 3 residual in this area was packet and correlation normalization. The full Phase 5 expansion supplies the missing local terms, including the finite-place sieve comparison and the tail; it is recorded in the evidence record rather than replaced by a general assertion that second moments yield an isometry.
+
+The numerical part of that comparison is worth displaying because it prevents false positivity shortcuts. With $x=b^{-1}$, the cancellation in the frame factor is
+$$\frac{\operatorname{packetConst}\,V}{r^2}
+ \le(1+x^9)d\,\deg\,\nu^2.$$
+The principal term is multiplied by $(1+x^6)^2(1+x^9)^2$, while the tail supplies $(1+x^6)(1+x^9)d x^{6kf+10}$. Because $x^{6kf+10}\le x^{10}y$ for the relevant cutoff $y$, it remains to check
+$$(1+x^6)^2(1+x^9)^2+x^{10}(1+x^6)(1+x^9)\le1+x^4.$$
+Expanding leaves a positive residual polynomial against the $-x^4$ term, and factoring $x^4$ reduces to a bracket at most $19x^2\le19\cdot10^{-6}<1$ for $0<x\le10^{-3}$. The Lean 4.33.1 local checks of this polynomial and the abstract numerical sieve comparison passed in Phase 5. They do not constitute a fresh kernel replay of the analytic proof they normalize.
+
+We now give the complete eight-part Phase 6 account of the abstract selection and its exact implementation.
+%%REPORT:work/phase6/spine-B.report.md

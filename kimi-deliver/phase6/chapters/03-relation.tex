@@ -1,0 +1,50 @@
+\section{Relation to other expositions}
+
+\subsection{Banks: a compact architectural account}
+
+Banks \cite{Banks} is a 39-page account of the rewritten proof, including both Dirichlet characters. He proves the deductions connecting Theorems A, B, and C to the final prime and zero statements in Sections 3, 4 and 8, with Lemma 6.1 giving the remainder identity. Section 4 proves the abstract twisted-lattice determinant bound, and Section 8 proves the main inequality and the passage to real arguments.
+
+The complete deduction has an important exception. Proposition 3.2, the one-sided criterion, is only sketched because the underlying weak zero-density argument is outsourced to the formal development. In Section 7, Theorems A, B and C are stated and their proofs are outlined. Our entries corresponding to those deep proofs therefore remain at their local grades, unaffected by a citation to Banks.
+
+Banks is especially useful for the distinctions between covolume, index and twist. The index is charged twice because the determinant is quadratic. A twist may be chosen for each $p$-adic isomorphism and need not be an untwisted conjugate of a single character. Sizes are always measured with the trivial twist, whereas finite-place integrality can use a permitted local twist. This is exactly the conceptual setting of our `HeightLe`, `IndexLe` and fit-family declarations, though statement-by-statement comparison remains necessary.
+
+The paper also states that its own exposition is not certified by Lean, and its normalizations sometimes use the more extensive community edition rather than our compact file layout. It is a reliable read here as a description of its own contents, not as a proof that our prose or source has been independently reviewed.
+
+\subsection{Rubinstein's shortened outline v1.5.14}
+
+The obtained shortened outline is version 1.5.14, dated 11 December 2026. The linked v1.5.15 was not available when requested. Our column in Appendix \ref{sec:coverage} never silently refers to the later version.
+
+The first stages give Landau's criterion, the smoothed inert-prime sum, the residue signs and the zero-density choice. The text proves or sketches the analytic reduction and obtains the one-sided bound from the main inequality. It then states Theorems A, B and C and outlines their proofs in Sections 11 to 14. Its own introductory status says that every statement in those three sections is from Lean unless marked otherwise. So its broad outline of a seesaw, second moment or Hecke value identity has the status of an external guide to the formal source, not an independent full proof.
+
+Rubinstein's worked examples illustrate spheres of integers, an $8\times8$ Gram determinant, class sums and lifts between ranks one and two. Our examples play a different role: they test a declared inequality with small real parameters and do not purport to construct admissible data at the enormous scales used in the proof.
+
+One mathematical point from that outline deserves emphasis. The common constant in Theorems A and C is not calculated through any approximation. The comparison succeeds because it occurs on both sides. After it cancels, the other terms are absorbed by scale gaps. This is why a numerical factorial example does not amount to a numerical estimate of the global main height.
+
+\subsection{Rubinstein's zeta v1 and unavailable v2}
+
+The available zeta v1, dated 21 November 2026, concerns the older original architecture. Its Section I.10 status table says that reductions from the main estimate and the auxiliary estimates to RH are proved, but the main inequality (M) is not proved there. The auxiliary estimates and sets of columns receive partial constructions, while many deeper inputs remain quoted from Lean.
+
+That older architecture has two prime parameters, windows, a selection step and comparisons of slopes of lattices. Our compact code uses fixed auxiliary data at each large integer scale, no mesh or selected shift, and a product formula for Gram covolumes. Section I.10 of zeta v1 should not be used as though it covered the rewritten version declaration for declaration.
+
+The index describes zeta v2 as reducing (M) to thirteen numbered hypotheses. All four intended v2 and outline v1.5.15 PDF and TeX URLs returned 404 in the earlier pass. The official older URLs that we could obtain are logged. No alternative copy was found by the subsequent exact-filename web search. Consequently, no assertion is made here that any of those thirteen hypotheses has been matched or closed. The numerically precise summary is \textbf{0 of 13 audited, 13 not obtained}, not 0 of 13 proved.
+
+\subsection{Adriazola's JustRH manuscript and repository}
+
+Adriazola's JustRH manuscript is a readable account of the original release. It calls omitted specialized inputs landmines and is explicitly conditional on them. The cloned repository contains both the manuscript and audit documents. It is not all one certification claim.
+
+The older triage lists seventeen numbered hypotheses and one unnumbered condition feeding its then-current Theorem A. The current TeX has 21 numbered `hypothesis` environments, including auxiliary or alternative inputs. In current TeX, the former mass-formula Hypothesis 15.3 is Proposition 15.3 with a proof, followed by discussion of the ramified place above $2$. The earlier finite-correction hypotheses also appear now as a definition and a proved proposition rather than as hypothesis environments. Appendix \ref{sec:landmines} separates those version changes instead of quoting one frozen count for every revision.
+
+There are 21 numbered assumptions in the present comparison plus the unnumbered scalar condition and alternative budget conditions in Corollary 17.19. For each, our audit either gives an exact Lean line establishing the manuscript statement, which it cannot presently do, or leaves the match open. A candidate counterpart is not a closure. In particular, the formula $e_{\rm geo}\ge0$ in Hypothesis 17.18 is vacuously easy without the cost bound required by the downstream theorem, so existence of that scalar alone is not the needed arithmetic input.
+
+\subsection{Architecture need not match quantifiers}
+
+The JustRH second-pass comparison is explicit that its section-by-section matches with Sernau's edition are by role, not term by term. Its strongest differences are not cosmetic:
+\begin{enumerate}
+\item the older exposition works on windows and meshes, whereas the compact theorem holds eventually for all large integers $x$;
+\item the older selection fixes a shift $u_0$, whereas compact existence does not state a selected shift;
+\item the gap between nodes is different, and the manuscript itself identifies an incompatibility with the standard original source record;
+\item the vandiver-type cohomology discussion of the older route is replaced by other arguments in the shortened proof;
+\item the older route's slope comparisons are not the compact Gram-covolume inequality.
+\end{enumerate}
+
+We use the same source discipline for every row of Appendix \ref{sec:coverage}. Where a source merely dismisses a result by role, we describe that fact rather than insert an imaginary termwise correspondence. Where a section is proved by its author, the table still says only that this is the presentation provided there, not an independent verdict from this project.
