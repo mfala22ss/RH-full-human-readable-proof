@@ -55,6 +55,9 @@ Each blueprint entry has exactly these parts, in this order:
 | Rubinstein, Waterloo page | 265-page exposition, zeta case | working draft |
 | `~/prove2me-proofs/2026-12-05_grh-*` | the user's reading map, readers' guide and dissection | navigation only |
 
+## Paper standard (journal layout and vocabulary)
+The paper deliverable follows the PAPER STANDARD block in `kimi/PROMPT-phase2.md`: amsart, AMS front matter with MSC 11M26 / 11M06 / 68V20, theorem environments numbered by section, an informal-to-formal correspondence table, an AI-use disclosure, complete DOI-checked references, standard analytic number theory vocabulary, and clean latexmk/chktex/pdffonts gates. Never label it peer reviewed.
+
 ## Never
 - present an `inferred` entry as checked;
 - call the result "peer reviewed";

@@ -80,8 +80,46 @@ HARD RULES (all phase 1 rules still apply)
 
 DELIVERABLES (update in place, keep SHA256SUMS current)
 - blueprint/content.tex, entries.json, both graphs (PDF, DOT, SVG), blueprint.pdf, web/
-- paper/rh-grh-readable-proof.tex and .pdf (rebuilt)
+- paper/rh-grh-readable-proof.tex, .bib and .pdf, rebuilt to the PAPER STANDARD above
 - drafts/*.lean for W2 (if any), REVIEW-PACKET.md, updated GAPS.md, LEDGER.md, VALIDATION.*
+
+PAPER STANDARD (very important: the LaTeX and PDF must read like a journal article)
+Layout
+- Class: amsart, 11pt, letterpaper or a4paper, standard AMS margins. Packages: amsthm, amssymb,
+  mathtools, hyperref, cleveref, biblatex (style=alphabetic) or amsplain BibTeX.
+- Front matter: title; author line "Meshaal Alenezi" plus "with AI assistance (see Disclosure)";
+  abstract under 200 words saying what is proved, by whom (Alpoge, with Claude, 20 Nov 2026), and
+  what this paper adds (a readable route through the Lean proof); 2020 MSC: primary 11M26,
+  secondary 11M06, 68V20; 4 to 6 keywords.
+- Sections in this order: 1 Introduction (statement, history, prior verification, contribution,
+  outline); 2 Notation and conventions; 3 Overview of the argument; 4 to 6 Theorems A, B, C;
+  7 Background results used (with exact theorem numbers); 8 Correspondence between informal and
+  formal statements (a table: informal statement, Lean name, file:line at the pinned commit,
+  match or mismatch with explanation); 9 Limitations and open points (from GAPS.md and
+  REVIEW-PACKET.md); Disclosure of AI use (tools, versions, tasks); Data and code availability
+  (repo URLs and commit hashes); Acknowledgements; References.
+- Every result in a theorem, proposition, lemma, corollary or definition environment, numbered
+  by section; every proof in a proof environment ending with the QED box. Cross-refer with
+  \cref, never "see above". Every formal statement carries a hyperlink to its Lean line.
+- References: complete entries (authors, title, journal or publisher, volume, year, pages, DOI or
+  arXiv id), each DOI checked against Crossref. Cite by theorem number and page, not by book alone.
+Vocabulary and style
+- The standard terminology of analytic number theory (Davenport; Iwaniec and Kowalski) and of
+  automorphic forms; define every symbol at first use; one notation per object throughout.
+- Formal register: "we", present tense, short declarative sentences; no marketing words
+  ("groundbreaking", "remarkable"), no "clearly"/"obviously" unless the step is shown, no
+  rhetorical questions, no bullet lists inside proofs.
+- Hedged where it must be: say "the Lean proof establishes" for CHECKED content and "we have not
+  verified" for INFERRED content, inside the text where it occurs.
+- No em dashes or en dashes in prose; write "to" for ranges.
+- Never call the paper peer reviewed. Title page footnote: "Preprint. Drafted with AI
+  assistance; not refereed." A journal that requires human-authored manuscripts (e.g. Annals of
+  Formalized Mathematics) needs the human author to rewrite and take responsibility for it.
+Quality gates before you call the paper done
+- latexmk -xelatex (or -pdf) runs clean twice: no undefined references or citations, no
+  overfull hbox over 1pt, chktex with no errors. pdffonts shows every font embedded.
+- Render pages 1, the first page of Section 4, and the correspondence table to PNG and check them.
+- A one-page "Referee guide" appendix: what to check first, where each claim lives in Lean.
 
 STOP RULE
 Stop when every W1 entry is CHECKED or has a 3-attempt GAPS.md record, W2 to W5 are each done or
@@ -97,4 +135,5 @@ W3: edges kept a/b/c counts, deleted count
 W4: per citation match | differs | could-not-access
 W5: kappa answer; vacuity answers; REVIEW-PACKET.md question count
 GAPS: before 47 -> after N, top 5 remaining
+PAPER: page count, quality gates passed/failed, rendered pages checked
 WHAT ONLY A HUMAN EXPERT CAN NOW DO: the REVIEW-PACKET questions, as a list
