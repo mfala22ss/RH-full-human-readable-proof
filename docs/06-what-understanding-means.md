@@ -22,14 +22,14 @@ caveats**; it has **not yet explained the reasons** behind most steps. A "CHECKE
 "the prose matches the Lean", not "the prose explains the Lean".
 
 One more fact matters for credit. Much of the best overview in the paper already exists as
-Alpöge's own comments in the code (`src/New/Main.lean`, lines 60 to 115: "What cancels, and
+Alpöge's own comments in the code ([`src/New/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean), lines 60 to 115: "What cancels, and
 where", the list of scales, the error budget). The paper must say so and credit them.
 
 # 2. One step, three ways: the star inequality
 
 This is the step where the whole upper bound meets the whole lower bound.
 
-## 2a. What Alpöge's Lean says (abridged, `src/New/Main.lean:121`)
+## 2a. What Alpöge's Lean says (abridged, [`src/New/Main.lean:121`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121))
 
 ```
 lemma star_inequality {P} {D : Data P} : D.m * D.remainder ≤ D.logB ^ 2 * D.budget :=

@@ -68,22 +68,23 @@ figures (15 Dec 2026, 14:48 UTC) unless marked otherwise.
   - By label: 21 `spine-*`, 6 `ch1-*`, 8 `ch2-*`, 10 `ch3-*`.
   - By paper chapter: chapter 3 (data and analytic inputs) 10, chapter 4 (Theorems A and B) 12,
     chapter 5 (Theorem C) 16, chapter 6 (endgame) 7.
-  - By Lean folder: `src/New/Endgame` 12, `src/New/Main.lean` 5, `src/New/Data` 4,
-    `src/Main.lean` 2, `src/Lib` 2 (`Analytic`, `Weil`), and 20 spread over `src/New/Columns`,
+  - By Lean folder: [`src/New/Endgame`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame) 12, [`src/New/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean) 5, [`src/New/Data`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data) 4,
+    [`src/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean) 2, [`src/Lib`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib) 2 (`Analytic`, `Weil`), and 20 spread over [`src/New/Columns`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns),
     `Filling`, `Exchange`, `Selmer`, `Heights` (3 each), `Lift`, `Rows` (2 each), `TwistedHecke` (1).
   - Arrows by kind: 19 platform-import, 15 platform-decomposition, 9 transitive, 2 module-internal,
     14 expository-only. The first four are real proof dependencies; the 14 expository-only arrows
     are reading aids and carry no proof.
 - **Which.** Every step, with its declaration, file, node and grade, is in `docs/11-the-45-steps.md`.
-- **How it was mapped.** Kimi started at the final theorem in `src/Main.lean` and walked backward.
-  It followed the split that the compact edition's own `GUIDE.md` makes into Theorems A, B and C,
-  and kept a declaration as a step when the final result needs it. It stopped at `src/Lib`, the
+- **Links to the Lean.** Every Lean file and declaration named in this repo links to the file on GitHub, at the exact line, in the compact edition of Alpöge's proof ([lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact), commit 72fead1). The links are pinned to that commit, so line numbers stay correct if the repository changes. The compact edition is the one the map was built on; Alpöge's original 17-million-line release has different files and lines. Each of the 45 declarations was checked against a local copy of that commit on 16 Dec 2026, and every link was tested.
+- **How it was mapped.** Kimi started at the final theorem in [`src/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean) and walked backward.
+  It followed the split that the compact edition's own [`GUIDE.md`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md) makes into Theorems A, B and C,
+  and kept a declaration as a step when the final result needs it. It stopped at [`src/Lib`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib), the
   general library (69% of the lines), because that part is standard mathematics rather than the
   new argument. Each step was then linked to its file and line and to its Prove2Me node, and
   every arrow was labelled with one of the five kinds above.
 - **Why this way.** Backward from the goal means nothing is mapped that the proof does not use.
-  Following `GUIDE.md` keeps the authors' own structure instead of inventing one. Stopping at
-  `src/Lib` keeps the map to the part a referee has not seen before. Labelling arrows separates
+  Following [`GUIDE.md`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md) keeps the authors' own structure instead of inventing one. Stopping at
+  [`src/Lib`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib) keeps the map to the part a referee has not seen before. Labelling arrows separates
   what the Lean actually calls from what is only there to help a reader.
 - **Where.** `docs/11-the-45-steps.md` (the table), `docs/07-reading-the-graph.md` (how to read the
   graph), `phase2/blueprint.pdf` and `phase2/edge-kinds.json` (Kimi's originals), Prove2Me mission

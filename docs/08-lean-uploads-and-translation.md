@@ -41,7 +41,7 @@ words" can mean three very different things, and only the third gives understand
 1. **Size.** The compact edition is 112,827 lines in 794 files; 69% of it is background
    library (measured in `01-why-the-lean-proof-is-not-readable`).
 2. **The code hides the reasoning a person needs.** One Lean line can stand for a whole idea.
-   In the star inequality (`src/New/Main.lean:144`) the line
+   In the star inequality ([`src/New/Main.lean:144`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L144)) the line
    `linarith [le_of_mul_le_mul_left both d0]` is the moment the proof works: divide by the
    dimension and watch the huge main term cancel. Lean records it as one call to an automatic
    tool. Tactics such as `linarith`, `simp`, `field` and `grw` find the steps themselves and do

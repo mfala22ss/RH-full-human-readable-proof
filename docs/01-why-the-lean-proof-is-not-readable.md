@@ -19,9 +19,9 @@ Nobody reads 113,000 lines of Lean as an argument. A referee needs a few hundred
 
 | Part | Lines | Share | Role |
 |---|---|---|---|
-| Spine: `New/Main.lean`, `New/Endgame`, `New/Data` | 1,917 | 1.7% | the chain: main inequality, then the prime-error bound, then GRH, then RH |
-| Rest of `src/New` | 33,031 | 29.3% | the proofs of Theorems A, B and C, the new mathematics |
-| `src/Lib` | 77,850 | 69.0% | background missing from Mathlib: class field theory, p-adic Hodge theory, Shimura varieties, Siegel-Weil, theta correspondence |
+| Spine: [`New/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean), [`New/Endgame`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame), [`New/Data`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data) | 1,917 | 1.7% | the chain: main inequality, then the prime-error bound, then GRH, then RH |
+| Rest of [`src/New`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New) | 33,031 | 29.3% | the proofs of Theorems A, B and C, the new mathematics |
+| [`src/Lib`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib) | 77,850 | 69.0% | background missing from Mathlib: class field theory, p-adic Hodge theory, Shimura varieties, Siegel-Weil, theta correspondence |
 
 Two thirds of the proof is textbook-level background (ANALYSIS: in principle citable rather than
 re-explained), written out because Mathlib lacks it. Human readers would cite a textbook instead.

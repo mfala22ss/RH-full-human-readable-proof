@@ -19,13 +19,13 @@ around RH, not part of Alpöge's argument), **infrastructure** (tools other proo
 
 ### A2. Theorems A and C as their own nodes
 - `GRHLean.Data.short_forms` (Theorem A, node 3a093d8d, proof submission 9e7fbe04, ACCEPTED) and `GRHLean.Data.integral_forms_long` (Theorem C, node 7e9d17b1, submission 3af09556, ACCEPTED). Proofs reuse dbenbenn's accepted code (Apache-2.0, credited).
-- Adds to understanding: **core.** Before this, A and C existed only inside other proofs. Now each has a written statement, so the three main theorems of the source's `GUIDE.md` are visible as nodes.
+- Adds to understanding: **core.** Before this, A and C existed only inside other proofs. Now each has a written statement, so the three main theorems of the source's [`GUIDE.md`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md) are visible as nodes.
 - Limit: statements, not explanations of the proofs.
 
 ### A3. Reading map, readers' guide and dissection (comments and PDFs, 2026-12-05)
 - Reading map posted on the mission "Verifying the Alpöge-Claude Proof of the Riemann Hypothesis" ([ce25d912](https://prove2.me/missions/Verifying_the_Alp%C3%B6ge%E2%80%93Claude_Proof_of_the_Riemann_Hypothesis)): the dozen nodes that carry the argument, in order, with glosses.
 - Readers' guide: the proof as Gelfond-Schnirelman's size-against-divisibility run in reverse.
-- Dissection of `New/Main.lean`: the 204 lines that assemble the proof, part by part.
+- Dissection of [`New/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean): the 204 lines that assemble the proof, part by part.
 - Adds to understanding: **core.** These are the first plain-language accounts of the spine on the platform. Finding recorded: the hard strip $1/2 < \operatorname{Re} s \le 0.875$ of mission M16 rests on the Alpöge chain (an earlier draft said otherwise; corrected after an independent check).
 - Limit: navigation and interpretation; glosses are not checked by Lean.
 
