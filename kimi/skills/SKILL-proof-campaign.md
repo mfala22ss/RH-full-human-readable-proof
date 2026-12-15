@@ -10,6 +10,7 @@ description: Advance a formalisation target one verified step at a time, keep a 
 2. **Start working in your first message.** Your first action is a tool call (read the ledger, search), not a plan or a question.
 3. **Only ask the user when an action is public and not pre-approved, or the goal itself is unclear.** Otherwise decide, write one line saying what you assumed, and carry on.
 4. **Every target has an END POINT written before work starts.** If the target is already proved (check the ledger), say so in one line and pick the next open item from the ledger's "Genuinely open" list instead.
+5. **A proof of "X implies Y" must use X.** Never close it by importing an already-proved Y or a node whose statement already gives Y; it compiles and is ACCEPTED but proves nothing new (submission 8dbd017d on `AlpoGe.everyCharacter_of_row`, 15 Dec 2026, ignored the Row0b hypothesis and imported GRH). Before submitting: no `Variable name ... is not explicitly referenced` warning on any hypothesis, no hypothesis renamed to `_H`/`_` to hide it, no import that proves the conclusion outright. If X cannot be used yet, log the step as open in the ledger and do not submit.
 
 ## The loop: one step per iteration
 1. Read `LEDGER.md`. Pick the first item whose status is `todo`.

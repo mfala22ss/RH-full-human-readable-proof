@@ -43,6 +43,13 @@ HARD RULES
   Link existing nodes; never publish duplicates.
 - Never write "peer reviewed". The output is "AI-drafted, Lean-linked, not refereed".
 - No em dashes or en dashes in any output.
+- A proof of "X implies Y" must USE X. Never close it by importing an already-proved Y, or any node
+  whose statement already contains Y (e.g. GRH.dirichlet_zero_free_bound). Such a proof compiles and
+  gets ACCEPTED but explains nothing (this happened: submission 8dbd017d, AlpoGe.everyCharacter_of_row,
+  15 Dec 2026, ignored Row0b). Before submitting, check: (1) Lean prints no "Variable name `H` is not
+  explicitly referenced" warning for any hypothesis; (2) no hypothesis is renamed to `_H` or `_` to
+  silence that warning; (3) no import proves the conclusion outright. If you cannot use X yet, the step
+  is not done: record it in GAPS.md as open, do not submit.
 
 CHAPTERS (stop each one where src/Lib background begins)
 0 Spine: Main, Endgame, Data. Already explained by my mission; summarise it in 2 pages and link it.
