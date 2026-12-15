@@ -35,6 +35,27 @@ happen. Use docs/05-who-did-what.md in the repo rh-full-human-readable-proof as 
   it has no MSC codes, no keywords, no author line, no AI-use disclosure, and uses the word
   "beautiful". Fix all of these.
 
+GOAL 1.5: EXPLAIN, DO NOT ONLY TRANSLATE. THIS IS THE MOST IMPORTANT CHANGE.
+Phase 2's CHECKED proofs restate the Lean steps in maths symbols. That is translation, not
+explanation. Read docs/06-what-understanding-means.md in the repo: Section 2 shows the star
+inequality three ways (Lean, your phase 2 prose, a real explanation). From now on every step in
+the paper gets these eight parts, in this order:
+  1. Statement in plain words (no symbols in the first sentence).
+  2. Every object defined, with its Lean name and file:line.
+  3. Why this step is needed: what comes before it and what uses it.
+  4. The idea in a few sentences, before any algebra.
+  5. The proof, every inequality justified by a named earlier result.
+  6. A worked example with numbers computed in code (toy sizes allowed, labelled toy).
+  7. What breaks if each hypothesis is removed.
+  8. What is still unexplained, and what background would explain it.
+New status EXPLAINED = all eight parts present. CHECKED stays as the lower grade "prose matches
+the Lean". Report counts of EXPLAINED / CHECKED / INFERRED.
+Order: the spine first (about 10 steps: data setup, Theorems A, B, C as statements and roles,
+family lemma, star inequality, window lemma, Landau criterion, GRH, RH). Use Section 2c of
+docs/06 for the star inequality as written, adapting only to your notation.
+Alpöge's own code comments (src/New/Main.lean lines 60 to 115 and the module docstrings) already
+explain the architecture; quote and credit them wherever they supply part 3 or 4.
+
 GOAL 2: EXPLAIN MORE OF THE 17 INFERRED STEPS.
 Priority order: spine-level INFERRED entries first (those whose label starts with spine-), then
 Chapter 2, then Chapter 3. Same method and 3-attempt rule as phase 2 W1. For each entry left
@@ -59,7 +80,8 @@ PDFs rebuild with the PAPER STANDARD gates passing. Then print:
 
 ## Phase 3 report
 VERDICT: readable proof complete | incomplete (one sentence why)
-ENTRIES: 45 total / N CHECKED / M INFERRED   (phase 2: 28 / 17)
+ENTRIES: 45 total / E EXPLAINED / N CHECKED / M INFERRED   (phase 2: 0 / 28 / 17)
+SPINE: which spine steps are EXPLAINED
 GOAL 1: page numbers of the who-did-what section, the decoder and the simplified figure
 PAPER STANDARD: each gate pass/fail
 STILL INFERRED: label -> descriptive name -> exact Lean step -> knowledge needed
