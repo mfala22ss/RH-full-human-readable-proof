@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SCOPE = ["README.md", "docs/*.md", "derivations/*.md", "data/*.md",
+SCOPE = ["README.md", "docs/*.md", "derivations/*.md", "data/*.md", "playbook/*.md",
          "phase4/*.md", "phase5/*.md", "phase6/*.md"]
 LINK = re.compile(r"\[([^\]]*)\]\(([^)\s]+)\)")
 CODE = re.compile(r"`([^`\s]+)`")

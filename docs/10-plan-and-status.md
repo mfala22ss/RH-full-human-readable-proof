@@ -28,7 +28,7 @@ the record. Nothing new is uploaded to Prove2Me: that adds no certainty and no u
 |---|---:|---:|---:|---|
 | 1 | 0 | 22 | 23 | 45 steps mapped; 24 bookmark milestones on Prove2Me |
 | 2 | 0 | 28 | 17 | 30-page draft paper |
-| 3 | not reported | | | Original chat crashed at the 8 MB message limit; continued in a new chat |
+| 3 | 13 | 15 | 17 | Stated in chat at 07:18 UTC on 15 Dec, not delivered; the chat then hit the 8 MB message limit and work continued in a new chat |
 | 4 | | 32 combined | 13 | 8-agent swarm closed 4 hard gaps |
 | 5 | 15 | 21 | 9 | Closed ch3-ribet, ch2-energy, ch3-exchange (3 parts); 135-page paper |
 | 6 | 11 | 27 | 7 | Re-audit demoted 6 EXPLAINED (calculations cited, not shown); 2 more steps closed |

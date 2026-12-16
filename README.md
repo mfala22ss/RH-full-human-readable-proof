@@ -31,6 +31,7 @@ reviewed.
 | The readable paper | [`paper.pdf`](kimi-deliver/phase7/paper.pdf) (193 pp) and [`derivations.pdf`](kimi-deliver/phase7/derivations.pdf) (481 pp) |
 | One step at a time | [The 45 steps](docs/11-the-45-steps.md) and [one page per step](derivations/README.md) |
 | Who did what | [docs/05](docs/05-who-did-what.md) |
+| To run the same method on another proof | [The playbook](playbook/README.md), and [docs/13](docs/13-method-and-lessons.md) for why each rule is there |
 
 ## What is left
 
@@ -60,7 +61,7 @@ Grades: **INFERRED** means a summary only; **CHECKED** means the prose matches t
 |---|---|---|---|
 | 1 | 0 / 22 / 23 | Mapped 45 steps and 59 arrows | [`phase1/FINAL-REPORT.md`](phase1/FINAL-REPORT.md) |
 | 2 | 0 / 28 / 17 | 30-page paper, blueprint, citation audit, arrow kinds | [`phase2/`](phase2/FINAL-REPORT.md) |
-| 3 | not reported | Introduced EXPLAINED; chat hit its size limit | [chat export](openmath-chats/pathway-rh-chat.md) |
+| 3 | 13 / 15 / 17 (stated in chat 15 Dec 07:18 UTC; phase not delivered) | Introduced EXPLAINED; chat hit its size limit | [chat export](openmath-chats/pathway-rh-chat.md) |
 | 4 | 32 combined / 13 | Eight-agent swarm on the hardest gaps | [`phase4/SWARM-SUMMARY.md`](phase4/SWARM-SUMMARY.md) |
 | 5 | 15 / 21 / 9 | Closed `ch3-ribet`, `ch2-energy`, `ch3-exchange` | [`phase5/SUMMARY.md`](phase5/SUMMARY.md), [delivery](kimi-deliver/phase5/REPORT.md) |
 | 6 | 11 / 27 / 7 | Re-audit demoted 6; compared other write-ups | [`phase6/SUMMARY.md`](phase6/SUMMARY.md), [delivery](kimi-deliver/phase6/README.md) |
@@ -101,7 +102,8 @@ checksums; its manifest is byte-identical to the one in the zip.
 | [`kimi-work/`](kimi-work/README.md) | Kimi's working folders: the phase 4 swarm and the work for phases 2 to 6 |
 | [`kimi/`](kimi/PROMPT.md) | The prompts given to Kimi ([phase 2](kimi/PROMPT-phase2.md), [3](kimi/PROMPT-phase3.md), [5](kimi/PROMPT-phase5.md), [6](kimi/PROMPT-phase6.md), [7](kimi/PROMPT-phase7.md)) the [skills](kimi/skills/SKILL-human-proof-blueprint.md) it reads first, and the [house style](kimi/STYLE.md) for the section reviews |
 | [`phase1/`](phase1/FINAL-REPORT.md) to [`phase6/`](phase6/SUMMARY.md) | Kimi's per-phase reports |
-| [`openmath-chats/`](openmath-chats/pathway-rh-chat.md) | Chat exports: [phases 1 to 3](openmath-chats/pathway-rh-chat.md), [3 to 7](openmath-chats/pathway-rh-continuation-chat.md), [phase 7 delivery](openmath-chats/pathway-rh-continuation-tail-chat.md), [paper review](openmath-chats/paper6-review-chat.md) |
+| [`playbook/`](playbook/README.md) | Reusable kit for any verified Lean proof without a readable version: [one master prompt](playbook/MASTER-PROMPT.md), [skill](playbook/SKILL-lean-to-readable-proof.md), [style template](playbook/STYLE-TEMPLATE.md) ([PDF](playbook/PLAYBOOK.pdf)) |
+| [`openmath-chats/`](openmath-chats/pathway-rh-chat.md) | Chat exports: [RH & GRH, before the project](openmath-chats/rh-grh-chat.md), [phases 1 to 3](openmath-chats/pathway-rh-chat.md), [3 to 7](openmath-chats/pathway-rh-continuation-chat.md), [phase 7 delivery](openmath-chats/pathway-rh-continuation-tail-chat.md), [paper review](openmath-chats/paper6-review-chat.md); all reviewed in [docs/13](docs/13-method-and-lessons.md) |
 | [`releases/`](releases/) | [The phase 7 bundle as downloaded](releases/rh-grh-readable-form-kimi-k3.1-pro-phase7.zip), and the [superseded phase 6 guided reading](releases/guided-reading-phase6/rh-grh-guided-reading.pdf) (75 pp), [section 1 review zip](releases/section-01-soundness-review-kimi-k3.1-pro.zip) |
 | [`data/`](data/entry-check-2026-12-16.md) | [Entry check output](data/entry-check-2026-12-16.md), [section 1 recheck](data/section-01-recheck-2026-12-16.md), [Prove2Me inventory](data/prove2me-inventory-2026-12-15.json), [Prove2Me mission screenshots](data/prove2me-grh-mission-2026-12-16/04-milestones.png) |
 | [`scripts/`](#scripts) | The two scripts below |
@@ -124,6 +126,7 @@ checksums; its manifest is byte-identical to the one in the zip.
 | 10 | [Plan and status](docs/10-plan-and-status.md) ([PDF](docs/10-plan-and-status.pdf)) | The seven steps, grades by phase, open issues |
 | 11 | [The 45 steps](docs/11-the-45-steps.md) ([PDF](docs/11-the-45-steps.pdf)) | Every step with its Lean declaration, node and grade |
 | 12 | [Verification](docs/12-verification.md) ([PDF](docs/12-verification.pdf)) | Proof status from primary sources; check of the prose against the Lean |
+| 13 | [Method and lessons](docs/13-method-and-lessons.md) ([PDF](docs/13-method-and-lessons.pdf)) | How the four Open Math conversations reached this point; what worked, what cost re-prompts and compute |
 | A | [Node ids](docs/APPENDIX-node-ids.md) | All 170 Prove2Me node ids and 4 mission links |
 
 ## Scripts
