@@ -94,6 +94,48 @@ The proof and this project's notes also live on [Prove2Me](https://prove2.me). E
 Our submissions, the background missions on primes by last digit, the other RH missions and the
 remaining Formalpedia searches are in [docs/14](docs/14-prove2me.md).
 
+## Related repositories and papers
+
+Many groups are working on the same proof. The full comparison, checked on 16 December 2026, is in
+[docs/15](docs/15-related-work.md); all 379 GitHub repositories found are listed in
+[`data/related-repos-2026-12-16.tsv`](data/related-repos-2026-12-16.tsv).
+
+**Where the proof itself lives**
+
+| Version | Repository | What it is | Relation to this repository |
+|---|---|---|---|
+| Alpöge's original, 20 Nov 2026 | Announced at [alpo.ge/remark.pdf](https://alpo.ge/remark.pdf); kept on the `original` and `alpoge` branches of [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis), and unchanged in [homeowmorphism/riemann-hypothesis-original](https://github.com/homeowmorphism/riemann-hypothesis-original) | 175,187 files, about 17.4 million lines, no comments | Not followed here |
+| The compact rewrite, 25 Nov 2026 | [lsernau/grh-lean](https://github.com/lsernau/grh-lean) by Luke Sernau, colleagues at Anthropic and Claude | Two editions at commit `72fead1`: `grh/` (readable, about 300,000 lines) and `grh-compact/` (about 76,000 lines), same five theorems | **This repository follows `grh-compact/` only** |
+| Community cleanup | `main` of [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) | Since 25 Nov, a copy of the readable edition `grh/` at `72fead1`, being tidied towards Mathlib style | Same commit, other edition |
+
+**The closest relatives** (more in [docs/15](docs/15-related-work.md) section 3; the comparisons are this repository's reading of their READMEs)
+
+| Repository | What it has | How it differs from this one |
+|---|---|---|
+| [yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis) | A 337-page natural-language proof of Dirichlet GRH | Same edition and commit; one continuous manuscript, with no per-step grades |
+| [jimjamzola/RH-Alpoge-Reconstruction](https://github.com/jimjamzola/RH-Alpoge-Reconstruction) | Reconstructions, including 117 pages from the readable edition, with "landmines" marked | Readable edition, not compact; already compared by Kimi |
+| [mrubinst/alpoge-claude-rh-explained](https://github.com/mrubinst/alpoge-claude-rh-explained) | Rubinstein's 61-page outline in classical language | Different route; 0 of his 13 hypotheses closed, 5 partial, 8 open against ours |
+| [nasqret/riemann-rev](https://github.com/nasqret/riemann-rev) | Dashboard, map and a draft layered write-up | Covers both versions; draft, not step-graded |
+| [adjoint-functor/theta-periods-to-rh-reader](https://github.com/adjoint-functor/theta-periods-to-rh-reader) | Reading edition and proof map | Also on `grh-compact`; aims to shorten steps with literature theorems |
+| [tamnd/grh-lean-handbook](https://github.com/tamnd/grh-lean-handbook), [tamnd/riemann-handbook](https://github.com/tamnd/riemann-handbook) | Textbooks for students | Readable edition and original respectively |
+| [rh-lean-roadmap/rh-lean-roadmap](https://github.com/rh-lean-roadmap/rh-lean-roadmap) | An exposition and source index, book on Zenodo | Original release |
+| [Sidler4Hare/alpoge-claude-rh-reconstruction](https://github.com/Sidler4Hare/alpoge-claude-rh-reconstruction) | A 329-page reconstruction | Original; its main theorem is conditional |
+| [slatinwine/grh-lean-guide](https://github.com/slatinwine/grh-lean-guide) | Chinese guide, lemma-by-lemma account, build report | Same edition; much shorter |
+
+**Papers since the announcement that write the proof in natural language** (arXiv, from 20 Nov 2026)
+
+| Paper | Similar to this repository? |
+|---|---|
+| Liu, [arXiv:2611.38136](https://arxiv.org/abs/2611.38136), a complete written proof of Dirichlet GRH | Same arrangement as the compact edition, but written "without reference to any part of the Lean formalization"; this repository ties every step to Lean |
+| Zhou, Terzopoulos and Wu, [arXiv:2612.13303](https://arxiv.org/abs/2612.13303), compressing the Lean proof for a graduate-student reader | Closest in method: AI-written, unit by unit, each unit tied to Lean, plus a roadmap; they also rebuild each unit in Lean |
+| Banks, [arXiv:2612.09198](https://arxiv.org/abs/2612.09198), an expository account | Same aim; Theorems A, B and C sketched, which is where this repository also uses named deep inputs |
+| Holtz, [arXiv:2612.03144](https://arxiv.org/abs/2612.03144), *The Riemann Hypothesis for humans* | Matches only the endgame; leaves the arithmetic bound underived, as it says |
+| Askianakis, [arXiv:2612.00887](https://arxiv.org/abs/2612.00887), the proof's steps traced to earlier work | Complementary: traces the deep inputs to the literature, which this repository does not |
+| Adriazola, [arXiv:2612.19682](https://arxiv.org/abs/2612.19682); Dehaye and Fröhlich, [arXiv:2612.04205](https://arxiv.org/abs/2612.04205) | Partial: a sharper final criterion; a condensed rewrite of selected parts |
+
+Audits, history papers and claimed extensions are in [docs/15](docs/15-related-work.md) section 7.
+None of these works has been refereed, and nothing here checks whether they are correct.
+
 ## Status
 
 | Question | Answer | Evidence |
@@ -118,6 +160,7 @@ remaining Formalpedia searches are in [docs/14](docs/14-prove2me.md).
 | One step at a time | [The 45 steps](docs/11-the-45-steps.md) and [one page per step](derivations/README.md) |
 | Who did what | [docs/05](docs/05-who-did-what.md) |
 | Everything on Prove2Me: missions, milestones, our notes and submissions, Formalpedia | [docs/14](docs/14-prove2me.md) |
+| Other repositories and papers on the same proof, and how they differ | [docs/15](docs/15-related-work.md) |
 | To run the same method on another proof | [The playbook](playbook/README.md), and [docs/13](docs/13-method-and-lessons.md) for why each rule is there |
 
 ## What is left
@@ -190,6 +233,7 @@ Grades: **INFERRED** means a summary only; **CHECKED** means the prose matches t
 | 12 | [Verification](docs/12-verification.md) ([PDF](docs/12-verification.pdf)) | Proof status from primary sources; check of the prose against the Lean |
 | 13 | [Method and lessons](docs/13-method-and-lessons.md) ([PDF](docs/13-method-and-lessons.pdf)) | How the four Open Math conversations reached this point; what worked, what cost re-prompts and compute |
 | 14 | [Prove2Me links](docs/14-prove2me.md) | Every Prove2Me link for this project: missions, milestones, notes, submissions, RH and GRH nodes, collections, Formalpedia |
+| 15 | [Related work](docs/15-related-work.md) ([PDF](docs/15-related-work.pdf)) | Alpöge's original, the compact rewrite, the other readable reconstructions, verification repos, and the papers since 20 Nov 2026, each compared with this repository |
 | A | [Node ids](docs/APPENDIX-node-ids.md) | All 170 Prove2Me node ids and 4 mission links |
 
 ## Scripts
