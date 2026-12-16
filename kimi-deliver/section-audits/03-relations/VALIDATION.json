@@ -1,0 +1,112 @@
+{
+  "section": 3,
+  "title": "Relation to other expositions",
+  "house_style": "STYLE.md at project root",
+  "status": "complete_local_review_with_open_dependencies",
+  "review_boundary": "Deduction roles are compared with Banks, Rubinstein’s outline and zeta paper, and Adriazola’s manuscript, without treating different objects or quantifier orders as the same theorem.",
+  "status_is_independent_referee": false,
+  "global_compact_replay": false,
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "references": {
+    "guided_paper": "deliver/phase7/paper.pdf",
+    "derivations": "deliver/phase7/derivations.pdf",
+    "phase7_supplement_bundle_start": 307
+  },
+  "pages": 4,
+  "log_metrics": {
+    "overfull_hbox": 0,
+    "underfull_hbox": 4,
+    "overfull_vbox": 0,
+    "underfull_vbox": 0,
+    "fatal_errors": 0,
+    "missing_characters": 0,
+    "unresolved_references": 0,
+    "rerun_required": 0
+  },
+  "fonts": {
+    "rows": 22,
+    "all_embedded": true
+  },
+  "format_checks": {
+    "theorem_environment_begin_end_match": true,
+    "all_opendeplisted_in_readme": true,
+    "em_or_en_dashes": 0,
+    "prohibited_word_matches": [],
+    "quot_sound_exception": "Axiom identifiers are exempt as required source names.",
+    "raw_markdown_markers": 0
+  },
+  "lean": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "exit_code": 0,
+    "command": "lean -DautoImplicit=false deliver/section-audits/03-relations/section-03.lean",
+    "axiom_reports": 1,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "placeholders": false,
+    "custom_axioms": false,
+    "imports_compact": false
+  },
+  "open_dependencies": [
+    {
+      "number": "2.1",
+      "description": "The proof details of Theorems A to C assigned by Banks’s outline to the formal development are not supplied as an independent ordinary proof in this review.",
+      "scope": "Data.short_forms, Data.enough_forms and Data.integral_forms_long."
+    },
+    {
+      "number": "4.2",
+      "description": "An exact declaration-, quantifier- and witness-level correspondence for all thirteen Rubinstein v2 hypotheses has not been supplied.",
+      "scope": "H0, H1, H4, H7 and H12 remain narrower partial comparisons."
+    },
+    {
+      "number": "5.1",
+      "description": "Common definition, quantifier and scalar witnesses for the original-window hypotheses and alternative budget branches have not been established.",
+      "scope": "The original manuscript assemblies and Corollary 17.19."
+    },
+    {
+      "number": "6.1",
+      "description": "No global compact Lean 4.35.0 replay or independent referee approval is supplied by this comparison.",
+      "scope": "Source locations were inspected at commit 72fead1."
+    }
+  ],
+  "errors_corrected_in_this_journal_revision": [
+    "The partial indices are data for the recorded comparison, not a new theorem about v2.",
+    "No additional closed-by-compact claim is inferred from the companion’s computed index counts."
+  ],
+  "limitations": [
+    "This is local self-review, not independent referee approval.",
+    "No global compact Lean 4.35.0 replay or main-theorem axiom printout was performed.",
+    "Every open dependency listed in this section remains explicitly open; the local companion proves only its stated deductions."
+  ],
+  "visual_inspection": {
+    "sampled_pages": [
+      3
+    ],
+    "rendered_pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Text extraction covers all four pages. Visual inspection was limited to the sampled pages and does not replace proof review."
+  },
+  "bundle": {
+    "file": "section-03.zip",
+    "member_count": 16,
+    "includes": [
+      "PDF",
+      "TeX",
+      "Lean",
+      "README.md",
+      "VALIDATION.json",
+      "lean-check.log",
+      "lean-version.txt",
+      "gates/",
+      "SHA256SUMS",
+      "sha256-verify.txt"
+    ],
+    "self_included": false
+  }
+}

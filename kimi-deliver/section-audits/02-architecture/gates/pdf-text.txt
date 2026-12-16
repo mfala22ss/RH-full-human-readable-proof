@@ -1,0 +1,214 @@
+                               SECTION 2: FORMAL REVIEW
+                  ARCHITECTURE BEFORE THE MACHINERY
+
+                      LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+       Abstract. We review the covolume comparison, the rank-one complex-multiplication model,
+       the local prime-weight construction and the admissible scales. The elementary consequences are
+       proved here, while existence and analytic estimates are cited to their precise Lean declarations
+       or marked as open dependencies. Every heuristic explanation is separated from proof.
+
+
+
+
+                                   1. The covolume comparison
+
+Definition 1.1 (Covolume model). Let Λ be a lattice in a Euclidean space of positive dimension d,
+and let y1 , . . . , yd be independent vectors in Λ. We use the covolume-height comparison hypothesis
+                                     edh ≤ det(hyi , yj i)i,j ≤ ed(h−ρ) ,                                 (1)
+where the upper member is the product-of-norms comparison after kyj k2 ≤ eh−ρ . The left
+member is the comparison with a lattice basis. We do not call the displayed inequality part of
+one_determinant until its additional local hypotheses have also been supplied.
+Lemma 1.2 (Cancellation of positive dimension). Under (1), ρ ≤ 0.
+
+Proof. The positive exponential yields dh ≤ d(h − ρ).      Cancellation of the positive
+dimension gives ρ ≤ 0. The same formal deduction is verified in the companion by
+Section02.covolume_rho_nonpos. The latter assumes the scalar inequality; it does not prove
+the covolume inequality in Definition 1.1.                                              
+Remark (Comparison with the source). The source has more than this model. Its the-
+orem one_determinant is at src/New/Heights/OneDeterminant.lean:129.            The lower
+comparison is formulated using a nonzero Gram determinant of independent vectors, and
+the height formula is α + 2δ + kg. Auxiliaries complete the selected family to a basis by
+exists_extend_basis_of_span_eq_top at src/New/Heights/OneDeterminant.lean:117.
+The corresponding compact lower bound is Data.integral_forms_long at src/New/Endgame/
+LongForms.lean:63; the external description and the compact declaration are not identified
+without checking their objects.
+Lemma 1.3 (Reciprocal square formula). For each real a, (a2 )−1 = (a−1 )2 . Here inversion has
+its usual real meaning at nonzero a and its Lean convention 0−1 = 0 at a = 0.
+
+Proof. For a = 0, both members are 0. For a 6= 0, multiplication of the two members by a2 gives
+1. The verified companion theorem is Section02.inverse_square_eq_inverse_squared. We
+use this formula only for the quadratic factor in a determinant ratio, not to assert nonvanishing
+of the denominator of an arbitrary quotient.                                                   
+Definition 1.4 (Height bound and lift volume). The predicate HeightLe(c, y) is defined in src/
+New/Heights/Heights.lean:21. For a twist ϑ, its lift volume is
+                        liftVolume(ϑ, j) = ((goodLift(ϑj , j). normDet) : C)2 ,
+as in src/New/Rows/RowVolume.lean:23. Its nonzero auxiliary factor is a term of the height
+formulation; it is not identified with the sequential scalar reviewed below.
+  Date: 16 December 2026.
+                                                      1
+2                      LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+Proposition 1.5 (Chain-volume factorization and nonvanishing). There exists a scalar family
+c(ϑ) with D.z(ϑ) 6= 0 and
+                                            m
+                                            Y
+                                          d
+                          D.z(ϑ) = kc(ϑ)k     liftVolume(ϑ, j).
+                                                 j=1
+This conclusion is      from    Data.volume_iota_eq_prod_liftVolume           in   src/New/Rows/
+RowVolume.lean:37.
+Remark (Faithfulness). The proof uses injectivity through kernel calculations. By contrast,
+one_square in src/New/Exchange/OneSquare.lean:59 provides constants C, κ with κ allowed
+to be zero, and a separate denominator c 6= 0 carrying the norm identity prescribed there.
+Neither κ 6= 0 nor |κ/c| = 1 follows from their existence. The compact height bound
+Data.integral_forms_long uses Proposition 1.5, rather than replacing it with a nonzero
+sequential scalar.
+Proposition 1.6 (Product formula bound). If HeightLe(c, 1) holds for the constant family 1,
+then c ≥ 0. This is HeightLe.nonneg at src/New/Heights/Heights.lean:65.
+Remark (Faithfulness). The conclusion is not that every local height term is nonnegative. It is
+used after reciprocity of the two volume ratios at src/New/Endgame/LongForms.lean:66, where
+their product is the constant family 1.
+
+                       2. Rank-one complex-multiplication model
+
+Remark (Heuristic). William D. Banks, The Alpoge-Claude proof of the Riemann Hypothesis,
+2026, Section 2.3, studies derivatives αj of an inverse formal logarithm for an elliptic curve with
+complex multiplication. His equation (2.1) records a conjugate-size bound
+                                    2 log |αj | ≤ 2 log j! + O(j).
+For an inert prime of good reduction, divisibility supplies a leading exponent j(p−1 + p−3 + p−5 +
+· · · ), with explicit corrections. Under αj 6= 0 and the stated prime and error assumptions, the
+product formula leads to an inequality of the form in his equation (2.2).
+  The source subsection explicitly labels this development heuristic. The irregular primes, the
+case αj = 0, the remaining error bounds and the factor-of-two discrepancy require further hy-
+potheses and work. We cite it only to explain the change in normalizations used later, not as a
+proof of the prime sum estimate in the compact development.
+Remark (Faithfulness). The full compact local problem instead uses norm_schurJet_le at src/
+New/Curve/JetDivisibility.lean:57. It includes the selected null-cone data, the charge fil-
+tration, the local valuation and the box normalization. The single-curve discussion in Remark 2
+does not establish those inputs. It also supplies no substitute for determinant nonvanishing or
+for the number of lifts in the height comparison.
+
+                  3. The partner and the prime-weight construction
+
+Definition 3.1 (Top, partner and the positive-part operator). Write pd for the fixed prime
+P.d of the parameter record, and p for a prime used in the local ask; these two roles need
+not be equal. A place τ is called top when its class modulo N0 is 1, following src/New/Data/
+AdmissibleData.lean:127. At a local prime power pe , its partner is −pe τ . For real u, let
+(u)+ := max(u, 0). The partner notation enters src/New/Curve/LiveSum.lean:19. We reserve
+d for row dimension and use pd for the fixed prime of the parameter record.
+Lemma 3.2 (The top congruence). If τ ≡ 1 (mod N0 ) and −pe τ ≡ −1 (mod N0 ), then pe ≡ 1
+(mod N0 ).
+
+Proof. Substitution of τ = 1 yields −pe = −1 in the relevant residue ring. Negation gives pe = 1.
+This is Section02.partner_residue_identity in the companion. It is not used to assert the full
+finite-place factorization without the prime and place hypotheses that the source also requires. 
+                                   SECTION 2: FORMAL REVIEW                                       3
+
+Lemma 3.3 (The partner cap). For all real u, v, u − min(u, v) = (u − v)+ .
+
+Proof. If u ≤ v, both members vanish. If v ≤ u, both members are u − v. This is
+Section02.partner_cap_identity in the companion. It expresses bounded occurrences of a
+partner monomial, not the full valuation computation that instantiates it.          
+Definition 3.4 (Local ask). For a nonzero natural exponent e satisfying e odd or p = pd , and
+for real y, the local ask at a place σ is
+                                                           
+                                 1 − χpd (p) X y         e
+                                                   − w(−p σ)    ,
+                                      2         pe            +
+                                           e≥1
+
+with the other terms set to zero. Here w is Data.nominalWeight, and the rational prime p is
+the local prime, not the fixed prime pd whose character supplies the factor. This is src/New/
+Curve/LiveSum.lean:19. The term forcedPart is the sum over all infinite places of this ask at
+nominal weight, as in src/New/Curve/LiveSum.lean:24.
+Remark (Faithfulness of the weights). The source order y/pe − w is positive-part after stage-of-
+place substitution, so Lemma 3.3 supplies its first algebraic interpretation. Rounded weight data
+replace schematic a/x and a/x1 factors: a is a rounded multiple of xb, and w uses rounded thick
+and nonthick levels. No literal identity between the schematic factors and every displayed local
+ask is claimed. The actual jet-exponent lower estimate is Data.le_jetExponent at src/New/
+Columns/JetExponentBound.lean:168, not a consequence of elementary algebra alone.
+Definition 3.5 (Remainder). The remainder is           τ ∈tops (primeSum(a, τ ) − mainAsk) in src/
+                                                     P
+New/Endgame/ShortAndEnough.lean:42. Let T count thick places and A count tops; thick place
+means membership in the field Data.thick at src/New/Data/AdmissibleData.lean:26.
+Definition 3.6 (Prime error and its moduli). For a modulus M , prime error is the weighted
+prime-sum correction primeError(pd , M, x) defined at src/New/Endgame/PrimeError.lean:38.
+We write RM (x) for this function. Its finite-prime normalization uses λpd ,M (ν) = Λ(ν)(1−χpd (ν))
+for ν ≡ 1 (mod M ) and zero otherwise; Λ denotes the von Mangoldt function. The mean term
+logDerivMean(pd , M, s) is defined at src/New/Endgame/PrimeError.lean:33.
+Proposition 3.7 (Remainder as a prime-error expression). The identity
+                                                                
+                       R = a T (RN0 (x) − RN0 (x1 )) + AR1 (x1 )
+is verified in src/New/Endgame/ShortAndEnough.lean:86. The notation RN0 and R1 denotes
+prime error for the respective moduli; its definition is src/New/Endgame/PrimeError.lean:38.
+Remark (Faithfulness). The normalizations use summation over tops, congruence filtering
+and cancellation of expected terms, rather than cancellation of a single prime sum. This
+preserves the different roles of x and x1 . The prime error definition uses logDerivMean at src/
+New/Endgame/PrimeError.lean:33; its finite-prime formula is verified at src/New/Endgame/
+PrimeError.lean:60. Corollaries derived from this identity must retain the two cutoffs.
+
+                             4. Data, scales and denominators
+
+Definition 4.1 (Admissible data, thick density and level). A term D : Data(P ) has fields
+logX, logB, logX1 , s, m, r and a finite set thick, together with the fields in src/New/Data/
+AdmissibleData.lean:22. The scales are x = elogX       √ , x1 = e √ and b 5 = e
+                                                                    logX1            logB . In
+particular, m and r are natural integers satisfying x ≤ m ≤ 2 x and x ≤ r ≤ 3x5 .
+The level N is the chosen prime in src/New/Seesaw/IndexTypes.lean:145. Verification
+that this choice is prime occurs at src/New/Seesaw/IndexTypes.lean:149, rather than
+through an extra numerical premise. The row dimension is d = finrankC (rows), as stated in
+src/New/Trace/GoodIdempotent.lean:121,commit72fead1.
+Lemma 4.2 (The power-tower identity). If m = 2e+1 and s = (e + 1)22, then 2s = m22 .
+4                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+Proof. Substitution gives 2(e+1)22 = (2e+1 )22 . This is the source field m_pow, isolated as
+Section02.tower_power_identity in the companion.                                          
+Lemma 4.3 (Thick-place ratio). Assume log b > 0, T > 0, and that the number of tops divided
+by log b is at most T . Then
+                                    #tops
+                                            ≤ log b.
+                                       T
+Proof. The assumption becomes #tops ≤ T log b after multiplication by the positive log b. Divi-
+sion by the positive T gives the required inequality. This is Section02.top_thick_ratio_le_log
+in the companion. The assumption excludes an empty thick set; it is not derived from the nota-
+tion.                                                                                        
+Proposition 4.4 (Existence of admissible data). For sufficiently small positive ε, for every
+sufficiently large x there is D : Data(P ) with D.x = x, log(D.x1 ) = xε/6 , (106 log x)2 ≤
+log(D.x1 ), log(log D.b) = ε log x, and 2s / log b ≤ #thick. This is exists_data at src/New/
+Data/DataExist.lean:49.
+Remark (Faithfulness). Existence is eventual in x. No finite numerical instance implies the full
+data package. Positive row dimension follows from the filling theorem in src/New/Endgame/
+ShortAndEnough.lean:173, not from the rank interval itself. The scale inequalities then support
+D.le_of_hasLogBound in the main inequality, at src/New/Main.lean:143. These steps are
+distinct from the mere size comparisons in this section.
+
+                              5. Register of open dependencies
+
+Open dependency 5.1 (Full local valuation argument for the model case). The rank-one model
+requires its precise curve, derivative nonvanishing, split-reduction restrictions, conjugate-size es-
+timates and exceptional term estimates. Those are not established here. Heuristic Remark 2
+reports only the published model of Banks, equation (2.1), and does not discharge the implica-
+tions needed for compact estimates. For the actual local estimate we use norm_schurJet_le,
+cited at src/New/Curve/JetDivisibility.lean:57, rather than calling this model complete.
+Open dependency 5.2 (Complete source proof of the covolume application). The compact
+result Data.integral_forms_long at src/New/Endgame/LongForms.lean:63 depends on deter-
+minant nonvanishing, completion, local twist conditions, index matrices and product formula.
+An expanded ordinary-mathematical treatment of these is not reproduced in this section. The
+abstract comparison of Definition 1.1 is not offered as a replacement for that treatment.
+Open dependency 5.3 (Independent replay). The compact project at Lean 4.35.0 was not glob-
+ally replayed in this review. The local file section-02.lean was compiled under Lean 4.33.1,
+while source references were inspected at commit 72fead1. No declaration named here is repre-
+sented as independently verified by an external referee.
+Remark (Document and derivation references). The guided source is deliver/phase7/paper.pdf,
+pp. 5 to 7. Data construction and chain factorization appear in deliver/phase7/derivations.pdf,
+pp. 321 and 327; the prime bound occurs at p. 338, product formula at p. 367, and the
+deep-input register at p. 473. The new supplement begins at p. 307. These locations identify
+evidence, not an additional independent proof.
+Remark (Companion record). The command lean -DautoImplicit=false section-02.lean
+returned zero under Lean 4.33.1. Six proof-checking declarations are reported in lean-check.log.
+Each uses no more than propext, Classical.choice and Quot.sound; only propext is present in
+Section02.tower_power_identity. The six results prove the local algebraic deductions sketched
+above, not the underlying complex analytic or automorphic objects.
+

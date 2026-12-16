@@ -27,7 +27,7 @@ The agent runs steps 1 to 9 under the master prompt; the supervisor runs 10; hum
 | 7. Repair and close | agent, P5 | Fix demotions; close INFERRED; record blockers | `GAPS.md` |
 | 8. Assemble | agent, P6 | Paper, evidence, referee packet, TL;DR, all generated from `entries.json` | `deliver/phase6/` |
 | 9. Review by section | agent, P7 | Correctness of each section given named premises | `deliver/section-audits/` |
-| 10. Verify independently | supervisor | The checks below, on every delivery | a dated record, e.g. [`data/section-01-recheck-2026-12-16.md`](../data/section-01-recheck-2026-12-16.md) |
+| 10. Verify independently | supervisor | The checks below, on every delivery | a dated record, e.g. [`data/section-audits-recheck-2026-12-16.md`](../data/section-audits-recheck-2026-12-16.md) |
 | 11. Status from primary sources | supervisor | What the formal verification does and does not establish, with citations | a verification document |
 | 12. Human review | a referee | The only step that makes the exposition trusted | not automatable |
 

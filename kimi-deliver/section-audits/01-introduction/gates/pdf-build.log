@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian)  (format=lualatex 2026.10.2)  16 DEC 2026 06:32
+This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian)  (format=lualatex 2026.10.2)  16 DEC 2026 07:33
  restricted system commands enabled.
  file:line:error style messages enabled.
 **deliver/section-audits/01-introduction/section-01.tex
@@ -460,40 +460,42 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 (/usr/share/texlive/texmf-dist/tex/latex/xurl/xurl.sty
 Package: xurl 2022/01/09 v 0.10 modify URL breaks
 )
+\c@theorem=\count346
+
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-luatex.def
 File: l3backend-luatex.def 2025-10-09 L3 backend support: PDF output (LuaTeX)
-\l__color_backend_stack_int=\count346
+\l__color_backend_stack_int=\count347
 Inserting `l3color' in `luaotfload.parse_color'.)
-(./.scratch/section-audits/01/pdf/section-01.aux)
+(./.scratch/section-audits/journal/section-01.aux)
 \openout1 = section-01.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 16.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 23.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 16.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 23.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -552,16 +554,16 @@ File: luatex.def 2025/09/29 v1.2f Graphics/color driver for luatex
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count347
+\scratchcounter=\count348
 \scratchdimen=\dimen264
 \scratchbox=\box71
-\nofMPsegments=\count348
-\nofMParguments=\count349
+\nofMPsegments=\count349
+\nofMParguments=\count350
 \everyMPshowfont=\toks34
-\MPscratchCnt=\count350
+\MPscratchCnt=\count351
 \MPscratchDim=\dimen265
-\MPnumerator=\count351
-\makeMPintoPDFobject=\count352
+\MPnumerator=\count352
+\makeMPintoPDFobject=\count353
 \everyMPtoPDFconversion=\toks35
 ))) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -584,56 +586,118 @@ File: color.cfg 2016/01/02 v1.6 sample color configuration
 Package color Info: Driver file: luatex.def on input line 149.
 
 (/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
-Package hyperref Info: Link coloring ON on input line 16.
+Package hyperref Info: Link coloring ON on input line 23.
 
-(./.scratch/section-audits/01/pdf/section-01.out)
-(./.scratch/section-audits/01/pdf/section-01.out)
+(./.scratch/section-audits/journal/section-01.out)
+(./.scratch/section-audits/journal/section-01.out)
 \@outlinefile=\write4
 
 \openout4 = section-01.out
 
-./deliver/section-audits/01-introduction/section-01.tex:51: Infinite glue shrink
-age found in box being split [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.ma
-p}] [2] [3] [4] (./.scratch/section-audits/01/pdf/section-01.aux)
+Underfull \hbox (badness 1253) in paragraph at lines 72--73
+[][]\TU/lmr/bx/n/10.95 Propo-si-tion 2.1 \TU/lmr/m/n/10.95 (The source state-men
+t for the Rie-mann hy-poth-e-sis)\TU/lmr/bx/n/10.95 . []\TU/lmr/m/it/10.95 The 
+dec-la-ra-tion
+ []
+
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+Underfull \hbox (badness 4699) in paragraph at lines 87--89
+\TU/lmr/m/it/10.95 This is the state-ment of \TU/lmtt/m/it/10.95 entireL_ne_zero
+_of_primeError_le \TU/lmr/m/it/10.95 in [][]\TU/lmtt/m/it/10.95 src/New/Endgame/
+
+ []
+
+
+Overfull \hbox (2.1948pt too wide) in paragraph at lines 97--98
+[][]\TU/lmr/bx/n/10.95 Def-i-ni-tion 3.1 \TU/lmr/m/n/10.95 (No-ta-tion for the 
+fam-ily com-par-i-son)\TU/lmr/bx/n/10.95 . []\TU/lmr/m/n/10.95 In the fol-low-in
+g lemma, $\OML/cmm/m/it/10.95 n; H; m; R; L; b; \OMS/cmsy/m/n/10.95 B\OML/cmm/m
+/it/10.95 ; x$
+ []
+
+
+Underfull \hbox (badness 4353) in paragraph at lines 137--138
+[][]\TU/lmr/bx/n/10.95 Propo-si-tion 3.3 \TU/lmr/m/n/10.95 (Main in-equal-ity)\
+TU/lmr/bx/n/10.95 . []\TU/lmr/m/it/10.95 The dec-la-ra-tion \TU/lmtt/m/it/10.95
+ star_inequality \TU/lmr/m/it/10.95 in [][]\TU/lmtt/m/it/10.95 src/New/
+ []
+
+[2]
+Overfull \hbox (29.52632pt too wide) in paragraph at lines 144--145
+[]\TU/lmr/m/it/10.95 Re-mark \TU/lmr/m/n/10.95 (Faith-ful-ness of the com-par-i-
+son)\TU/lmr/m/it/10.95 . []\TU/lmr/m/n/10.95 The lower co-vol-ume in-equal-ity 
+is \TU/lmtt/m/n/10.95 Data.integral_forms_long
+ []
+
+
+Overfull \hbox (56.15671pt too wide) in paragraph at lines 170--171
+[]\TU/lmr/m/it/10.95 Re-mark \TU/lmr/m/n/10.95 (Ver-i-fi-ca-tion in the com-pan-
+ion)\TU/lmr/m/it/10.95 . []\TU/lmr/m/n/10.95 The com-pan-ion the-o-rem \TU/lmtt
+/m/n/10.95 Section01.epsilonAtFourFifths_bounds
+ []
+
+LaTeX Font Info:    Trying to load font information for U+euf on input line 175
+.
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/ueuf.fd
+File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
+)
+Underfull \hbox (badness 3118) in paragraph at lines 179--180
+\TU/lmtt/m/it/10.95 Rows/RowVolume.lean:37[][]\TU/lmr/m/it/10.95 . Here lift vol
+-ume is \TU/lmtt/m/it/10.95 Data.liftVolume \TU/lmr/m/it/10.95 at [][]\TU/lmtt/
+m/it/10.95 src/New/Rows/
+ []
+
+[3]
+Overfull \hbox (44.17741pt too wide) in paragraph at lines 217--218
+[]\TU/lmr/m/it/10.95 Re-mark \TU/lmr/m/n/10.95 (Doc-u-ment ref-er-ences and cor-
+rec-tions)\TU/lmr/m/it/10.95 . []\TU/lmr/m/n/10.95 The re-viewed in-tro-duc-tion
+ is \TU/lmtt/m/n/10.95 deliver/phase7/paper.pdf\TU/lmr/m/n/10.95 ,
+ []
+
+[4] (./.scratch/section-audits/journal/section-01.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `section-01.out' has not changed.
-(rerunfilecheck)             Checksum: 2B26711391C924F818EAAC0648EA2F99;2665.
+(rerunfilecheck)             Checksum: F8FFA0098378EE832DC31B6C9EF20DD1;1342.
 )
 
 Here is how much of LuaTeX's memory you used:
- 13324 strings out of 476076
- 125007,662416 words of node,token memory allocated
- 647 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 3 glue, 4 kern, 1 glyph, 16 attribute, 74 glue_spec
-, 16 attribute_list, 1 write, 1 pdf_action nodes
-   avail lists: 1:1,2:624,3:902,4:49,5:569,6:85,7:11260,8:81,9:647,10:27,11:668
- 35525 multiletter control sequences out of 65536+600000
- 61 fonts using 4666719 bytes
- 71i,7n,75p,683b,504s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf/fonts/opentype/public/lm/lmroman10-bolditalic.otf></usr/share/
-texmf/fonts/opentype/public/lm/lmmono10-italic.otf></usr/share/texmf/fonts/opent
-ype/public/lm/lmroman8-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lm
-roman9-italic.otf></usr/share/texmf/fonts/opentype/public/lm/lmmono10-regular.ot
-f></usr/share/texmf/fonts/opentype/public/lm/lmroman10-regular.otf></usr/share/t
-exmf/fonts/opentype/public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opent
-ype/public/lm/lmromancaps10-regular.otf></usr/share/texmf/fonts/opentype/public/
-lm/lmroman9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman12-bol
-d.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf></usr/share/
-texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive
-/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-
-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fon
-ts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1
-/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
-msfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
-/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols
-/msbm10.pfb>
-Output written on section-01.pdf (4 pages, 141848 bytes).
+ 13318 strings out of 476076
+ 100000,662416 words of node,token memory allocated
+ 683 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 3 glue, 4 kern, 1 glyph, 26 attribute, 66 glue_spec
+, 26 attribute_list, 1 write, 7 pdf_action nodes
+   avail lists: 1:2,2:768,3:473,4:138,5:678,6:49,7:10472,8:53,9:593,10:22,11:587
 
-PDF statistics: 183 PDF objects out of 1000 (max. 8388607)
- 134 compressed objects within 2 object streams
- 19 named destinations out of 1000 (max. 131072)
- 81 words of extra memory for PDF output out of 10000 (max. 100000000)
+ 35503 multiletter control sequences out of 65536+600000
+ 62 fonts using 4572687 bytes
+ 71i,7n,75p,1706b,550s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf/fonts/opentype/public/lm/lmmono10-italic.otf></usr/share/texmf
+/fonts/opentype/public/lm/lmroman8-regular.otf></usr/share/texmf/fonts/opentype/
+public/lm/lmroman9-italic.otf></usr/share/texmf/fonts/opentype/public/lm/lmmono8
+-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmmono10-regular.otf></u
+sr/share/texmf/fonts/opentype/public/lm/lmroman10-italic.otf></usr/share/texmf/f
+onts/opentype/public/lm/lmroman10-regular.otf></usr/share/texmf/fonts/opentype/p
+ublic/lm/lmromancaps10-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lm
+roman9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman12-bold.otf
+></usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf></usr/share/texli
+ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+r8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/euler/eufm10.pfb></usr/share/
+texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/te
+xlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on section-01.pdf (4 pages, 187421 bytes).
+
+PDF statistics: 250 PDF objects out of 1000 (max. 8388607)
+ 197 compressed objects within 2 object streams
+ 30 named destinations out of 1000 (max. 131072)
+ 49 words of extra memory for PDF output out of 10000 (max. 100000000)
 

@@ -1,0 +1,224 @@
+                                SECTION 3: FORMAL REVIEW
+                         RELATION TO OTHER EXPOSITIONS
+
+                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+       Abstract. We review comparisons with Banks, Rubinstein’s short outline and zeta paper, and
+       Adriazola’s JustRH manuscript. We distinguish proof role from declaration-level correspondence.
+       Of Rubinstein v2’s Hypotheses H0 to H12, five have a partial component in the compact develop-
+       ment, eight are not established by the currently recorded comparison, and no external hypothesis
+       is claimed to be false. Nonzero constants appearing in the different formulations are not identified
+       without a common definition and normalization.
+
+
+
+
+                  1. Comparison rules and the status of cited material
+
+Definition 1.1 (Closed, partial and open comparisons). In this section, closed by compact means
+that every object, quantifier, normalization and common witness of the external assertion has
+been matched to a declaration in the pinned compact source. Partial means that an explicitly
+narrower common component has been identified, but one or more such required parts has not
+been matched. Open for the comparison means that the supplied comparison does not establish
+the external assertion or a corresponding component; it does not assert falsity or incompleteness
+of the underlying compact declarations. Every such match is a source comparison, not a new proof
+of the external statement.
+Definition 1.2 (Admissible data). An admissible datum is a term D : Data(P ) in src/New/Data/
+                                                                                         √    √
+AdmissibleData.lean:22. Its scales are x = elogX , x1 = elogX1 and b = elogB , with m ∈ [ x, 2 x]
+and r ∈ [x5 , 3x5 ]. Its source declaration exists_data supplies the eventual existence statement
+used below, at src/New/Data/DataExist.lean:49.
+Definition 1.3 (Source terms used in the table). For admissible data D, the main
+height is Data.mainHeight = mkU, where U is Data.dirCost, at src/New/Endgame/
+ShortAndEnough.lean:32.         The budget is B := D.f D.a log3 b, at src/New/Data/
+AdmissibleData.lean:143.        The remainder is the sum of prime-sum deviations from
+mainAsk over tops, at src/New/Endgame/ShortAndEnough.lean:42. When B later appears in a
+separate manuscript’s alternative budget branch, it is an object of that manuscript and must not
+be identified without its own comparison hypothesis.
+Remark (Compact authority and document scope). The fixed reference is .scratch/grh-lean/
+grh-compact, commit 72fead102f663d5c7a407964a13dc0cf9d977207. The reviewed presentation is
+deliver/phase7/paper.pdf, pp. 7 to 8. All external statements below are cited by the version and
+numbered proposition or hypothesis available locally. A published outline can show a deduction
+guide without proving the corresponding compact statement in its different normalization.
+
+                                  2. Banks: deductions and limits
+
+Remark (Cited deductions). William D. Banks, The Alpoge-Claude proof of the Riemann Hypoth-
+esis, 2026, presents Proposition 4.1 on the determinant comparison and Proposition 8.1 on a form
+of the main inequality. It also discusses Proposition 3.2 only within an indicated limitation on
+the analytic ingredient. Section 7 presents Theorems A to C as results taken from the formal de-
+velopment, with outlines rather than ordinary completed proofs of all three. Thus these citations
+document proof roles, not ordinary independent proofs of the same declarations.
+
+  Date: 16 December 2026.
+                                                        1
+2                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+Remark (Faithfulness). The local one_determinant does not have only the external three-term
+description. Its exact hypotheses take injective maps, bases, nonzero determinant witnesses, index-
+size bounds and permitted local recombination, at src/New/Heights/OneDeterminant.lean:129.
+Its height conclusion is α+2δ+kg. We do not substitute Banks’s Proposition 4.1 for that statement
+without matching these hypotheses. Nor do we treat the exposition itself as a kernel verdict or as
+independent review.
+Open dependency 2.1 (Ordinary analytic proof versus the cited outline). Before relying on
+Banks’s Section 7 material as a full ordinary treatment of Theorems A to C, one must sup-
+ply the proof details assigned there to the formal development. They are not supplied by the
+cited outline. The corresponding compact statements are independently located at src/New/
+Endgame/ShortAndEnough.lean:138, src/New/Endgame/ShortAndEnough.lean:173, and src/
+New/Endgame/LongForms.lean:63.
+
+                            3. Shortened outline and zeta paper
+
+Remark (Version and scope). Michael O. Rubinstein, An outline of the shortened proof of the
+Riemann Hypothesis, version 1.5.15, dated 11 December 2026, was compared with the locally
+retained version 1.5.14. The change statement restricts changes to Step 14 and related tooling in
+Section 8. In particular, its convergent Siegel-Weil applications impose m > 2n, and its one-lift
+discussion distinguishes z > 1 from the equal-rank case z = 1. Those statements are reported as
+the outline’s own conventions, not as verifications of all compact normalizations.
+Definition 3.1 (Two comparison architectures). In the shortened outline, the relevant comparison
+is the compact-style Gram determinant and covolume-height calculation. By contrast, the zeta
+paper presents its original word-indexed lattices, weighted quantities and slope inequalities in Part
+III, Section III.11. Their analogue roles do not identify the objects, quantify over the same words
+or give the same common witnesses.
+Remark (Faithfulness concerning constants). Equation (8.28) of the shortened outline supplies
+a nonzero constant Cj for its own normalization. The separate compact one_square allows a
+sequential scalar κ to vanish, while requiring a separate denominator c 6= 0, as stated at src/New/
+Exchange/OneSquare.lean:59. No map is supplied between Cj and κ; consequently, nonzero
+Cj must not be used as a substitute for κ/c in a proof that would require nonvanishing. The
+determinant nonvanishing in compact is supplied by Data.volume_iota_eq_prod_liftVolume,
+at src/New/Rows/RowVolume.lean:37. This distinction does not assert equality or inequality of
+actual analytic constants across the two models.
+Lemma 3.2 (A modulus counterexample to blanket identifications). There exists a complex num-
+ber z 6= 0 such that kzk 6= 1.
+
+Proof. Take z = 2. Then z 6= 0 and kzk = 2 6= 1. The same example is verified in the companion
+as Section03.nonzero_complex_modulus_can_differ.                                             
+Remark (Faithfulness). The lemma only rules out interpreting membership in C× as modulus one.
+It is not used to show that the external constant Cj itself vanishes, nor to decide an unspecified
+relationship between two different analytic normalizations.
+
+                           4. The thirteen-hypothesis comparison
+
+Definition 4.1 (Reference locations for Rubinstein v2). The reference is The Alpoge-Claude proof
+of the Riemann hypothesis explained for the Riemann zeta function, version 2, working draft of
+22 November 2026, revised 9 December 2026, by the authors identified in that manuscript at the
+instance of Michael O. Rubinstein. H0 appears at page 203; H1, H2, H3 at 204; H4 to H7 at 205;
+H8, H9 at 206; H10, H11 at 207; and H12 at 213. The paper’s own dependency map belongs to
+its original route. The following table records its exact hypothesis numbers, not invented theorem
+numbers.
+                                  SECTION 3: FORMAL REVIEW                                            3
+
+
+Remark (Comparison of quantifiers and common witnesses). An exact match must preserve every
+object and common witness. For example, Data.finrank_rows_ne_zero gives positivity of a
+target-row dimension at src/New/Filling/FillingTheorem.lean:45; that is not by itself the
+zeta paper H11’s rank for every word. Similarly, the rough bound on Data.mainHeight and the
+remainder at src/New/Endgame/ShortAndEnough.lean:74 does not state H9’s bound on a slope
+gap. These are definition-level distinctions, not deductions from notation.
+
+                            Table 1: Recorded zeta v2 comparisons
+
+ No.        Result              Exact part remaining after the comparison
+ H0         PARTIAL             Some compact scales and the Behrend construction are
+                                present; H0’s joint normalization and two density conditions
+                                are not reproduced as a single declaration.
+ H1         PARTIAL             There is a compact level-weight inequality, but no common
+                                word-height hw , glued-lattice mean µCC , F0 , or the displayed
+                                error term with all its shared constants.
+ H2         OPEN                The v2 bound on individual |Eerr,j (w) − A`g | and its sum have
+                                not been identified with compact’s jet-exponent and level
+                                normalization.
+ H3         OPEN                The compact treatment does not assert a common c3 estimate
+                                for the pair w, w0 and both their level primes, as required by
+                                H3.
+ H4         PARTIAL             The single-record level window and dimension bound are
+                                present; the count-of-forms allowance and the cross-word
+                                comparison of levels have not been matched.
+ H5         OPEN                Compact determinant estimates do not establish both v2 slope
+                                inequalities for the first word lattice Λ0w and its specified
+                                normalization.
+ H6         OPEN                The integrality inclusion and the two glued-lattice slope
+                                formulas with Gtop , F0 , Eerr , Iu , b0 , X 00 are not provided by
+                                Data.scaledInclusion; that input is instead explicitly
+                                retained in src/New/Endgame/ShortAndEnough.lean:116.
+ H7         PARTIAL             Compact has prime-main-term rearrangements and explicit
+                                collision and local losses; the conjunction with the same
+                                Gtop , Iu and LoP has not been established.
+ H8         OPEN                The mean-slope inequality including su , spu , ηu , eu and CH has
+                                not been reconstructed from the compact codimension
+                                coefficient 1 − 4/b2 and its related estimates.
+ H9         OPEN                The bound su − µmin CC ≤ x
+                                                            CH b does not follow merely from
+
+                                Data.abs_mainHeight_add_remainder_le in src/New/
+                                Endgame/ShortAndEnough.lean:74.
+ H10        OPEN                The compact independent-family coefficient is not identified as
+                                v2’s δp , including its thresholded quoted input 0 ≤ δp ≤ 1/2.
+ H11        OPEN                A positive target-row dimension is not a declaration of dw ≥ 1
+                                for every word in v2’s distinct word model.
+ H12        PARTIAL             Compact eventual large-scale data supply and the final RH
+                                and GRH declarations do not state H12’s nested windows and
+                                simultaneous H0 to H11 package with compatible primes and
+                                constants.
+
+Remark (Count and consequence). The table gives 0 CLOSED BY COMPACT, 5 PARTIAL
+and 8 OPEN comparisons. The five partial hypotheses are H0, H1, H4, H7 and H12. The list
+does not say that the v2 hypotheses are false. It also does not say that the compact declarations
+fail to establish RH and Dirichlet GRH: the two issues belong to different source structures. The
+4                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+detailed extraction is deliver/phase7/reports/RUBINSTEIN-V2-13.md; the evidence bundle has
+it at pp. 343 to 350 of deliver/phase7/derivations.pdf.
+Open dependency 4.2 (Exact correspondence with v2). Each H0 to H12 needs a separate
+definition, quantifier and common-witness proof before being labelled CLOSED BY COMPACT.
+A narrower analogue used in Table 1 does not supply that proof. The noncompact source data
+required to establish such a correspondence are not established by this comparison.
+
+                                  5. Adriazola’s manuscript
+
+Remark (Version changes). The comparison with Adriazola’s JustRH uses the repository re-
+vision 4996191fc9c2e2e988efa2bd8fb6de4dca58b3eb. The current manuscript contains 21 num-
+bered hypothesis declarations, as extracted in deliver/phase7/reports/justrh-hypotheses-
+source.txt. Earlier material concerning a different revision listed a different collection of sev-
+enteen inputs. Current Proposition 15.3 and Proposition 16.4 are shown in the manuscript with
+proofs and should not be miscounted among those hypothesis declarations. The manuscript’s own
+discussion, its later audit documents and the compact formal declarations are different sources.
+Remark (Faithfulness concerning conditions outside a numbered list). Hypothesis 17.18 requires
+an egeo bounded below a specified slope expression. The mere possibility egeo ≥ 0 does not
+imply the additional egeo  LB comparison demanded by the next deduction. This is an un-
+provided estimate, not a one-line algebraic consequence of taking egeo large. Likewise, Corollary
+17.19 involves a common integer and two alternative budget requirements; common witnesses for
+those branches have not been supplied by the compact declarations. The separate extraction of
+these conditions is recorded in the Phase 7 evidence at deliver/phase7/reports/GAPS.md and
+at deliver/phase7/derivations.pdf, pp. 186 to 192.
+Open dependency 5.1 (Original manuscript hypotheses and alternative budget branches). For
+the original-window statements and the alternative requirements in Corollary 17.19, no com-
+mon definition, quantifier and scalar witness is established here. The compact existence result
+exists_data at src/New/Data/DataExist.lean:49 quantifies over eventually large scales, rather
+than the manuscript’s original windows, meshes and selected shift. These alternative formulations
+therefore remain comparison dependencies, not claims that either source’s proof is defective.
+Remark (Ordinary role versus exact statement). Statements that have related roles in a deduction
+may still differ in what their quantifiers assert. Common examples here are different windows
+and selected shifts, the different node gaps, a cohomological input in the older route versus the
+compact arguments, and original slope comparisons versus the compact Gram-covolume estimate.
+We retain these differences rather than describing a role correspondence as an implication for every
+source.
+
+                 6. Companion verification record and pending replay
+
+Open dependency 6.1 (Independent source replay). The compact project at Lean 4.35.0 has not
+been replayed globally in this review. Source references cited at commit 72fead1 were inspected
+directly; no comparison verdict is upgraded to an independent theorem or referee approval by that
+inspection.
+Remark (Companion scope and checks). The companion file section-03.lean holds the ex-
+plicit closed, partial and open index sets represented in Table 1. It verifies their cardinalities
+0, 5, 8, under their recorded comparison interpretation, not any proof of v2. Its separate theorem
+Section03.nonzero_complex_modulus_can_differ verifies the modulus counterexample used
+above. The command lean -DautoImplicit=false section-03.lean returned 0 under Lean
+4.33.1. Its axiom reports contain no more than propext, Classical.choice and Quot.sound.
+File and output are included in this section’s ZIP bundle, together with the source and the refer-
+ence map.
+

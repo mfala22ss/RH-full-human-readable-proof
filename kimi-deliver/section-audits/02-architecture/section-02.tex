@@ -1,0 +1,207 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,fvextra}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{opendep}[theorem]{Open dependency}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\source}[1]{\textup{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{.35em}
+\title[Section 2: Formal review]{Section 2: Formal review\\
+\large Architecture before the machinery}
+\author{Local mathematical review with AI assistance}
+\date{16 December 2026}
+\begin{document}
+\begin{abstract}
+We review the covolume comparison, the rank-one complex-multiplication model, the local prime-weight construction and the admissible scales. The elementary consequences are proved here, while existence and analytic estimates are cited to their precise Lean declarations or marked as open dependencies. Every heuristic explanation is separated from proof.
+\end{abstract}
+\maketitle
+
+\section{The covolume comparison}
+\begin{definition}[Covolume model]
+\label{def:covmodel}
+Let $\Lambda$ be a lattice in a Euclidean space of positive dimension $d$, and let $y_1,\ldots,y_d$ be independent vectors in $\Lambda$. We use the covolume-height comparison hypothesis
+\begin{equation}\label{eq:covmodel}
+e^{dh}\le\det(\langle y_i,y_j\rangle)_{i,j}\le e^{d(h-\rho)},
+\end{equation}
+where the upper member is the product-of-norms comparison after $\|y_j\|^2\le e^{h-\rho}$. The left member is the comparison with a lattice basis. We do not call the displayed inequality part of \texttt{one\_determinant} until its additional local hypotheses have also been supplied.
+\end{definition}
+
+\begin{lemma}[Cancellation of positive dimension]
+\label{lem:rhozero}
+Under \eqref{eq:covmodel}, $\rho\le0$.
+\end{lemma}
+\begin{proof}
+The positive exponential yields $dh\le d(h-\rho)$. Cancellation of the positive dimension gives $\rho\le0$. The same formal deduction is verified in the companion by \texttt{Section02.covolume\_rho\_nonpos}. The latter assumes the scalar inequality; it does not prove the covolume inequality in Definition \ref{def:covmodel}.
+\end{proof}
+
+\begin{remark}[Comparison with the source]
+The source has more than this model. Its theorem \texttt{one\_determinant} is at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L129}{\texttt{src/\allowbreak{}New/\allowbreak{}Heights/\allowbreak{}OneDeterminant.lean:129}}. The lower comparison is formulated using a nonzero Gram determinant of independent vectors, and the height formula is $\alpha+2\delta+kg$. Auxiliaries complete the selected family to a basis by \texttt{exists\_extend\_basis\_of\_span\_eq\_top} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L117}{\texttt{src/\allowbreak{}New/\allowbreak{}Heights/\allowbreak{}OneDeterminant.lean:117}}. The corresponding compact lower bound is \texttt{Data.integral\_forms\_long} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}LongForms.lean:63}}; the external description and the compact declaration are not identified without checking their objects.
+\end{remark}
+
+\begin{lemma}[Reciprocal square formula]
+\label{lem:square}
+For each real $a$, $(a^2)^{-1}=(a^{-1})^2$. Here inversion has its usual real meaning at nonzero $a$ and its Lean convention $0^{-1}=0$ at $a=0$.
+\end{lemma}
+\begin{proof}
+For $a=0$, both members are $0$. For $a\ne0$, multiplication of the two members by $a^2$ gives $1$. The verified companion theorem is \texttt{Section02.inverse\_square\_eq\_inverse\_squared}. We use this formula only for the quadratic factor in a determinant ratio, not to assert nonvanishing of the denominator of an arbitrary quotient.
+\end{proof}
+
+\begin{definition}[Height bound and lift volume]
+\label{def:height}
+The predicate $\operatorname{HeightLe}(c,y)$ is defined in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L21}{\texttt{src/\allowbreak{}New/\allowbreak{}Heights/\allowbreak{}Heights.lean:21}}. For a twist $\vartheta$, its lift volume is
+\[
+\operatorname{liftVolume}(\vartheta,j)=((\operatorname{goodLift}(\vartheta^j,j).\operatorname{normDet}):\mathbb C)^2,
+\]
+as in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L23}{\texttt{src/\allowbreak{}New/\allowbreak{}Rows/\allowbreak{}RowVolume.lean:23}}. Its nonzero auxiliary factor is a term of the height formulation; it is not identified with the sequential scalar reviewed below.
+\end{definition}
+
+\begin{proposition}[Chain-volume factorization and nonvanishing]
+\label{prop:volume}
+There exists a scalar family $c(\vartheta)$ with $D.\mathfrak z(\vartheta)\ne0$ and
+\[
+D.\mathfrak z(\vartheta)=\|c(\vartheta)\|^d\prod_{j=1}^m\operatorname{liftVolume}(\vartheta,j).
+\]
+This conclusion is from \texttt{Data.volume\_iota\_eq\_prod\_liftVolume} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L37}{\texttt{src/\allowbreak{}New/\allowbreak{}Rows/\allowbreak{}RowVolume.lean:37}}.
+\end{proposition}
+\begin{remark}[Faithfulness]
+The proof uses injectivity through kernel calculations. By contrast, \texttt{one\_square} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/OneSquare.lean#L59}{\texttt{src/\allowbreak{}New/\allowbreak{}Exchange/\allowbreak{}OneSquare.lean:59}} provides constants $C,\kappa$ with $\kappa$ allowed to be zero, and a separate denominator $c\ne0$ carrying the norm identity prescribed there. Neither $\kappa\ne0$ nor $|\kappa/c|=1$ follows from their existence. The compact height bound \texttt{Data.integral\_forms\_long} uses Proposition \ref{prop:volume}, rather than replacing it with a nonzero sequential scalar.
+\end{remark}
+
+\begin{proposition}[Product formula bound]
+If $\operatorname{HeightLe}(c,1)$ holds for the constant family $1$, then $c\ge0$. This is \texttt{HeightLe.nonneg} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L65}{\texttt{src/\allowbreak{}New/\allowbreak{}Heights/\allowbreak{}Heights.lean:65}}.
+\end{proposition}
+\begin{remark}[Faithfulness]
+The conclusion is not that every local height term is nonnegative. It is used after reciprocity of the two volume ratios at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L66}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}LongForms.lean:66}}, where their product is the constant family $1$.
+\end{remark}
+
+\section{Rank-one complex-multiplication model}
+\begin{remark}[Heuristic]
+\label{rem:cm}
+William D. Banks, \emph{The Alpoge-Claude proof of the Riemann Hypothesis}, 2026, Section 2.3, studies derivatives $\alpha_j$ of an inverse formal logarithm for an elliptic curve with complex multiplication. His equation (2.1) records a conjugate-size bound
+\[
+2\log|\alpha_j|\le2\log j!+O(j).
+\]
+For an inert prime of good reduction, divisibility supplies a leading exponent $j(p^{-1}+p^{-3}+p^{-5}+\cdots)$, with explicit corrections. Under $\alpha_j\ne0$ and the stated prime and error assumptions, the product formula leads to an inequality of the form in his equation (2.2).
+
+The source subsection explicitly labels this development heuristic. The irregular primes, the case $\alpha_j=0$, the remaining error bounds and the factor-of-two discrepancy require further hypotheses and work. We cite it only to explain the change in normalizations used later, not as a proof of the prime sum estimate in the compact development.
+\end{remark}
+
+\begin{remark}[Faithfulness]
+The full compact local problem instead uses \texttt{norm\_schurJet\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/JetDivisibility.lean#L57}{\texttt{src/\allowbreak{}New/\allowbreak{}Curve/\allowbreak{}JetDivisibility.lean:57}}. It includes the selected null-cone data, the charge filtration, the local valuation and the box normalization. The single-curve discussion in Remark \ref{rem:cm} does not establish those inputs. It also supplies no substitute for determinant nonvanishing or for the number of lifts in the height comparison.
+\end{remark}
+
+\section{The partner and the prime-weight construction}
+\begin{definition}[Top, partner and the positive-part operator]
+\label{def:partner}
+Write $p_d$ for the fixed prime $P.d$ of the parameter record, and $p$ for a prime used in the local ask; these two roles need not be equal. A place $\tau$ is called \emph{top} when its class modulo $N_0$ is $1$, following \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L127}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}AdmissibleData.lean:127}}. At a local prime power $p^e$, its partner is $-p^e\tau$. For real $u$, let $(u)_+:=\max(u,0)$. The partner notation enters \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/LiveSum.lean#L19}{\texttt{src/\allowbreak{}New/\allowbreak{}Curve/\allowbreak{}LiveSum.lean:19}}. We reserve $d$ for row dimension and use $p_d$ for the fixed prime of the parameter record.
+\end{definition}
+
+\begin{lemma}[The top congruence]
+\label{lem:partnercongruence}
+If $\tau\equiv1\pmod{N_0}$ and $-p^e\tau\equiv-1\pmod{N_0}$, then $p^e\equiv1\pmod{N_0}$.
+\end{lemma}
+\begin{proof}
+Substitution of $\tau=1$ yields $-p^e=-1$ in the relevant residue ring. Negation gives $p^e=1$. This is \texttt{Section02.partner\_residue\_identity} in the companion. It is not used to assert the full finite-place factorization without the prime and place hypotheses that the source also requires.
+\end{proof}
+
+\begin{lemma}[The partner cap]
+\label{lem:cap}
+For all real $u,v$, $u-\min(u,v)=(u-v)_+$.
+\end{lemma}
+\begin{proof}
+If $u\le v$, both members vanish. If $v\le u$, both members are $u-v$. This is \texttt{Section02.partner\_cap\_identity} in the companion. It expresses bounded occurrences of a partner monomial, not the full valuation computation that instantiates it.
+\end{proof}
+
+\begin{definition}[Local ask]
+\label{def:localask}
+For a nonzero natural exponent $e$ satisfying $e$ odd or $p=p_d$, and for real $y$, the local ask at a place $\sigma$ is
+\[
+\frac{1-\chi_{p_d}(p)}2
+\sum_{e\ge1}\left(\frac{y}{p^e}-w(-p^e\sigma)\right)_+,
+\]
+with the other terms set to zero. Here $w$ is \texttt{Data.nominalWeight}, and the rational prime $p$ is the local prime, not the fixed prime $p_d$ whose character supplies the factor. This is \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/LiveSum.lean#L19}{\texttt{src/\allowbreak{}New/\allowbreak{}Curve/\allowbreak{}LiveSum.lean:19}}. The term \texttt{forcedPart} is the sum over all infinite places of this ask at nominal weight, as in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/LiveSum.lean#L24}{\texttt{src/\allowbreak{}New/\allowbreak{}Curve/\allowbreak{}LiveSum.lean:24}}.
+\end{definition}
+
+\begin{remark}[Faithfulness of the weights]
+The source order $y/p^e-w$ is positive-part after stage-of-place substitution, so Lemma \ref{lem:cap} supplies its first algebraic interpretation. Rounded weight data replace schematic $a/x$ and $a/x_1$ factors: $a$ is a rounded multiple of $xb$, and $w$ uses rounded thick and nonthick levels. No literal identity between the schematic factors and every displayed local ask is claimed. The actual jet-exponent lower estimate is \texttt{Data.le\_jetExponent} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/JetExponentBound.lean#L168}{\texttt{src/\allowbreak{}New/\allowbreak{}Columns/\allowbreak{}JetExponentBound.lean:168}}, not a consequence of elementary algebra alone.
+\end{remark}
+
+\begin{definition}[Remainder]
+The \emph{remainder} is $\sum_{\tau\in\texttt{tops}}(\texttt{primeSum}(a,\tau)-\texttt{mainAsk})$ in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L42}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:42}}. Let $T$ count thick places and $A$ count tops; thick place means membership in the field \texttt{Data.thick} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L26}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}AdmissibleData.lean:26}}.
+\end{definition}
+
+\begin{definition}[Prime error and its moduli]
+For a modulus $M$, prime error is the weighted prime-sum correction $\operatorname{primeError}(p_d,M,x)$ defined at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L38}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:38}}. We write $R_M(x)$ for this function. Its finite-prime normalization uses $\lambda_{p_d,M}(\nu)=\Lambda(\nu)(1-\chi_{p_d}(\nu))$ for $\nu\equiv1\pmod M$ and zero otherwise; $\Lambda$ denotes the von Mangoldt function. The mean term $\operatorname{logDerivMean}(p_d,M,s)$ is defined at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L33}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:33}}.
+\end{definition}
+
+\begin{proposition}[Remainder as a prime-error expression]
+The identity
+\[
+R=a\bigl(T(R_{N_0}(x)-R_{N_0}(x_1))+A R_1(x_1)\bigr)
+\]
+is verified in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L86}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:86}}. The notation $R_{N_0}$ and $R_1$ denotes prime error for the respective moduli; its definition is \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L38}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:38}}.
+\end{proposition}
+\begin{remark}[Faithfulness]
+The normalizations use summation over tops, congruence filtering and cancellation of expected terms, rather than cancellation of a single prime sum. This preserves the different roles of $x$ and $x_1$. The prime error definition uses $\operatorname{logDerivMean}$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L33}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:33}}; its finite-prime formula is verified at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L60}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:60}}. Corollaries derived from this identity must retain the two cutoffs.
+\end{remark}
+
+\section{Data, scales and denominators}
+\begin{definition}[Admissible data, thick density and level]
+\label{def:data}
+A term $D:\operatorname{Data}(P)$ has fields $\mathrm{logX},\mathrm{logB},\mathrm{logX}_1,s,m,r$ and a finite set \texttt{thick}, together with the fields in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L22}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}AdmissibleData.lean:22}}. The scales are $x=e^{\mathrm{logX}}$, $x_1=e^{\mathrm{logX}_1}$ and $b=e^{\mathrm{logB}}$. In particular, $m$ and $r$ are natural integers satisfying $\sqrt x\le m\le2\sqrt x$ and $x^5\le r\le3x^5$. The level $N$ is the chosen prime in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean#L145}{\texttt{src/\allowbreak{}New/\allowbreak{}Seesaw/\allowbreak{}IndexTypes.lean:145}}. Verification that this choice is prime occurs at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean#L149}{\texttt{src/\allowbreak{}New/\allowbreak{}Seesaw/\allowbreak{}IndexTypes.lean:149}}, rather than through an extra numerical premise. The \emph{row dimension} is $d=\operatorname{finrank}_{\mathbb C}(\texttt{rows})$, as stated in \source{src/New/Trace/GoodIdempotent.lean:121, commit 72fead1}.
+\end{definition}
+
+\begin{lemma}[The power-tower identity]
+If $m=2^{e+1}$ and $s=(e+1)22$, then $2^s=m^{22}$.
+\end{lemma}
+\begin{proof}
+Substitution gives $2^{(e+1)22}=(2^{e+1})^{22}$. This is the source field \texttt{m\_pow}, isolated as \texttt{Section02.tower\_power\_identity} in the companion.
+\end{proof}
+
+\begin{lemma}[Thick-place ratio]
+Assume $\log b>0$, $T>0$, and that the number of tops divided by $\log b$ is at most $T$. Then
+\[
+\frac{\#\mathrm{tops}}{T}\le\log b.
+\]
+\end{lemma}
+\begin{proof}
+The assumption becomes $\#\mathrm{tops}\le T\log b$ after multiplication by the positive $\log b$. Division by the positive $T$ gives the required inequality. This is \texttt{Section02.top\_thick\_ratio\_le\_log} in the companion. The assumption excludes an empty thick set; it is not derived from the notation.
+\end{proof}
+
+\begin{proposition}[Existence of admissible data]
+For sufficiently small positive $\varepsilon$, for every sufficiently large $x$ there is $D:\operatorname{Data}(P)$ with $D.x=x$, $\log(D.x_1)=x^{\varepsilon/6}$, $(10^6\log x)^2\le\log(D.x_1)$, $\log(\log D.b)=\varepsilon\log x$, and $2^s/\log b\le\#\texttt{thick}$. This is \texttt{exists\_data} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L49}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:49}}.
+\end{proposition}
+\begin{remark}[Faithfulness]
+Existence is eventual in $x$. No finite numerical instance implies the full data package. Positive row dimension follows from the filling theorem in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L173}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:173}}, not from the rank interval itself. The scale inequalities then support \texttt{D.le\_of\_hasLogBound} in the main inequality, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L143}{\texttt{src/\allowbreak{}New/\allowbreak{}Main.lean:143}}. These steps are distinct from the mere size comparisons in this section.
+\end{remark}
+
+\section{Register of open dependencies}
+\begin{opendep}[Full local valuation argument for the model case]
+The rank-one model requires its precise curve, derivative nonvanishing, split-reduction restrictions, conjugate-size estimates and exceptional term estimates. Those are not established here. Heuristic Remark \ref{rem:cm} reports only the published model of Banks, equation (2.1), and does not discharge the implications needed for compact estimates. For the actual local estimate we use \texttt{norm\_schurJet\_le}, cited at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/JetDivisibility.lean#L57}{\texttt{src/\allowbreak{}New/\allowbreak{}Curve/\allowbreak{}JetDivisibility.lean:57}}, rather than calling this model complete.
+\end{opendep}
+
+\begin{opendep}[Complete source proof of the covolume application]
+The compact result \texttt{Data.integral\_forms\_long} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}LongForms.lean:63}} depends on determinant nonvanishing, completion, local twist conditions, index matrices and product formula. An expanded ordinary-mathematical treatment of these is not reproduced in this section. The abstract comparison of Definition \ref{def:covmodel} is not offered as a replacement for that treatment.
+\end{opendep}
+
+\begin{opendep}[Independent replay]
+The compact project at Lean 4.35.0 was not globally replayed in this review. The local file \texttt{section-02.lean} was compiled under Lean 4.33.1, while source references were inspected at commit 72fead1. No declaration named here is represented as independently verified by an external referee.
+\end{opendep}
+
+\begin{remark}[Document and derivation references]
+The guided source is \texttt{deliver/phase7/paper.pdf}, pp. 5 to 7. Data construction and chain factorization appear in \texttt{deliver/phase7/derivations.pdf}, pp. 321 and 327; the prime bound occurs at p. 338, product formula at p. 367, and the deep-input register at p. 473. The new supplement begins at p. 307. These locations identify evidence, not an additional independent proof.
+\end{remark}
+
+\begin{remark}[Companion record]
+The command \texttt{lean -DautoImplicit=false section-02.lean} returned zero under Lean 4.33.1. Six proof-checking declarations are reported in \texttt{lean-check.log}. Each uses no more than \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; only \texttt{propext} is present in \texttt{Section02.tower\_power\_identity}. The six results prove the local algebraic deductions sketched above, not the underlying complex analytic or automorphic objects.
+\end{remark}
+\end{document}

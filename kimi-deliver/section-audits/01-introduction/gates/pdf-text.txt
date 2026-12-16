@@ -1,191 +1,219 @@
-                             SOUNDNESS REVIEW: SECTION 1
-          INTRODUCTION AND THE COVOLUME COMPARISON
+                               SECTION 1: FORMAL REVIEW
+      THE INTRODUCTION AND THE COVOLUME COMPARISON
 
                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
 
 
-       Abstract. This is a source-linked mathematical review of Section 1 of the guided reading of
-       the compact Alpöge with Claude proof. The introductory overview is coherent, and its central
-       cancellation is valid when its named premises are supplied. No internal mathematical error was
-       found in that overview. This is not an independent replay of the compact Lean project, not a
-       new proof of RH or GRH, and not independent referee approval. The deep premises of Theorems
-       A to C and the analytic inputs remain to be reviewed in their own sections.
+       Abstract. We examine the statements and implications in Section 1 of the guided reading,
+       using the compact source at commit 72fead1 as the reference for Lean declarations. The proof
+       of the main inequality is reduced to an elementary cancellation, which we prove. The presence
+       or absence of nonzero sequential scalars is separated from the determinant nonvanishing used in
+       the height argument. The analytic one-sided criterion is reproduced with its exact hypotheses.
+       Two primary textbook comparisons remain open dependencies.
 
 
 
 
-                                         Scope and verdict
+                             1. Definitions used in the introduction
 
-   Section 1 does not present itself as a complete proof. It gives the source statements, the mech-
-anism of the two-sided comparison, and the limitations of the exposition. I check the deductions
-it makes from its named inputs, rather than silently assigning those inputs a new proof status.
-   The review has three outcomes. First, the final zero statements use the same exclusions
-and carrier as the pinned source. Second, the cancellation behind the star estimate has been
-reconstructed and checked in Lean, including the missing-dimension and index terms. Third,
-the positive scale of x is a required side condition in this algebra. The companion makes that
-condition explicit rather than deriving it incorrectly from b2 .
-  No kernel verification of the compact project is claimed. The local companion imports installed
-Mathlib under Lean 4.33.1, while the pinned compact source requests Lean 4.35.0 and was not
-imported by this file.
+Definition 1.1 (Prime error). Write pd for the integer P.d used as a prime in the parameter
+record. For pd ≡ 7 (mod 8) and a modulus M coprime to pd , prime error denotes the real
+function primeError(pd , M, x), defined in src/New/Endgame/PrimeError.lean:38. Its finite-
+sum expression, for integers A and real x with 0 < x ≤ A, is
+                       A
+                       X λp ,M (ν)(A/ν − A/x)+
+                               d                             log x
+                                                         −         − Re(Dpd ,M (1)),
+                                        A                    ϕ(M )
+                       ν=1
 
-                             1. Original source and document map
+where λpd ,M (ν) = Λ(ν)(1 − χpd (ν)) for ν ≡ 1 (mod M ), and 0 otherwise; Λ is the von Mangoldt
+function, and χpd is the quadratic character for pd . Here Dpd ,M denotes logDerivMean(pd , M, 1)
+at src/New/Endgame/PrimeError.lean:33. The product (A/ν −A/x)+ denotes its positive part.
+The finite-sum form is verified in src/New/Endgame/PrimeError.lean:60.
+Definition 1.2 (Entire L-function). For a Dirichlet character ξ, entire L-function means the
+Lean definition entireL(ξ) in src/Lib/General/NumberTheory/QuadField.lean:31: if ξ 6= 1, it
+is L(s, ξ); if ξ = 1, it is the continuation of (s − 1)L(s, ξ).
+Definition 1.3 (Polar error function). We call (E, r) polar when the Lean predicate IsPolar(E, r)
+holds in src/Lib/Analytic/Landau/PolarLandau.lean:34:          E is measurable, |E(v)| ≤ Cev for
+v ≥ 0, its Laplace transform Φ(s) = 0 E(v)e            dv is meromorphic, (s − 1)Φ(s) is analytic
+                                     R∞         (1−s)v
 
-  The mathematical reference is the fixed compact formal source at commit
-                            72fead102f663d5c7a407964a13dc0cf9d977207
-located at .scratch/grh-lean/grh-compact. Its upstream repository is https://github.com
-/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207. Sections and page
-numbers below locate the corresponding explanation; they do not replace comparison with the
-source declarations.
-
-  Material and section         Exact reference used in this review
-  Guided §1.1 to §1.4          deliver/phase7/paper.pdf, pp. 4 to 5. Scope, comparison,
-                               grading and remaining limits.
-  Formal statement             src/Statements.lean:2-14; src/Main.lean:6-16.
-  wrappers
-  Star cancellation and        src/New/Main.lean:121-190,194-204. The reviewed
-  final zero route             cancellation is specifically at lines 123 to 146.
-  Scales                       src/New/Data/AdmissibleData.lean:23-30. In particular,
-                               Data.m_mem at lines 27 to 28.
-  Prime error and              src/New/Endgame/PrimeError.lean:27-40;
-  one-sided argument           src/New/Endgame/OneSidedCriterion.lean:28-36,73-99.
+for <(s) ≥ 1, and for <ρ > 0, the punctured limit of (z − ρ)Φ(z) is r(ρ).
+Definition 1.4 (Admissible data). Admissible data means a term D : Data(P ) of the structure
+in src/New/Data/AdmissibleData.lean:22. We use its source notation x, x1 , b, s, m, r, g0 , g1 ,
+with x = elogX , x1 = elogX1 and b = elogB . In particular,
+                      √            √
+                        x ≤ m ≤ 2 x,         x5 ≤ r ≤ 3x5 , b10 ≤ gi ≤ b11 .
+These are the fields m_mem, r_mem and g_mem at src/New/Data/AdmissibleData.lean:27.
+Definition 1.5 (Height, remainder, budget and row dimension). For admissible data, put
+       H := m k dirCost = Data.mainHeight,                   L := log b B,     h := H − mR + L.
+Here H is the
+           P main height in src/New/Endgame/ShortAndEnough.lean:32; R is the remainder,
+defined by τ ∈tops (primeSum(a, τ ) − mainAsk) in src/New/Endgame/ShortAndEnough.lean:42;
+B := f a log3 b is the budget in src/New/Data/AdmissibleData.lean:143; and d is the row
+dimension, finrankC (rows), in src/New/Trace/GoodIdempotent.lean:121.
 
   Date: 16 December 2026.
                                                      1
-2                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+2                      LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
 
-    Nonvanishing             src/New/Exchange/OneSquare.lean:59-134;
-    independence             src/New/Rows/RowVolume.lean:37-58.
-    Derivations:             Phase 7 supplement §8, p. 21, in
-    determinant              deliver/phase7/derivations.pdf, bundle p. 327.
-    factorization
-    Derivations: crude       Phase 7 supplement §23, report spine-crude, p. 109, bundle p.
-    bound                    415.
-    Derivations:             Phase 7 supplement §28, report spine-ratio-sq, p. 151, bundle
-    squared-volume ratio     p. 457.
-    Derivations: window      Phase 7 supplement §29, p. 157, bundle p. 463; §30, p. 165,
-    and reflection limits    bundle p. 471.
+                                 2. Exact zero statements
 
+Proposition 2.1 (The source statement for the Riemann hypothesis). The declaration
+riemannHypothesis in src/Main.lean:4 asserts: if ζ(s) = 0, s 6= 1, and s is not of the form
+−2(n + 1) for a natural number n, then <(s) = 1/2.
+Remark (Faithfulness of the statement). There is no extra hypothesis 0 < <(s) < 1 in the source
+statement. Excluding the pole and the specified trivial zeros is part of the displayed proposi-
+tion. The analogous declaration riemannZeta_eq_zero_re at src/Main.lean:6 has the same
+underlying proposition via src/Statements.lean:3. We do not use a version of the Riemann
+hypothesis with an extra hypothesis here.
+Proposition 2.2 (One-sided prime condition for a zero-free half-plane). Let M > 0, let a be a
+unit modulo M , and let β > 1/2. Suppose that for every prime d representing a, one has d ≡ 7
+(mod 8), gcd(d, M ) = 1, and, eventually,
+                                  primeError(d, M, x) ≤ xβ−1 .
+Suppose further that β < <ρ. Then for every Dirichlet character χ modulo M ,
+                                        entireL(χ, ρ) 6= 0.
+This is the statement of entireL_ne_zero_of_primeError_le                 in   src/New/Endgame/
+OneSidedCriterion.lean:28.
+Remark (Faithfulness and the role of polarity). The full set of assumptions of Definition 1.3 is
+needed in the analytic argument. The proposition is an implication involving the specified family
+of progressions, not a deduction from a bound on one prime alone. Since entireL need not equal the
+gamma-completed Dirichlet function, this statement must not be transferred without treating that
+distinction. See src/Lib/Analytic/Landau/PolarLandau.lean:34 for the transform hypotheses
+and src/New/Endgame/OneSidedCriterion.lean:28 for the final quantifier order.
 
-  The new Phase 7 supplement occupies bundle pages 307 to 481. Its own printed page plus
-306 gives the page in derivations.pdf. The derivations are an evidence archive for the same
-argument, not an independent proof or referee report.
+                                3. The covolume comparison
 
-                                2. The claims, one at a time
+Definition 3.1 (Notation for the family comparison). In the following lemma, n, H, m, R, L, b, B, x
+and δ are real numbers. We do not specialize the source family or prove its existence. We isolate
+the scalar consequence of the bounds that it supplies.
+Lemma 3.2 (Cancellation of the common main-height term). Assume d > 0, b > 0, x > 0,
+d − n ≥ 0,
+                   4
+           d − n ≤ 2 d,     −(H − mR + L) ≤ b2 x99 ,  δ ≤ 5d log(1 + b2 )B,
+                   b
+and
+                          d(H − 3L) ≤ n(H − mR + L) + 2δ.
+Then
+                               mR ≤ 4L + 4x99 + 10 log(1 + b2 )B.
 
-2.1. Exact zero statements and the one-sided prime bound. The source’s DirichletL
-NonvanishingRightOfHalf, in Statements.lean:6-8, asks for nonzero values strictly to the
-right of <(s) = 1/2, with the explicit condition χ 6= 1 or s 6= 1. This is the principal-character
-pole exclusion described in the introduction. The critical-line statements are separately defined
-at Statements.lean:10-14. At modulus one, src/Main.lean:6 supplies the ordinary Mathlib
-RiemannHypothesis statement; its negative even trivial zeros and s = 1 are excluded in the
-statement itself.
-   The arithmetic estimate at New/Main.lean:149-167 is not a global bound on the absolute
-error of every ordinary prime count. It concerns a specified primeError, defined by a finite
-weighted non-split prime sum at PrimeError.lean:36-39. Its conclusion is a one-sided eventual
-bound
-                      primeError(P, d, N0 , x) ≤ x8ε−1/2 , 0 < ε < 1/100.
-The source hypothesis literally has 0 < ε/6 and ε < 1/100; that is equivalent to the simple
-positive smallness condition in the introduction.
-Finding. The overview is faithful to the source statement. It must not be strengthened into an
-unrestricted absolute-error claim for all primes. The proof of this estimate belongs to the later
-analytic and scale reviews, not to Section 1 itself.
+Proof. Set h = H − mR + L. Since d − n ≥ 0 and x > 0, the stated inequalities give
+                                                   4
+                     (d − n)(−h) ≤ (d − n)b2 x99 ≤ 2 d b2 x99 = 4dx99 .
+                                                  b
+Consequently,
+        d(H − 3L) ≤ nh + 2δ = dh + (d − n)(−h) + 2δ ≤ dh + 4dx99 + 10d log(1 + b2 )B.
+We substitute the definition of h and divide by d > 0. This proves the required display.        
+Remark (Verification in the companion). The same formal statement is verified in the companion
+as Section01.covolume_cancellation. Its assumptions are explicit, including positivity of x.
+They do not establish any underlying automorphic result.
+                                   SECTION 1: FORMAL REVIEW                                       3
 
-2.2. Why the two-sided comparison is valid. Set H = mainHeight, R = remainder, L =
-(log b) budget, and d = rowDim. Put
-                                       h = H − mR + L.
-Theorem C supplies d(H − 3L) ≤ nh + 2δ. The family has nonnegative missing dimension d − n,
-with
-                           4
-                   d − n ≤ 2 d,     −h ≤ b2 x99 ,     δ ≤ 5d log(1 + b2 ) budget.
-                           b
-Both missing-dimension factors are nonnegative on the chosen scales. In particular, d − n ≥ 0
-and x > 0. Hence                                  
-                                              4
-                             (d − n)(−h) ≤        d (b2 x99 ) = 4dx99 .
-                                              b2
-Using the identity dh + (d − n)(−h) = nh and the index bound gives
-                        d(H − 3L) ≤ dh + 4dx99 + 10d log(1 + b2 ) budget.
-Dividing by d > 0 and cancelling the common main-height term yields
-                            mR ≤ 4L + 4x99 + 10 log(1 + b2 ) budget.
-                                  SECTION 1 SOUNDNESS REVIEW                                       3
+Proposition 3.3 (Main inequality). The declaration star_inequality in src/New/
+Main.lean:121 asserts
+                                 mR ≤ (log b)2 B
+for every admissible datum.
+Remark (Faithfulness of the comparison). The lower covolume inequality is Data.integral_forms_long
+in src/New/Endgame/LongForms.lean:63. The selected family and upper bound are supplied
+by Data.exists_family_covolumeSq_le at src/New/Endgame/LongForms.lean:78; the crude
+missing-dimension bound by Data.abs_mainHeight_add_remainder_le at src/New/Endgame/
+ShortAndEnough.lean:74. The positive row dimension used to divide is established separately
+by the filling theorem, cited from src/New/Endgame/ShortAndEnough.lean:173. Lemma 3.2
+reproduces the cancellation after these stated inputs, but the scale comparison to the final
+budget still relies on D.le_of_hasLogBound at src/New/Main.lean:143.
+Lemma 3.4 (Reflection after half-plane exclusion). Let Z0 : C → Prop be a predicate. Assume
+Z0 (ρ) and Z0 (1 − ρ) for a fixed ρ. Assume also that Z0 (w) is false whenever <(w) > 1/2. Then
+<(ρ) = 1/2.
 
-The separate source comparison D.le_of_hasLogBound then concludes
-                                      mR ≤ (log b)2 budget.
-Finding. The cancellation itself is sound. Its content comes from Theorems A to C, the crude
-missing-dimension bound, the index bound and the scale comparison. The introductory citation
-of these results is not a substitute for their later proofs.
+Proof. We compare <ρ with 1/2. If <ρ > 1/2, the half-plane assumption contradicts Z0 (ρ). If
+<ρ < 1/2, then <(1 − ρ) > 1/2, and the assumption contradicts Z0 (1 − ρ). Linearity of the order
+implies <ρ = 1/2.                                                                             
+Remark (Faithfulness). This lemma is logical, not a proof of an analytic functional equation.
+For Dirichlet functions in the open critical strip, the required reflected zero is supplied by
+LFunction_one_sub_eq_zero, used at src/New/Main.lean:194. The primitive and imprimi-
+tive cases and the gamma-factor exclusions must be checked there before Lemma 3.4 is applied.
+Proposition 2.1 is not inferred from this elementary lemma alone.
+Lemma 3.5 (The numerical half-plane specification). The expression
+                                      min(4/5, 1) − 1/2    1
+                                  ε :=                  =
+                                             51           170
+satisfies 0 < ε < 1/100 and 8ε + 1/2 < 4/5.
 
-2.3. Why the square-root saving and the second scale matter. Data.m_mem requires
-                                      elog x/2 ≤ m ≤ 2elog x/2 ,
-                      √                           √
-so m is comparable to x, not asserted to equal x exactly. The final one-sided construction also
-divides by the scale a and the thick-place count, uses its density estimate, and applies a window
-correction. IsPolar.exists_window_sub_mul_le chooses a logarithmic second scale in [t, t2 ]
-where the auxiliary correction is at most e−t .
-Finding. √The square-root explanation is sound as a summary. The apparently simple inequality
-1/m ≤ 1/ x is only one factor in the full scale-and-window estimate. Those extra bounds are
-indispensable.
+Proof. The equality 51·1/170 = 3/10 gives 1/170 = (4/5−1/2)/51. In this case min(4/5, 1) = 4/5.
+Direct substitutions then yield 8/170 + 85/170 = 93/170 < 136/170.                           
+Remark (Verification in the companion). The companion theorem Section01.epsilonAtFourFifths_bounds
+verifies the inequalities in this lemma. The exact expression follows the source at src/New/
+Main.lean:176.
 
-2.4. Why no nonzero sequential scalar is smuggled in. The declaration one_square,
-OneSquare.lean:59-134, allows its sequential scalar κ to vanish while proving its denominator
-c nonzero. Thus κ/c carries no automatic nonvanishing conclusion. The sequential value also
-does not acquire modulus one merely by lying in C× .
-  The actual nonzero chain volume is delivered independently by volume_iota_eq_prod_lift
-Volume at RowVolume.lean:37-58. That proof invokes injectivity and kernel calculations. The
-height argument then uses the reciprocal squared volume ratios whose product is one.
-Finding. The introduction’s warning is correct and load-bearing. Chain nonvanishing is not being
-inferred from the possibly zero sequential scalar. The detailed proofs of the separate nonvanishing
-and height interfaces remain dependencies for the component sections.
+                         4. Nonvanishing and height comparisons
 
-                      3. What the section’s Lean companion checks
-
-  The companion file is deliver/section-audits/01-introduction/section-01.lean. It
-contains exactly three local mathematical checks:
-   (1) covolume_cancellation: the abstract algebraic deduction above, with d > 0, b > 0,
-       x > 0, d − n ≥ 0, and the displayed lower, crude and index hypotheses.
-   (2) critical_line_of_reflection: for an abstract zero predicate, if zero at ρ gives zero at
-       1 − ρ and the right half-plane is zero-free, then <ρ = 1/2. This does not prove the analytic
-       functional equation or gamma-factor side conditions.
-   (3) epsilonAtFourFifths_bounds: the exact source example ε = 1/170, with 0 < ε < 1/100
-       and 8ε + 1/2 < 4/5.
-The executed command was
-lean -DautoImplicit=false deliver/section-audits/01-introduction/section-01.lean
-It returned 0 under Lean 4.33.1, commit
-                        819816b2e0a3bf405af45ae5c7af2491d8f5bee6.
-All three printed axiom reports are exactly [propext, Classical.choice, Quot.sound]. The
-log is deliver/section-audits/01-introduction/lean-check.log. These checks are
-module-independent algebraic and logical consequences at the stated boundaries, not a compact-
-source import, a global axiom audit, or a proof of RH or GRH.
-   Earlier draft errors in the companion were corrected, not concealed: the real logarithm had to be
-distinguished from the complex logarithm, and an omitted positive-x condition had to be supplied.
+Definition 4.1 (Lift volume and height bound). Let Θϑ be the indicated theta lift restricted to
+the rows. Its squared-volume quotient D.z(ϑ), defined by src/New/Rows/RowVolume.lean:30,
+is complex-valued. A height bound HeightLe(c, y) has the form defined at src/New/Heights/
+Heights.lean:21: a nonzero auxiliary factor A, with bounded archimedean conjugates,Pand local
+exponents e` such that the transformed products satisfy the prescribed bounds and α+ `<L e` ≤
+c eventually.
+Proposition 4.2 (Nonvanishing of the chain volume and factorisation      Qminto lift volumes).
+There is a scalar family c(ϑ) such that D.z(ϑ) 6= 0 and D.z(ϑ) = kc(ϑ)kd
+                                                                          j=1 liftVolume(ϑ, j).
+This is the relevant conclusion of Data.volume_iota_eq_prod_liftVolume in src/New/
+Rows/RowVolume.lean:37.         Here lift volume is Data.liftVolume at src/New/Rows/
+RowVolume.lean:23.
+Remark (Faithfulness). The nonvanishing comes from injectivity in the chain and its kernel calcu-
+lation, not from the sequential scalar in one_square. The latter has its exact possibly zero scalar
+at src/New/Exchange/OneSquare.lean:59. Its denominator is nonzero, but their quotient is
 4                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
 
-The second correction is why the delivered abstraction uses the same exponential-scale positivity
-present in the source.
+not asserted to be nonzero. Membership in C× also does not mean unit modulus. The reported
+factorization in the proposition does not remove these distinctions.
+Proposition 4.3 (Nonnegativity from the product formula). If HeightLe(c, 1) holds for the
+constant family 1, then c ≥ 0. This is HeightLe.nonneg in src/New/Heights/Heights.lean:65.
+Remark (Faithfulness). The statement concerns the constant family 1, not pointwise nonnegativ-
+ity of every local height summand. The reciprocal volume ratios are used where their product
+is exactly 1, at src/New/Endgame/LongForms.lean:66. The nonzero input of the preceding
+proposition is therefore used on its own.
+                                                 √           √
+Lemma 4.4 (The square-root
+                      √         scale). The bound x ≤ m ≤ 2 x is part of admissible data. It
+does not assert m = x.
 
-                4. Editorial findings and remaining mathematical work
+Proof. This is the field m_mem in Definition 1.4. The right inequality is strict in neither endpoint
+in general, so we retain the inequality signs of the source.                                      
+                                                          √
+Remark (Faithfulness). This interval supplies a factor 1/ x. It does not by itself bound the loga-
+rithms, the thick-place denominator, or the second-scale correction. The second scale is supplied
+by IsPolar.exists_window_sub_mul_le in src/New/Endgame/OneSidedCriterion.lean:73.
 
-    Two p. 5 descriptions are stale rather than mathematically wrong:
-      • The introduction says the Rubinstein v2 hypotheses were not audited, while the later Phase
-        7 supplement audits all thirteen: 0 closed by compact, 5 partial and 8 open.
-      • The introduction describes derivations.pdf as appending Phase 6 reports. The current
-        bundle also includes the new Phase 7 supplement used in this reference map.
-Neither changes a formal statement or a proof step. Both should be retained as errata of the
-exposition rather than used as evidence about the theorem’s correctness.
-   For Section 1, the remaining mathematical work is precise. Theorem A’s short-form and index
-bounds, Theorem B’s spanning dimension, Theorem C’s lower covolume bound, the existence of
-admissible data, the polar window and the analytic zero-free argument each require their own
-proof review. The companion’s reflection statement tests logic only; the actual functional equation
-and its ordinary/gamma-completed normalization are dealt with in the reflection review. The
-section therefore passes as a conditional overview, not as an independently completed soundness
-verification of RH or GRH.
+                      5. Open dependencies and source verification
 
-                                       Reader’s summary
+Open dependency 5.1 (Primary comparison for the prime-window input). The exact statement
+and hypotheses of Corollary 11.19 in Montgomery and Vaughan have not been checked in the pri-
+mary book. This dependency concerns the comparison with exists_prime_modEq_one_log_mem
+in src/Lib/Analytic/Primes/AuxiliaryPrimes.lean:69. We do not infer the correspondence
+from its usual name.
+Open dependency 5.2 (Primary comparison for the form of Landau’s theorem). The ex-
+act residue, growth, meromorphic and endpoint conventions of Lemma 15.1 in Montgomery
+and Vaughan have not been checked in the primary book. The target comparison is with
+IsPolar.landau in src/Lib/Analytic/Landau/PolarLandau.lean:88. Proposition 2.2 is cited
+to Lean, not to an unexamined textbook statement.
+Open dependency 5.3 (Independent replay). The pinned compact project at Lean 4.35.0 has
+not been replayed locally here. The compact declarations in this review were read at commit
+72fead1; the local companions were compiled with Lean 4.33.1. No global axiom printout or
+independent referee approval is inferred from these local declarations.
+Remark (Document references and corrections). The reviewed introduction is deliver/phase7/paper.pdf,
+pp. 4 to 5. Factorization and crude-bound reports occur at derivations.pdf, pp. 327 and
+415; the squared ratio at p. 457, the second scale at p. 463, and remaining dependencies at p.
+471. The bundle’s supplement begins at p. 307. Its earlier descriptions of unavailable hypothesis
+material and its current Phase 7 supplement have different scopes and are not combined into a
+single source claim.
 
-   Measure the same large arithmetic family in two ways. Bound its shortness from above using
-Theorems A and B, and its length from below using Theorem C. Its large common main-height
-term cancels, leaving a controlled prime error. This simple cancellation is correct after the missing
-dimensions, index errors and positive scales are tracked. Everything hard now lies in proving those
-controls and turning the resulting one-sided prime bound into zero information. That later work
-is not skipped by this review.
+                             6. Companion verification record
+
+Remark (Companion checks and their scope). The file section-01.lean verifies Lemmas 3.2 and
+3.4, and the inequality part of Lemma 3.5. It imports installed Mathlib only. Its command was
+lean -DautoImplicit=false section-01.lean, with exit code 0 under Lean 4.33.1, commit
+819816b2e0a3bf405af45ae5c7af2491d8f5bee6. Its axiom reports are contained in lean-check.log,
+and each uses only propext, Classical.choice and Quot.sound. This is a verification of the
+stated local lemmas, not of the compact theorem whose proof is being reviewed.
 

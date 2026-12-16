@@ -4,140 +4,221 @@
 \usepackage{booktabs,longtable,array,fvextra}
 \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
 \usepackage{xurl}
-\setlength{\emergencystretch}{4em}
-\setlength{\parskip}{.45em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{opendep}[theorem]{Open dependency}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
 \newcommand{\source}[1]{\textup{\nolinkurl{#1}}}
-\newtheorem*{observation}{Finding}
-\newcommand{\status}[1]{\textbf{#1}}
-\title[Section 1 soundness review]{Soundness review: Section 1\\
-\large Introduction and the covolume comparison}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{.35em}
+\title[Section 1: Formal review]{Section 1: Formal review\\
+\large The introduction and the covolume comparison}
 \author{Local mathematical review with AI assistance}
 \date{16 December 2026}
 \begin{document}
 \begin{abstract}
-This is a source-linked mathematical review of Section 1 of the guided reading of the compact Alp\"oge with Claude proof. The introductory overview is coherent, and its central cancellation is valid when its named premises are supplied. No internal mathematical error was found in that overview. This is not an independent replay of the compact Lean project, not a new proof of RH or GRH, and not independent referee approval. The deep premises of Theorems A to C and the analytic inputs remain to be reviewed in their own sections.
+We examine the statements and implications in Section 1 of the guided reading, using the compact source at commit 72fead1 as the reference for Lean declarations. The proof of the main inequality is reduced to an elementary cancellation, which we prove. The presence or absence of nonzero sequential scalars is separated from the determinant nonvanishing used in the height argument. The analytic one-sided criterion is reproduced with its exact hypotheses. Two primary textbook comparisons remain open dependencies.
 \end{abstract}
 \maketitle
 
-\section*{Scope and verdict}
-\textit{Section 1 does not present itself as a complete proof.} It gives the source statements, the mechanism of the two-sided comparison, and the limitations of the exposition. I check the deductions it makes from its named inputs, rather than silently assigning those inputs a new proof status.
-
-The review has three outcomes. First, the final zero statements use the same exclusions and carrier as the pinned source. Second, the cancellation behind the star estimate has been reconstructed and checked in Lean, including the missing-dimension and index terms. Third, the positive scale of $x$ is a required side condition in this algebra. The companion makes that condition explicit rather than deriving it incorrectly from $b^2$.
-
-No kernel verification of the compact project is claimed. The local companion imports installed Mathlib under Lean 4.33.1, while the pinned compact source requests Lean 4.35.0 and was not imported by this file.
-
-\section{Original source and document map}
-The mathematical reference is the fixed compact formal source at commit
-\begin{center}
-\source{72fead102f663d5c7a407964a13dc0cf9d977207}
-\end{center}
-located at \source{.scratch/grh-lean/grh-compact}. Its upstream repository is \url{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207}. Sections and page numbers below locate the corresponding explanation; they do not replace comparison with the source declarations.
-
-\begin{longtable}{>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.68\linewidth}}
-\toprule
-Material and section & Exact reference used in this review\\
-\midrule
-Guided \S1.1 to \S1.4 & \source{deliver/phase7/paper.pdf}, pp. 4 to 5. Scope, comparison, grading and remaining limits.\\
-Formal statement wrappers & \source{src/Statements.lean:2-14}; \source{src/Main.lean:6-16}.\\
-Star cancellation and final zero route & \source{src/New/Main.lean:121-190,194-204}. The reviewed cancellation is specifically at lines 123 to 146.\\
-Scales & \source{src/New/Data/AdmissibleData.lean:23-30}. In particular, \source{Data.m_mem} at lines 27 to 28.\\
-Prime error and one-sided argument & \source{src/New/Endgame/PrimeError.lean:27-40}; \source{src/New/Endgame/OneSidedCriterion.lean:28-36,73-99}.\\
-Nonvanishing independence & \source{src/New/Exchange/OneSquare.lean:59-134}; \source{src/New/Rows/RowVolume.lean:37-58}.\\
-Derivations: determinant factorization & Phase 7 supplement \S8, p. 21, in \source{deliver/phase7/derivations.pdf}, bundle p. 327.\\
-Derivations: crude bound & Phase 7 supplement \S23, report \source{spine-crude}, p. 109, bundle p. 415.\\
-Derivations: squared-volume ratio & Phase 7 supplement \S28, report \source{spine-ratio-sq}, p. 151, bundle p. 457.\\
-Derivations: window and reflection limits & Phase 7 supplement \S29, p. 157, bundle p. 463; \S30, p. 165, bundle p. 471.\\
-\bottomrule
-\end{longtable}
-
-The new Phase 7 supplement occupies bundle pages 307 to 481. Its own printed page plus 306 gives the page in \source{derivations.pdf}. The derivations are an evidence archive for the same argument, not an independent proof or referee report.
-
-\section{The claims, one at a time}
-\subsection{Exact zero statements and the one-sided prime bound}
-The source's \source{DirichletLNonvanishingRightOfHalf}, in \source{Statements.lean:6-8}, asks for nonzero values strictly to the right of $\Re(s)=1/2$, with the explicit condition $\chi\ne1$ or $s\ne1$. This is the principal-character pole exclusion described in the introduction. The critical-line statements are separately defined at \source{Statements.lean:10-14}. At modulus one, \source{src/Main.lean:6} supplies the ordinary Mathlib \texttt{RiemannHypothesis} statement; its negative even trivial zeros and $s=1$ are excluded in the statement itself.
-
-The arithmetic estimate at \source{New/Main.lean:149-167} is not a global bound on the absolute error of every ordinary prime count. It concerns a specified \texttt{primeError}, defined by a finite weighted non-split prime sum at \source{PrimeError.lean:36-39}. Its conclusion is a one-sided eventual bound
+\section{Definitions used in the introduction}
+\begin{definition}[Prime error]
+\label{def:prime-error}
+Write $p_d$ for the integer $P.d$ used as a prime in the parameter record. For $p_d\equiv7\pmod8$ and a modulus $M$ coprime to $p_d$, \emph{prime error} denotes the real function $\operatorname{primeError}(p_d,M,x)$, defined in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L38}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:38}}. Its finite-sum expression, for integers $A$ and real $x$ with $0<x\le A$, is
 \[
-\operatorname{primeError}(P,d,N_0,x)\le x^{8\varepsilon-1/2},
-\qquad 0<\varepsilon<1/100.
+\sum_{\nu=1}^A\frac{\lambda_{p_d,M}(\nu)(A/\nu-A/x)_+}{A}
+-\frac{\log x}{\varphi(M)}-\operatorname{Re}(\mathcal D_{p_d,M}(1)),
 \]
-The source hypothesis literally has $0<\varepsilon/6$ and $\varepsilon<1/100$; that is equivalent to the simple positive smallness condition in the introduction.
+where $\lambda_{p_d,M}(\nu)=\Lambda(\nu)(1-\chi_{p_d}(\nu))$ for $\nu\equiv1\pmod M$, and $0$ otherwise; $\Lambda$ is the von Mangoldt function, and $\chi_{p_d}$ is the quadratic character for $p_d$. Here $\mathcal D_{p_d,M}$ denotes $\operatorname{logDerivMean}(p_d,M,1)$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L33}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:33}}. The product $(A/\nu-A/x)_+$ denotes its positive part. The finite-sum form is verified in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L60}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:60}}.
+\end{definition}
 
-\observation{The overview is faithful to the source statement. It must not be strengthened into an unrestricted absolute-error claim for all primes. The proof of this estimate belongs to the later analytic and scale reviews, not to Section 1 itself.}
+\begin{definition}[Entire L-function]
+\label{def:entireL}
+For a Dirichlet character $\xi$, \emph{entire L-function} means the Lean definition $\operatorname{entireL}(\xi)$ in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/QuadField.lean#L31}{\texttt{src/\allowbreak{}Lib/\allowbreak{}General/\allowbreak{}NumberTheory/\allowbreak{}QuadField.lean:31}}: if $\xi\ne1$, it is $L(s,\xi)$; if $\xi=1$, it is the continuation of $(s-1)L(s,\xi)$.
+\end{definition}
 
-\subsection{Why the two-sided comparison is valid}
-Set $H=\texttt{mainHeight}$, $R=\texttt{remainder}$, $L=(\log b)\,\mathrm{budget}$, and $d=\texttt{rowDim}$. Put
+\begin{definition}[Polar error function]
+\label{def:polar}
+We call $(E,r)$ \emph{polar} when the Lean predicate $\operatorname{IsPolar}(E,r)$ holds in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L34}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:34}}: $E$ is measurable, $|E(v)|\le Ce^v$ for $v\ge0$, its Laplace transform $\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}\,dv$ is meromorphic, $(s-1)\Phi(s)$ is analytic for $\Re(s)\ge1$, and for $\Re\rho>0$, the punctured limit of $(z-\rho)\Phi(z)$ is $r(\rho)$.
+\end{definition}
+
+\begin{definition}[Admissible data]
+\label{def:data}
+\emph{Admissible data} means a term $D:\operatorname{Data}(P)$ of the structure in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L22}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}AdmissibleData.lean:22}}. We use its source notation $x,x_1,b,s,m,r,g_0,g_1$, with $x=e^{\mathrm{logX}}$, $x_1=e^{\mathrm{logX_1}}$ and $b=e^{\mathrm{logB}}$. In particular,
 \[
-h=H-mR+L.
+\sqrt x\le m\le2\sqrt x,\qquad x^5\le r\le3x^5,
+\qquad b^{10}\le g_i\le b^{11}.
 \]
-Theorem C supplies $d(H-3L)\le nh+2\delta$. The family has nonnegative missing dimension $d-n$, with
+These are the fields \texttt{m\_mem}, \texttt{r\_mem} and \texttt{g\_mem} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L27}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}AdmissibleData.lean:27}}.
+\end{definition}
+
+\begin{definition}[Height, remainder, budget and row dimension]
+\label{def:arithmetic}
+For admissible data, put
 \[
-d-n\le \frac{4}{b^2}d,\qquad -h\le b^2x^{99},
-\qquad \delta\le5d\log(1+b^2)\,\mathrm{budget}.
+H:=m\,k\,\texttt{dirCost}=\texttt{Data.mainHeight},\qquad L:=\log b\,\mathcal B,\qquad h:=H-mR+L.
 \]
-Both missing-dimension factors are nonnegative on the chosen scales. In particular, $d-n\ge0$ and $x>0$. Hence
+Here $H$ is the \emph{main height} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L32}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:32}}; $R$ is the \emph{remainder}, defined by $\sum_{\tau\in\texttt{tops}}(\texttt{primeSum}(a,\tau)-\texttt{mainAsk})$ in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L42}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:42}}; $\mathcal B:=f a\log^3b$ is the \emph{budget} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L143}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}AdmissibleData.lean:143}}; and $d$ is the \emph{row dimension}, $\operatorname{finrank}_{\mathbb C}(\texttt{rows})$, in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean#L121}{\texttt{src/\allowbreak{}New/\allowbreak{}Trace/\allowbreak{}GoodIdempotent.lean:121}}.
+\end{definition}
+
+\section{Exact zero statements}
+\begin{proposition}[The source statement for the Riemann hypothesis]
+\label{prop:rh-form}
+The declaration \texttt{riemannHypothesis} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L4}{\texttt{src/\allowbreak{}Main.lean:4}} asserts: if $\zeta(s)=0$, $s\ne1$, and $s$ is not of the form $-2(n+1)$ for a natural number $n$, then $\Re(s)=1/2$.
+\end{proposition}
+\begin{remark}[Faithfulness of the statement]
+There is no extra hypothesis $0<\Re(s)<1$ in the source statement. Excluding the pole and the specified trivial zeros is part of the displayed proposition. The analogous declaration \texttt{riemannZeta\_eq\_zero\_re} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L6}{\texttt{src/\allowbreak{}Main.lean:6}} has the same underlying proposition via \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean#L3}{\texttt{src/\allowbreak{}Statements.lean:3}}. We do not use a version of the Riemann hypothesis with an extra hypothesis here.
+\end{remark}
+
+\begin{proposition}[One-sided prime condition for a zero-free half-plane]
+\label{prop:criterion}
+Let $M>0$, let $a$ be a unit modulo $M$, and let $\beta>1/2$. Suppose that for every prime $d$ representing $a$, one has $d\equiv7\pmod8$, $\gcd(d,M)=1$, and, eventually,
 \[
-(d-n)(-h)\le \left(\frac{4}{b^2}d\right)(b^2x^{99})=4dx^{99}.
+\operatorname{primeError}(d,M,x)\le x^{\beta-1}.
 \]
-Using the identity $dh+(d-n)(-h)=nh$ and the index bound gives
+Suppose further that $\beta<\Re\rho$. Then for every Dirichlet character $\chi$ modulo $M$,
 \[
-d(H-3L)\le dh+4dx^{99}+10d\log(1+b^2)\,\mathrm{budget}.
+\operatorname{entireL}(\chi,\rho)\ne0.
 \]
-Dividing by $d>0$ and cancelling the common main-height term yields
+This is the statement of \texttt{entireL\_ne\_zero\_of\_primeError\_le} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}OneSidedCriterion.lean:28}}.
+\end{proposition}
+\begin{remark}[Faithfulness and the role of polarity]
+The full set of assumptions of Definition \ref{def:polar} is needed in the analytic argument. The proposition is an implication involving the specified family of progressions, not a deduction from a bound on one prime alone. Since $\operatorname{entireL}$ need not equal the gamma-completed Dirichlet function, this statement must not be transferred without treating that distinction. See \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L34}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:34}} for the transform hypotheses and \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}OneSidedCriterion.lean:28}} for the final quantifier order.
+\end{remark}
+
+\section{The covolume comparison}
+\begin{definition}[Notation for the family comparison]
+\label{def:comparison}
+In the following lemma, $n,H,m,R,L,b,\mathcal B,x$ and $\delta$ are real numbers. We do not specialize the source family or prove its existence. We isolate the scalar consequence of the bounds that it supplies.
+\end{definition}
+
+\begin{lemma}[Cancellation of the common main-height term]
+\label{lem:cancel}
+Assume $d>0$, $b>0$, $x>0$, $d-n\ge0$,
 \[
-mR\le4L+4x^{99}+10\log(1+b^2)\,\mathrm{budget}.
+d-n\le\frac{4}{b^2}d,\qquad
+-(H-mR+L)\le b^2x^{99},\qquad
+\delta\le5d\log(1+b^2)\mathcal B,
 \]
-The separate source comparison \source{D.le_of_hasLogBound} then concludes
+and
 \[
-mR\le(\log b)^2\,\mathrm{budget}.
+d(H-3L)\le n(H-mR+L)+2\delta.
 \]
-\observation{The cancellation itself is sound. Its content comes from Theorems A to C, the crude missing-dimension bound, the index bound and the scale comparison. The introductory citation of these results is not a substitute for their later proofs.}
-
-\subsection{Why the square-root saving and the second scale matter}
-\source{Data.m_mem} requires
+Then
 \[
-e^{\log x/2}\le m\le2e^{\log x/2},
+mR\le4L+4x^{99}+10\log(1+b^2)\mathcal B.
 \]
-so $m$ is comparable to $\sqrt{x}$, not asserted to equal $\sqrt{x}$ exactly. The final one-sided construction also divides by the scale $a$ and the thick-place count, uses its density estimate, and applies a window correction. \source{IsPolar.exists_window_sub_mul_le} chooses a logarithmic second scale in $[t,t^2]$ where the auxiliary correction is at most $e^{-t}$.
+\end{lemma}
+\begin{proof}
+Set $h=H-mR+L$. Since $d-n\ge0$ and $x>0$, the stated inequalities give
+\[
+(d-n)(-h)\le (d-n)b^2x^{99}
+\le\frac{4}{b^2}d\,b^2x^{99}=4dx^{99}.
+\]
+Consequently,
+\[
+d(H-3L)\le nh+2\delta
+=dh+(d-n)(-h)+2\delta
+\le dh+4dx^{99}+10d\log(1+b^2)\mathcal B.
+\]
+We substitute the definition of $h$ and divide by $d>0$. This proves the required display.
+\end{proof}
+\begin{remark}[Verification in the companion]
+The same formal statement is verified in the companion as \texttt{Section01.covolume\_cancellation}. Its assumptions are explicit, including positivity of $x$. They do not establish any underlying automorphic result.
+\end{remark}
 
-\observation{The square-root explanation is sound as a summary. The apparently simple inequality $1/m\le1/\sqrt{x}$ is only one factor in the full scale-and-window estimate. Those extra bounds are indispensable.}
+\begin{proposition}[Main inequality]
+\label{prop:star}
+The declaration \texttt{star\_inequality} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121}{\texttt{src/\allowbreak{}New/\allowbreak{}Main.lean:121}} asserts
+\[
+mR\le(\log b)^2\mathcal B
+\]
+for every admissible datum.
+\end{proposition}
+\begin{remark}[Faithfulness of the comparison]
+The lower covolume inequality is \texttt{Data.integral\_forms\_long} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}LongForms.lean:63}}. The selected family and upper bound are supplied by \texttt{Data.exists\_family\_covolumeSq\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L78}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}LongForms.lean:78}}; the crude missing-dimension bound by \texttt{Data.abs\_mainHeight\_add\_remainder\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L74}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:74}}. The positive row dimension used to divide is established separately by the filling theorem, cited from \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L173}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:173}}. Lemma \ref{lem:cancel} reproduces the cancellation after these stated inputs, but the scale comparison to the final budget still relies on \texttt{D.le\_of\_hasLogBound} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L143}{\texttt{src/\allowbreak{}New/\allowbreak{}Main.lean:143}}.
+\end{remark}
 
-\subsection{Why no nonzero sequential scalar is smuggled in}
-The declaration \source{one_square}, \source{OneSquare.lean:59-134}, allows its sequential scalar $\kappa$ to vanish while proving its denominator $c$ nonzero. Thus $\kappa/c$ carries no automatic nonvanishing conclusion. The sequential value also does not acquire modulus one merely by lying in $\mathbb{C}^{\times}$.
+\begin{lemma}[Reflection after half-plane exclusion]
+\label{lem:reflect}
+Let $Z_0:\mathbb C\to\mathrm{Prop}$ be a predicate. Assume $Z_0(\rho)$ and $Z_0(1-\rho)$ for a fixed $\rho$. Assume also that $Z_0(w)$ is false whenever $\Re(w)>1/2$. Then $\Re(\rho)=1/2$.
+\end{lemma}
+\begin{proof}
+We compare $\Re\rho$ with $1/2$. If $\Re\rho>1/2$, the half-plane assumption contradicts $Z_0(\rho)$. If $\Re\rho<1/2$, then $\Re(1-\rho)>1/2$, and the assumption contradicts $Z_0(1-\rho)$. Linearity of the order implies $\Re\rho=1/2$.
+\end{proof}
+\begin{remark}[Faithfulness]
+This lemma is logical, not a proof of an analytic functional equation. For Dirichlet functions in the open critical strip, the required reflected zero is supplied by \texttt{LFunction\_one\_sub\_eq\_zero}, used at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L194}{\texttt{src/\allowbreak{}New/\allowbreak{}Main.lean:194}}. The primitive and imprimitive cases and the gamma-factor exclusions must be checked there before Lemma \ref{lem:reflect} is applied. Proposition \ref{prop:rh-form} is not inferred from this elementary lemma alone.
+\end{remark}
 
-The actual nonzero chain volume is delivered independently by \source{volume_iota_eq_prod_liftVolume} at \source{RowVolume.lean:37-58}. That proof invokes injectivity and kernel calculations. The height argument then uses the reciprocal squared volume ratios whose product is one.
+\begin{lemma}[The numerical half-plane specification]
+\label{lem:epsilon}
+The expression
+\[
+\varepsilon:=\frac{\min(4/5,1)-1/2}{51}=\frac1{170}
+\]
+satisfies $0<\varepsilon<1/100$ and $8\varepsilon+1/2<4/5$.
+\end{lemma}
+\begin{proof}
+The equality $51\cdot1/170=3/10$ gives $1/170=(4/5-1/2)/51$. In this case $\min(4/5,1)=4/5$. Direct substitutions then yield $8/170+85/170=93/170<136/170$.
+\end{proof}
+\begin{remark}[Verification in the companion]
+The companion theorem \texttt{Section01.epsilonAtFourFifths\_bounds} verifies the inequalities in this lemma. The exact expression follows the source at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L176}{\texttt{src/\allowbreak{}New/\allowbreak{}Main.lean:176}}.
+\end{remark}
 
-\observation{The introduction's warning is correct and load-bearing. Chain nonvanishing is not being inferred from the possibly zero sequential scalar. The detailed proofs of the separate nonvanishing and height interfaces remain dependencies for the component sections.}
+\section{Nonvanishing and height comparisons}
+\begin{definition}[Lift volume and height bound]
+Let $\Theta_\vartheta$ be the indicated theta lift restricted to the rows. Its squared-volume quotient $D.\mathfrak z(\vartheta)$, defined by \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L30}{\texttt{src/\allowbreak{}New/\allowbreak{}Rows/\allowbreak{}RowVolume.lean:30}}, is complex-valued. A \emph{height bound} $\operatorname{HeightLe}(c,y)$ has the form defined at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L21}{\texttt{src/\allowbreak{}New/\allowbreak{}Heights/\allowbreak{}Heights.lean:21}}: a nonzero auxiliary factor $A$, with bounded archimedean conjugates, and local exponents $e_\ell$ such that the transformed products satisfy the prescribed bounds and $\alpha+\sum_{\ell<L}e_\ell\le c$ eventually.
+\end{definition}
 
-\section{What the section's Lean companion checks}
-The companion file is \source{deliver/section-audits/01-introduction/section-01.lean}. It contains exactly three local mathematical checks:
-\begin{enumerate}
-\item \texttt{covolume\_cancellation}: the abstract algebraic deduction above, with $d>0$, $b>0$, $x>0$, $d-n\ge0$, and the displayed lower, crude and index hypotheses.
-\item \texttt{critical\_line\_of\_reflection}: for an abstract zero predicate, if zero at $\rho$ gives zero at $1-\rho$ and the right half-plane is zero-free, then $\Re\rho=1/2$. This does not prove the analytic functional equation or gamma-factor side conditions.
-\item \texttt{epsilonAtFourFifths\_bounds}: the exact source example $\varepsilon=1/170$, with $0<\varepsilon<1/100$ and $8\varepsilon+1/2<4/5$.
-\end{enumerate}
-The executed command was
-\begin{Verbatim}[breaklines=true,breakanywhere=true]
-lean -DautoImplicit=false deliver/section-audits/01-introduction/section-01.lean
-\end{Verbatim}
-It returned 0 under Lean 4.33.1, commit
-\begin{center}
-\source{819816b2e0a3bf405af45ae5c7af2491d8f5bee6}.
-\end{center}
-All three printed axiom reports are exactly \texttt{[propext, Classical.choice, Quot.sound]}. The log is \source{deliver/section-audits/01-introduction/lean-check.log}. These checks are module-independent algebraic and logical consequences at the stated boundaries, not a compact-source import, a global axiom audit, or a proof of RH or GRH.
+\begin{proposition}[Nonvanishing of the chain volume and factorisation into lift volumes]
+There is a scalar family $c(\vartheta)$ such that $D.\mathfrak z(\vartheta)\ne0$ and $D.\mathfrak z(\vartheta)=\|c(\vartheta)\|^d\prod_{j=1}^m\operatorname{liftVolume}(\vartheta,j)$. This is the relevant conclusion of \texttt{Data.volume\_iota\_eq\_prod\_liftVolume} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L37}{\texttt{src/\allowbreak{}New/\allowbreak{}Rows/\allowbreak{}RowVolume.lean:37}}. Here lift volume is \texttt{Data.liftVolume} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L23}{\texttt{src/\allowbreak{}New/\allowbreak{}Rows/\allowbreak{}RowVolume.lean:23}}.
+\end{proposition}
+\begin{remark}[Faithfulness]
+The nonvanishing comes from injectivity in the chain and its kernel calculation, not from the sequential scalar in \texttt{one\_square}. The latter has its exact possibly zero scalar at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/OneSquare.lean#L59}{\texttt{src/\allowbreak{}New/\allowbreak{}Exchange/\allowbreak{}OneSquare.lean:59}}. Its denominator is nonzero, but their quotient is not asserted to be nonzero. Membership in $\mathbb C^\times$ also does not mean unit modulus. The reported factorization in the proposition does not remove these distinctions.
+\end{remark}
 
-Earlier draft errors in the companion were corrected, not concealed: the real logarithm had to be distinguished from the complex logarithm, and an omitted positive-$x$ condition had to be supplied. The second correction is why the delivered abstraction uses the same exponential-scale positivity present in the source.
+\begin{proposition}[Nonnegativity from the product formula]
+If $\operatorname{HeightLe}(c,1)$ holds for the constant family $1$, then $c\ge0$. This is \texttt{HeightLe.nonneg} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L65}{\texttt{src/\allowbreak{}New/\allowbreak{}Heights/\allowbreak{}Heights.lean:65}}.
+\end{proposition}
+\begin{remark}[Faithfulness]
+The statement concerns the constant family $1$, not pointwise nonnegativity of every local height summand. The reciprocal volume ratios are used where their product is exactly $1$, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L66}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}LongForms.lean:66}}. The nonzero input of the preceding proposition is therefore used on its own.
+\end{remark}
 
-\section{Editorial findings and remaining mathematical work}
-Two p. 5 descriptions are stale rather than mathematically wrong:
-\begin{itemize}
-\item The introduction says the Rubinstein v2 hypotheses were not audited, while the later Phase 7 supplement audits all thirteen: 0 closed by compact, 5 partial and 8 open.
-\item The introduction describes \source{derivations.pdf} as appending Phase 6 reports. The current bundle also includes the new Phase 7 supplement used in this reference map.
-\end{itemize}
-Neither changes a formal statement or a proof step. Both should be retained as errata of the exposition rather than used as evidence about the theorem's correctness.
+\begin{lemma}[The square-root scale]
+The bound $\sqrt x\le m\le2\sqrt x$ is part of admissible data. It does not assert $m=\sqrt x$.
+\end{lemma}
+\begin{proof}
+This is the field \texttt{m\_mem} in Definition \ref{def:data}. The right inequality is strict in neither endpoint in general, so we retain the inequality signs of the source.
+\end{proof}
+\begin{remark}[Faithfulness]
+This interval supplies a factor $1/\sqrt x$. It does not by itself bound the logarithms, the thick-place denominator, or the second-scale correction. The second scale is supplied by \texttt{IsPolar.exists\_window\_sub\_mul\_le} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L73}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}OneSidedCriterion.lean:73}}.
+\end{remark}
 
-For Section 1, the remaining mathematical work is precise. Theorem A's short-form and index bounds, Theorem B's spanning dimension, Theorem C's lower covolume bound, the existence of admissible data, the polar window and the analytic zero-free argument each require their own proof review. The companion's reflection statement tests logic only; the actual functional equation and its ordinary/gamma-completed normalization are dealt with in the reflection review. The section therefore passes as a \textbf{conditional overview}, not as an independently completed soundness verification of RH or GRH.
+\section{Open dependencies and source verification}
+\begin{opendep}[Primary comparison for the prime-window input]
+\label{od:prime}
+The exact statement and hypotheses of Corollary $11.19$ in Montgomery and Vaughan have not been checked in the primary book. This dependency concerns the comparison with \texttt{exists\_prime\_modEq\_one\_log\_mem} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean#L69}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Primes/\allowbreak{}AuxiliaryPrimes.lean:69}}. We do not infer the correspondence from its usual name.
+\end{opendep}
 
-\section*{Reader's summary}
-Measure the same large arithmetic family in two ways. Bound its shortness from above using Theorems A and B, and its length from below using Theorem C. Its large common main-height term cancels, leaving a controlled prime error. This simple cancellation is correct after the missing dimensions, index errors and positive scales are tracked. Everything hard now lies in proving those controls and turning the resulting one-sided prime bound into zero information. That later work is not skipped by this review.
+\begin{opendep}[Primary comparison for the form of Landau's theorem]
+The exact residue, growth, meromorphic and endpoint conventions of Lemma $15.1$ in Montgomery and Vaughan have not been checked in the primary book. The target comparison is with \texttt{IsPolar.landau} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L88}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:88}}. Proposition \ref{prop:criterion} is cited to Lean, not to an unexamined textbook statement.
+\end{opendep}
+
+\begin{opendep}[Independent replay]
+The pinned compact project at Lean 4.35.0 has not been replayed locally here. The compact declarations in this review were read at commit 72fead1; the local companions were compiled with Lean 4.33.1. No global axiom printout or independent referee approval is inferred from these local declarations.
+\end{opendep}
+
+\begin{remark}[Document references and corrections]
+The reviewed introduction is \texttt{deliver/phase7/paper.pdf}, pp. 4 to 5. Factorization and crude-bound reports occur at \texttt{derivations.pdf}, pp. 327 and 415; the squared ratio at p. 457, the second scale at p. 463, and remaining dependencies at p. 471. The bundle's supplement begins at p. 307. Its earlier descriptions of unavailable hypothesis material and its current Phase 7 supplement have different scopes and are not combined into a single source claim.
+\end{remark}
+
+\section{Companion verification record}
+\begin{remark}[Companion checks and their scope]
+The file \texttt{section-01.lean} verifies Lemmas \ref{lem:cancel} and \ref{lem:reflect}, and the inequality part of Lemma \ref{lem:epsilon}. It imports installed Mathlib only. Its command was \texttt{lean -DautoImplicit=false section-01.lean}, with exit code 0 under Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6. Its axiom reports are contained in \texttt{lean-check.log}, and each uses only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. This is a verification of the stated local lemmas, not of the compact theorem whose proof is being reviewed.
+\end{remark}
 \end{document}

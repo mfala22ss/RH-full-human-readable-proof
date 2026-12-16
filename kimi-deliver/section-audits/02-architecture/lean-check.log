@@ -1,0 +1,6 @@
+'Section02.covolume_rho_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section02.inverse_square_eq_inverse_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section02.partner_residue_identity' depends on axioms: [propext, Quot.sound]
+'Section02.partner_cap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section02.tower_power_identity' depends on axioms: [propext]
+'Section02.top_thick_ratio_le_log' depends on axioms: [propext, Classical.choice, Quot.sound]

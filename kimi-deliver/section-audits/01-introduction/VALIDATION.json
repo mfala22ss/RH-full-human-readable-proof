@@ -1,35 +1,21 @@
 {
   "section": 1,
-  "title": "Introduction and the covolume comparison",
-  "verdict": "sound as a conditional overview, not an independent compact-project replay",
-  "status": "pass_with_recorded_limitations",
-  "paper": "section-01.pdf",
-  "lean": {
-    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
-    "command": "lean -DautoImplicit=false deliver/section-audits/01-introduction/section-01.lean",
-    "exit_code": 0,
-    "axiom_reports": 3,
-    "axioms": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "placeholders_present": false,
-    "custom_axioms_present": false,
-    "module_independent": true,
-    "imports_compact_project": false
-  },
-  "tex": "section-01.tex",
+  "title": "The introduction and the covolume comparison",
+  "house_style": "STYLE.md at project root",
+  "status": "complete_local_review_with_open_dependencies",
+  "review_boundary": "The source zero statements and the elementary covolume cancellation are reviewed. The analytic and automorphic inputs are not independently reconstructed here.",
+  "status_is_independent_referee": false,
+  "global_compact_replay": false,
   "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
   "references": {
     "guided_paper": "deliver/phase7/paper.pdf",
-    "derivations_bundle": "deliver/phase7/derivations.pdf",
+    "derivations": "deliver/phase7/derivations.pdf",
     "phase7_supplement_bundle_start": 307
   },
   "pages": 4,
-  "pdf_log_metrics": {
-    "overfull_hbox": 0,
-    "underfull_hbox": 0,
+  "log_metrics": {
+    "overfull_hbox": 4,
+    "underfull_hbox": 4,
     "overfull_vbox": 0,
     "underfull_vbox": 0,
     "fatal_errors": 0,
@@ -37,24 +23,86 @@
     "unresolved_references": 0,
     "rerun_required": 0
   },
-  "embedded_font_rows": 19,
-  "checks": [
-    "exact source statement comparisons",
-    "covolume cancellation algebra",
-    "positive-scale side condition",
-    "symbolic reflection logic",
-    "epsilon example",
-    "source and derivation page mapping"
+  "fonts": {
+    "rows": 23,
+    "all_embedded": true
+  },
+  "format_checks": {
+    "theorem_environment_begin_end_match": true,
+    "all_opendeplisted_in_readme": true,
+    "em_or_en_dashes": 0,
+    "prohibited_word_matches": [],
+    "quot_sound_exception": "Axiom identifiers are exempt as required source names.",
+    "raw_markdown_markers": 0
+  },
+  "lean": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "exit_code": 0,
+    "command": "lean -DautoImplicit=false deliver/section-audits/01-introduction/section-01.lean",
+    "axiom_reports": 3,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "placeholders": false,
+    "custom_axioms": false,
+    "imports_compact": false
+  },
+  "open_dependencies": [
+    {
+      "number": "5.1",
+      "description": "The exact statement and hypotheses of Montgomery and Vaughan Corollary 11.19, compared with the scaled prime-window declaration.",
+      "scope": "src/Lib/Analytic/Primes/AuxiliaryPrimes.lean:69"
+    },
+    {
+      "number": "5.2",
+      "description": "The exact residue, growth, meromorphic and endpoint conventions of Montgomery and Vaughan Lemma 15.1, compared with the compact form of Landau’s theorem.",
+      "scope": "src/Lib/Analytic/Landau/PolarLandau.lean:88"
+    },
+    {
+      "number": "5.3",
+      "description": "No global replay of the compact Lean 4.35.0 project and no global main-theorem axiom printout was performed in this review.",
+      "scope": "Local declarations were inspected at compact commit 72fead1."
+    }
   ],
-  "findings": [
-    "No internal mathematical contradiction found in Section 1",
-    "The introduction is conditional on later inputs",
-    "Two editorial descriptions are stale"
+  "errors_corrected_in_this_journal_revision": [
+    "Positive scale positivity is now explicit in the companion.",
+    "Data.𝔷 is cited at RowVolume.lean:30."
   ],
   "limitations": [
-    "No independent referee review",
-    "No compact Lean 4.35.0 replay",
-    "No global main-theorem axiom printout",
-    "Later analytic and automorphic inputs remain to be reviewed"
-  ]
+    "This is local self-review, not independent referee approval.",
+    "No global compact Lean 4.35.0 replay or main-theorem axiom printout was performed.",
+    "Every open dependency listed in this section remains explicitly open; the local companion proves only its stated deductions."
+  ],
+  "visual_inspection": {
+    "sampled_pages": [
+      1,
+      3
+    ],
+    "rendered_pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Text extraction covers all four pages. Visual inspection was limited to the sampled pages and does not replace proof review."
+  },
+  "bundle": {
+    "file": "section-01.zip",
+    "member_count": 16,
+    "includes": [
+      "PDF",
+      "TeX",
+      "Lean",
+      "README.md",
+      "VALIDATION.json",
+      "lean-check.log",
+      "lean-version.txt",
+      "gates/",
+      "SHA256SUMS",
+      "sha256-verify.txt"
+    ],
+    "self_included": false
+  }
 }

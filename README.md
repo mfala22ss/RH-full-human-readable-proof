@@ -79,18 +79,25 @@ What "sound" means here, and what it does not: the theorem itself is already mac
 exactly which premises the step takes from later sections. It is not a new proof, not a replay of the
 compact project, and not a referee's approval.
 
-| Section | Verdict (Kimi) | Why it holds | Limits recorded | Files | Independent recheck |
-|---|---|---|---|---|---|
-| 1. Introduction and the covolume comparison | Sound as a conditional overview; no internal mathematical error | The star inequality's two-sided cancellation follows from four named inputs: the crude height bound, the `4/b²` share of missing dimensions, the index bound and the lower bound for integral forms. The companion proves the cancellation from exactly those inputs, with `d, b, x > 0` made explicit. The critical-line step is pure logic once the functional equation and a zero-free right half-plane are given. | Inputs come from Theorems A to C and the analytic sections, not yet reviewed. Two stale editorial passages (Rubinstein v2 status, description of the derivations bundle). | [PDF, 4 pp](kimi-deliver/section-audits/01-introduction/section-01.pdf), [Lean](kimi-deliver/section-audits/01-introduction/section-01.lean), [README](kimi-deliver/section-audits/01-introduction/README.md), [`VALIDATION.json`](kimi-deliver/section-audits/01-introduction/VALIDATION.json), [zip as received](releases/section-01-soundness-review-kimi-k3.1-pro.zip) | [Compiles under the pinned Lean 4.35.0 and Mathlib, standard axioms only; hypotheses match `star_inequality` line by line](data/section-01-recheck-2026-12-16.md) |
+**Progress: 3 of 12 sections reviewed.** All three follow the house style in
+[`kimi/STYLE.md`](kimi/STYLE.md). That means a journal register (AMS Style Guide: Journals), numbered
+theorem and proof environments, and fixed notation and step names. Each claim is either proved, cited by
+number, located in the Lean at commit `72fead1`, or marked an open dependency. These journal versions
+replace the earlier section 1 review. [Index of the reviews](kimi-deliver/section-audits/README.md) ·
+[combined archive](kimi-deliver/section-audits/journal-sections-01-03.zip).
 
-From the reproduced Sections 1 and 2 onward, every review follows the house style in
-[`kimi/STYLE.md`](kimi/STYLE.md): journal register (AMS Style Guide: Journals), numbered theorem and
-proof environments, fixed notation and step names, and each claim either proved, cited by number,
-located in the Lean at commit `72fead1`, or marked an open dependency.
+| Section | What it establishes (Kimi) | Open dependencies | Files | Independent recheck |
+|---|---|---|---|---|
+| 1. The introduction and the covolume comparison | The star inequality's two-sided cancellation follows from four named inputs: the crude height bound, the `4/b²` share of missing dimensions, the index bound and the lower bound for integral forms. The critical-line step is pure logic once the functional equation and a zero-free right half-plane are given. | 3: Montgomery and Vaughan Cor. 11.19 against the prime-window declaration; MV Lemma 15.1 against the compact Landau theorem; no global replay | [PDF, 4 pp](kimi-deliver/section-audits/01-introduction/section-01.pdf) · [Lean](kimi-deliver/section-audits/01-introduction/section-01.lean) · [README](kimi-deliver/section-audits/01-introduction/README.md) · [zip](kimi-deliver/section-audits/01-introduction/section-01.zip) | [Compiles under pinned Lean 4.35.0, standard axioms; hypotheses match `star_inequality` line by line; one imprecise line citation](data/section-audits-recheck-2026-12-16.md) |
+| 2. Architecture before the machinery | The covolume model, the rank-one heuristic, the local partner operation and the admissible scales are each checked at their declared dependency boundary. The models are not used as substitutes for the valuations or the determinant constructions. | 3: the full rank-one valuation argument; no ordinary proof of `Data.integral_forms_long`; no global replay | [PDF, 4 pp](kimi-deliver/section-audits/02-architecture/section-02.pdf) · [Lean](kimi-deliver/section-audits/02-architecture/section-02.lean) · [README](kimi-deliver/section-audits/02-architecture/README.md) · [zip](kimi-deliver/section-audits/02-architecture/section-02.zip) | [Compiles, standard axioms (six theorems); one citation lands on a docstring](data/section-audits-recheck-2026-12-16.md) |
+| 3. Relation to other expositions | Deduction roles compared with Banks, Rubinstein's outline and zeta paper, and Adriazola's manuscript, without treating different objects or quantifier orders as the same theorem | 4: Theorems A to C have no independent ordinary proof; only a partial match to the 13 Rubinstein v2 hypotheses; original-window witnesses; no global replay or referee | [PDF, 4 pp](kimi-deliver/section-audits/03-relations/section-03.pdf) · [Lean](kimi-deliver/section-audits/03-relations/section-03.lean) · [README](kimi-deliver/section-audits/03-relations/README.md) · [zip](kimi-deliver/section-audits/03-relations/section-03.zip) | [Compiles, standard axioms; all citations resolve](data/section-audits-recheck-2026-12-16.md) |
 
-The zip as received held 5 of the 12 files in its own `SHA256SUMS`. The full folder above was
-downloaded from Kimi's workspace (`deliver/section-audits/01-introduction`) and passes all 12
-checksums; its manifest is byte-identical to the one in the zip.
+All 42 files listed in Kimi's checksum files match (14 per section). The
+[recheck](data/section-audits-recheck-2026-12-16.md) records three slips in Kimi's files, left
+unedited. First, the index cites the commit as `…f683…` instead of `…f663…`. Second, section 1 places
+`m_mem`, `r_mem` and `g_mem` at line 27, but they are at lines 31, 32 and 42. Third, section 2 cites
+`norm_schurJet_le` at its docstring (line 57); the lemma itself is declared at line 65. None of the three
+changes a mathematical claim.
 
 ## Repository map
 
@@ -98,14 +105,14 @@ checksums; its manifest is byte-identical to the one in the zip.
 |---|---|
 | [`docs/`](#documents) | This project's documents, each with a typeset PDF |
 | [`derivations/`](derivations/README.md) | One page per step: statement, derivation, grade, Lean and Prove2Me links, reports |
-| [`kimi-deliver/`](kimi-deliver/phase7/README.md) | Kimi's deliveries for phases 5 to 7 and the [section reviews](kimi-deliver/section-audits/01-introduction/README.md), unchanged; [phase 7 passes Kimi's own `SHA256SUMS`](kimi-deliver/phase7/SHA256SUMS) (256 of 256 files) |
+| [`kimi-deliver/`](kimi-deliver/phase7/README.md) | Kimi's deliveries for phases 5 to 7 and the [section reviews](kimi-deliver/section-audits/README.md), unchanged; [phase 7 passes Kimi's own `SHA256SUMS`](kimi-deliver/phase7/SHA256SUMS) (256 of 256 files) |
 | [`kimi-work/`](kimi-work/README.md) | Kimi's working folders: the phase 4 swarm and the work for phases 2 to 6 |
 | [`kimi/`](kimi/PROMPT.md) | The prompts given to Kimi ([phase 2](kimi/PROMPT-phase2.md), [3](kimi/PROMPT-phase3.md), [5](kimi/PROMPT-phase5.md), [6](kimi/PROMPT-phase6.md), [7](kimi/PROMPT-phase7.md)) the [skills](kimi/skills/SKILL-human-proof-blueprint.md) it reads first, and the [house style](kimi/STYLE.md) for the section reviews |
 | [`phase1/`](phase1/FINAL-REPORT.md) to [`phase6/`](phase6/SUMMARY.md) | Kimi's per-phase reports |
 | [`playbook/`](playbook/README.md) | Reusable kit for any verified Lean proof without a readable version: [one master prompt](playbook/MASTER-PROMPT.md), [skill](playbook/SKILL-lean-to-readable-proof.md), [style template](playbook/STYLE-TEMPLATE.md) ([PDF](playbook/PLAYBOOK.pdf)) |
 | [`openmath-chats/`](openmath-chats/pathway-rh-chat.md) | Chat exports: [RH & GRH, before the project](openmath-chats/rh-grh-chat.md), [phases 1 to 3](openmath-chats/pathway-rh-chat.md), [3 to 7](openmath-chats/pathway-rh-continuation-chat.md), [phase 7 delivery](openmath-chats/pathway-rh-continuation-tail-chat.md), [paper review](openmath-chats/paper6-review-chat.md); all reviewed in [docs/13](docs/13-method-and-lessons.md) |
-| [`releases/`](releases/) | [The phase 7 bundle as downloaded](releases/rh-grh-readable-form-kimi-k3.1-pro-phase7.zip), and the [superseded phase 6 guided reading](releases/guided-reading-phase6/rh-grh-guided-reading.pdf) (75 pp), [section 1 review zip](releases/section-01-soundness-review-kimi-k3.1-pro.zip) |
-| [`data/`](data/entry-check-2026-12-16.md) | [Entry check output](data/entry-check-2026-12-16.md), [section 1 recheck](data/section-01-recheck-2026-12-16.md), [Prove2Me inventory](data/prove2me-inventory-2026-12-15.json), [Prove2Me mission screenshots](data/prove2me-grh-mission-2026-12-16/04-milestones.png) |
+| [`releases/`](releases/) | [The phase 7 bundle as downloaded](releases/rh-grh-readable-form-kimi-k3.1-pro-phase7.zip), and the [superseded phase 6 guided reading](releases/guided-reading-phase6/rh-grh-guided-reading.pdf) (75 pp) |
+| [`data/`](data/entry-check-2026-12-16.md) | [Entry check output](data/entry-check-2026-12-16.md), [section reviews recheck](data/section-audits-recheck-2026-12-16.md), [Prove2Me inventory](data/prove2me-inventory-2026-12-15.json), [Prove2Me mission screenshots](data/prove2me-grh-mission-2026-12-16/04-milestones.png) |
 | [`scripts/`](#scripts) | The two scripts below |
 | [`paper/`](paper/rh-readable-proof-status.pdf) | The earlier status report, typeset |
 
