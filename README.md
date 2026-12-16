@@ -74,6 +74,26 @@ For the complete argument, rather than a section at a time:
 | [`derivations.pdf`](kimi-deliver/phase7/derivations.pdf) (481 pp) | The derivation paper: every step worked out in full, with its link to the Lean |
 | [Referee packet](kimi-deliver/phase7/REFEREE-PACKET.pdf) (5 pp) | The theorem chain, the 21 CHECKED steps and their gaps, the deep inputs, and 15 yes/no questions for a referee |
 
+## On Prove2Me
+
+The proof and this project's notes also live on [Prove2Me](https://prove2.me). Every link, checked on
+16 December 2026, is in [docs/14](docs/14-prove2me.md). The main ones:
+
+| What | Link |
+|---|---|
+| The proof chain as 20 ordered milestones (this project) | [The compact Lean edition of the Alpöge and Claude proof of GRH: a guided formal reading](https://prove2.me/missions/The_compact_Lean_edition_of_the_Alp%C3%B6ge_and_Claude_proof_of_GRH_for_Dirichlet_L-functions%3A_a_guided_formal_reading) |
+| The community mission on the proof, with our seven notes (reading map, readers' guide, corrected Theorem B, analytic guide, endgame) | [Verifying the Alpöge–Claude Proof of the Riemann Hypothesis](https://prove2.me/missions/Verifying_the_Alp%C3%B6ge%E2%80%93Claude_Proof_of_the_Riemann_Hypothesis) |
+| RH itself, Proved | [`Riemann_hypothesis`](https://prove2.me/theorems/91a06865-1b6c-4a2f-a519-8a38daad5ecf) and [`mathlib_riemannHypothesis`](https://prove2.me/theorems/f1eccbd4-3af0-46da-b120-55b13cc8d8db) |
+| GRH for Dirichlet L-functions, Proved | [`AlpoegeClaudeRH.DirichletL_zeros_on_line`](https://prove2.me/theorems/4bcb146e-fdf4-4c09-9e00-da78e7353fe7) |
+| Theorems A and C, with our accepted proofs | [`GRHLean.Data.short_forms`](https://prove2.me/theorems/3a093d8d-9319-5834-814e-bc6beaf20ebb) and [`GRHLean.Data.integral_forms_long`](https://prove2.me/theorems/7e9d17b1-6b8c-5db6-8aed-cf23a29bda50) |
+| What RH says, in Riemann's terms (this project) | [Riemann (1859): the xi function and nontrivial zeros](https://prove2.me/missions/Riemann_(1859)%3A_the_xi_function_and_nontrivial_zeros) |
+| Equivalent zero criteria and the explicit formula (this project) | [Universal vanishing and the π/ψ bridge](https://prove2.me/missions/Universal_vanishing_and_the_%24%5Cpi%2F%5Cpsi%24_bridge) |
+| Search every uploaded node of the proof | [Formalpedia: `GRHLean`](https://prove2.me/formalpedia?q=GRHLean) and [`AlpoegeClaudeRH`](https://prove2.me/formalpedia?q=AlpoegeClaudeRH) |
+| RH equivalents built on the shared RH theorem | [Broughan's Equivalents of the Riemann Hypothesis](https://prove2.me/collections/broughan-s-equivalents-of-the-riemann-hypothesis) |
+
+Our submissions, the background missions on primes by last digit, the other RH missions and the
+remaining Formalpedia searches are in [docs/14](docs/14-prove2me.md).
+
 ## Status
 
 | Question | Answer | Evidence |
@@ -97,6 +117,7 @@ For the complete argument, rather than a section at a time:
 | The full readable proof | [`paper.pdf`](kimi-deliver/phase7/paper.pdf) (193 pp) and the derivation paper [`derivations.pdf`](kimi-deliver/phase7/derivations.pdf) (481 pp) |
 | One step at a time | [The 45 steps](docs/11-the-45-steps.md) and [one page per step](derivations/README.md) |
 | Who did what | [docs/05](docs/05-who-did-what.md) |
+| Everything on Prove2Me: missions, milestones, our notes and submissions, Formalpedia | [docs/14](docs/14-prove2me.md) |
 | To run the same method on another proof | [The playbook](playbook/README.md), and [docs/13](docs/13-method-and-lessons.md) for why each rule is there |
 
 ## What is left
@@ -168,6 +189,7 @@ Grades: **INFERRED** means a summary only; **CHECKED** means the prose matches t
 | 11 | [The 45 steps](docs/11-the-45-steps.md) ([PDF](docs/11-the-45-steps.pdf)) | Every step with its Lean declaration, node and grade |
 | 12 | [Verification](docs/12-verification.md) ([PDF](docs/12-verification.pdf)) | Proof status from primary sources; check of the prose against the Lean |
 | 13 | [Method and lessons](docs/13-method-and-lessons.md) ([PDF](docs/13-method-and-lessons.pdf)) | How the four Open Math conversations reached this point; what worked, what cost re-prompts and compute |
+| 14 | [Prove2Me links](docs/14-prove2me.md) | Every Prove2Me link for this project: missions, milestones, notes, submissions, RH and GRH nodes, collections, Formalpedia |
 | A | [Node ids](docs/APPENDIX-node-ids.md) | All 170 Prove2Me node ids and 4 mission links |
 
 ## Scripts
