@@ -5,7 +5,7 @@ All links were read from the Prove2Me API and opened on 16 December 2026; each m
 | Part | What it lists |
 |---|---|
 | [1](#1-this-projects-missions) | This project's missions |
-| [2](#2-the-20-milestones-of-the-guided-reading-in-proof-order) | The 20 milestones of the guided reading, in proof order |
+| [2](#2-the-43-milestones-of-the-guided-reading-in-proof-order) | The 43 milestones of the guided reading, in proof order |
 | [3](#3-our-notes-posted-on-the-missions) | Our notes posted on the missions |
 | [4](#4-our-submissions-on-the-proofs-nodes) | Our submissions on the proof's nodes |
 | [5](#5-the-headline-rh-and-grh-nodes) | The headline RH and GRH nodes |
@@ -26,9 +26,9 @@ All links were read from the Prove2Me API and opened on 16 December 2026; each m
 | [The last-digit sieve II: forced multiplier digits, the wheel modulo $30$ and characters modulo $10$](https://prove2.me/missions/The_last-digit_sieve_II%3A_forced_multiplier_digits%2C_the_wheel_modulo_%2430%24_and_characters_modulo_%2410%24) | Background: the wheel modulo 30 and characters modulo 10 | Proved |
 | [Corrected D40: prime-base Lambert series and residue-channel calculations](https://prove2.me/missions/Corrected_D40%3A_prime-base_Lambert_series_and_residue-channel_calculations) | Background: prime-base Lambert series and residue channels | Proved |
 
-## 2. The 20 milestones of the guided reading, in proof order
+## 2. The 43 milestones of the guided reading, in proof order
 
-From [mission 16fb55a5](https://prove2.me/missions/The_compact_Lean_edition_of_the_Alp%C3%B6ge_and_Claude_proof_of_GRH_for_Dirichlet_L-functions%3A_a_guided_formal_reading). All 20 are Proved. (Older notes in this repo give 19 or 43 milestones; 20 is the count read on 16 December.)
+From [mission 16fb55a5](https://prove2.me/missions/The_compact_Lean_edition_of_the_Alp%C3%B6ge_and_Claude_proof_of_GRH_for_Dirichlet_L-functions%3A_a_guided_formal_reading). All 43 are Proved (API count, 16 December). Rows 1 to 19 follow the main proof chain down to RH; rows 20 to 43 are the supporting lemmas, each with its file and line in the compact edition. (An earlier version of this page listed only 20, because one API page holds 20 results.)
 
 | # | Node | What it states |
 |---|---|---|
@@ -52,6 +52,29 @@ From [mission 16fb55a5](https://prove2.me/missions/The_compact_Lean_edition_of_t
 | 18 | [`AlpoegeClaudeRH.RH_from_EveryCharacter`](https://prove2.me/theorems/10f3fb9e-7764-43af-9d3f-ed47af19201d) | RH from EveryCharacter |
 | 19 | [`Riemann_hypothesis`](https://prove2.me/theorems/91a06865-1b6c-4a2f-a519-8a38daad5ecf) | RH: every zero of ζ with 0 < Re s < 1 has Re s = 1/2 (no title on Prove2Me) |
 | 20 | [`GRHLean.exists_three_term_free`](https://prove2.me/theorems/5eceebf2-1f8e-5470-9073-b004279f7fc7) | Behrend-type sets free of multiplicative relations (compact GRH proof) |
+| 21 | [`GRHLean.exists_mul_principal`](https://prove2.me/theorems/048dd4fc-7cde-592a-bd7d-f6b27ae10887) | class-group pigeonhole (New/Data/DataExist.lean:41) |
+| 22 | [`GRHLean.Data.heightPerRow_le`](https://prove2.me/theorems/ddca6928-285d-5a5f-b59c-cb808c767e3c) | the level pays lift excess (New/Endgame/ShortAndEnough.lean:48) |
+| 23 | [`GRHLean.Data.placeClass_of_thick`](https://prove2.me/theorems/250ca818-3edc-53c9-8a92-d5ccec7bef3b) | thick places have class minus one (New/Data/Magnitudes.lean:34) |
+| 24 | [`GRHLean.IsPolar.eventually_moment_le`](https://prove2.me/theorems/697ec108-25d3-520d-b3e2-e1013577b8e6) | moments of a polar error (New/Endgame/OneSidedCriterion.lean:41) |
+| 25 | [`GRHLean.exists_entireL_quadTwist_ne_zero`](https://prove2.me/theorems/c90c58ac-80d4-564b-8707-3a3b84be87d4) | a good quadratic twist (Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193) |
+| 26 | [`GRHLean.seesaw_periods`](https://prove2.me/theorems/f3534e94-8e64-5f07-9788-c2f1b6d08aa6) | seesaw transfers period proportionality (Lib/Weil/CompactLift/RallisFormula.lean:148) |
+| 27 | [`GRHLean.TwistingData.root_lemma`](https://prove2.me/theorems/db4a2f38-cf10-5dd8-b116-2b00ff591561) | root lemma / Stepanov count (New/TwistedHecke/RootLemma.lean:88) |
+| 28 | [`GRHLean.Data.span_short_ramifiedColumns`](https://prove2.me/theorems/b2d623d2-4051-5e19-90f2-fe314862ea84) | short ramified columns span (New/Columns/ChainValuation.lean:251) |
+| 29 | [`GRHLean.Data.le_jetExponent`](https://prove2.me/theorems/b2619632-8fb8-59d0-b8d9-599f9dcc0297) | local jet-exponent lower bound (New/Columns/JetExponentBound.lean:168) |
+| 30 | [`GRHLean.Data.jetSize_le_add`](https://prove2.me/theorems/6e092f29-6c04-54cf-8a3a-5841be11e47b) | Stirling monotonicity with error (New/Columns/SizeEstimates.lean:55) |
+| 31 | [`GRHLean.Filling.sieve`](https://prove2.me/theorems/749a62a5-bd83-5198-975d-ac53960f1ec9) | positive-kernel sieve (New/Filling/GlobalSieve.lean:172) |
+| 32 | [`GRHLean.Filling.one_sided_poisson`](https://prove2.me/theorems/371ffcd2-5ac6-5618-baa8-54b6c4ad8e5f) | one-sided Poisson induction (New/Filling/GlobalSieve.lean:92) |
+| 33 | [`GRHLean.Filling.energy_fixingSet_le`](https://prove2.me/theorems/90c783f1-c538-572d-889d-0a1667fd22b1) | main-term energy bound (New/Filling/Moments.lean:105) |
+| 34 | [`GRHLean.Data.heightLe_liftVolume_ratio`](https://prove2.me/theorems/81dd0917-4258-548c-a616-4ebb759e98f1) | cost of one lift (New/Rows/LiftVolumeHeight.lean:103) |
+| 35 | [`GRHLean.Data.heightLe_volume_rows`](https://prove2.me/theorems/b33cb29e-4075-517b-b683-d9a56940b23a) | height of the twisted row determinant (New/Endgame/LongForms.lean:39) |
+| 36 | [`GRHLean.one_determinant`](https://prove2.me/theorems/87a5698a-e213-5997-b487-f7df81d2813a) | one determinant inequality (New/Heights/OneDeterminant.lean:129) |
+| 37 | [`GRHLean.HeightLe.nonneg`](https://prove2.me/theorems/1c70778f-fd28-5163-a39a-27db9300cbec) | product formula nonnegativity (New/Heights/Heights.lean:65) |
+| 38 | [`GRHLean.exchange_theorem`](https://prove2.me/theorems/7c297f4d-824f-5ad0-b99c-1ff238b48482) | exchange of theta integrals (New/Exchange/ExchangeTheorem.lean:16) |
+| 39 | [`GRHLean.one_square`](https://prove2.me/theorems/5ef8d20c-26aa-5aa9-a29e-7966fc157397) | lift-descent square law (New/Exchange/OneSquare.lean:59) |
+| 40 | [`GRHLean.ribet_first_order`](https://prove2.me/theorems/24472fde-bc4d-59a7-a02f-455d03578992) | Ribet’s method to first order (New/Selmer/RibetFirstOrder.lean:91) |
+| 41 | [`GRHLean.exists_mFoldTwist_selmerLengthLe`](https://prove2.me/theorems/53bc5a8b-5679-5a9c-89a7-8f7a16844ca4) | one twist makes all Selmer groups short (New/Selmer/TwistForRows.lean:14) |
+| 42 | [`GRHLean.Lift.KummerChart.few_low_jumps`](https://prove2.me/theorems/6f7ea6e2-1eeb-534b-bc4d-34d761c564cf) | few low jumps (New/Lift/ExponentTheorems.lean:69) |
+| 43 | [`GRHLean.Lift.KummerChart.PairingSide.SidePairing.scaledCupBounds_sparse_thick`](https://prove2.me/theorems/e1118882-06d1-5aa7-909e-4e30ea5020a9) | sparse thick letters bound cup products (New/Lift/SparseThickLetters.lean:253) |
 
 ## 3. Our notes posted on the missions
 
