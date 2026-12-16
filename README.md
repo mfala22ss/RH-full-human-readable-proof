@@ -28,6 +28,21 @@ What "sound" means here, and what it does not: the theorem itself is already mac
 exactly which premises the step takes from later sections. It is not a new proof, not a replay of the
 compact project, and not a referee's approval.
 
+**What "open dependency" means, and what it does not.** It does not mean a step is unproved or in
+doubt. Every lemma the sections list as an open dependency is a proved lemma in the compact Lean: the
+code has no `axiom` declarations and no `sorry`. Independent kernels accept the whole proof from the
+three standard axioms ([docs/12, section 1](docs/12-verification.md)). An open dependency marks a gap in
+the *human-readable* explanation, and there are three kinds:
+
+| Kind | Example | Already settled by the machine check? |
+|---|---|---|
+| The Lean proves it, but the section does not yet give an ordinary-mathematics proof | the quadratic-twist density argument (`exists_entireL_quadTwist_ne_zero`), the moment lemma, `Data.integral_forms_long` | Correctness, yes. A written explanation is what is missing. |
+| A match with a textbook statement has not been checked | Montgomery and Vaughan Lemma 15.1 against `IsPolar.landau` | The Lean lemma is proved in its own form, so correctness does not depend on the book. Only the citation is unchecked. |
+| Kimi did not rebuild the whole project itself | "no global replay" | Yes: [Sutherland](https://math.mit.edu/~drew/shortgrh/) and [Molnár](https://arxiv.org/abs/2611.39024) replayed commit `72fead1`. |
+
+Kimi's section 4 README says the same: the dependencies "are distinct scopes of proof, not
+counterexamples to the compact declarations and not claims that the cited states are false."
+
 **Progress: 4 of 12 sections reviewed.** All four follow the house style in
 [`kimi/STYLE.md`](kimi/STYLE.md). That means a journal register (AMS Style Guide: Journals), numbered
 theorem and proof environments, and fixed notation and step names. Each claim is either proved, cited by
