@@ -1,0 +1,314 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{booktabs,longtable,array,fvextra}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{opendep}[theorem]{Open dependency}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\source}[1]{\textup{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{.35em}
+\title[Section 4: Analytic reduction]{Section 4: Analytic reduction\\
+\large Prime errors, polar transforms and critical-line reflection}
+\author{Local mathematical review with AI assistance}
+\date{16 December 2026}
+\begin{document}
+\begin{abstract}
+We derive the transformed prime error and its residue representation from finite weighted sums and character orthogonality. We then review the one-sided Landau criterion, the second-scale moment argument, and reflection of zeros. The proofs make the principal denominator, the two sign choices, and the exceptional point $s=1$ explicit. Analytic inputs that are cited without an expanded ordinary proof are recorded in separate open-dependency environments.
+\end{abstract}
+\maketitle
+
+\section{Definitions and hypotheses}
+\begin{definition}[Prime error]
+For a prime $p_d$ and modulus $M$ coprime to it, write
+\[
+\lambda_{p_d,M}(\nu)=
+\begin{cases}
+\Lambda(\nu)(1-\chi_{p_d}(\nu)),&\nu\equiv1\pmod M,\\
+0,&\text{otherwise},
+\end{cases}
+\]
+where $\Lambda$ is the von Mangoldt function. Define
+\[
+\mathscr L_r(y)=y^{-r}\sum_{1\le\nu\le\lfloor y\rfloor}
+\lambda_{p_d,M}(\nu)\nu^{r-1}.
+\]
+The \emph{prime error} is
+\[
+R_{p_d,M}(x)=\mathscr L_0(x)-\mathscr L_1(x)
+-\frac{\log x}{\varphi(M)}-\kappa,\qquad
+\kappa:=\operatorname{Re}G(1),
+\]
+where $G$ is \texttt{logDerivMean}, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L31}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:31}}. Its explicit definition is the character average with one subtracted after the sum, not one subtracted per character. The prime-error formula is at line 38 of that file. For odd powers of an inert prime in the selected progression, the character factor supplies two copies of $\log p_d$; this is not asserted for split primes or even inert powers.
+\end{definition}
+
+\begin{definition}[Entire L-function and polarity]
+The \emph{entire L-function} is \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/QuadField.lean#L31}{\texttt{src/\allowbreak{}Lib/\allowbreak{}General/\allowbreak{}NumberTheory/\allowbreak{}QuadField.lean:31}}: for nonprincipal $\xi$ it is $L(s,\xi)$; for principal $\xi$ it is the continuation of $(s-1)L(s,\xi)$. This is not, in general, the gamma-completed Dirichlet function.
+
+A pair $(E,r)$ is \emph{polar} if \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L34}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:34}} holds. Thus $E$ is measurable with $|E(v)|\le Ce^v$ for $v\ge0$; its transform $\Phi$ is meromorphic and satisfies
+\[
+\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}\,dv\qquad(\Re s>2);
+\]
+$(s-1)\Phi(s)$ is analytic for $\Re s\ge1$; and, for every $\Re\rho>0$,
+\[
+\lim_{z\to\rho,\,z\ne\rho}(z-\rho)\Phi(z)=r(\rho).
+\]
+No positivity of every local residue or every local factor is assumed. A prime on the variable below denotes a separate polar error function, not differentiation of $E$.
+\end{definition}
+
+\begin{definition}[Moment notation and the second-scale constants]
+For $F\in\{E,E'\}$ and an analytic radius $\varrho>3$, introduce the eventual moment estimate
+\[
+|\mathcal M_F(k)|:=\left|\int_0^\infty v^ke^{-3v}F(v)\,dv\right|
+\le\frac{k!\,t}{\varrho^k},
+\]
+together with $|F(v)|\le te^v$ for every $v\ge0$. The source statement is \texttt{IsPolar.eventually\_moment\_le} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L41}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}OneSidedCriterion.lean:41}}; it allows one common radius $\varrho$ for the two functions. Put
+\[
+\mathcal A_t=e^{7t}\frac{k!}{\varrho^{k+1}},\qquad
+\mathcal B_t=e^{2t-t^2}k!,\qquad
+\mathcal C_t=e^{2t}\frac{k!}{\varrho^k},\qquad
+\mathcal D_t=e^{-t}\frac{k!}{3^{k+1}}.
+\]
+The variables $k,t$ are, respectively, a natural number and a sufficiently large real number. Their eventual bounds are $t\ge9$, $t\ge99/\delta$, where $\delta=\log\varrho-\log3>0$, and $\varrho\in(3,4)$.
+\end{definition}
+
+\section{The polar transform}
+\begin{proposition}[Laplace representation]
+Let $E(v)=R_{p_d,M}(e^v)$, and assume $\Re s>2$. The transform of $E$ can be written
+\[
+\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}\,dv
+=\frac{G(s)/s-\kappa}{s-1}.
+\]
+The meromorphicity of the candidate follows from logarithmic derivatives of entire functions and finite algebraic operations, cited at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:69}}.
+\end{proposition}
+
+\begin{proof}
+Let $D(s)=\sum_\nu\lambda_{p_d,M}(\nu)\nu^{-s}$ and $I_r(s)=\int_0^\infty\mathscr L_r(e^v)e^{(1-s)v}\,dv$. Partial summation and the substitution $y=e^v$ give
+\begin{equation}
+(s+r-1)I_r(s)=D_r(s),\qquad r=0,1.
+\end{equation}
+Here $D_0=D_1=D$ for reasons of their coefficients: $\lambda_{p_d,M}(\nu)/\nu$ has exponent $-(s-1)$ in the $r=0$ case, while $\lambda_{p_d,M}(\nu)$ has exponent $-s$ in the $r=1$ case. The partial sums and convergence bounds required for these substitutions are recorded in the finite-prime expansion at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:69}}.
+
+Now let $F=\varphi(M)$. Character orthogonality gives
+\[
+D(s)=\frac1F\sum_\xi\bigl(D_\xi(s)-D_{\xi^*}(s)\bigr),
+\]
+where $\xi^*$ is the quadratic twist $\xi\chi_{p_d}$. Since $p_d\equiv7\pmod8$ and $\gcd(M,p_d)=1$, every quadratic twist is nonprincipal, by \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L24}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:24}}. The summation over incomplete characters only produces a principal contribution in the untwisted channel. With the imported identity for von Mangoldt powers at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L58}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:58}}, this yields
+\begin{equation}
+D(s)=G(s)+\frac1F+\frac1{F(s-1)}.
+\end{equation}
+The extra $1/F$ comes from the single subtraction of $1$ after the character sum.
+
+Equation (1) yields $I_0=D/(s-1)$ and $I_1=D/s$. The factorial formulas for the power transforms give
+\[
+\int_0^\infty e^{(1-s)v}dv=\frac1{s-1},\qquad
+\int_0^\infty v e^{(1-s)v}\,dv=\frac1{(s-1)^2}.
+\]
+Thus the non-$G$, non-$\kappa$ contribution of $D/(s(s-1))-1/(F(s-1)^2)$ is $F^{-1}$ times
+\begin{equation}
+\frac1{s(s-1)}+\frac1{s(s-1)^2}-\frac1{(s-1)^2}=0.
+\end{equation}
+After these exact cancellations, the desired representation follows.
+\end{proof}
+\begin{remark}[Faithfulness]
+The two identities $I_0=D/(s-1)$ and $I_1=D/s$ are not interchangeable. Their different denominators are essential. The use of (2) also depends on primality, congruence, and coprimality, which supply the nonprincipality of every twist. No algebraic cancellation at $s=1$ is attempted in this argument: its integral domain is $\Re s>2$.
+\end{remark}
+
+\begin{proposition}[Residue representation]
+For $\Re\rho>0$, write
+\[
+r(\rho)=\frac{\sum_\xi\left(\operatorname{ord}_\rho L_\xi-\operatorname{ord}_\rho L_{\xi^*}\right)}
+{\varphi(M)\,\rho(1-\rho)}.
+\]
+Then $(E(v),r)$ satisfies the polar hypotheses of the preceding definition. This is \texttt{isPolar\_primeError} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:69}}.
+\end{proposition}
+
+\begin{proof}
+For $\rho\ne1$, logarithmic-derivative residues at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L64}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:64}} send the two character-channel differences to the respective zero orders. Evaluating the two polynomials at $\rho$ gives the fraction with denominator $\varphi(M)\,\rho(\rho-1)$. Reversing numerator and denominator signs gives the displayed formula.
+
+For $\rho=1$, write $H(s)=G(s)/s-\kappa$. Analyticity of each logarithmic derivative on $\Re s\ge1$ supplies analyticity of $H$ there. The real Laplace representation supplies $\Im H(x)=0$ on an interval of real $x>2$. The identity theorem on the connected region $\Re s\ge1$ then gives $\Im H=0$ for all real $x\ge1$, provided the connectedness hypotheses of the analytic principle are used, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:69}}. Since $\kappa=\operatorname{Re}G(1)$, $H(1)=0$. Consequently, $(s-1)\Phi(s)=H(s)$ in this region and the punctured limit at $1$ is zero. The displayed denominator also vanishes at $1$, so no substitution of $\rho=1$ into the general denominator formula is needed. The source function evaluates $r(1)$ as $0$ by its zero-denominator convention; the separate analytic limit proves that the physical limit is also zero.
+\end{proof}
+\begin{remark}[Faithfulness]
+The separate argument at $1$ is required. Checking $\operatorname{Re}G(1)=\kappa$ alone would leave $\Im H(1)$ undetermined. Also, meromorphicity on $\mathbb C$ does not make the logarithmic derivatives analytic on $\Re s\ge1$: nonvanishing of the relevant entire functions is used for that assertion. The continuity check in the companion is only the local real-part limit, not the full complex identity theorem.
+\end{remark}
+
+\begin{lemma}[Algebraic subtraction of the two transformed sums]
+For any complex $D,s$ with $s\ne0$ and $s-1\ne0$,
+\[
+\frac{D}{s-1}-\frac{D}{s}=\frac{D}{s(s-1)}.
+\]
+\end{lemma}
+\begin{proof}
+We multiply by $s(s-1)$; both members become $D$. This identity is verified in the companion as \texttt{Section04.polar\_difference\_identity}, together with the assumed nonzero side conditions.
+\end{proof}
+
+\section{Landau-type criterion and the choice of quadratic twist}
+\begin{proposition}[Choice of a quadratic twist]
+Let $\beta>1/2$ and let $a$ be a unit modulo $M$. Then there is a prime $p_d\equiv a$ such that $p_d\equiv7\pmod8$, $\gcd(M,p_d)=1$, and for every character $\xi$ modulo $M$, every $s$ with $\Re s\ge\beta$ and arbitrary imaginary part,
+\[
+\operatorname{entireL}(\xi\chi_{p_d},s)\ne0.
+\]
+This is \texttt{exists\_entireL\_quadTwist\_ne\_zero} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L193}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}QuadraticTwist/\allowbreak{}ZeroFreeTwist.lean:193}}. The arbitrary imaginary part can be specialized to the height of a proposed zero. The result supplies a suitable prime in the given unit class, not a uniqueness or maximality assertion for that prime.
+\end{proposition}
+\begin{remark}[Faithfulness]
+This theorem does not assert that the untwisted functions themselves are zero-free on that region. It is used to eliminate the twisted residue channel for a critical point. The existence theorem for this local bound follows the integrated quadratic-twist argument in the formal source, not an unrestricted generic zero-density principle.
+\end{remark}
+
+\begin{proposition}[One-sided criterion]
+Let $\beta>1/2$, let $a$ be a unit modulo $M$, and assume every prime $p_d\equiv a$ satisfies $p_d\equiv7\pmod8$ and $\gcd(M,p_d)=1$. If eventually
+\[
+R_{p_d,M}(x)\le x^{\beta-1},
+\]
+and if $\beta<\Re\rho$, then for every $\chi$ modulo $M$, $\operatorname{entireL}(\chi,\rho)\ne0$. This is \texttt{entireL\_ne\_zero\_of\_primeError\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}OneSidedCriterion.lean:28}}.
+\end{proposition}
+\begin{remark}[Why an upper bound suffices]
+Given the eventual bound $E(v)\le e^{(\beta-1)v}$, consider
+\[
+\Psi(s)=\frac{K}{s-\beta}-\Phi(s)
+=\int_0^\infty(Ke^{\beta v}-E(v)e^v)e^{-sv}\,dv.
+\]
+The density $Ke^{\beta v}-E(v)e^v$ is nonnegative on all sufficiently large $v$. On the bounded remaining interval, exponential growth of $E$ controls an explicit correction. For a positive constant $K$ appropriate to this initial correction, the result is a nonnegative measure, not an assumption that $E\leq0$ everywhere.
+
+At real $x$ with $\beta<x<1$, the choice of twist eliminates the twisted residue terms. The remaining untwisted orders are nonnegative, and $\phi(M)x(1-x)>0$, so the required real-residue sign is nonnegative. This is the sign required by Landau's continuation argument. In a region including larger $x$, the explicit nonvanishing inputs from the analytic development must be used separately; positivity must not be asserted by ignoring the denominator $1-x$. The precise continuation is \texttt{IsPolar.landau} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L88}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:88}}. After selecting the quadratic twist and applying it to a proposed zero, the residue there must vanish, contrary to the order supplied by a zero of the untwisted function.
+\end{remark}
+
+\section{Existence of a second scale}
+\begin{proposition}[Second-scale existence]
+If $E,E'$ are polar, then for all sufficiently large real $t$ and every real $0\le X\le e^t$, there is $u\in[t,t^2]$ such that
+\[
+E(u)-XE'(u)\le e^{-t}.
+\]
+This is \texttt{IsPolar.exists\_window\_sub\_mul\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L73}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}OneSidedCriterion.lean:73}}. The inequality is one-sided and identifies only some $u$ in the interval.
+\end{proposition}
+
+\begin{proof}
+We take $\varrho\in(3,4)$ and $k=\lceil t^2/9\rceil$. Put $\delta=\log\varrho-\log3$. Wherever $v\ge0$,
+\[
+-(t+tX+1)e^v\le F(v):=E(v)-XE'(v)-e^{-t},
+\]
+using the growth estimate for $E,E'$ and $X\ge0$. The independent scalar estimate $t+tX+1\le e^{2t}$ then gives the common lower bound $e^{-3v}F(v)\ge-H(v)$, where $H(v)=e^{2t-2v}$. That scalar estimate is verified explicitly in the companion.
+
+Assume the desired $u$ does not exist, so $F(v)>0$ throughout $[t,t^2]$. Consider
+\[
+J:=\int_0^\infty v^k\left(e^{7t-\varrho v}+e^{2t-t^2-v}+e^{-3v}F(v)\right)\,dv.
+\]
+Inside the interval, $F$ is positive. For $0<v<t$,
+\[
+(7t-\varrho v)-(2t-2v)
+=(7-\varrho)t+(\varrho-2)(t-v)>0,
+\]
+so the first auxiliary dominates $H$. For $v>t^2$,
+\[
+(2t-t^2-v)-(2t-2v)=v-t^2>0,
+\]
+so the second auxiliary dominates $H$. Thus the parenthesized integrand is nonnegative on $(0,\infty)$. In particular, $J\ge0$.
+
+The factorial Laplace evaluations separate $J$ as
+\[
+J=\mathcal A_t+\mathcal B_t+\mathcal M_E(k)-X\mathcal M_{E'}(k)-\mathcal D_t.
+\]
+The negative tolerance term is exactly $-\mathcal D_t$. Since the two moment estimates hold and $X\ge0$,
+\[
+\mathcal M_E(k)-X\mathcal M_{E'}(k)
+\le\frac{k!(t+tX)}{\varrho^k}
+<\frac{k!(t+tX+1)}{\varrho^k}
+\le\mathcal C_t.
+\]
+The strict intermediate inequality is essential to derive $\mathcal D_t<\mathcal A_t+\mathcal B_t+\mathcal C_t$, the last intermediate statement.
+
+Now compute the positive ratios and their logarithms:
+\[
+\begin{aligned}
+\frac{\mathcal A_t}{\mathcal D_t/3}
+&=\frac{e^{8t}3^{k+2}}{\varrho^{k+1}},&
+\frac{\mathcal B_t}{\mathcal D_t/3}
+&=e^{3t-t^2}3^{k+2},&
+\frac{\mathcal C_t}{\mathcal D_t/3}
+&=\frac{e^{3t}3^{k+2}}{\varrho^k}.
+\end{aligned}
+\]
+Their logarithms are
+\[
+8t+\log3-(k+1)\delta,\qquad
+3t-t^2+(k+2)\log3,\qquad
+3t+2\log3-k\delta.
+\]
+The claimed bounds follow from the ceiling estimates: $k+1\ge t^2/9$, $k+2\le t^2/9+3$, and $t\delta\ge99$. In particular, $(k+1)\delta\ge11t$ and $k\delta\ge11t-\delta$. These force the first and third logarithms to be negative, using $t\ge9$ and $\delta<\log3$. The second is negative using the numeric bound $\log3<10/9$. The exact arithmetic in these steps is part of the displayed proof of \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L85}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}OneSidedCriterion.lean:85}}. Since a positive ratio with negative logarithm is less than $1$, each summand is at most $\mathcal D_t/3$. Thus $J<0$, contradicting $J\ge0$.
+\end{proof}
+
+\begin{lemma}[The strict final comparison]
+If $\mathcal D_t<\mathcal A_t+\mathcal B_t+\mathcal C_t$ while the three terms are at most $\mathcal D_t/3$, we reach a contradiction.
+\end{lemma}
+\begin{proof}
+If every summand is at most $\mathcal D_t/3$, their sum is at most $\mathcal D_t$. That contradicts $\mathcal D_t<\mathcal A_t+\mathcal B_t+\mathcal C_t$. The companion verifies this step as \texttt{Section04.window\_contradiction\_of\_three\_thirds}.
+\end{proof}
+
+\section{Change of level and critical-line reflection}
+\begin{proposition}[Dirichlet half-plane]
+The theorem \texttt{New.grh} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L174}{\texttt{src/\allowbreak{}New/\allowbreak{}Main.lean:174}} asserts: for every positive $q$, every Dirichlet character $\chi$ of modulus $q$, and every $\rho$ with $\Re\rho>1/2$, the ordinary Dirichlet function remains nonzero, with the principal-character pole at $\rho=1$ excluded explicitly by $\chi\ne1$ or $\rho\ne1$.
+\end{proposition}
+\begin{remark}[Faithfulness of epsilon and level transport]
+For a proposed off-line zero $\rho$, the source defines $\varepsilon=(\min(\Re\rho,1)-1/2)/51$. Then $0<\varepsilon<1/100$, and $\beta=8\varepsilon+1/2<\Re\rho$. The enlarged modulus is $N_0=18480q$. The residue class represented by $9240q-1$ has square $1$ modulo $N_0$; it is obtained from an inverse construction, not from an assertion of complex modulus one. The finite-factor change-of-level statement preserves the relevant zero using \texttt{LFunction\_changeLevel}, as recorded in the proof at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L174}{\texttt{src/\allowbreak{}New/\allowbreak{}Main.lean:174}}. This transport is kept separate from the geometric source of the arithmetic prime estimate.
+\end{remark}
+
+\begin{lemma}[Exact arithmetic example for epsilon]
+Set $\varepsilon=((4/5-1/2)/51)=1/170$. Then $8\varepsilon+1/2=93/170<4/5$.
+\end{lemma}
+\begin{proof}
+The source's minimum expression at $\Re\rho=4/5$ selects $4/5$. Moreover, $8/170+85/170=93/170<136/170$. The exact fraction computation is also carried out in the Section 1 companion and quoted here only to illustrate the denominator $51$, not as numerical evidence for existence of any zero.
+\end{proof}
+
+\begin{proposition}[Critical-line form for Dirichlet functions]
+The map \texttt{New.zeros\_on\_line} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L194}{\texttt{src/\allowbreak{}New/\allowbreak{}Main.lean:194}} proves that when $0<\Re s<1$ and $L(s,\chi)=0$, necessarily $\Re s=1/2$, for every positive modulus and every Dirichlet character $\chi$.
+\end{proposition}
+\begin{remark}[Faithfulness]
+The functional-equation input \texttt{LFunction\_one\_sub\_eq\_zero} supplies a zero at $1-s$ when there is one at $s$. For $\Re s<1/2$, that reflected zero has real part above $1/2$ and is excluded by the half-plane result. For $\Re s>1/2$, that half-plane result applies directly. The nonzero gamma-factor cases enter the same source proof; the ordinary and gamma-completed functions are not conflated. This reflection should not be confused with the general Dirichlet half-plane statement whose principal pole must be excluded separately. For a compact logical statement of the reflection only, see \texttt{Section04.critical\_line\_of\_reflection}.
+\end{remark}
+
+\begin{proposition}[Riemann zeta specialization]
+The theorem \texttt{riemannHypothesis} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L4}{\texttt{src/\allowbreak{}Main.lean:4}} asserts that if $\zeta(s)=0$, $s\ne1$, and $s\ne-2(n+1)$ for any natural $n$, then $\Re s=1/2$. Both $s=1$ and the negative even trivial zeros are excluded by the statement. No additional hypothesis $0<\Re s<1$ is added at this point.
+\end{proposition}
+\begin{remark}[Faithfulness]
+The wrapper is obtained from \texttt{New.zeta\_zeros\_on\_line}, with the exact half-plane-to-zeta transfer at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L200}{\texttt{src/\allowbreak{}New/\allowbreak{}Main.lean:200}}. That proof requires the negative-even exceptions and the pole case to be removed as in the proposition; it is not an assertion that $\zeta(1)$ has a prescribed numerical value.
+\end{remark}
+
+\section{Open dependencies}
+\begin{opendep}[Underlying analytic number theory for the series]
+The analytic continuation, nonvanishing at real parts at least $1$, logarithmic-derivative limits, Dirichlet-series partial summation and exponential change of variables are not reconstructed in this section as independent ordinary proofs. Their exact interfaces are at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L52}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:52}}, \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L58}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:58}} and \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L64}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:64}}, with implementation in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:69}}. The derived algebra in this section does not remove these obligations.
+\end{opendep}
+
+\begin{opendep}[Full quadratic-twist density argument]
+The integrated-prime and character-sum proof supporting the choice of quadratic twists is not reproduced as a full ordinary proof here. Its target declaration is \texttt{exists\_entireL\_quadTwist\_ne\_zero} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L193}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}QuadraticTwist/\allowbreak{}ZeroFreeTwist.lean:193}}. The role of this existence result and its nonvanishing conclusion are distinct from a quoted theorem with a similar zero-density family.
+\end{opendep}
+
+\begin{opendep}[Moment differentiation and Taylor analysis]
+Differentiation under the integral, the thickening for removable singularities, and the Taylor estimate behind \texttt{IsPolar.eventually\_moment\_le} are used as named analytic inputs. Their condensed derivation must justify the moment hypotheses before the one-third comparisons; it is not reconstructed in this section independently of \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L41}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}OneSidedCriterion.lean:41}}.
+\end{opendep}
+
+\begin{opendep}[Primary textbook comparison for Landau's theorem]
+The primary statement and hypotheses of Montgomery and Vaughan Lemma 15.1 were not obtained and compared here. The comparison is required for the literature match to \texttt{IsPolar.landau} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L88}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:88}}, including the residue signs, meromorphic setup and endpoint normalization. No exact primary statement is guessed from a secondary outline.
+\end{opendep}
+
+\begin{opendep}[Functional-equation normalization]
+The full ordinary-mathematical treatment of gamma-factor nonvanishing, primitive and imprimitive Dirichlet characters, and their ordinary and gamma-completed conversions is not reconstructed here. The actual wrapper declarations are at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L194}{\texttt{src/\allowbreak{}New/\allowbreak{}Main.lean:194}} and \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L200}{\texttt{src/\allowbreak{}New/\allowbreak{}Main.lean:200}}. These source locations do not certify any different normalization used in another exposition.
+\end{opendep}
+
+\begin{opendep}[Independent compact replay]
+No full compact Lean 4.35.0 replay, global \texttt{lake build}, or global axiom printout for \texttt{riemannHypothesis} or \texttt{New.grh} was performed in this review. The companion was compiled separately under Lean 4.33.1 and imports installed Mathlib only. Its proofs are not independent referee approval.
+\end{opendep}
+
+\begin{remark}[Evidence and companion files]
+The guided analytic reduction appears at \texttt{deliver/phase7/paper.pdf}, pp. 9 to 29. The one-sided construction and the polar report occur at \texttt{deliver/phase7/derivations.pdf}, pp. 338 and 447, while the window derivation occurs at p. 463. The moment and wrapper dependencies are listed at p. 471. The supplement begins at bundle p. 307. These reports are evidence for the local read of the source, not an additional independent proof.
+
+The companion file \texttt{section-04.lean} verifies five declarations: the strict one-third comparison, the scalar envelope, the transform subtraction, the local imaginary-part limit and the logical reflection. All five were executed under Lean 4.33.1 with exit code 0 and only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} in the reported axiom lists. They establish only their own hypotheses and conclusions.
+\end{remark}
+\end{document}

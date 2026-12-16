@@ -79,22 +79,23 @@ What "sound" means here, and what it does not: the theorem itself is already mac
 exactly which premises the step takes from later sections. It is not a new proof, not a replay of the
 compact project, and not a referee's approval.
 
-**Progress: 3 of 12 sections reviewed.** All three follow the house style in
+**Progress: 4 of 12 sections reviewed.** All three follow the house style in
 [`kimi/STYLE.md`](kimi/STYLE.md). That means a journal register (AMS Style Guide: Journals), numbered
 theorem and proof environments, and fixed notation and step names. Each claim is either proved, cited by
 number, located in the Lean at commit `72fead1`, or marked an open dependency. These journal versions
 replace the earlier section 1 review. [Index of the reviews](kimi-deliver/section-audits/README.md) ·
-[combined archive](kimi-deliver/section-audits/journal-sections-01-03.zip).
+[combined archive, sections 1 to 4](kimi-deliver/section-audits/journal-sections-01-04.zip).
 
 | Section | What it establishes (Kimi) | Open dependencies | Files | Independent recheck |
 |---|---|---|---|---|
 | 1. The introduction and the covolume comparison | The star inequality's two-sided cancellation follows from four named inputs: the crude height bound, the `4/b²` share of missing dimensions, the index bound and the lower bound for integral forms. The critical-line step is pure logic once the functional equation and a zero-free right half-plane are given. | 3: Montgomery and Vaughan Cor. 11.19 against the prime-window declaration; MV Lemma 15.1 against the compact Landau theorem; no global replay | [PDF, 4 pp](kimi-deliver/section-audits/01-introduction/section-01.pdf) · [Lean](kimi-deliver/section-audits/01-introduction/section-01.lean) · [README](kimi-deliver/section-audits/01-introduction/README.md) · [zip](kimi-deliver/section-audits/01-introduction/section-01.zip) | [Compiles under pinned Lean 4.35.0, standard axioms; hypotheses match `star_inequality` line by line; one imprecise line citation](data/section-audits-recheck-2026-12-16.md) |
 | 2. Architecture before the machinery | The covolume model, the rank-one heuristic, the local partner operation and the admissible scales are each checked at their declared dependency boundary. The models are not used as substitutes for the valuations or the determinant constructions. | 3: the full rank-one valuation argument; no ordinary proof of `Data.integral_forms_long`; no global replay | [PDF, 4 pp](kimi-deliver/section-audits/02-architecture/section-02.pdf) · [Lean](kimi-deliver/section-audits/02-architecture/section-02.lean) · [README](kimi-deliver/section-audits/02-architecture/README.md) · [zip](kimi-deliver/section-audits/02-architecture/section-02.zip) | [Compiles, standard axioms (six theorems); one citation lands on a docstring](data/section-audits-recheck-2026-12-16.md) |
 | 3. Relation to other expositions | Deduction roles compared with Banks, Rubinstein's outline and zeta paper, and Adriazola's manuscript, without treating different objects or quantifier orders as the same theorem | 4: Theorems A to C have no independent ordinary proof; only a partial match to the 13 Rubinstein v2 hypotheses; original-window witnesses; no global replay or referee | [PDF, 4 pp](kimi-deliver/section-audits/03-relations/section-03.pdf) · [Lean](kimi-deliver/section-audits/03-relations/section-03.lean) · [README](kimi-deliver/section-audits/03-relations/README.md) · [zip](kimi-deliver/section-audits/03-relations/section-03.zip) | [Compiles, standard axioms; all citations resolve](data/section-audits-recheck-2026-12-16.md) |
+| 4. Analytic reduction: prime errors, polar transforms and critical-line reflection | The analytic chain from the prime-error bound to the zero-free half-plane: the Laplace-transform subtraction $D/(s-1)-D/s=D/(s(s-1))$, the one-sided moment and window contradiction, quadratic twists removing the opposite-sign channel (with no positivity claimed for the untwisted function), the level change to $N_0=18480q$, and the reflection $s\mapsto 1-s$ that gives the critical line | 6: the underlying analytic number theory (continuation, nonvanishing, partial summation); the full quadratic-twist density proof; the moment differentiation and Taylor estimate; the Montgomery and Vaughan Lemma 15.1 comparison; the gamma-factor normalization; no global replay | [PDF, 6 pp](kimi-deliver/section-audits/04-analytic/section-04.pdf) · [Lean](kimi-deliver/section-audits/04-analytic/section-04.lean) · [README](kimi-deliver/section-audits/04-analytic/README.md) · [zip](kimi-deliver/section-audits/04-analytic/section-04.zip) | [Compiles, standard axioms (five theorems); all 18 citations resolve; no new slips](data/section-audits-recheck-2026-12-16.md) |
 
-All 42 files listed in Kimi's checksum files match (14 per section). The
+All 58 files listed in Kimi's checksum files match (14 per section for sections 1 to 3, 16 for section 4). The
 [recheck](data/section-audits-recheck-2026-12-16.md) records three slips in Kimi's files, left
-unedited. First, the index cites the commit as `…f683…` instead of `…f663…`. Second, section 1 places
+unedited. First, the index (still, as of the section 4 version) cites the commit as `…f683…` instead of `…f663…`. Second, section 1 places
 `m_mem`, `r_mem` and `g_mem` at line 27, but they are at lines 31, 32 and 42. Third, section 2 cites
 `norm_schurJet_le` at its docstring (line 57); the lemma itself is declared at line 65. None of the three
 changes a mathematical claim.

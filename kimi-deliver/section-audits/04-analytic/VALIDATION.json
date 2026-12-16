@@ -1,0 +1,132 @@
+{
+  "title": "Analytic reduction: prime errors, polar transforms and critical-line reflection",
+  "section": 4,
+  "house_style": "STYLE.md at project root",
+  "status": "complete_local_review_with_open_dependencies",
+  "verdict": "Conditional on the six numbered open dependencies; no global compact replay or independent referee approval is claimed",
+  "pdf": "section-04.pdf",
+  "tex": "section-04.tex",
+  "lean": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "exit_code": 0,
+    "axiom_reports": 5,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "signed_placeholder_found": false,
+    "custom_axioms": false,
+    "imports_compact_project": false,
+    "scope": "Five elementary companion checks, not global proof verification."
+  },
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "pages": 6,
+  "open_dependencies": [
+    {
+      "number": "6.1",
+      "title": "Underlying analytic number theory for the series",
+      "need": "Analytic continuation, nonvanishing at real parts at least $1$, logarithmic-derivative limits, Dirichlet-series partial summation and the exponential variable change.",
+      "location": "PolarLandau.lean:52,58,64; PrimeError.lean:69"
+    },
+    {
+      "number": "6.2",
+      "title": "Full quadratic-twist density argument",
+      "need": "The integrated-prime and character-sum proof behind the choice of quadratic twists is not reproduced as a full ordinary proof here.",
+      "location": "ZeroFreeTwist.lean:193"
+    },
+    {
+      "number": "6.3",
+      "title": "Moment differentiation and Taylor analysis",
+      "need": "Dominated differentiation and the removable-singularity Taylor estimate behind IsPolar.eventually_moment_le.",
+      "location": "OneSidedCriterion.lean:41"
+    },
+    {
+      "number": "6.4",
+      "title": "Primary textbook comparison for Landau’s theorem",
+      "need": "The exact primary Lemma 15.1 comparison, including residue signs, growth and endpoint normalization.",
+      "location": "PolarLandau.lean:88"
+    },
+    {
+      "number": "6.5",
+      "title": "Functional-equation normalization",
+      "need": "The ordinary-mathematical treatment of gamma-factor nonvanishing and primitive/imprimitive ordinary and gamma-completed conversions.",
+      "location": "New/Main.lean:194,200"
+    },
+    {
+      "number": "6.6",
+      "title": "Independent compact replay",
+      "need": "No global compact Lean 4.35.0 replay, lake build or main-theorem axiom printout was performed.",
+      "location": "Local companions use installed Lean 4.33.1 only."
+    }
+  ],
+  "previewed_pages": [
+    1,
+    3,
+    4,
+    5
+  ],
+  "rendered_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "selected_checks": [
+    "Laplace transform subtraction",
+    "Polar residue sign",
+    "Strict window contradiction",
+    "Scalar envelope",
+    "Local real-part limit",
+    "Logical reflection"
+  ],
+  "limitations": [
+    "No global compact replay or main-theorem axiom printout",
+    "No independent referee review",
+    "Deep analytic construction and functional-equation normalization are not reconstructed as independent ordinary proofs"
+  ],
+  "source_references": {
+    "guided_paper": "deliver/phase7/paper.pdf, Section 4, pages 9 to 29",
+    "derivations": "deliver/phase7/derivations.pdf; polar report at page 447 and window report at page 463; one-sided record at page 338; remaining inputs at page 471"
+  },
+  "log_metrics": {
+    "overfull_hbox": 4,
+    "underfull_hbox": 6,
+    "overfull_vbox": 0,
+    "underfull_vbox": 0,
+    "fatal_errors": 0,
+    "missing_characters": 0,
+    "unresolved_references": 0,
+    "rerun_required": 0,
+    "duplicate_destinations": 0
+  },
+  "embedded_font_rows": 25,
+  "format_checks": {
+    "environment_counts_match": true,
+    "no_xml_end_tags": true,
+    "forbidden_words": [],
+    "quot_sound_exception": "mandatory literal Lean axiom identifier",
+    "em_or_en_dashes": 0,
+    "duplicate_destinations": 0
+  },
+  "bundle": {
+    "file": "section-04.zip",
+    "includes": [
+      "PDF",
+      "TeX",
+      "Lean",
+      "README.md",
+      "VALIDATION.json",
+      "lean logs",
+      "PDF logs and font report",
+      "extracted text",
+      "six rendered page images",
+      "SHA256SUMS",
+      "sha256-verify.txt"
+    ],
+    "self_included": false,
+    "member_count": 18
+  }
+}

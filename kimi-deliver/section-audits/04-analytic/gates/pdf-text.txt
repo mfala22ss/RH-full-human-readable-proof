@@ -1,0 +1,341 @@
+                            SECTION 4: ANALYTIC REDUCTION
+     PRIME ERRORS, POLAR TRANSFORMS AND CRITICAL-LINE
+                        REFLECTION
+
+                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+       Abstract. We derive the transformed prime error and its residue representation from finite
+       weighted sums and character orthogonality. We then review the one-sided Landau criterion, the
+       second-scale moment argument, and reflection of zeros. The proofs make the principal denomina-
+       tor, the two sign choices, and the exceptional point s = 1 explicit. Analytic inputs that are cited
+       without an expanded ordinary proof are recorded in separate open-dependency environments.
+
+
+
+
+                                   1. Definitions and hypotheses
+
+Definition 1.1 (Prime error). For a prime pd and modulus M coprime to it, write
+                                  (
+                                   Λ(ν)(1 − χpd (ν)), ν ≡ 1 (mod M ),
+                     λpd ,M (ν) =
+                                   0,                 otherwise,
+where Λ is the von Mangoldt function. Define
+                                                     X
+                                   Lr (y) = y −r              λpd ,M (ν)ν r−1 .
+                                                    1≤ν≤byc
+
+The prime error is
+                                                  log x
+                     Rpd ,M (x) = L0 (x) − L1 (x) −      − κ,       κ := Re G(1),
+                                                  ϕ(M )
+where G is logDerivMean, at src/New/Endgame/PrimeError.lean:31. Its explicit definition is
+the character average with one subtracted after the sum, not one subtracted per character. The
+prime-error formula is at line 38 of that file. For odd powers of an inert prime in the selected
+progression, the character factor supplies two copies of log pd ; this is not asserted for split primes
+or even inert powers.
+Definition 1.2 (Entire L-function and polarity). The entire L-function is src/Lib/General/
+NumberTheory/QuadField.lean:31: for nonprincipal ξ it is L(s, ξ); for principal ξ it is the con-
+tinuation of (s − 1)L(s, ξ). This is not, in general, the gamma-completed Dirichlet function.
+  A pair (E, r) is polar if src/Lib/Analytic/Landau/PolarLandau.lean:34 holds. Thus E is
+measurable with |E(v)| ≤ Cev for v ≥ 0; its transform Φ is meromorphic and satisfies
+                                    Z ∞
+                             Φ(s) =     E(v)e(1−s)v dv     (<s > 2);
+                                           0
+(s − 1)Φ(s) is analytic for <s ≥ 1; and, for every <ρ > 0,
+                                           lim (z − ρ)Φ(z) = r(ρ).
+                                        z→ρ, z6=ρ
+
+No positivity of every local residue or every local factor is assumed. A prime on the variable below
+denotes a separate polar error function, not differentiation of E.
+Definition 1.3 (Moment notation and the second-scale constants). For F ∈ {E, E 0 } and an
+analytic radius % > 3, introduce the eventual moment estimate
+                                          Z ∞
+                                                                 k! t
+                             |MF (k)| :=      v k e−3v F (v) dv ≤ k ,
+                                           0                      %
+  Date: 16 December 2026.
+                                                       1
+2                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+together with |F (v)| ≤ tev for every v ≥ 0. The source statement is IsPolar.eventually_moment_le
+in src/New/Endgame/OneSidedCriterion.lean:41; it allows one common radius % for the two
+functions. Put
+                          k!                 2               k!                  k!
+                At = e7t k+1 ,     Bt = e2t−t k!,    Ct = e2t k ,      Dt = e−t k+1 .
+                        %                                    %                 3
+The variables k, t are, respectively, a natural number and a sufficiently large real number. Their
+eventual bounds are t ≥ 9, t ≥ 99/δ, where δ = log % − log 3 > 0, and % ∈ (3, 4).
+
+
+                                    2. The polar transform
+
+Proposition 2.1 (Laplace representation). Let E(v) = Rpd ,M (ev ), and assume <s > 2. The
+transform of E can be written
+                                  Z ∞
+                                                       G(s)/s − κ
+                           Φ(s) =     E(v)e(1−s)v dv =            .
+                                   0                     s−1
+The meromorphicity of the candidate follows from logarithmic derivatives of entire functions and
+finite algebraic operations, cited at src/New/Endgame/PrimeError.lean:69.
+
+Proof. Let D(s) = ν λpd ,M (ν)ν −s and Ir (s) = 0 Lr (ev )e(1−s)v dv. Partial summation and the
+                   P                            R∞
+substitution y = ev give
+                            (s + r − 1)Ir (s) = Dr (s),   r = 0, 1.                         (1)
+Here D0 = D1 = D for reasons of their coefficients: λpd ,M (ν)/ν has exponent −(s − 1) in the r = 0
+case, while λpd ,M (ν) has exponent −s in the r = 1 case. The partial sums and convergence bounds
+required for these substitutions are recorded in the finite-prime expansion at src/New/Endgame/
+PrimeError.lean:69.
+    Now let F = ϕ(M ). Character orthogonality gives
+                                        1 X                    
+                                D(s) =         Dξ (s) − Dξ∗ (s) ,
+                                        F
+                                                 ξ
+
+where ξ ∗ is the quadratic twist ξχpd . Since pd ≡ 7 (mod 8) and gcd(M, pd ) = 1, every quadratic
+twist is nonprincipal, by src/Lib/Analytic/Landau/PolarLandau.lean:24. The summation over
+incomplete characters only produces a principal contribution in the untwisted channel. With the
+imported identity for von Mangoldt powers at src/Lib/Analytic/Landau/PolarLandau.lean:58,
+this yields
+                                                   1       1
+                                  D(s) = G(s) + +                .                            (2)
+                                                  F    F (s − 1)
+The extra 1/F comes from the single subtraction of 1 after the character sum.
+   Equation (1) yields I0 = D/(s − 1) and I1 = D/s. The factorial formulas for the power
+transforms give
+                     Z ∞                     Z ∞
+                          (1−s)v       1                          1
+                         e       dv =     ,      ve(1−s)v dv =          .
+                      0               s−1     0                (s − 1)2
+Thus the non-G, non-κ contribution of D/(s(s − 1)) − 1/(F (s − 1)2 ) is F −1 times
+                                     1        1          1
+                                         +        2
+                                                    −          = 0.                             (3)
+                                 s(s − 1) s(s − 1)    (s − 1)2
+After these exact cancellations, the desired representation follows.                             
+Remark (Faithfulness). The two identities I0 = D/(s − 1) and I1 = D/s are not interchangeable.
+Their different denominators are essential. The use of (2) also depends on primality, congruence,
+and coprimality, which supply the nonprincipality of every twist. No algebraic cancellation at
+s = 1 is attempted in this argument: its integral domain is <s > 2.
+                                 SECTION 4: ANALYTIC REDUCTION                                    3
+
+
+Proposition 2.2 (Residue representation). For <ρ > 0, write
+                                     P
+                                        ξ (ordρ Lξ − ordρ Lξ ∗ )
+                              r(ρ) =                             .
+                                           ϕ(M ) ρ(1 − ρ)
+Then (E(v), r) satisfies the polar hypotheses of the preceding definition.                This is
+isPolar_primeError in src/New/Endgame/PrimeError.lean:69.
+
+Proof. For ρ 6= 1, logarithmic-derivative residues at src/Lib/Analytic/Landau/PolarLandau.lean:64
+send the two character-channel differences to the respective zero orders. Evaluating the two
+polynomials at ρ gives the fraction with denominator ϕ(M ) ρ(ρ − 1). Reversing numerator and
+denominator signs gives the displayed formula.
+   For ρ = 1, write H(s) = G(s)/s−κ. Analyticity of each logarithmic derivative on <s ≥ 1 supplies
+analyticity of H there. The real Laplace representation supplies =H(x) = 0 on an interval of real
+x > 2. The identity theorem on the connected region <s ≥ 1 then gives =H = 0 for all real x ≥ 1,
+provided the connectedness hypotheses of the analytic principle are used, at src/New/Endgame/
+PrimeError.lean:69. Since κ = Re G(1), H(1) = 0. Consequently, (s − 1)Φ(s) = H(s) in this
+region and the punctured limit at 1 is zero. The displayed denominator also vanishes at 1, so
+no substitution of ρ = 1 into the general denominator formula is needed. The source function
+evaluates r(1) as 0 by its zero-denominator convention; the separate analytic limit proves that the
+physical limit is also zero.                                                                     
+Remark (Faithfulness). The separate argument at 1 is required. Checking Re G(1) = κ alone would
+leave =H(1) undetermined. Also, meromorphicity on C does not make the logarithmic derivatives
+analytic on <s ≥ 1: nonvanishing of the relevant entire functions is used for that assertion. The
+continuity check in the companion is only the local real-part limit, not the full complex identity
+theorem.
+Lemma 2.3 (Algebraic subtraction of the two transformed sums). For any complex D, s with
+s 6= 0 and s − 1 6= 0,
+                                  D      D       D
+                                       −   =           .
+                                 s−1     s    s(s − 1)
+Proof. We multiply by s(s−1); both members become D. This identity is verified in the companion
+as Section04.polar_difference_identity, together with the assumed nonzero side conditions.
+                                                                                              
+
+             3. Landau-type criterion and the choice of quadratic twist
+
+Proposition 3.1 (Choice of a quadratic twist). Let β > 1/2 and let a be a unit modulo M . Then
+there is a prime pd ≡ a such that pd ≡ 7 (mod 8), gcd(M, pd ) = 1, and for every character ξ
+modulo M , every s with <s ≥ β and arbitrary imaginary part,
+                                       entireL(ξχpd , s) 6= 0.
+This is exists_entireL_quadTwist_ne_zero at src/Lib/Analytic/QuadraticTwist/
+ZeroFreeTwist.lean:193. The arbitrary imaginary part can be specialized to the height of a
+proposed zero. The result supplies a suitable prime in the given unit class, not a uniqueness or
+maximality assertion for that prime.
+Remark (Faithfulness). This theorem does not assert that the untwisted functions themselves are
+zero-free on that region. It is used to eliminate the twisted residue channel for a critical point.
+The existence theorem for this local bound follows the integrated quadratic-twist argument in the
+formal source, not an unrestricted generic zero-density principle.
+Proposition 3.2 (One-sided criterion). Let β > 1/2, let a be a unit modulo M , and assume every
+prime pd ≡ a satisfies pd ≡ 7 (mod 8) and gcd(M, pd ) = 1. If eventually
+                                        Rpd ,M (x) ≤ xβ−1 ,
+and if β < <ρ, then for every χ modulo M , entireL(χ, ρ) 6= 0. This is entireL_ne_zero_of_primeError_le
+at src/New/Endgame/OneSidedCriterion.lean:28.
+4                        LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+Remark (Why an upper bound suffices). Given the eventual bound E(v) ≤ e(β−1)v , consider
+                                          Z ∞
+                           K
+                   Ψ(s) =        − Φ(s) =     (Keβv − E(v)ev )e−sv dv.
+                          s−β               0
+The density Keβv − E(v)ev is nonnegative on all sufficiently large v. On the bounded remaining
+interval, exponential growth of E controls an explicit correction. For a positive constant K appro-
+priate to this initial correction, the result is a nonnegative measure, not an assumption that E ≤ 0
+everywhere.
+   At real x with β < x < 1, the choice of twist eliminates the twisted residue terms. The remain-
+ing untwisted orders are nonnegative, and φ(M )x(1 − x) > 0, so the required real-residue sign is
+nonnegative. This is the sign required by Landau’s continuation argument. In a region including
+larger x, the explicit nonvanishing inputs from the analytic development must be used separately;
+positivity must not be asserted by ignoring the denominator 1 − x. The precise continuation is
+IsPolar.landau at src/Lib/Analytic/Landau/PolarLandau.lean:88. After selecting the qua-
+dratic twist and applying it to a proposed zero, the residue there must vanish, contrary to the
+order supplied by a zero of the untwisted function.
+
+                                4. Existence of a second scale
+
+Proposition 4.1 (Second-scale existence). If E, E 0 are polar, then for all sufficiently large real t
+and every real 0 ≤ X ≤ et , there is u ∈ [t, t2 ] such that
+                                       E(u) − XE 0 (u) ≤ e−t .
+This is IsPolar.exists_window_sub_mul_le at src/New/Endgame/OneSidedCriterion.lean:73.
+The inequality is one-sided and identifies only some u in the interval.
+
+Proof. We take % ∈ (3, 4) and k = dt2 /9e. Put δ = log % − log 3. Wherever v ≥ 0,
+                          −(t + tX + 1)ev ≤ F (v) := E(v) − XE 0 (v) − e−t ,
+using the growth estimate for E, E 0 and X ≥ 0. The independent scalar estimate t + tX + 1 ≤ e2t
+then gives the common lower bound e−3v F (v) ≥ −H(v), where H(v) = e2t−2v . That scalar
+estimate is verified explicitly in the companion.
+    Assume the desired u does not exist, so F (v) > 0 throughout [t, t2 ]. Consider
+                              Z ∞                                   
+                                                     2
+                         J :=      v k e7t−%v + e2t−t −v + e−3v F (v) dv.
+                                 0
+Inside the interval, F is positive. For 0 < v < t,
+                        (7t − %v) − (2t − 2v) = (7 − %)t + (% − 2)(t − v) > 0,
+so the first auxiliary dominates H. For v > t2 ,
+                               (2t − t2 − v) − (2t − 2v) = v − t2 > 0,
+so the second auxiliary dominates H. Thus the parenthesized integrand is nonnegative on (0, ∞).
+In particular, J ≥ 0.
+    The factorial Laplace evaluations separate J as
+                              J = At + Bt + ME (k) − XME 0 (k) − Dt .
+The negative tolerance term is exactly −Dt . Since the two moment estimates hold and X ≥ 0,
+                                            k!(t + tX)    k!(t + tX + 1)
+                      ME (k) − XME 0 (k) ≤         k
+                                                        <                ≤ Ct .
+                                                 %              %k
+The strict intermediate inequality is essential to derive Dt < At + Bt + Ct , the last intermediate
+statement.
+    Now compute the positive ratios and their logarithms:
+                      At    e8t 3k+2     Bt          2          Ct     e3t 3k+2
+                           = k+1 ,            = e3t−t 3k+2 ,         =          .
+                     Dt /3   %          Dt /3                  Dt /3      %k
+                                 SECTION 4: ANALYTIC REDUCTION                                     5
+
+
+Their logarithms are
+              8t + log 3 − (k + 1)δ,    3t − t2 + (k + 2) log 3,    3t + 2 log 3 − kδ.
+The claimed bounds follow from the ceiling estimates: k + 1 ≥ t2 /9, k + 2 ≤ t2 /9 + 3, and
+tδ ≥ 99. In particular, (k + 1)δ ≥ 11t and kδ ≥ 11t − δ. These force the first and third logarithms
+to be negative, using t ≥ 9 and δ < log 3. The second is negative using the numeric bound
+log 3 < 10/9. The exact arithmetic in these steps is part of the displayed proof of src/New/
+Endgame/OneSidedCriterion.lean:85. Since a positive ratio with negative logarithm is less
+than 1, each summand is at most Dt /3. Thus J < 0, contradicting J ≥ 0.                           
+Lemma 4.2 (The strict final comparison). If Dt < At + Bt + Ct while the three terms are at most
+Dt /3, we reach a contradiction.
+
+Proof. If every summand is at most Dt /3, their sum is at most Dt . That contradicts Dt < At +Bt +
+Ct . The companion verifies this step as Section04.window_contradiction_of_three_thirds.
+                                                                                                 
+
+                    5. Change of level and critical-line reflection
+
+Proposition 5.1 (Dirichlet half-plane). The theorem New.grh at src/New/Main.lean:174 as-
+serts: for every positive q, every Dirichlet character χ of modulus q, and every ρ with <ρ > 1/2,
+the ordinary Dirichlet function remains nonzero, with the principal-character pole at ρ = 1 excluded
+explicitly by χ 6= 1 or ρ 6= 1.
+Remark (Faithfulness of epsilon and level transport). For a proposed off-line zero ρ, the source
+defines ε = (min(<ρ, 1) − 1/2)/51. Then 0 < ε < 1/100, and β = 8ε + 1/2 < <ρ. The enlarged
+modulus is N0 = 18480q. The residue class represented by 9240q − 1 has square 1 modulo N0 ;
+it is obtained from an inverse construction, not from an assertion of complex modulus one. The
+finite-factor change-of-level statement preserves the relevant zero using LFunction_changeLevel,
+as recorded in the proof at src/New/Main.lean:174. This transport is kept separate from the
+geometric source of the arithmetic prime estimate.
+Lemma 5.2 (Exact arithmetic example for epsilon). Set ε = ((4/5 − 1/2)/51) = 1/170. Then
+8ε + 1/2 = 93/170 < 4/5.
+
+Proof. The source’s minimum expression at <ρ = 4/5 selects 4/5. Moreover, 8/170 + 85/170 =
+93/170 < 136/170. The exact fraction computation is also carried out in the Section 1 companion
+and quoted here only to illustrate the denominator 51, not as numerical evidence for existence of
+any zero.                                                                                      
+Proposition 5.3 (Critical-line form for Dirichlet functions). The map New.zeros_on_line at
+src/New/Main.lean:194 proves that when 0 < <s < 1 and L(s, χ) = 0, necessarily <s = 1/2, for
+every positive modulus and every Dirichlet character χ.
+Remark (Faithfulness). The functional-equation input LFunction_one_sub_eq_zero supplies a
+zero at 1 − s when there is one at s. For <s < 1/2, that reflected zero has real part above 1/2
+and is excluded by the half-plane result. For <s > 1/2, that half-plane result applies directly.
+The nonzero gamma-factor cases enter the same source proof; the ordinary and gamma-completed
+functions are not conflated. This reflection should not be confused with the general Dirichlet
+half-plane statement whose principal pole must be excluded separately. For a compact logical
+statement of the reflection only, see Section04.critical_line_of_reflection.
+Proposition 5.4 (Riemann zeta specialization). The theorem riemannHypothesis at src/
+Main.lean:4 asserts that if ζ(s) = 0, s 6= 1, and s 6= −2(n + 1) for any natural n, then <s = 1/2.
+Both s = 1 and the negative even trivial zeros are excluded by the statement. No additional
+hypothesis 0 < <s < 1 is added at this point.
+Remark (Faithfulness). The wrapper is obtained from New.zeta_zeros_on_line, with the exact
+half-plane-to-zeta transfer at src/New/Main.lean:200. That proof requires the negative-even
+exceptions and the pole case to be removed as in the proposition; it is not an assertion that ζ(1)
+has a prescribed numerical value.
+6                      LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+                                    6. Open dependencies
+
+Open dependency 6.1 (Underlying analytic number theory for the series). The analytic
+continuation, nonvanishing at real parts at least 1, logarithmic-derivative limits, Dirichlet-
+series partial summation and exponential change of variables are not reconstructed in this
+section as independent ordinary proofs. Their exact interfaces are at src/Lib/Analytic/
+Landau/PolarLandau.lean:52, src/Lib/Analytic/Landau/PolarLandau.lean:58 and src/
+Lib/Analytic/Landau/PolarLandau.lean:64, with implementation in src/New/Endgame/
+PrimeError.lean:69. The derived algebra in this section does not remove these obligations.
+Open dependency 6.2 (Full quadratic-twist density argument). The integrated-prime and
+character-sum proof supporting the choice of quadratic twists is not reproduced as a full
+ordinary proof here. Its target declaration is exists_entireL_quadTwist_ne_zero at src/Lib/
+Analytic/QuadraticTwist/ZeroFreeTwist.lean:193. The role of this existence result and its
+nonvanishing conclusion are distinct from a quoted theorem with a similar zero-density family.
+Open dependency 6.3 (Moment differentiation and Taylor analysis). Differentiation under
+the integral, the thickening for removable singularities, and the Taylor estimate behind
+IsPolar.eventually_moment_le are used as named analytic inputs. Their condensed derivation
+must justify the moment hypotheses before the one-third comparisons; it is not reconstructed in
+this section independently of src/New/Endgame/OneSidedCriterion.lean:41.
+Open dependency 6.4 (Primary textbook comparison for Landau’s theorem). The primary
+statement and hypotheses of Montgomery and Vaughan Lemma 15.1 were not obtained and com-
+pared here. The comparison is required for the literature match to IsPolar.landau at src/Lib/
+Analytic/Landau/PolarLandau.lean:88, including the residue signs, meromorphic setup and
+endpoint normalization. No exact primary statement is guessed from a secondary outline.
+Open dependency 6.5 (Functional-equation normalization). The full ordinary-mathematical
+treatment of gamma-factor nonvanishing, primitive and imprimitive Dirichlet characters, and their
+ordinary and gamma-completed conversions is not reconstructed here. The actual wrapper decla-
+rations are at src/New/Main.lean:194 and src/New/Main.lean:200. These source locations do
+not certify any different normalization used in another exposition.
+Open dependency 6.6 (Independent compact replay). No full compact Lean 4.35.0 replay, global
+lake build, or global axiom printout for riemannHypothesis or New.grh was performed in this
+review. The companion was compiled separately under Lean 4.33.1 and imports installed Mathlib
+only. Its proofs are not independent referee approval.
+Remark (Evidence and companion files). The guided analytic reduction appears at
+deliver/phase7/paper.pdf, pp. 9 to 29. The one-sided construction and the polar re-
+port occur at deliver/phase7/derivations.pdf, pp. 338 and 447, while the window derivation
+occurs at p. 463. The moment and wrapper dependencies are listed at p. 471. The supplement
+begins at bundle p. 307. These reports are evidence for the local read of the source, not an
+additional independent proof.
+   The companion file section-04.lean verifies five declarations: the strict one-third compari-
+son, the scalar envelope, the transform subtraction, the local imaginary-part limit and the log-
+ical reflection. All five were executed under Lean 4.33.1 with exit code 0 and only propext,
+Classical.choice and Quot.sound in the reported axiom lists. They establish only their own
+hypotheses and conclusions.
+
