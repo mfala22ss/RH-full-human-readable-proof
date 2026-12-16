@@ -1,0 +1,72 @@
+{
+  "status": "full_build_and_global_axioms_verified",
+  "source_repository": "https://github.com/lsernau/grh-lean",
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "workspace": ".scratch/rh-certification/source/grh-compact",
+  "original_checkout_edited": false,
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "actual_toolchain_layout": "$HOME/.elan/toolchains/leanprover--lean4---v4.35.0/bin",
+  "path_modified": false,
+  "source_mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "original_lake_manifest_sha256": "1390a02c1729c30db51ee0b19ea7199a129ed899ac571a48956da719573590ae",
+  "resource_observations": {
+    "cpu_count": 4,
+    "memory_kib": 16371756,
+    "swap_kib": 0,
+    "note": "Default Lake scheduling; no --jobs flag applied. Custom thread forwarding was not established."
+  },
+  "policy": {
+    "prove2me_writes": 0,
+    "credential_imports": 0
+  },
+  "concurrency_configuration": "Original lake build; the --jobs option is not accepted by this Lake version. Reporting no custom job limit.",
+  "quota_failure": {
+    "measurement": "EDQUOT on creating an olean file",
+    "first_failure_log": "work/rh-certification/build-quota-failure.log",
+    "source_manifest_unchanged": true
+  },
+  "job": {
+    "id": "jmxqbxjxb",
+    "exit_code": 1,
+    "build_completed": false
+  },
+  "quota_current": {
+    "avail_gb": 8.227401728,
+    "fs_free_gb": 209.575800832,
+    "quota": {
+      "limit_bytes": 34359738368,
+      "used_bytes": 26132336640,
+      "free_bytes": 8227401728,
+      "inode_limit": 4141183,
+      "inode_used": 228614,
+      "inode_free": 3912569
+    }
+  },
+  "first_quota_failure_peak_resident_set_size_kbytes": 7872208,
+  "completed_compilation_is_certified": true,
+  "global_axioms_report_run": true,
+  "failure_scope": "Certification completed under Lean 4.35 with pinned dependencies. Earlier EDQUOT failures occurred before the capacity increase.",
+  "previous_failed_jobs": [
+    {
+      "id": "jmxqbxjxb",
+      "exit_code": 1,
+      "build_completed": false
+    }
+  ],
+  "main_artifacts_present": {
+    "Main.olean": true,
+    "Main.ilean": true,
+    "New.Main.olean": true
+  },
+  "full_build_success": true,
+  "build_exit_code": 0,
+  "build_resource_record": {
+    "wall_clock": "58:13.48",
+    "maximum_resident_set_size_kb": "9197728",
+    "user_cpu_seconds": 12114.6,
+    "system_cpu_seconds": 797.86,
+    "source_line": "/usr/bin/time -v lake build, recorded in work/rh-certification/build-after-capacity.log"
+  }
+}

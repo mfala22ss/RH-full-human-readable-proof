@@ -1,0 +1,156 @@
+{
+  "complete": true,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reports": [
+    {
+      "declaration": "riemannHypothesis",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "axioms.log"
+    },
+    {
+      "declaration": "riemannZeta_eq_zero_re",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "axioms.log"
+    },
+    {
+      "declaration": "LFunction_ne_zero_of_half_lt_re",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "axioms.log"
+    },
+    {
+      "declaration": "LFunction_eq_zero_re",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "axioms.log"
+    },
+    {
+      "declaration": "LFunction_eq_zero_re_of_isPrimitive",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "axioms.log"
+    },
+    {
+      "declaration": "New.grh",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "global-axioms.log"
+    },
+    {
+      "declaration": "New.zeros_on_line",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "global-axioms.log"
+    },
+    {
+      "declaration": "New.zeta_zeros_on_line",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "global-axioms.log"
+    }
+  ],
+  "compiled_artifacts": {
+    "Main.olean": {
+      "path": ".scratch/rh-certification/source/grh-compact/.lake/build/lib/lean/Main.olean",
+      "bytes": 8824,
+      "sha256": "d760206c26b86d657b8012d5aa742a829217c19861933338db27d8ff23761b2e"
+    },
+    "Main.ilean": {
+      "path": ".scratch/rh-certification/source/grh-compact/.lake/build/lib/lean/Main.ilean",
+      "bytes": 2116,
+      "sha256": "a193d4a1807bed00c131ed5fb1cfc0d2e89ee881f71f533fe432dd6599d657fd"
+    },
+    "New/Main.olean": {
+      "path": ".scratch/rh-certification/source/grh-compact/.lake/build/lib/lean/New/Main.olean",
+      "bytes": 1578168,
+      "sha256": "e501742e3f8aee02319dfee1a7240b5b2cea277231fee7bf78d7f63872cb80bd"
+    }
+  },
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "packages": [
+    {
+      "name": "mathlib",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "actual_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "name": "plausible",
+      "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "actual_revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "actual_revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+    },
+    {
+      "name": "importGraph",
+      "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "actual_revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "actual_revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+    },
+    {
+      "name": "aesop",
+      "revision": "4a174c490d8707121c4a9290800489f105d85e07",
+      "actual_revision": "4a174c490d8707121c4a9290800489f105d85e07"
+    },
+    {
+      "name": "Qq",
+      "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "actual_revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+    },
+    {
+      "name": "batteries",
+      "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "actual_revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+    },
+    {
+      "name": "Cli",
+      "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "actual_revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+    }
+  ]
+}

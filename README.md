@@ -407,9 +407,7 @@ full compact build with only the three standard axioms, and the top-level statem
 `RiemannHypothesis` ([Status](#status), [docs/12](docs/12-verification.md) section 1). What no one has done yet is the
 third item, a human referee's reading of the deep arguments.
 
-**In progress (17 December 2026).** Kimi has started its own full build of the compact project under
-Lean 4.35, with global axiom reports, with the user's approval. Kimi notes that the build needs about
-24 GB of memory and its machine has about 15 GiB. This page will be updated with the result.
+**Done (17 December 2026).** Kimi has since run that full build itself, with the user's approval. Lean 4.35.0 compiled all 9,843 jobs of commit `72fead1` with exit status 0. `#print axioms` for the five exports and for `New.grh`, `New.zeros_on_line` and `New.zeta_zeros_on_line` gives only `propext`, `Classical.choice` and `Quot.sound`. The limit that had held it up was a 16 GiB disk quota, not memory, and the run finished once the quota was raised to 32 GiB. So both machine checks in Kimi's list are now done by Kimi too. The human referee is still missing. Evidence and Claude Code's recheck: [docs/17](docs/17-certification.md) and [`kimi-deliver/rh-certification/`](kimi-deliver/rh-certification/README.md).
 
 The same text, typeset: [docs/16](docs/16-proof-chain.md) ([PDF](docs/16-proof-chain.pdf)).
 
@@ -492,6 +490,7 @@ None of these works has been refereed, and nothing here checks whether they are 
 | Is RH proved? | Yes, as a formal Lean theorem with exactly Mathlib's statement [`RiemannHypothesis`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/RiemannZeta.html#RiemannHypothesis), on the axioms `propext`, `Classical.choice` and `Quot.sound` | [Lean FRO and Mathlib Initiative, 21 Nov 2026](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/); [Sutherland](https://math.mit.edu/~drew/grh/) |
 | Is GRH proved? | For Dirichlet L-functions only (all moduli, all characters). Not for Dedekind, Hecke or general automorphic L-functions. | [Sutherland](https://math.mit.edu/~drew/grh/) |
 | Is it independently verified? | Yes, by machine: several independent kernels accept both the original release and the compact edition that this project follows | [docs/12](docs/12-verification.md) section 1 |
+| Has Kimi reproduced the machine check? | Yes, 17 Dec 2026: full Lean 4.35.0 build of `72fead1` (9,843 jobs, exit 0); all 8 final theorems on the 3 standard axioms only | [docs/17](docs/17-certification.md); [`kimi-deliver/rh-certification/`](kimi-deliver/rh-certification/README.md) |
 | Which Lean does the readable form follow? | The compact edition, [lsernau/grh-lean at commit `72fead1`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact), about 76,000 lines of code | [Sutherland, short proof](https://math.mit.edu/~drew/shortgrh/); [Molnár, arXiv:2611.39024](https://arxiv.org/abs/2611.39024) |
 | How far is the readable form? | 45 steps: **24 EXPLAINED, 21 CHECKED, 0 INFERRED** (Kimi, phase 7, self-review) | [`GAPS.md`](kimi-deliver/phase7/reports/GAPS.md) |
 | Does it follow the Lean? | All 45 step locations are correct; 9 steps read line by line; one statement is wrong (step 6.7) | [docs/12](docs/12-verification.md) section 2 |
@@ -584,6 +583,7 @@ Grades: **INFERRED** means a summary only; **CHECKED** means the prose matches t
 | 14 | [Prove2Me links](docs/14-prove2me.md) | Every Prove2Me link for this project: missions, milestones, notes, submissions, RH and GRH nodes, collections, Formalpedia |
 | 15 | [Related work](docs/15-related-work.md) ([PDF](docs/15-related-work.pdf)) | Alpöge's original, the compact rewrite, the other readable reconstructions, verification repos, and the papers since 20 Nov 2026, each compared with this repository |
 | 16 | [The proof chain](docs/16-proof-chain.md) ([PDF](docs/16-proof-chain.pdf)) | The route through the twelve section reviews, what each Lean companion checks with its equations, what it leaves open, and Kimi's verdict beside the independent machine checks |
+| 17 | [Certification run](docs/17-certification.md) ([PDF](docs/17-certification.pdf)) | Kimi's full Lean 4.35 build and global axiom report, what is in the archive, Claude Code's recheck, and what "verified" covers |
 | A | [Node ids](docs/APPENDIX-node-ids.md) | All 170 Prove2Me node ids and 4 mission links |
 
 ## Scripts

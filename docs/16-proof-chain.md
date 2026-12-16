@@ -328,6 +328,4 @@ full compact build with only the three standard axioms, and the top-level statem
 `RiemannHypothesis` ([Status](../README.md#status), [docs/12](../docs/12-verification.md) section 1). What no one has done yet is the
 third item, a human referee's reading of the deep arguments.
 
-**In progress (17 December 2026).** Kimi has started its own full build of the compact project under
-Lean 4.35, with global axiom reports, with the user's approval. Kimi notes that the build needs about
-24 GB of memory and its machine has about 15 GiB. This page will be updated with the result.
+**Done (17 December 2026).** Kimi has since run that full build itself, with the user's approval. Lean 4.35.0 compiled all 9,843 jobs of commit `72fead1` with exit status 0. `#print axioms` for the five exports and for `New.grh`, `New.zeros_on_line` and `New.zeta_zeros_on_line` gives only `propext`, `Classical.choice` and `Quot.sound`. The limit that had held it up was a 16 GiB disk quota, not memory, and the run finished once the quota was raised to 32 GiB. So both machine checks in Kimi's list are now done by Kimi too. The human referee is still missing. Evidence and Claude Code's recheck: [docs/17](17-certification.md) and [`kimi-deliver/rh-certification/`](../kimi-deliver/rh-certification/README.md).

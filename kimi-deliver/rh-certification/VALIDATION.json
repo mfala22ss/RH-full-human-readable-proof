@@ -1,0 +1,154 @@
+{
+  "status": "formal_verification_successful",
+  "full_build_completed": true,
+  "meaning": "The exact pinned compact Lean development fully compiles. The five exports and principal New declarations use only three permitted foundational axioms.",
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "source_manifest_sha256": "1390a02c1729c30db51ee0b19ea7199a129ed899ac571a48956da719573590ae",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "nine_dependency_revisions_match_manifest": true,
+  "original_checkout_and_pinned_manifest_unchanged": true,
+  "jobs_completed": 9843,
+  "build_exit_code": 0,
+  "wall_clock": "58:13.48",
+  "cpu_resource_report": {
+    "user_seconds": 12114.6,
+    "system_seconds": 797.86,
+    "maximum_resident_set_size_kib": 9197728,
+    "scope": "Reported by GNU time -v; not a total of distinct memory summed across compiler workers."
+  },
+  "successful_run_quota_limit_gib": 32,
+  "compiled_artifacts": {
+    "Main.olean": {
+      "path": ".scratch/rh-certification/source/grh-compact/.lake/build/lib/lean/Main.olean",
+      "bytes": 8824,
+      "sha256": "d760206c26b86d657b8012d5aa742a829217c19861933338db27d8ff23761b2e"
+    },
+    "Main.ilean": {
+      "path": ".scratch/rh-certification/source/grh-compact/.lake/build/lib/lean/Main.ilean",
+      "bytes": 2116,
+      "sha256": "a193d4a1807bed00c131ed5fb1cfc0d2e89ee881f71f533fe432dd6599d657fd"
+    },
+    "New/Main.olean": {
+      "path": ".scratch/rh-certification/source/grh-compact/.lake/build/lib/lean/New/Main.olean",
+      "bytes": 1578168,
+      "sha256": "e501742e3f8aee02319dfee1a7240b5b2cea277231fee7bf78d7f63872cb80bd"
+    }
+  },
+  "eight_declarations_verified": [
+    {
+      "declaration": "riemannHypothesis",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "axioms.log"
+    },
+    {
+      "declaration": "riemannZeta_eq_zero_re",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "axioms.log"
+    },
+    {
+      "declaration": "LFunction_ne_zero_of_half_lt_re",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "axioms.log"
+    },
+    {
+      "declaration": "LFunction_eq_zero_re",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "axioms.log"
+    },
+    {
+      "declaration": "LFunction_eq_zero_re_of_isPrimitive",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "axioms.log"
+    },
+    {
+      "declaration": "New.grh",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "global-axioms.log"
+    },
+    {
+      "declaration": "New.zeros_on_line",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "global-axioms.log"
+    },
+    {
+      "declaration": "New.zeta_zeros_on_line",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permitted": true,
+      "source_log": "global-axioms.log"
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unexpected_axioms": false,
+  "global_main_theorem_axiom_report_run": true,
+  "independent_referee_approval": false,
+  "mathlib_rebuilt_from_source": false,
+  "mathlib_dependency_method": "lake exe cache get: 9,031 cached files downloaded and decompressed before compact compilation",
+  "prove2me_writes": 0,
+  "prove2me_authentication_imports": 0,
+  "quota_recovery": [
+    {
+      "stage": "Initial compact build",
+      "outcome": "EDQUOT at 16 GiB"
+    },
+    {
+      "stage": "After clearing .ltar archives following decompression",
+      "reclaimed_bytes": 934543360,
+      "outcome": "EDQUOT again"
+    },
+    {
+      "stage": "After disk quota increased to 32 GiB",
+      "outcome": "Complete compilation and global axiom report"
+    }
+  ],
+  "scope_limits": [
+    "This is formal verification of the exact pinned Lean development, not a new independent proof constructed from scratch.",
+    "Review covered exported statements, final chapter definitions and dependency interfaces, not an independent referee review of every line of every proof.",
+    "Mathlib came from the documented cache, not a local source rebuild. No Lean or Mathlib version substitution was permitted.",
+    "Historical linter and deprecation warnings are preserved in logs/build.log."
+  ]
+}
