@@ -2,3 +2,7 @@
 *.aux
 *.log
 kimi/attach-phase7/
+
+# Local conversation history (personal and account details): never commit
+conversations/
+.claude/settings.local.json
