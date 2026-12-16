@@ -1,0 +1,248 @@
+           SECTION 12: COMPLETION AT THE ZERO STATEMENTS
+   HALF-PLANE NONVANISHING AND CRITICAL-LINE WRAPPERS
+
+                        LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+       Abstract. We follow the finite parameter construction from an assumed Dirichlet zero to the
+       half-plane contradiction, and then the functional-equation arguments for the critical line. The
+       principal-character pole is handled separately by the regularized entire function. The final zeta
+       statement excludes only the pole and the negative even zeros; it has no extra critical-strip premise.
+       The five exported wrappers are distinguished from the analytic results on which they depend.
+
+
+
+
+                            1. The Dirichlet half-plane conclusion
+
+Definition 1.1 (Characters and the half-plane predicate). For an integer N ≥ 1, a complex
+Dirichlet character χ of modulus N is a multiplicative character on Z/N Z that sends nonunits
+to zero, as at Basic.lean:37. We write L(s, χ) = DirichletCharacter.LFunctionχs for its
+ordinary meromorphic continuation. The predicate DirichletLNonvanishingRightOfHalf at
+src/Statements.lean:6 is
+        ∀N ≥ 1, ∀χ       (mod N ), ∀ρ : C,           <ρ > 12 ∧ (χ 6= 1 ∨ ρ 6= 1) =⇒ L(ρ, χ) 6= 0.
+Thus the pole exception is precisely the principal character at ρ = 1, not an exclusion imposed on
+every nonprincipal character.
+Lemma 1.2 (The epsilon and cutoff inequalities). Let <ρ > 12 and put
+                                       min(<ρ, 1) − 1/2                   1
+                                 ε=                     ,         β = 8ε + .
+                                             51                           2
+Then 0 < ε/6, ε < 1/100, 12 < β and β < <ρ. At <ρ = 4/5, these give ε = 1/170 and
+β = 93/170 < 4/5.
+
+Proof. Let u = min(<ρ, 1). From <ρ > 12 and 1 > 12 we have u > 12 ; from the two defining
+minimum bounds we have u ≤ <ρ and u ≤ 1. Hence
+                              ε               1 − 1/2    1     1                1
+                            0< ,         ε≤           =     <     ,               < β.
+                              6                 51      102   100               2
+Further, because <ρ − 12 > 0,
+                                                             
+                              1   8           1      8        1         1
+                            β− =           u−     ≤      <ρ −     < <ρ − .
+                              2  51           2     51        2         2
+This proves β < <ρ. Substitution of u = 4/5 gives the two displayed fractions, and 93/170 <
+136/170 = 4/5. The general bounds and the numerical case are checked in Section12.epsilon_
+bounds and Section12.rho_epsilon_example.                                                 
+Lemma 1.3 (The residue class and parameter congruences). For every positive q, set N0 = 18480q
+and a0 = 9240q − 1 in Z/N0 Z. Then a20 = 1, so a0 is a unit. If d is prime and d = a0 , then
+                d mod 8 = 7,          N0 | 2(d + 1),        N0 - d + 1,        gcd(N0 , d) = 1.
+These are the fields of the Parameters record at src/New/Data/Different.lean:23.
+
+  Date: 16 December 2026.
+                                                        1
+2                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+Proof. In Z/N0 Z, write B = 9240q, so 2B = N0 = 0. Then
+                     a20 − 1 = (B − 1)2 − 1 = B 2 − 2B = N0 (4620q − 1) = 0.
+We construct the unit using a0 itself as inverse. Next, d = B − 1 gives d + 1 = B, hence 2(d + 1)
+vanishes modulo N0 = 2B. If N0 divided d + 1, it would divide B, forcing 18480q ≤ 9240q
+and contradicting q > 0. The congruence modulo 8 follows because 8 | N0 and 9240q ≡ 0
+(mod 8). Finally, the exhibited inverse shows that d is a unit, which gives the stated coprimal-
+ity. Section12.class_is_unit, Section12.parameter_mod_eight and Section12.parameter_
+congruences verify these calculations. Primality is a separate premise of the parameter record,
+not inferred from congruence.                                                                  
+Remark (Faithfulness). The conclusion concerns residue classes and natural-number coprimality.
+It makes no assertion that a complex number called a unit has modulus one, and it uses no scalar
+from the sequential one_square theorem. The companion assumes the given residue-class equality
+and separately assumes primality of d in the full record check.
+Proposition 1.4 (Change of level preserves the proposed zero). Let q ≥ 1, let χ have modulus
+q, and assume <ρ > 12 , L(ρ, χ) = 0 and (χ 6= 1 ∨ ρ 6= 1). Then the induced character χ0 =
+χ.changeLevel(q | N0 ) satisfies L(ρ, χ0 ) = 0 and (χ0 6= 1 ∨ ρ 6= 1).
+
+Proof. The exact statement of LFunction_changeLevel, at DirichletContinuation.lean:149,
+gives                                      Y
+                                                    1 − χ(p)p−ρ = 0.
+                                                               
+                     L(ρ, χ0 ) = L(ρ, χ)
+                                          p∈N0 .primeFactors
+The first factor vanishes by hypothesis, so no nonvanishing assertion for the Euler factors is needed
+in this direction. The declaration changeLevel_eq_one_iff at Basic.lean:88 transports the pole
+disjunction because χ0 = 1 if and only if χ = 1. Section12.changeLevel_zero checks the product
+calculation with both source and target moduli nonzero.                                             
+Definition 1.5 (The regularized entire function). The entire L-function entireL(χ, ρ) selects the
+ordinary L(ρ, χ) when χ is nonprincipal, and otherwise selects the principal regularization
+                                                     Y            
+                            update (ρ − 1)L(ρ, 1), 1,    (1 − p−1 ) .
+                                                          p|N
+
+Here “update” replaces the value at ρ = 1 by the indicated finite product.          This is
+src/Lib/General/NumberTheory/QuadField.lean:31, with the regularization defined at
+DirichletContinuation.lean:337. It is not the ordinary principal-character L-function at its
+pole.
+Lemma 1.6 (Both branches preserve a permitted zero). Under the hypotheses of Proposition 1.4,
+entireL(χ0 , ρ) = 0.
+
+Proof. If χ is nonprincipal, then χ0 is nonprincipal and Proposition 1.4 proves the result directly.
+If χ is principal, the pole disjunction gives ρ 6= 1. Thus the update takes its non-updated branch,
+and
+                                 entireL(χ0 , ρ) = (ρ − 1)L(ρ, χ0 ) = 0
+by the same product calculation. These two identities are the contents of Main.lean:178
+to 180.      Section12.entireLModel reproduces this branch structure independently, and
+Section12.ordinary_zero_to_entire_model proves preservation of an ordinary zero in both
+cases.                                                                                            
+Remark (The excluded point). At principal χ0 and ρ = 1, the regularized value is the finite
+product in Definition 1.5.      It is nonzero by LFunctionTrivChar1 _apply_one_ne_zero at
+DirichletContinuation.lean:341. The zero-preservation proof therefore depends substantially
+on the target’s pole disjunction.
+Theorem 1.7 (Half-plane nonvanishing). The proposition DirichletLNonvanishingRightOfHalf
+follows from the compact’s analytic and arithmetic assembly.         This is New.grh at
+src/New/Main.lean:174, exported as LFunction_ne_zero_of_half_lt_re at src/Main.lean:8.
+                        SECTION 12: COMPLETION AT THE ZERO STATEMENTS                               3
+
+
+Proof. Assume the proposed zero is as in Proposition 1.4. Lemma 1.6 supplies entireL(χ0 , ρ) =
+0. Lemma 1.3 supplies the unit and, for every prime d in its class, the required prime residue
+and coprimality conditions. The compact then constructs the corresponding record P and uses
+Parameters.coprime_N1 _d to apply the one-sided estimate eventually_primeError_le_rpow,
+reviewed as Theorem 3.8 of Section 11, at β = 8ε + 12 . Its hypothesis 0 < ε/6 and ε < 1/100 is
+Lemma 1.2.
+  The named analytic criterion entireL_ne_zero_of_primeError_le is applied here. At
+OneSidedCriterion.lean:28, it states that entireL(χ0 , ρ) 6= 0 because 12 < β < <ρ. This
+contradicts the transported zero. No critical-strip hypothesis is necessary at this stage. 
+Remark (Faithfulness). The original declaration has one proof by contradiction for all characters
+and all permitted points. Our proof retains the disjunction quantified inside the definition, the
+common ε and the unit class, and the universal construction of a parameter record for each prime
+in that class. The ordinary principal L-function is not silently replaced by its regularization.
+Open dependency 1.8 (Analytic inputs to the half-plane conclusion). Supply isPolar_
+primeError, the eventual one-sided prime bound, the quadratic zero-density construction
+exists_entireL_quadTwist_ne_zero, the polar Landau criterion, and their use in entireL_
+ne_zero_of_primeError_le. Supply also the level-zero coprimality specialization behind the
+arbitrary-prime parameter record. These inputs are used in Theorem 1.7; the finite calculations
+in this section do not establish them. They remain named source interfaces rather than
+independently replayed proofs.
+
+                               2. Dirichlet critical-line forms
+
+Definition 2.1 (Two zero predicates and the gamma factor). The Dirichlet zero predicate is at
+src/Statements.lean:10. Its name is DirichletLZerosOnLine. It requires, for every N ≥ 1
+and every χ modulo N ,
+                          0 < <s < 1 ∧ L(s, χ) = 0 =⇒ <s = 12 .
+PrimitiveDirichletLZerosOnLine has the same conclusion under the additional assumption
+χ.IsPrimitive, where primitivity means equality of conductor and modulus. Its definition is
+at src/Statements.lean:14.
+  The source gamma factor γχ (s) is ΓR (s) when χ is even and ΓR (s + 1) when χ is odd, with
+ΓR (s) = π −s/2 Γ(s/2). These are the conventions at DirichletContinuation.lean:213 and
+Deligne.lean:39 of the pinned Mathlib revision.
+Proposition 2.2 (The reflected-zero alternative). If L(s, χ) = 0, <s 6= 0 and s 6= 1, then
+                              γχ (s) = 0    or     L(1 − s, χ−1 ) = 0.
+This is LFunction_one_sub_eq_zero. Its location is ZeroSymmetry.lean:27. In the open strip,
+γχ (s) 6= 0.
+
+Proof. We record the two parts of the source proof separately. First, exists_isPrimitive_
+changeLevel_eq expresses χ as induced from a primitive character ψ. The source uses the primi-
+tive functional equation, inversion and finite change-of-level factors; the nonzero finite product is
+prod_euler_factor_ne_zero when <s 6= 0. This yields the alternative.
+   Second, 0 < <s and 0 < <(s + 1). The declaration GammaR_ne_zero_of_re_pos at
+Deligne.lean:69 makes both potential gamma factors nonzero. Consequently the first
+alternative cannot occur in the open strip.                                     
+Remark (Faithfulness). Imprimitive characters are included in the source theorem. We do not turn
+local roots of unity or gamma poles into nontrivial zeros, and we do not obtain the reflected zero
+merely by quoting the primitive functional equation without its level factors.
+Theorem 2.3 (All-character critical-line form). The half-plane nonvanishing statement implies
+DirichletLZerosOnLine. This is New.zeros_on_line at src/New/Main.lean:194.
+4                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+Proof. Let 0 < <s < 1 and L(s, χ) = 0. If <s > 12 , the half-plane result applies with s 6= 1, so
+we obtain a contradiction. If <s < 12 , Proposition 2.2 gives L(1 − s, χ−1 ) = 0. Since 1 − <s > 12
+and 1 − s 6= 1, the half-plane result applied to χ−1 gives another contradiction. We are left with
+<s = 12 .                                                                                       
+Corollary 2.4 (Primitive specialization). The all-character critical-line form implies
+PrimitiveDirichletLZerosOnLine. The exported statement is LFunction_eq_zero_re_of_
+isPrimitive at src/Main.lean:12.
+
+Proof. We apply the all-character result to a primitive χ, forgetting the primitivity premise. This
+is the exact argument in the source and is kernel-checked by Section12.primitive_of_general.
+We do not generate a primitive representative for a character that was initially imprimitive.    
+Theorem 2.5 (Exported Dirichlet zero statement). The declaration LFunction_eq_zero_re
+proves DirichletLZerosOnLine at src/Main.lean:10.
+
+Proof. We combine Theorem 1.7 with Theorem 2.3, which is exactly New.zeros_on_line New.grh.
+This wrapper establishes no further analytic independent result beyond its named inputs. 
+Open dependency 2.6 (Primitive representatives and reflection). Supply the primitive-
+representative construction, the conductor inversion and level-factor nonvanishing calculations
+that prove LFunction_one_sub_eq_zero, together with their use in Theorem 2.3. The functional-
+equation proofs and the full compact Lean 4.35.0 replay were not run here. These inputs are also
+used in Theorem 2.5.
+
+
+                     3. The zeta wrappers and the exact exclusions
+
+Definition 3.1 (The full zeta-zero predicate). The predicate RiemannZetaZerosOnLine at
+src/Statements.lean:3 is
+                                                     
+           ∀s : C, ζ(s) = 0 =⇒ ¬∃n ∈ N, s = −2(n + 1) =⇒ s 6= 1 =⇒ <s = 12 .
+
+It coincides definitionally with Mathlib’s RiemannHypothesis, at RiemannZeta.lean:185. There
+is no additional assumption 0 < <s < 1.
+Lemma 3.2 (The zeta functional equation in quotient form). If ζ(s) = 0 and s 6= 0, then Λ(s) = 0
+and ζ(1 − s) = 0, where Λ = completedRiemannZeta.
+
+Proof. For s      6=    0, riemannZeta_def_of_ne_zero at RiemannZeta.lean:154 gives
+ζ(s) = Λ(s)/ΓR (s), so Λ(s) = 0. The functional equation completedRiemannZeta_one_
+sub, at the same file line 106, gives Λ(1 − s) = 0. Since 1 − s 6= 0, the same quotient identity
+yields ζ(1 − s) = 0/ΓR (1 − s) = 0, even if the gamma denominator vanishes. No division by the
+gamma denominator is necessary.                                                               
+Theorem 3.3 (Zeta zeros from the Dirichlet half-plane). The half-plane nonvanishing result im-
+plies RiemannZetaZerosOnLine. This is New.zeta_zeros_on_line at src/New/Main.lean:200.
+
+Proof. Every character modulo one is principal, and its ordinary L-function equals ζ by LFunction_
+modOne_eq at DirichletContinuation.lean:66. Let ζ(s) = 0 with s 6= 1 and s not a negative
+even integer. If <s > 12 , the half-plane result contradicts the zero because s 6= 1. Thus <s ≤ 12 .
+  If <s < 12 , then s 6= 0 because riemannZeta_zero gives ζ(0) = −1/2. Lemma 3.2 gives
+ζ(1−s) = 0, while <(1−s) > 12 and 1−s 6= 1. The half-plane statement again gives a contradiction.
+Therefore <s = 12 . The negative-even exclusion belongs to the target statement; the argument
+above does not add an open-strip assumption to it.                                             
+Theorem 3.4 (The Mathlib Riemann hypothesis wrapper). The declaration riemannHypothesis :
+RiemannHypothesis is at src/Main.lean:4.
+                        SECTION 12: COMPLETION AT THE ZERO STATEMENTS                                 5
+
+
+Proof. We apply Theorem 3.3 to Theorem 1.7. Definition 3.1 identifies its conclusion with the
+Mathlib predicate without changing its quantifier order or its three premises. Section12.zeta_
+statement_of_mathlib checks this type correspondence independently.                          
+Theorem 3.5 (The exported zeta-zero form). The declaration riemannZeta_eq_zero_
+re : RiemannZetaZerosOnLine is at src/Main.lean:6.
+
+Proof. Theorem 3.4 has exactly the conclusion of Definition 3.1, which proves the wrapper by the
+same definitional correspondence.                                                             
+Corollary 3.6 (Critical-strip specialization). If 0 < <s < 1 and ζ(s) = 0, the full zeta statement
+yields <s = 12 .
+
+Proof. We have s 6= 1 because <s < 1. If s = −2(n + 1), its real part is −2(n + 1) ≤ −2, contrary
+to <s > 0. I may therefore apply Definition 3.1. Section12.critical_strip_of_zeta verifies
+this specialization, including the required exclusions, without claiming that the full statement itself
+demands an open-strip hypothesis.                                                                    
+Open dependency 3.7 (Compact replay and exported axiom reports). Supply a full compact
+Lean 4.35.0 build and axiom reports for New.grh, New.zeros_on_line, New.zeta_zeros_on_line,
+and all five declarations in src/Main.lean. These are required before claiming independent replay
+of Theorems 1.7 to 3.5. The installed-toolchain companions and source comparison do not provide
+that replay or global axiom check.
+Remark (Proof boundary and documentary locations). The corresponding guide text is at
+deliver/phase7/paper.pdf, pp. 166 to 174. It is earlier self-review and not additional authority.
+The present companion has five predicate or function definitions and eleven proof declarations
+under Lean 4.33.1. All sixteen axiom reports contain only propext, Classical.choice and
+Quot.sound. The results described here remain a local mathematical review with the three
+numbered open dependencies, not an independent referee approval of RH or GRH.
+

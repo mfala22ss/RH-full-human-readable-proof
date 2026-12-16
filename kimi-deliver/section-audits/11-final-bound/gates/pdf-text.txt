@@ -1,0 +1,255 @@
+                          SECTION 11: THE MAIN INEQUALITY
+          THE STAR INEQUALITY AND A GOOD SECOND SCALE
+
+                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+       Abstract. We expand the cancellation in m rem ≤ (log b)2 B and its transport to a good second
+       scale. An independent family is chosen inside the translates with the size and index data retained.
+       The missing dimensions are bounded by the crude estimate without a positivity claim for h. The
+       new record changes only logX1 ; it is not a new admissible-data construction. The prime-error
+       identity and the residual window are kept separate from the scale comparisons that remain open.
+
+
+
+
+                                    1. Family and crude control
+
+Definition 1.1 (The quantities in the main inequality). An admissible data record D supplies x =
+elogX , x1 = elogX1 and b = elogB at src/New/Data/AdmissibleData.lean:22. Its row dimension
+is d = rowDim(D) = finrankC D.rows, at GoodIdempotent.lean:121. Here m = D.m counts lifts,
+k = D.k = (D.r + 1) − D.m with truncated natural subtraction, f = D.f counts infinite places of
+the attached field, and a = D.a is the source’s rounded long order at AdmissibleData.lean:71
+to 101. Natural values are coerced to real numbers in the formulas below. The main height
+is H = mainHeight(D) = mk dirCost(D), and the remainder is the finite sum over tops in
+Data.remainder, at src/New/Endgame/ShortAndEnough.lean:32 and lines 36 to 42. Put
+                   B = f a(log b)3 ,       L = (log b)B,        h = H − m rem(D) + L.
+The budget B is defined at src/New/Data/AdmissibleData.lean:143.
+   For a family y, covolumeSq(y)(σ) is the norm of the determinant of the σ-conjugated pairing
+matrix at Lib/Adelic/CuspForms/LevelForms.lean:206. The map Θϑ is the composite of the
+chain lift for a multi-fold twist ϑ with the row inclusion; ϑ = 1 denotes the untwisted case. These
+definitions appear at New/Rows/RowVolume.lean:27 and New/Exchange/LValueRatio.lean:27.
+For a finite family y : Fin n → D.rows, IndexLe(y, δ) means that some e : N → R has `∈U e` ≤ δ
+                                                                                            P
+for every finite U , and for every prime `, place ι above ` and twist ϑ with ` coprime to levelNorm(ϑ),
+there is a square matrix uι satisfying
+                                                     X           
+                   exp(−e` ) ≤ kι(det uι )k,     Θϑ       uι,ik yk ∈ integralForms(ι)
+                                                           k
+for every i. This is src/New/Endgame/ShortAndEnough.lean:130. The condition involves inte-
+grality and local determinant bounds, not an arbitrary scalar index.
+Proposition 1.2 (Selecting an independent family). There are a natural number n, a linearly
+independent family y with (1 − 4/b2 )d ≤ n, and δ satisfying
+                                 IndexLe(y, δ),        δ ≤ 5d log(1 + b2 )B.
+For every field automorphism σ,
+                                   covolumeSq(Θ1 ◦ y)(σ) ≤ exp(nh).
+This is Data.exists_family_covolumeSq_le at src/New/Endgame/LongForms.lean:78.
+
+Proof. Let Y consist of Bs ϕ for s in the permitted translate set and ϕ in the chosen integral
+spanning set. We select a basis indexed by Fin n inside Y , not an arbitrary basis of the target.
+The short-form spanning statement and the nonzero rational scalar q identify the span of Y with
+the supremum of the permitted ranges. Theorem B then gives the count bound. Each selected
+  Date: 16 December 2026.
+                                                       1
+2                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+vector belongs to Y , so Theorem A supplies its individual index and archimedean estimates.
+Multiplying the translate count and column dimension by the nonnegative B gives the bound on
+δ, and covolumeSq_le converts the individual estimates into the covolume estimate. These are
+the operations at lines 82 to 92 of the cited declaration.                                 
+Remark (Faithfulness). The source provides one natural number n and one family that sat-
+isfy all four displayed requirements simultaneously. We have retained that shared witness, the
+nonnegative-budget multiplication and the scalar-span argument. The separate index predicate
+IndexLe quantifies its local witnesses and finite sums at ShortAndEnough.lean:130 to 132; our
+proposition does not expand that predicate.
+Open dependency 1.3 (Higher-level family data). Supply the chosen integral spanning set,
+spread selection, translated images, exact IndexLe witnesses and fit families used by Theorems A to
+C and Proposition 1.2. These objects and their associated orthogonality and fit hypotheses are not
+consequences of dimension arithmetic. Their constructions remain outside this local development
+and are used in Proposition 1.2 and Theorem 2.3.
+Lemma 1.4 (A crude one-sided control). For h = H − m rem(D) + L,
+                                           −h ≤ b2 x99 .
+The source’s full bound |H| + m| rem(D)| ≤ b2 x99 is Data.abs_mainHeight_add_remainder_le
+at src/New/Endgame/ShortAndEnough.lean:74.
+
+Proof. The scale interface gives m ≥ 0 and L > 0. Using −H ≤ |H| and rem(D) ≤ | rem(D)|, we
+obtain
+        −h = −H + m rem(D) − L ≤ |H| + m| rem(D)| − L ≤ |H| + m| rem(D)| ≤ b2 x99 .
+This follows the signs at Main.lean:128 to 131. It is not a positivity claim about h, H or the
+remainder.                                                                                  
+
+                       2. The cancellation in the star inequality
+
+Lemma 2.1 (Missing dimensions). If n ≤ d, d − n ≤ 4b−2 d and δ ≤ 5d log(1 + b2 )B, then
+                     dh + (d − n)(−h) + 2δ ≤ dh + 4dx99 + 10d log(1 + b2 )B.
+
+Proof. Multiplication of the crude bound by nonnegative d − n gives (d − n)(−h) ≤ (d − n)b2 x99 .
+Since x = elogX > 0 and b = elogB > 0, we have b2 x99 ≥ 0. Therefore
+                                                4
+                                (d − n)b2 x99 ≤ 2 d · b2 x99 = 4dx99 .
+                                               b
+We replace 2δ by its known upper bound and cancel b2 > 0. Section11.missing_dimension_
+bound checks this calculation without assuming that h is nonnegative.                         
+Proposition 2.2 (The normalized residual bound). Under the family hypotheses of Proposition
+1.2,
+                        m rem(D) ≤ 4L + 4x99 + 10 log(1 + b2 )B.
+
+Proof. Write V = nh. Then dh+(d−n)(−h) = nh = V . Theorem C, Data.integral_forms_long
+at src/New/Endgame/LongForms.lean:63, gives
+                         d(H − 3L) ≤ V + 2δ = dh + (d − n)(−h) + 2δ.
+Independence of y implies n ≤ d, while the family count bound gives d − n ≤ 4b−2 d. Using the
+previous lemma and then h = H − m rem(D) + L, we obtain
+                  d(H − 3L) ≤ d(H − m rem(D) + L + 4x99 + 10 log(1 + b2 )B).
+We subtract dH, collect the coefficient of L and isolate m rem(D) to get
+                         d(m rem(D)) ≤ 4dL + 4dx99 + 10d log(1 + b2 )B.
+The source’s positive row dimension permits division by d. Section11.star_bound_from_family
+checks the intermediate inequality and final cancellation with that positivity hypothesis. 
+                                SECTION 11: THE MAIN INEQUALITY                                     3
+
+
+Theorem 2.3 (The star inequality). For admissible D,
+                                       m rem(D) ≤ (log b)2 B.
+This is star_inequality at src/New/Main.lean:121.
+
+Proof. We apply the final comparison Data.le_of_hasLogBound to Proposition 2.2, exactly as at
+Main.lean:145. It absorbs the three displayed terms into (log b)2 B using the actual scale hierarchy.
+This is a separate comparison, not an instance of ordinary division by d.                          
+Remark (Faithfulness). The source theorem is universally quantified over a parameter record and
+an admissible record, with no additional premise. Our displayed conclusion carries the same bound.
+The proof above reproduces the elementary cancellation but delegates the final scale comparison
+and higher-level family construction to the two numbered open dependencies below.
+Open dependency 2.4 (The final scale-magnitude comparison). Supply the full
+Magnitudes.lean development used by the instance Data.le_of_hasLogBound at Main.lean:145,
+including its finite sums, logarithms and factorial terms. The ordinary cancellation above does
+not replace that scale comparison. It is used in the last step of Theorem 2.3, and no independent
+replay of the hierarchy is claimed here.
+Remark (Numerical consistency, not an admissible record). Take d = 2, H = 50, m rem(D) = 10,
+L = 18, n = 1, δ = 24, log b = 3 and B = 54. Then h = 58 and
+                d(H − 3L) = −8 ≤ dh + (d − n)(−h) + 2δ = 116 − 58 + 48 = 106.
+The pre-absorption target is m rem(D) = 10 ≤ 72 + 4x99 + 90. The final desired bound is 10 ≤
+(log b)2 B = 54. We do not assert that the larger intermediate expression 72 + 4x99 + 90 is at most
+54 without the actual scale restrictions and their final comparison.
+
+                   3. The second scale and the eventual prime bound
+
+Definition 3.1 (Prime error and the remainder parameters). Let d0 be prime and M ≥ 1. The
+prime error is
+                                                             log x
+RM (x) = lambdaSum(d0 , M, 0, x) − lambdaSum(d0 , M, 1, x) −       − <(logDerivMean(d0 , M, 1)),
+                                                             ϕ(M )
+where lambdaSum(r, y) = y −r 1≤ν≤byc λ(ν)ν r−1 , λ(ν) = Λ(ν)(1 − χK (ν)) if ν ≡ 1 (mod M ) and
+                            P
+
+λ(ν) = 0 otherwise. The logarithmic-derivative mean is the character average given explicitly
+at src/New/Endgame/PrimeError.lean:23 to 39. This is RM = primeError(d0 , M, ·), not an
+absolute error.
+   For an admissible record D we retain N0 and d0 from its parameter record, and write
+                                                                              A
+               a = D.a,      T = #D.thick,      A = towerDeg(D.s),       λ= .
+                                                                              T
+The thick places are the members of thick at src/New/Data/AdmissibleData.lean:26. The
+identity #D.tops = A is Parameters.card_placeClass_eq at Different.lean:174.
+Lemma 3.2 (The exact prime-error identity). Suppose the admissible record has the values m, a
+and T above and D.x1 = ev . Then
+                       rem(D) = a T (RN0 (x) − RN0 (ev )) + AR1 (ev )
+                                                                      
+
+and
+                                   m rem(D)
+                           RN0 (x) =         + (RN0 (ev ) − λR1 (ev )) .
+                                     maT
+The first display is Data.remainder_eq at src/New/Endgame/ShortAndEnough.lean:86.
+
+Proof. The first display is the cited source identity after replacing #D.tops by A and x1 by ev .
+The source’s lower-logarithm interface gives m > 0, a > 0 and T > 0, so maT is nonzero. We
+divide the first display by maT and rearrange. The factor shared by the two second-scale terms
+is RN0 (ev ) − (A/T )R1 (ev ), with its sign as shown. Section11.prime_error_identity checks
+4                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+this field calculation, including multiplication and division by the whole denominator, rather than
+cancelling m alone.                                                                               
+Definition 3.3 (The polar window). A polar function, with its residue function, satisfies the mea-
+surability, exponential growth, Laplace-continuation and punctured-residue conditions in IsPolar
+at src/Lib/Analytic/Landau/PolarLandau.lean:34. For polar E, E 0 , for all sufficiently large t
+and every X ∈ [0, et ], some u ∈ [t, t2 ] satisfies
+                                        E(u) − XE 0 (u) ≤ e−t .
+This is IsPolar.exists_window_sub_mul_le, recorded at OneSidedCriterion.lean:73.
+Definition 3.4 (Replacing only the second logarithmic scale). Take t = 106 log x and apply the
+polar window to E = RN0 , E 0 = R1 and X = λ. The source supplies λ ∈ [0, et ], a point u ∈ [t, t2 ]
+with u ≤ D.logX1 , and the inequality
+                                      RN0 (eu ) − λR1 (eu ) ≤ e−t .
+Define D0 by changing only logX1 in D to u, with the scale proof transported as at
+src/New/Main.lean:159. Then D0 .x = D.x = x, D0 .x1 = eu , while m, a, T , A, log b and B are
+unchanged. No new admissible data are constructed from an unrelated collection of fields.
+Open dependency 3.5 (Polar moments and the record change). Supply the integrability, dif-
+ferentiation and moment estimates proving IsPolar.exists_window_sub_mul_le, together with
+polarity of the two prime-error functions. Supply also the exact proof that λ belongs to the allowed
+window and that replacing logX1 preserves every scale field. These inputs are used in Definition
+3.4 and Proposition 3.6; an algebraic fraction identity alone does not establish them.
+Proposition 3.6 (Transport to the good window). The record D0 satisfies
+                                              (log b)2 B       6
+                                 RN0 (x) ≤               + e−10 log x .
+                                                maT
+Proof. We apply Lemma 3.2 at D0 . It gives the equality
+                                    m rem(D0 )
+                          RN0 (x) =             + (RN0 (eu ) − λR1 (eu )) .
+                                       maT
+Theorem 2.3 bounds the first summand by (log b)2 B/(maT ), where division preserves the inequality
+because maT > 0. Definition 3.4 bounds the second by e−t = e−10 log x . Adding these two bounds
+                                                                   6
+
+
+gives the result. The numerator is (log b)2 B, not L2 B, and the window term has not been given
+an absolute value.                                                                              
+Open dependency 3.7 (Scale normalization and compact   √       replay). Supply the comparisons be-
+hind the source’s intermediate bound ϕ(N0 )(log b)6 / x, the absorption of the residual window
+and their combination with log log b = ε log x, equivalently log b = xε for positive x, including the
+fixed-parameter bound. These inputs are used in Theorem 3.8. A full compact Lean 4.35.0 build,
+a replay of the cited hierarchy and main-declaration axiom reports remain unperformed.
+Theorem 3.8 (The eventual one-sided estimate). For parameter record P with 0 < ε/6 and
+ε < 1/100,
+                                        RN0 (x) ≤ x8ε−1/2
+eventually in x, using the real-power convention. This is eventually_primeError_le_rpow at
+src/New/Main.lean:149.
+
+Proof. The source’s admissible-data construction supplies the records to which Proposition 3.6
+applies. With B = f a(log b)3 and f = ϕ(N0 )A, the first term is
+                               (log b)2 B          A (log b)5
+                                          = ϕ(N0 )            .
+                                 maT               T m
+                                                          √
+The scale hierarchy gives A/T ≤ log b and m ≥               x, hence the intermediate bound
+                √
+ϕ(N0 )(log b)6 / x. The source combines this and e−10 log x with log log b = ε log x using
+                                                          6
+
+
+Data.le_of_hasLogBound. For positive x, the real-power definition converts exp(ε log x) to xε ,
+                                SECTION 11: THE MAIN INEQUALITY                                    5
+
+
+so the desired exponent is 8ε − 1/2. Open dependency 3.7 records the unexpanded scale input.
+The companion only checks the independent exponential identity
+                                         (ev )β−1 = e(β−1)v
+as Section11.exponential_substitution. No lower or two-sided prime-error estimate is as-
+serted.                                                                               
+Remark (Faithfulness). The hypothesis in Lean is the conjunction 0 < ε/6 and ε < 1/100, which
+we preserve rather than replace by an unsupported larger range. The exponent 8ε + 2−1 − 1 equals
+8ε − 1/2. Our proof identifies the exact source steps; the source declaration itself is not imported
+by the local companion.
+Remark (Parameter normalization for the next section). At <ρ > 1/2, the final argument sets
+                        min(<ρ, 1) − 1/2
+                  ε=                     ,    N0 = 18480q,     a0 = 9240q − 1.
+                                51
+At <ρ = 4/5, Section11.rho_epsilon_model verifies ε = 1/170, 0 < ε < 1/100 and 8ε + 1/2 =
+93/170 < 4/5. Section11.unit_class_squared proves (a0 )2 = 1 in Z/18480qZ. These are
+residue-class calculations, not statements about the modulus of a complex scalar.
+Remark (Source locations and proof scope). The main inequality is at deliver/phase7/paper.pdf,
+pp. 155 to 164, and the one-sided continuation begins at p. 164. Those reports are documentary
+self-review and are not additional proof authority. The present companion checks seven theorems
+and one definition under Lean 4.33.1. Their reports contain only propext, Classical.choice
+and Quot.sound. They do not import the compact Lean 4.35.0 project, and they do not establish
+the four open dependencies.
+

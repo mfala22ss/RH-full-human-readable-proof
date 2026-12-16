@@ -1,0 +1,15 @@
+README.md: OK
+VALIDATION.json: OK
+gates/page-001.png: OK
+gates/page-002.png: OK
+gates/page-003.png: OK
+gates/page-004.png: OK
+gates/page-005.png: OK
+gates/pdf-build.log: OK
+gates/pdf-fonts.txt: OK
+gates/pdf-text.txt: OK
+lean-check.log: OK
+lean-version.txt: OK
+section-12.lean: OK
+section-12.pdf: OK
+section-12.tex: OK

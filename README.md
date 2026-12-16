@@ -43,12 +43,13 @@ the *human-readable* explanation, and there are three kinds:
 Kimi's section 4 README says the same: the dependencies "are distinct scopes of proof, not
 counterexamples to the compact declarations and not claims that the cited states are false."
 
-**Progress: 4 of 12 sections reviewed.** All four follow the house style in
+**Progress: 6 of 12 sections reviewed: 1 to 4, 11 and 12.** Sections 5 to 10 have not been supplied yet. All six follow the house style in
 [`kimi/STYLE.md`](kimi/STYLE.md). That means a journal register (AMS Style Guide: Journals), numbered
 theorem and proof environments, and fixed notation and step names. Each claim is either proved, cited by
 number, located in the Lean at commit `72fead1`, or marked an open dependency. These journal versions
 replace the earlier section 1 review. [Index of the reviews](kimi-deliver/section-audits/README.md) ·
 [combined archive, sections 1 to 4](kimi-deliver/section-audits/journal-sections-01-04.zip).
+Sections 11 and 12 are linked below. Each has its own zip, but no combined archive covers them yet.
 
 | Section | What it establishes (Kimi) | Open dependencies | Files | Independent recheck |
 |---|---|---|---|---|
@@ -56,10 +57,13 @@ replace the earlier section 1 review. [Index of the reviews](kimi-deliver/sectio
 | 2. Architecture before the machinery | The covolume model, the rank-one heuristic, the local partner operation and the admissible scales are each checked at their declared dependency boundary. The models are not used as substitutes for the valuations or the determinant constructions. | 3: the full rank-one valuation argument; no ordinary proof of `Data.integral_forms_long`; no global replay | [PDF, 4 pp](kimi-deliver/section-audits/02-architecture/section-02.pdf) · [Lean](kimi-deliver/section-audits/02-architecture/section-02.lean) · [README](kimi-deliver/section-audits/02-architecture/README.md) · [zip](kimi-deliver/section-audits/02-architecture/section-02.zip) | [Compiles, standard axioms (six theorems); one citation lands on a docstring](data/section-audits-recheck-2026-12-16.md) |
 | 3. Relation to other expositions | Deduction roles compared with Banks, Rubinstein's outline and zeta paper, and Adriazola's manuscript, without treating different objects or quantifier orders as the same theorem | 4: Theorems A to C have no independent ordinary proof; only a partial match to the 13 Rubinstein v2 hypotheses; original-window witnesses; no global replay or referee | [PDF, 4 pp](kimi-deliver/section-audits/03-relations/section-03.pdf) · [Lean](kimi-deliver/section-audits/03-relations/section-03.lean) · [README](kimi-deliver/section-audits/03-relations/README.md) · [zip](kimi-deliver/section-audits/03-relations/section-03.zip) | [Compiles, standard axioms; all citations resolve](data/section-audits-recheck-2026-12-16.md) |
 | 4. Analytic reduction: prime errors, polar transforms and critical-line reflection | The analytic chain from the prime-error bound to the zero-free half-plane: the Laplace-transform subtraction $D/(s-1)-D/s=D/(s(s-1))$, the one-sided moment and window contradiction, quadratic twists removing the opposite-sign channel (with no positivity claimed for the untwisted function), the level change to $N_0=18480q$, and the reflection $s\mapsto 1-s$ that gives the critical line | 6: the underlying analytic number theory (continuation, nonvanishing, partial summation); the full quadratic-twist density proof; the moment differentiation and Taylor estimate; the Montgomery and Vaughan Lemma 15.1 comparison; the gamma-factor normalization; no global replay | [PDF, 6 pp](kimi-deliver/section-audits/04-analytic/section-04.pdf) · [Lean](kimi-deliver/section-audits/04-analytic/section-04.lean) · [README](kimi-deliver/section-audits/04-analytic/README.md) · [zip](kimi-deliver/section-audits/04-analytic/section-04.zip) | [Compiles, standard axioms (five theorems); all 18 citations resolve; no new slips](data/section-audits-recheck-2026-12-16.md) |
+| 5 to 10 | Not yet supplied | | | |
+| 11. The star inequality and a good second scale | The main inequality $m\,\mathrm{rem}(D)\le 4L+4x^{99}+10\log(1+b^2)\mathcal B$: the one-sided crude bound $-h\le b^2x^{99}$ (no sign assumed for $h$), Theorem C applied after $dh+(d-n)(-h)=nh$, then division by the positive row dimension. The prime-error identity divides the exact remainder identity by $maT$. The second record changes only `logX₁` | 4: the higher-level family data (spanning set, translates, `IndexLe` witnesses); the final scale-magnitude comparison `Data.le_of_hasLogBound`; the polar moments and the record change; scale normalization and no global replay | [PDF, 5 pp](kimi-deliver/section-audits/11-final-bound/section-11.pdf) · [Lean](kimi-deliver/section-audits/11-final-bound/section-11.lean) · [README](kimi-deliver/section-audits/11-final-bound/README.md) · [zip](kimi-deliver/section-audits/11-final-bound/section-11.zip) | [Compiles, standard axioms (seven theorems, one definition); all 30 citations resolve; no new slips](data/section-audits-recheck-2026-12-16.md) |
+| 12. Half-plane nonvanishing and critical-line wrappers | The step from `New.grh` to the five exported theorems: the choice $\varepsilon=(\min(\Re\rho,1)-1/2)/51$ (exactly $1/170$ at $\Re\rho=4/5$), the self-inverse class $9240q-1$ modulo $18480q$, the change of level, principal regularization by `entireL`, reflection to $1-s$, and the zeta statement, which has no extra $0<\Re s<1$ condition | 3: the analytic inputs to the half-plane conclusion; primitive representatives and the functional equation behind `LFunction_one_sub_eq_zero`; no compact rebuild or axiom reports for the main declarations | [PDF, 5 pp](kimi-deliver/section-audits/12-final-wrappers/section-12.pdf) · [Lean](kimi-deliver/section-audits/12-final-wrappers/section-12.lean) · [README](kimi-deliver/section-audits/12-final-wrappers/README.md) · [zip](kimi-deliver/section-audits/12-final-wrappers/section-12.zip) | [Compiles, standard axioms (eleven theorems, five definitions); its four statement definitions are word for word `src/Statements.lean`; all 30 citations resolve](data/section-audits-recheck-2026-12-16.md) |
 
-All 58 files listed in Kimi's checksum files match (14 per section for sections 1 to 3, 16 for section 4). The
+All 88 files listed in Kimi's checksum files match (14 per section for sections 1 to 3, 16 for section 4, 15 each for sections 11 and 12). The
 [recheck](data/section-audits-recheck-2026-12-16.md) records three slips in Kimi's files, left
-unedited. First, the index (still, as of the section 4 version) cites the commit as `…f683…` instead of `…f663…`. Second, section 1 places
+unedited, and found none in sections 11 and 12. First, the index (as of the section 4 version) cites the commit as `…f683…` instead of `…f663…`. Second, section 1 places
 `m_mem`, `r_mem` and `g_mem` at line 27, but they are at lines 31, 32 and 42. Third, section 2 cites
 `norm_schurJet_le` at its docstring (line 57); the lemma itself is declared at line 65. None of the three
 changes a mathematical claim.
@@ -152,7 +156,7 @@ None of these works has been refereed, and nothing here checks whether they are 
 
 | If you want | Read |
 |---|---|
-| **Where to begin: the proof one section at a time** | [The section reviews](#read-this-first-the-proof-section-by-section), sections 1 to 4 so far |
+| **Where to begin: the proof one section at a time** | [The section reviews](#read-this-first-the-proof-section-by-section), sections 1 to 4, 11 and 12 so far |
 | The idea in plain English | [docs/00, summary](docs/00-summary.md) |
 | To check whether the proof is verified, and whether the prose follows it | [docs/12, verification](docs/12-verification.md) |
 | To referee | [Referee packet](kimi-deliver/phase7/REFEREE-PACKET.pdf) (5 pp): theorem chain, the 21 CHECKED steps with their gaps, the deep inputs, 15 yes/no questions |

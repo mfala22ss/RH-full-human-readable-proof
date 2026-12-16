@@ -1,0 +1,262 @@
+{
+  "title": "Half-plane nonvanishing and critical-line wrappers",
+  "section": 12,
+  "house_style": "STYLE.md at project root",
+  "status": "complete_local_review_with_open_dependencies",
+  "verdict": "Conditional on the 3 numbered open dependencies; no global compact replay or independent referee approval is claimed",
+  "pdf": "section-12.pdf",
+  "tex": "section-12.tex",
+  "lean": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "exit_code": 0,
+    "axiom_reports": 16,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "signed_placeholder_found": false,
+    "custom_axioms": false,
+    "imports_compact_project": false,
+    "native_decide": false,
+    "scope": "Eleven theorems and five definitions for the parameter arithmetic, exact predicates, finite level transport, principal regularization and final logical specializations. They do not establish the analytic nonvanishing theorem independently."
+  },
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "source_mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "pages": 5,
+  "open_dependencies": [
+    {
+      "number": "1.8",
+      "title": "Analytic inputs to the half-plane conclusion",
+      "need": "Supply the polar prime-error facts, eventual one-sided bound, quadratic-twist zero-density construction, Landau criterion and level-zero parameter specialization used in Theorem 1.7.",
+      "location": "PrimeError.lean:69-111; Main.lean:149-190; OneSidedCriterion.lean:28-36; ZeroFreeTwist.lean:193-206"
+    },
+    {
+      "number": "2.6",
+      "title": "Primitive representatives and reflection",
+      "need": "Supply primitive representatives, conductor inversion and finite-factor nonvanishing behind LFunction_one_sub_eq_zero in Theorems 2.3 and 2.5.",
+      "location": "ZeroSymmetry.lean:14-33; DirichletContinuation.lean; Main.lean:194-196"
+    },
+    {
+      "number": "3.7",
+      "title": "Compact replay and exported axiom reports",
+      "need": "Supply a full Lean 4.35 compact build and global axiom reports for the New wrappers and all five exports in src/Main.lean.",
+      "location": "Main.lean:4-13; New/Main.lean:174-204"
+    }
+  ],
+  "previewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rendered_pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "selected_checks": [
+    "General epsilon bounds and exact four-fifths example",
+    "Self-inverse residue class and parameter congruences",
+    "Finite change-of-level zero transport",
+    "Principal and nonprincipal regularization branches",
+    "Primitive wrapper from the all-character conclusion",
+    "Full zeta predicate and its critical-strip specialization"
+  ],
+  "limitations": [
+    "No full compact replay or main-theorem axiom printout",
+    "No independent referee review",
+    "Analytic, functional-equation and primitive-representative inputs remain named dependencies",
+    "Focused Lean 4.33.1 checks are not a Lean 4.35 replay"
+  ],
+  "source_references": {
+    "guided_paper": "deliver/phase7/paper.pdf, pages 166 to 174",
+    "derivations": "Earlier reports are documentary self-review, not independent proof authority",
+    "pinned_link_evidence": [
+      {
+        "file": ".scratch/section-audits/journal/12/pinned-mathlib/Basic.lean",
+        "line": 37,
+        "text": "/-- The type of Dirichlet characters of level `n`. -/"
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/Statements.lean",
+        "line": 6,
+        "text": "def DirichletLNonvanishingRightOfHalf : Prop :="
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/New/Data/Different.lean",
+        "line": 23,
+        "text": "@[local grind] structure Parameters where"
+      },
+      {
+        "file": ".scratch/section-audits/journal/12/pinned-mathlib/DirichletContinuation.lean",
+        "line": 149,
+        "text": "lemma LFunction_changeLevel {M N : ℕ} [NeZero M] [NeZero N] (hMN : M ∣ N)"
+      },
+      {
+        "file": ".scratch/section-audits/journal/12/pinned-mathlib/Basic.lean",
+        "line": 88,
+        "text": "lemma changeLevel_eq_one_iff {m : ℕ} [NeZero m] {χ : DirichletCharacter R n} (hm : n ∣ m) :"
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/Lib/General/NumberTheory/QuadField.lean",
+        "line": 31,
+        "text": "def entireL := ite (χ = 1) (DirichletCharacter.LFunctionTrivChar₁ N) χ.LFunction"
+      },
+      {
+        "file": ".scratch/section-audits/journal/12/pinned-mathlib/DirichletContinuation.lean",
+        "line": 337,
+        "text": "noncomputable abbrev LFunctionTrivChar₁ : ℂ → ℂ :="
+      },
+      {
+        "file": ".scratch/section-audits/journal/12/pinned-mathlib/DirichletContinuation.lean",
+        "line": 341,
+        "text": "lemma LFunctionTrivChar₁_apply_one_ne_zero : LFunctionTrivChar₁ n 1 ≠ 0 := by"
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/New/Main.lean",
+        "line": 174,
+        "text": "lemma New.grh : DirichletLNonvanishingRightOfHalf := fun q _ χ ρ hρ pole zero ↦ by"
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/Main.lean",
+        "line": 8,
+        "text": "theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf := New.grh"
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/New/Endgame/OneSidedCriterion.lean",
+        "line": 28,
+        "text": "lemma entireL_ne_zero_of_primeError_le {M} [NeZero M] {a : ZMod M} {β} (hβ : 1 / 2 < β)"
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/Statements.lean",
+        "line": 10,
+        "text": "def DirichletLZerosOnLine : Prop :="
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/Statements.lean",
+        "line": 14,
+        "text": "def PrimitiveDirichletLZerosOnLine : Prop :="
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/Lib/General/NumberTheory/ZeroSymmetry.lean",
+        "line": 27,
+        "text": "lemma LFunction_one_sub_eq_zero s (h0 : s.re ≠ 0) (h1 : s ≠ 1)"
+      },
+      {
+        "file": ".scratch/section-audits/journal/12/pinned-mathlib/Deligne.lean",
+        "line": 69,
+        "text": "lemma Gammaℝ_ne_zero_of_re_pos {s : ℂ} (hs : 0 < re s) : Gammaℝ s ≠ 0 := by"
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/New/Main.lean",
+        "line": 194,
+        "text": "lemma New.zeros_on_line (h : DirichletLNonvanishingRightOfHalf) : DirichletLZerosOnLine :="
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/Main.lean",
+        "line": 12,
+        "text": "theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine :="
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/Main.lean",
+        "line": 10,
+        "text": "theorem LFunction_eq_zero_re : DirichletLZerosOnLine := New.zeros_on_line New.grh"
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/Statements.lean",
+        "line": 3,
+        "text": "def RiemannZetaZerosOnLine : Prop :="
+      },
+      {
+        "file": ".scratch/section-audits/journal/12/pinned-mathlib/RiemannZeta.lean",
+        "line": 185,
+        "text": "def RiemannHypothesis : Prop :="
+      },
+      {
+        "file": ".scratch/section-audits/journal/12/pinned-mathlib/RiemannZeta.lean",
+        "line": 154,
+        "text": "lemma riemannZeta_def_of_ne_zero {s : ℂ} (hs : s ≠ 0) :"
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/New/Main.lean",
+        "line": 200,
+        "text": "lemma New.zeta_zeros_on_line (h : DirichletLNonvanishingRightOfHalf) :"
+      },
+      {
+        "file": ".scratch/section-audits/journal/12/pinned-mathlib/DirichletContinuation.lean",
+        "line": 66,
+        "text": "@[simp] lemma LFunction_modOne_eq {χ : DirichletCharacter ℂ 1} :"
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/Main.lean",
+        "line": 4,
+        "text": "theorem riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh"
+      },
+      {
+        "file": ".scratch/grh-lean/grh-compact/src/Main.lean",
+        "line": 6,
+        "text": "theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine := riemannHypothesis"
+      }
+    ],
+    "compact_revision_read_back": "72fead102f663d5c7a407964a13dc0cf9d977207"
+  },
+  "log_metrics": {
+    "overfull_hbox": 0,
+    "underfull_hbox": 10,
+    "overfull_vbox": 0,
+    "underfull_vbox": 0,
+    "fatal_errors": 0,
+    "missing_characters": 0,
+    "unresolved_references": 0,
+    "rerun_required": 0,
+    "duplicate_destinations": 0
+  },
+  "embedded_font_rows": 21,
+  "all_font_rows_embedded": true,
+  "format_checks": {
+    "environment_counts_match": true,
+    "every_numbered_statement_has_proof": true,
+    "statement_proof_counts": [
+      14,
+      14
+    ],
+    "no_xml_end_tags": true,
+    "forbidden_words": [],
+    "quot_sound_exception": "mandatory literal Lean axiom identifier",
+    "em_or_en_dashes": 0,
+    "replacement_characters": 0,
+    "duplicate_destinations": 0,
+    "pinned_source_links_checked": 25,
+    "compact_source_links_checked": 16,
+    "pinned_mathlib_source_links_checked": 9,
+    "source_links_checked": 25
+  },
+  "file_hashes_at_review": {
+    "section-12.tex": "79b0ec6f39f3cfae322ba2e063334c48e6861297fe876adaa8a437cb7d133f73",
+    "section-12.lean": "7e927e4f25175f6d2552311981be5023f5ec2f01c16d3ced9dbab289cb6d8cba",
+    "section-12.pdf": "20dd090445c3ee36c58ad4bff8fd57c684cac69b07f050606fbe3ca1bb5c23a8",
+    "lean-check.log": "2b2c0b53c74bcc7ea6b09349d1153915ce171f61d0c12129dd13872dff8740c4",
+    "gates/pdf-build.log": "2ec116c9ba502028550c16529f141f604c96e024e60b481870a17aab17ce0a02"
+  },
+  "bundle": {
+    "file": "section-12.zip",
+    "includes": [
+      "PDF",
+      "TeX",
+      "Lean",
+      "README.md",
+      "VALIDATION.json",
+      "lean logs",
+      "PDF logs and font report",
+      "five rendered page images",
+      "SHA256SUMS",
+      "sha256-verify.txt"
+    ],
+    "self_included": false,
+    "member_count": 17
+  }
+}

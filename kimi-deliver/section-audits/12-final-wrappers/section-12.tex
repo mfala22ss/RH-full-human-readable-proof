@@ -1,0 +1,243 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,fvextra}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{opendep}[theorem]{Open dependency}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\entireL}{entireL}
+\DeclareMathOperator{\LFun}{LFunction}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{.35em}
+\title[Section 12: Completion at the zero statements]{Section 12: Completion at the zero statements\\
+\large Half-plane nonvanishing and critical-line wrappers}
+\author{Local mathematical review with AI assistance}
+\date{16 December 2026}
+\begin{document}
+\begin{abstract}
+We follow the finite parameter construction from an assumed Dirichlet zero to the half-plane contradiction, and then the functional-equation arguments for the critical line. The principal-character pole is handled separately by the regularized entire function. The final zeta statement excludes only the pole and the negative even zeros; it has no extra critical-strip premise. The five exported wrappers are distinguished from the analytic results on which they depend.
+\end{abstract}
+\maketitle
+
+\section{The Dirichlet half-plane conclusion}
+\begin{definition}[Characters and the half-plane predicate]
+For an integer $N\ge1$, a complex Dirichlet character $\chi$ of modulus $N$ is a multiplicative character on $\mathbb Z/N\mathbb Z$ that sends nonunits to zero, as at \href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/DirichletCharacter/Basic.lean#L37}{\texttt{Basic.lean:37}}. We write $L(s,\chi)=\texttt{DirichletCharacter.LFunction} \chi s$ for its ordinary meromorphic continuation. The predicate $\texttt{DirichletLNonvanishingRightOfHalf}$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean#L6}{\texttt{src/Statements.lean:6}} is
+\[
+\forall N\ge1,\;\forall\chi\pmod N,\;\forall\rho:\mathbb C,\qquad
+ \Re\rho>\tfrac12\ \land\ (\chi\ne1\lor\rho\ne1)
+ \Longrightarrow L(\rho,\chi)\ne0.
+\]
+Thus the pole exception is precisely the principal character at $\rho=1$, not an exclusion imposed on every nonprincipal character.
+\end{definition}
+
+\begin{lemma}[The epsilon and cutoff inequalities]\label{lem:epsilon}
+Let $\Re\rho>\frac12$ and put
+\[
+\varepsilon=\frac{\min(\Re\rho,1)-1/2}{51},\qquad \beta=8\varepsilon+\frac12.
+\]
+Then $0<\varepsilon/6$, $\varepsilon<1/100$, $\frac12<\beta$ and $\beta<\Re\rho$.
+At $\Re\rho=4/5$, these give $\varepsilon=1/170$ and $\beta=93/170<4/5$.
+\end{lemma}
+\begin{proof}
+Let $u=\min(\Re\rho,1)$. From $\Re\rho>\frac12$ and $1>\frac12$ we have $u>\frac12$; from the two defining minimum bounds we have $u\le\Re\rho$ and $u\le1$. Hence
+\[
+0<\frac{\varepsilon}{6},\qquad
+ \varepsilon\le\frac{1-1/2}{51}=\frac1{102}<\frac1{100},
+\qquad \frac12<\beta.
+\]
+Further, because $\Re\rho-\frac12>0$,
+\[
+\beta-\frac12=\frac8{51}\left(u-\frac12\right)
+ \le\frac8{51}\left(\Re\rho-\frac12\right)
+ <\Re\rho-\frac12.
+\]
+This proves $\beta<\Re\rho$. Substitution of $u=4/5$ gives the two displayed fractions, and $93/170<136/170=4/5$. The general bounds and the numerical case are checked in \texttt{Section12.epsilon\_}\allowbreak\texttt{bounds} and \texttt{Section12.rho\_}\allowbreak\texttt{epsilon\_}\allowbreak\texttt{example}.
+\end{proof}
+
+\begin{lemma}[The residue class and parameter congruences]\label{lem:parameters}
+For every positive $q$, set $N_0=18480q$ and $a_0=9240q-1$ in $\mathbb Z/N_0\mathbb Z$. Then $a_0^2=1$, so $a_0$ is a unit. If $d$ is prime and $\overline d=a_0$, then
+\[
+d\bmod8=7,\qquad N_0\mid2(d+1),\qquad N_0\nmid d+1,
+\qquad \gcd(N_0,d)=1.
+\]
+These are the fields of the \texttt{Parameters} record at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean#L23}{\texttt{src/New/Data/Different.lean:23}}.
+\end{lemma}
+\begin{proof}
+In $\mathbb Z/N_0\mathbb Z$, write $B=9240q$, so $2B=N_0=0$. Then
+\[
+ a_0^2-1=(B-1)^2-1=B^2-2B=N_0(4620q-1)=0.
+\]
+We construct the unit using $a_0$ itself as inverse. Next, $\overline d=B-1$ gives $\overline{d+1}=B$, hence $2(d+1)$ vanishes modulo $N_0=2B$. If $N_0$ divided $d+1$, it would divide $B$, forcing $18480q\le9240q$ and contradicting $q>0$. The congruence modulo $8$ follows because $8\mid N_0$ and $9240q\equiv0\pmod8$. Finally, the exhibited inverse shows that $\overline d$ is a unit, which gives the stated coprimality. \texttt{Section12.class\_}\allowbreak\texttt{is\_}\allowbreak\texttt{unit}, \texttt{Section12.parameter\_}\allowbreak\texttt{mod\_}\allowbreak\texttt{eight} and \texttt{Section12.parameter\_}\allowbreak\texttt{congruences} verify these calculations. Primality is a separate premise of the parameter record, not inferred from congruence.
+\end{proof}
+\begin{remark}[Faithfulness]
+The conclusion concerns residue classes and natural-number coprimality. It makes no assertion that a complex number called a unit has modulus one, and it uses no scalar from the sequential \texttt{one\_}\allowbreak\texttt{square} theorem. The companion assumes the given residue-class equality and separately assumes primality of $d$ in the full record check.
+\end{remark}
+
+\begin{proposition}[Change of level preserves the proposed zero]\label{prop:level}
+Let $q\ge1$, let $\chi$ have modulus $q$, and assume $\Re\rho>\frac12$, $L(\rho,\chi)=0$ and $(\chi\ne1\lor\rho\ne1)$. Then the induced character $\chi_0=\chi.\texttt{changeLevel}(q\mid N_0)$ satisfies $L(\rho,\chi_0)=0$ and $(\chi_0\ne1\lor\rho\ne1)$.
+\end{proposition}
+\begin{proof}
+The exact statement of \texttt{LFunction\_}\allowbreak\texttt{changeLevel}, at \href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L149}{\texttt{DirichletContinuation.lean:149}}, gives
+\[
+L(\rho,\chi_0)=L(\rho,\chi)
+ \prod_{p\in N_0.\texttt{primeFactors}}\left(1-\chi(p)p^{-\rho}\right)=0.
+\]
+The first factor vanishes by hypothesis, so no nonvanishing assertion for the Euler factors is needed in this direction. The declaration \texttt{changeLevel\_}\allowbreak\texttt{eq\_}\allowbreak\texttt{one\_}\allowbreak\texttt{iff} at \href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/DirichletCharacter/Basic.lean#L88}{\texttt{Basic.lean:88}} transports the pole disjunction because $\chi_0=1$ if and only if $\chi=1$. \texttt{Section12.changeLevel\_}\allowbreak\texttt{zero} checks the product calculation with both source and target moduli nonzero.
+\end{proof}
+
+\begin{definition}[The regularized entire function]\label{def:entire}
+The \emph{entire L-function} $\entireL(\chi,\rho)$ selects the ordinary $L(\rho,\chi)$ when $\chi$ is nonprincipal, and otherwise selects the principal regularization
+\[
+\operatorname{update}\Bigl((\rho-1)L(\rho,1),\;1,\;
+ \prod_{p\mid N}(1-p^{-1})\Bigr).
+\]
+Here ``update'' replaces the value at $\rho=1$ by the indicated finite product. This is \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/QuadField.lean#L31}{\texttt{src/Lib/General/NumberTheory/QuadField.lean:31}}, with the regularization defined at \href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L337}{\texttt{DirichletContinuation.lean:337}}. It is not the ordinary principal-character $L$-function at its pole.
+\end{definition}
+
+\begin{lemma}[Both branches preserve a permitted zero]\label{lem:entire-zero}
+Under the hypotheses of Proposition \ref{prop:level}, $\entireL(\chi_0,\rho)=0$.
+\end{lemma}
+\begin{proof}
+If $\chi$ is nonprincipal, then $\chi_0$ is nonprincipal and Proposition \ref{prop:level} proves the result directly. If $\chi$ is principal, the pole disjunction gives $\rho\ne1$. Thus the update takes its non-updated branch, and
+\[
+\entireL(\chi_0,\rho)=(\rho-1)L(\rho,\chi_0)=0
+\]
+by the same product calculation. These two identities are the contents of \texttt{Main.lean:178 to 180}. \texttt{Section12.entireLModel} reproduces this branch structure independently, and \texttt{Section12.ordinary\_}\allowbreak\texttt{zero\_}\allowbreak\texttt{to\_}\allowbreak\texttt{entire\_}\allowbreak\texttt{model} proves preservation of an ordinary zero in both cases.
+\end{proof}
+\begin{remark}[The excluded point]
+At principal $\chi_0$ and $\rho=1$, the regularized value is the finite product in Definition \ref{def:entire}. It is nonzero by $\mathrm{LFunctionTrivChar}_{1}\_\mathrm{apply\_one\_ne\_zero}$ at \href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L341}{\texttt{DirichletContinuation.lean:341}}. The zero-preservation proof therefore depends substantially on the target's pole disjunction.
+\end{remark}
+
+\begin{theorem}[Half-plane nonvanishing]\label{thm:grh}
+The proposition $\texttt{DirichletLNonvanishingRightOfHalf}$ follows from the compact's analytic and arithmetic assembly. This is \texttt{New.grh} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L174}{\texttt{src/New/Main.lean:174}}, exported as \texttt{LFunction\_}\allowbreak\texttt{ne\_}\allowbreak\texttt{zero\_}\allowbreak\texttt{of\_}\allowbreak\texttt{half\_}\allowbreak\texttt{lt\_}\allowbreak\texttt{re} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L8}{\texttt{src/Main.lean:8}}.
+\end{theorem}
+\begin{proof}
+Assume the proposed zero is as in Proposition \ref{prop:level}. Lemma \ref{lem:entire-zero} supplies $\entireL(\chi_0,\rho)=0$. Lemma \ref{lem:parameters} supplies the unit and, for every prime $d$ in its class, the required prime residue and coprimality conditions. The compact then constructs the corresponding record $P$ and uses $\mathrm{Parameters.coprime\_N}_{1}\_\mathrm{d}$ to apply the one-sided estimate \texttt{eventually\_}\allowbreak\texttt{primeError\_}\allowbreak\texttt{le\_}\allowbreak\texttt{rpow}, reviewed as Theorem 3.8 of Section 11, at $\beta=8\varepsilon+\frac12$. Its hypothesis $0<\varepsilon/6$ and $\varepsilon<1/100$ is Lemma \ref{lem:epsilon}.
+
+The named analytic criterion \texttt{entireL\_}\allowbreak\texttt{ne\_}\allowbreak\texttt{zero\_}\allowbreak\texttt{of\_}\allowbreak\texttt{primeError\_}\allowbreak\texttt{le} is applied here. At \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28}{\texttt{OneSidedCriterion.lean:28}}, it states that $\entireL(\chi_0,\rho)\ne0$ because $\frac12<\beta<\Re\rho$. This contradicts the transported zero. No critical-strip hypothesis is necessary at this stage.
+\end{proof}
+\begin{remark}[Faithfulness]
+The original declaration has one proof by contradiction for all characters and all permitted points. Our proof retains the disjunction quantified inside the definition, the common $\varepsilon$ and the unit class, and the universal construction of a parameter record for each prime in that class. The ordinary principal $L$-function is not silently replaced by its regularization.
+\end{remark}
+
+\begin{opendep}[Analytic inputs to the half-plane conclusion]\label{dep:analytic}
+Supply \texttt{isPolar\_}\allowbreak\texttt{primeError}, the eventual one-sided prime bound, the quadratic zero-density construction \texttt{exists\_}\allowbreak\texttt{entireL\_}\allowbreak\texttt{quadTwist\_}\allowbreak\texttt{ne\_}\allowbreak\texttt{zero}, the polar Landau criterion, and their use in \texttt{entireL\_}\allowbreak\texttt{ne\_}\allowbreak\texttt{zero\_}\allowbreak\texttt{of\_}\allowbreak\texttt{primeError\_}\allowbreak\texttt{le}. Supply also the level-zero coprimality specialization behind the arbitrary-prime parameter record. These inputs are used in Theorem \ref{thm:grh}; the finite calculations in this section do not establish them. They remain named source interfaces rather than independently replayed proofs.
+\end{opendep}
+
+\section{Dirichlet critical-line forms}
+\begin{definition}[Two zero predicates and the gamma factor]
+The Dirichlet zero predicate is at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean#L10}{\texttt{src/Statements.lean:10}}. Its name is $\texttt{DirichletLZerosOnLine}$. It requires, for every $N\ge1$ and every $\chi$ modulo $N$,
+\[
+0<\Re s<1\ \land\ L(s,\chi)=0\Longrightarrow\Re s=\tfrac12.
+\]
+$\texttt{PrimitiveDirichletLZerosOnLine}$ has the same conclusion under the additional assumption $\chi.\texttt{IsPrimitive}$, where primitivity means equality of conductor and modulus. Its definition is at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean#L14}{\texttt{src/Statements.lean:14}}.
+
+The source gamma factor $\gamma_\chi(s)$ is $\Gamma_{\mathbb R}(s)$ when $\chi$ is even and $\Gamma_{\mathbb R}(s+1)$ when $\chi$ is odd, with $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$. These are the conventions at \texttt{DirichletContinuation.lean:213} and \texttt{Deligne.lean:39} of the pinned Mathlib revision.
+\end{definition}
+
+\begin{proposition}[The reflected-zero alternative]\label{prop:reflection}
+If $L(s,\chi)=0$, $\Re s\ne0$ and $s\ne1$, then
+\[
+\gamma_\chi(s)=0\qquad\text{or}\qquad L(1-s,\chi^{-1})=0.
+\]
+This is \texttt{LFunction\_}\allowbreak\texttt{one\_}\allowbreak\texttt{sub\_}\allowbreak\texttt{eq\_}\allowbreak\texttt{zero}. Its location is \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/ZeroSymmetry.lean#L27}{\texttt{ZeroSymmetry.lean:27}}. In the open strip, $\gamma_\chi(s)\ne0$.
+\end{proposition}
+\begin{proof}
+We record the two parts of the source proof separately. First, \texttt{exists\_}\allowbreak\texttt{isPrimitive\_}\allowbreak\texttt{changeLevel\_}\allowbreak\texttt{eq} expresses $\chi$ as induced from a primitive character $\psi$. The source uses the primitive functional equation, inversion and finite change-of-level factors; the nonzero finite product is \texttt{prod\_}\allowbreak\texttt{euler\_}\allowbreak\texttt{factor\_}\allowbreak\texttt{ne\_}\allowbreak\texttt{zero} when $\Re s\ne0$. This yields the alternative.
+
+Second, $0<\Re s$ and $0<\Re(s+1)$. The declaration $\mathrm{Gamma}\mathbb R\_\mathrm{ne\_zero\_of\_re\_pos}$ at \href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean#L69}{\texttt{Deligne.lean:69}} makes both potential gamma factors nonzero. Consequently the first alternative cannot occur in the open strip.
+\end{proof}
+\begin{remark}[Faithfulness]
+Imprimitive characters are included in the source theorem. We do not turn local roots of unity or gamma poles into nontrivial zeros, and we do not obtain the reflected zero merely by quoting the primitive functional equation without its level factors.
+\end{remark}
+
+\begin{theorem}[All-character critical-line form]\label{thm:dirichlet-line}
+The half-plane nonvanishing statement implies $\texttt{DirichletLZerosOnLine}$. This is \texttt{New.zeros\_}\allowbreak\texttt{on\_}\allowbreak\texttt{line} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L194}{\texttt{src/New/Main.lean:194}}.
+\end{theorem}
+\begin{proof}
+Let $0<\Re s<1$ and $L(s,\chi)=0$. If $\Re s>\frac12$, the half-plane result applies with $s\ne1$, so we obtain a contradiction. If $\Re s<\frac12$, Proposition \ref{prop:reflection} gives $L(1-s,\chi^{-1})=0$. Since $1-\Re s>\frac12$ and $1-s\ne1$, the half-plane result applied to $\chi^{-1}$ gives another contradiction. We are left with $\Re s=\frac12$.
+\end{proof}
+
+\begin{corollary}[Primitive specialization]\label{cor:primitive}
+The all-character critical-line form implies $\texttt{PrimitiveDirichletLZerosOnLine}$. The exported statement is \texttt{LFunction\_}\allowbreak\texttt{eq\_}\allowbreak\texttt{zero\_}\allowbreak\texttt{re\_}\allowbreak\texttt{of\_}\allowbreak\texttt{isPrimitive} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L12}{\texttt{src/Main.lean:12}}.
+\end{corollary}
+\begin{proof}
+We apply the all-character result to a primitive $\chi$, forgetting the primitivity premise. This is the exact argument in the source and is kernel-checked by \texttt{Section12.primitive\_}\allowbreak\texttt{of\_}\allowbreak\texttt{general}. We do not generate a primitive representative for a character that was initially imprimitive.
+\end{proof}
+
+\begin{theorem}[Exported Dirichlet zero statement]\label{thm:export-dirichlet}
+The declaration \texttt{LFunction\_}\allowbreak\texttt{eq\_}\allowbreak\texttt{zero\_}\allowbreak\texttt{re} proves $\texttt{DirichletLZerosOnLine}$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L10}{\texttt{src/Main.lean:10}}.
+\end{theorem}
+\begin{proof}
+We combine Theorem \ref{thm:grh} with Theorem \ref{thm:dirichlet-line}, which is exactly \texttt{New.zeros\_}\allowbreak\texttt{on\_}\allowbreak\texttt{line New.grh}. This wrapper establishes no further analytic independent result beyond its named inputs.
+\end{proof}
+
+\begin{opendep}[Primitive representatives and reflection]\label{dep:reflection}
+Supply the primitive-representative construction, the conductor inversion and level-factor nonvanishing calculations that prove \texttt{LFunction\_}\allowbreak\texttt{one\_}\allowbreak\texttt{sub\_}\allowbreak\texttt{eq\_}\allowbreak\texttt{zero}, together with their use in Theorem \ref{thm:dirichlet-line}. The functional-equation proofs and the full compact Lean 4.35.0 replay were not run here. These inputs are also used in Theorem \ref{thm:export-dirichlet}.
+\end{opendep}
+
+\section{The zeta wrappers and the exact exclusions}
+\begin{definition}[The full zeta-zero predicate]\label{def:zeta-full}
+The predicate $\texttt{RiemannZetaZerosOnLine}$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean#L3}{\texttt{src/Statements.lean:3}} is
+\[
+\forall s:\mathbb C,\quad
+ \zeta(s)=0\Longrightarrow
+ \Bigl(\neg\exists n\in\mathbb N,\,s=-2(n+1)\Bigr)
+ \Longrightarrow s\ne1\Longrightarrow \Re s=\tfrac12.
+\]
+It coincides definitionally with Mathlib's \texttt{RiemannHypothesis}, at \href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean#L185}{\texttt{RiemannZeta.lean:185}}. There is no additional assumption $0<\Re s<1$.
+\end{definition}
+
+\begin{lemma}[The zeta functional equation in quotient form]\label{lem:zeta-reflect}
+If $\zeta(s)=0$ and $s\ne0$, then $\Lambda(s)=0$ and $\zeta(1-s)=0$, where $\Lambda=\texttt{completedRiemannZeta}$.
+\end{lemma}
+\begin{proof}
+For $s\ne0$, \texttt{riemannZeta\_}\allowbreak\texttt{def\_}\allowbreak\texttt{of\_}\allowbreak\texttt{ne\_}\allowbreak\texttt{zero} at \href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean#L154}{\texttt{RiemannZeta.lean:154}} gives $\zeta(s)=\Lambda(s)/\Gamma_{\mathbb R}(s)$, so $\Lambda(s)=0$. The functional equation \texttt{completedRiemannZeta\_}\allowbreak\texttt{one\_}\allowbreak\texttt{sub}, at the same file line 106, gives $\Lambda(1-s)=0$. Since $1-s\ne0$, the same quotient identity yields $\zeta(1-s)=0/\Gamma_{\mathbb R}(1-s)=0$, even if the gamma denominator vanishes. No division by the gamma denominator is necessary.
+\end{proof}
+
+\begin{theorem}[Zeta zeros from the Dirichlet half-plane]\label{thm:zeta-line}
+The half-plane nonvanishing result implies $\texttt{RiemannZetaZerosOnLine}$. This is \texttt{New.zeta\_}\allowbreak\texttt{zeros\_}\allowbreak\texttt{on\_}\allowbreak\texttt{line} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L200}{\texttt{src/New/Main.lean:200}}.
+\end{theorem}
+\begin{proof}
+Every character modulo one is principal, and its ordinary $L$-function equals $\zeta$ by \texttt{LFunction\_}\allowbreak\texttt{modOne\_}\allowbreak\texttt{eq} at \href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L66}{\texttt{DirichletContinuation.lean:66}}. Let $\zeta(s)=0$ with $s\ne1$ and $s$ not a negative even integer. If $\Re s>\frac12$, the half-plane result contradicts the zero because $s\ne1$. Thus $\Re s\le\frac12$.
+
+If $\Re s<\frac12$, then $s\ne0$ because \texttt{riemannZeta\_}\allowbreak\texttt{zero} gives $\zeta(0)=-1/2$. Lemma \ref{lem:zeta-reflect} gives $\zeta(1-s)=0$, while $\Re(1-s)>\frac12$ and $1-s\ne1$. The half-plane statement again gives a contradiction. Therefore $\Re s=\frac12$. The negative-even exclusion belongs to the target statement; the argument above does not add an open-strip assumption to it.
+\end{proof}
+
+\begin{theorem}[The Mathlib Riemann hypothesis wrapper]\label{thm:rh}
+The declaration $\texttt{riemannHypothesis}:\texttt{RiemannHypothesis}$ is at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L4}{\texttt{src/Main.lean:4}}.
+\end{theorem}
+\begin{proof}
+We apply Theorem \ref{thm:zeta-line} to Theorem \ref{thm:grh}. Definition \ref{def:zeta-full} identifies its conclusion with the Mathlib predicate without changing its quantifier order or its three premises. \texttt{Section12.zeta\_}\allowbreak\texttt{statement\_}\allowbreak\texttt{of\_}\allowbreak\texttt{mathlib} checks this type correspondence independently.
+\end{proof}
+
+\begin{theorem}[The exported zeta-zero form]\label{thm:zeta-export}
+The declaration $\texttt{riemannZeta\_}\allowbreak\texttt{eq\_}\allowbreak\texttt{zero\_}\allowbreak\texttt{re}:\texttt{RiemannZetaZerosOnLine}$ is at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L6}{\texttt{src/Main.lean:6}}.
+\end{theorem}
+\begin{proof}
+Theorem \ref{thm:rh} has exactly the conclusion of Definition \ref{def:zeta-full}, which proves the wrapper by the same definitional correspondence.
+\end{proof}
+
+\begin{corollary}[Critical-strip specialization]\label{cor:strip}
+If $0<\Re s<1$ and $\zeta(s)=0$, the full zeta statement yields $\Re s=\frac12$.
+\end{corollary}
+\begin{proof}
+We have $s\ne1$ because $\Re s<1$. If $s=-2(n+1)$, its real part is $-2(n+1)\le-2$, contrary to $\Re s>0$. I may therefore apply Definition \ref{def:zeta-full}. \texttt{Section12.critical\_}\allowbreak\texttt{strip\_}\allowbreak\texttt{of\_}\allowbreak\texttt{zeta} verifies this specialization, including the required exclusions, without claiming that the full statement itself demands an open-strip hypothesis.
+\end{proof}
+
+\begin{opendep}[Compact replay and exported axiom reports]\label{dep:replay}
+Supply a full compact Lean 4.35.0 build and axiom reports for \texttt{New.grh}, \texttt{New.zeros\_}\allowbreak\texttt{on\_}\allowbreak\texttt{line}, \texttt{New.zeta\_}\allowbreak\texttt{zeros\_}\allowbreak\texttt{on\_}\allowbreak\texttt{line}, and all five declarations in \texttt{src/Main.lean}. These are required before claiming independent replay of Theorems \ref{thm:grh} to \ref{thm:zeta-export}. The installed-toolchain companions and source comparison do not provide that replay or global axiom check.
+\end{opendep}
+
+\begin{remark}[Proof boundary and documentary locations]
+The corresponding guide text is at \texttt{deliver/phase7/paper.pdf}, pp. 166 to 174. It is earlier self-review and not additional authority. The present companion has five predicate or function definitions and eleven proof declarations under Lean 4.33.1. All sixteen axiom reports contain only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The results described here remain a local mathematical review with the three numbered open dependencies, not an independent referee approval of RH or GRH.
+\end{remark}
+\end{document}

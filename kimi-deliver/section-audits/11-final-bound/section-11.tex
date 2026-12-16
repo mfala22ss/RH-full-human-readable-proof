@@ -1,0 +1,261 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,fvextra}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{opendep}[theorem]{Open dependency}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\finrank}{finrank}
+\DeclareMathOperator{\rowDim}{rowDim}
+\DeclareMathOperator{\primeError}{primeError}
+\DeclareMathOperator{\towerDeg}{towerDeg}
+\DeclareMathOperator{\IndexLe}{IndexLe}
+\DeclareMathOperator{\HeightLe}{HeightLe}
+\DeclareMathOperator{\rem}{rem}
+\DeclareMathOperator{\mainHeight}{mainHeight}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{.35em}
+\title[Section 11: The main inequality]{Section 11: The main inequality\\
+\large The star inequality and a good second scale}
+\author{Local mathematical review with AI assistance}
+\date{16 December 2026}
+\begin{document}
+\begin{abstract}
+We expand the cancellation in $m\rem\le(\log b)^2\mathcal B$ and its transport to a good second scale. An independent family is chosen inside the translates with the size and index data retained. The missing dimensions are bounded by the crude estimate without a positivity claim for $h$. The new record changes only $\mathrm{logX}_1$; it is not a new admissible-data construction. The prime-error identity and the residual window are kept separate from the scale comparisons that remain open.
+\end{abstract}
+\maketitle
+
+\section{Family and crude control}
+\begin{definition}[The quantities in the main inequality]
+An \emph{admissible data} record $D$ supplies $x=e^{\mathrm{logX}}$, $x_1=e^{\mathrm{logX}_1}$ and $b=e^{\mathrm{logB}}$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L22}{\texttt{src/New/Data/AdmissibleData.lean:22}}. Its \emph{row dimension} is $d=\rowDim(D)=\finrank_{\mathbb C}D.\texttt{rows}$, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean#L121}{\texttt{GoodIdempotent.lean:121}}. Here $m=D.m$ counts lifts, $k=D.k=(D.r+1)-D.m$ with truncated natural subtraction, $f=D.f$ counts infinite places of the attached field, and $a=D.a$ is the source's rounded long order at \texttt{AdmissibleData.lean:71 to 101}. Natural values are coerced to real numbers in the formulas below. The \emph{main height} is $H=\mainHeight(D)=mk\,\texttt{dirCost}(D)$, and the \emph{remainder} is the finite sum over tops in \texttt{Data.remainder}, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L32}{\texttt{src/New/Endgame/ShortAndEnough.lean:32}} and lines 36 to 42. Put
+\[
+\mathcal B=fa(\log b)^3,\qquad L=(\log b)\mathcal B,
+\qquad h=H-m\rem(D)+L.
+\]
+The \emph{budget} $\mathcal B$ is defined at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L143}{\texttt{src/New/Data/AdmissibleData.lean:143}}.
+
+For a family $y$, $\operatorname{covolumeSq}(y)(\sigma)$ is the norm of the determinant of the $\sigma$-conjugated pairing matrix at \texttt{Lib/Adelic/CuspForms/LevelForms.lean:206}. The map $\Theta_\vartheta$ is the composite of the chain lift for a multi-fold twist $\vartheta$ with the row inclusion; $\vartheta=1$ denotes the untwisted case. These definitions appear at \texttt{New/Rows/RowVolume.lean:27} and \texttt{New/Exchange/LValueRatio.lean:27}. For a finite family $y:\operatorname{Fin}n\to D.\texttt{rows}$, $\IndexLe(y,\delta)$ means that some $e:\mathbb N\to\mathbb R$ has $\sum_{\ell\in U}e_\ell\le\delta$ for every finite $U$, and for every prime $\ell$, place $\iota$ above $\ell$ and twist $\vartheta$ with $\ell$ coprime to $\texttt{levelNorm}(\vartheta)$, there is a square matrix $u_\iota$ satisfying
+\[
+\exp(-e_\ell)\le\|\iota(\det u_\iota)\|,\qquad
+\Theta_\vartheta\Bigl(\sum_k u_{\iota,ik}y_k\Bigr)\in\texttt{integralForms}(\iota)
+\]
+for every $i$. This is \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L130}{\texttt{src/New/Endgame/ShortAndEnough.lean:130}}. The condition involves integrality and local determinant bounds, not an arbitrary scalar index.
+\end{definition}
+
+\begin{proposition}[Selecting an independent family]\label{prop:family}
+There are a natural number $n$, a linearly independent family $y$ with $(1-4/b^2)d\le n$, and $\delta$ satisfying
+\[
+\IndexLe(y,\delta),\qquad \delta\le5d\log(1+b^2)\mathcal B.
+\]
+For every field automorphism $\sigma$,
+\[
+\operatorname{covolumeSq}(\Theta_1\circ y)(\sigma)\le\exp(nh).
+\]
+This is \texttt{Data.exists\_family\_covolumeSq\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L78}{\texttt{src/New/Endgame/LongForms.lean:78}}.
+\end{proposition}
+\begin{proof}
+Let $Y$ consist of $B_s\varphi$ for $s$ in the permitted translate set and $\varphi$ in the chosen integral spanning set. We select a basis indexed by $\operatorname{Fin}n$ inside $Y$, not an arbitrary basis of the target. The short-form spanning statement and the nonzero rational scalar $q$ identify the span of $Y$ with the supremum of the permitted ranges. Theorem B then gives the count bound. Each selected vector belongs to $Y$, so Theorem A supplies its individual index and archimedean estimates. Multiplying the translate count and column dimension by the nonnegative $\mathcal B$ gives the bound on $\delta$, and \texttt{covolumeSq\_le} converts the individual estimates into the covolume estimate. These are the operations at lines 82 to 92 of the cited declaration.
+\end{proof}
+\begin{remark}[Faithfulness]
+The source provides one natural number $n$ and one family that satisfy all four displayed requirements simultaneously. We have retained that shared witness, the nonnegative-budget multiplication and the scalar-span argument. The separate index predicate $\IndexLe$ quantifies its local witnesses and finite sums at \texttt{ShortAndEnough.lean:130 to 132}; our proposition does not expand that predicate.
+\end{remark}
+
+\begin{opendep}[Higher-level family data]\label{dep:family}
+Supply the chosen integral spanning set, spread selection, translated images, exact $\IndexLe$ witnesses and fit families used by Theorems A to C and Proposition \ref{prop:family}. These objects and their associated orthogonality and fit hypotheses are not consequences of dimension arithmetic. Their constructions remain outside this local development and are used in Proposition \ref{prop:family} and Theorem \ref{thm:star}.
+\end{opendep}
+
+\begin{lemma}[A crude one-sided control]
+For $h=H-m\rem(D)+L$,
+\[
+-h\le b^2x^{99}.
+\]
+The source's full bound $|H|+m|\rem(D)|\le b^2x^{99}$ is \texttt{Data.abs\_mainHeight\_add\_remainder\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L74}{\texttt{src/New/Endgame/ShortAndEnough.lean:74}}.
+\end{lemma}
+\begin{proof}
+The scale interface gives $m\ge0$ and $L>0$. Using $-H\le|H|$ and $\rem(D)\le|\rem(D)|$, we obtain
+\[
+-h=-H+m\rem(D)-L
+ \le |H|+m|\rem(D)|-L
+ \le |H|+m|\rem(D)|
+ \le b^2x^{99}.
+\]
+This follows the signs at \texttt{Main.lean:128 to 131}. It is not a positivity claim about $h$, $H$ or the remainder.
+\end{proof}
+
+\section{The cancellation in the star inequality}
+\begin{lemma}[Missing dimensions]
+If $n\le d$, $d-n\le4b^{-2}d$ and $\delta\le5d\log(1+b^2)\mathcal B$, then
+\[
+dh+(d-n)(-h)+2\delta
+\le dh+4dx^{99}+10d\log(1+b^2)\mathcal B.
+\]
+\end{lemma}
+\begin{proof}
+Multiplication of the crude bound by nonnegative $d-n$ gives $(d-n)(-h)\le(d-n)b^2x^{99}$. Since $x=e^{\mathrm{logX}}>0$ and $b=e^{\mathrm{logB}}>0$, we have $b^2x^{99}\ge0$. Therefore
+\[
+(d-n)b^2x^{99}\le\frac4{b^2}d\cdot b^2x^{99}=4dx^{99}.
+\]
+We replace $2\delta$ by its known upper bound and cancel $b^2>0$. \texttt{Section11.missing\_dimension\_}\allowbreak\texttt{bound} checks this calculation without assuming that $h$ is nonnegative.
+\end{proof}
+
+\begin{proposition}[The normalized residual bound]\label{prop:residual}
+Under the family hypotheses of Proposition \ref{prop:family},
+\[
+m\rem(D)\le4L+4x^{99}+10\log(1+b^2)\mathcal B.
+\]
+\end{proposition}
+\begin{proof}
+Write $V=nh$. Then $dh+(d-n)(-h)=nh=V$. Theorem C, \texttt{Data.integral\_forms\_long} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63}{\texttt{src/New/Endgame/LongForms.lean:63}}, gives
+\[
+d(H-3L)\le V+2\delta=dh+(d-n)(-h)+2\delta.
+\]
+Independence of $y$ implies $n\le d$, while the family count bound gives $d-n\le4b^{-2}d$. Using the previous lemma and then $h=H-m\rem(D)+L$, we obtain
+\[
+d(H-3L)\le d(H-m\rem(D)+L+4x^{99}+10\log(1+b^2)\mathcal B).
+\]
+We subtract $dH$, collect the coefficient of $L$ and isolate $m\rem(D)$ to get
+\[
+d(m\rem(D))\le4dL+4dx^{99}+10d\log(1+b^2)\mathcal B.
+\]
+The source's positive row dimension permits division by $d$. \texttt{Section11.star\_bound\_from\_family} checks the intermediate inequality and final cancellation with that positivity hypothesis.
+\end{proof}
+
+\begin{theorem}[The star inequality]\label{thm:star}
+For admissible $D$,
+\[
+m\rem(D)\le(\log b)^2\mathcal B.
+\]
+This is \texttt{star\_inequality} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121}{\texttt{src/New/Main.lean:121}}.
+\end{theorem}
+\begin{proof}
+We apply the final comparison \texttt{Data.le\_of\_hasLogBound} to Proposition \ref{prop:residual}, exactly as at \texttt{Main.lean:145}. It absorbs the three displayed terms into $(\log b)^2\mathcal B$ using the actual scale hierarchy. This is a separate comparison, not an instance of ordinary division by $d$.
+\end{proof}
+\begin{remark}[Faithfulness]
+The source theorem is universally quantified over a parameter record and an admissible record, with no additional premise. Our displayed conclusion carries the same bound. The proof above reproduces the elementary cancellation but delegates the final scale comparison and higher-level family construction to the two numbered open dependencies below.
+\end{remark}
+
+\begin{opendep}[The final scale-magnitude comparison]\label{dep:scale}
+Supply the full \texttt{Magnitudes.lean} development used by the instance \texttt{Data.le\_of\_hasLogBound} at \texttt{Main.lean:145}, including its finite sums, logarithms and factorial terms. The ordinary cancellation above does not replace that scale comparison. It is used in the last step of Theorem \ref{thm:star}, and no independent replay of the hierarchy is claimed here.
+\end{opendep}
+
+\begin{remark}[Numerical consistency, not an admissible record]
+Take $d=2$, $H=50$, $m\rem(D)=10$, $L=18$, $n=1$, $\delta=24$, $\log b=3$ and $\mathcal B=54$. Then $h=58$ and
+\[
+d(H-3L)=-8\le dh+(d-n)(-h)+2\delta=116-58+48=106.
+\]
+The pre-absorption target is $m\rem(D)=10\le72+4x^{99}+90$. The final desired bound is $10\le(\log b)^2\mathcal B=54$. We do not assert that the larger intermediate expression $72+4x^{99}+90$ is at most $54$ without the actual scale restrictions and their final comparison.
+\end{remark}
+
+\section{The second scale and the eventual prime bound}
+\begin{definition}[Prime error and the remainder parameters]
+Let $d_0$ be prime and $M\ge1$. The \emph{prime error} is
+\[
+R_M(x)=\texttt{lambdaSum}(d_0,M,0,x)-\texttt{lambdaSum}(d_0,M,1,x)
+ -\frac{\log x}{\varphi(M)}-\Re(\texttt{logDerivMean}(d_0,M,1)),
+\]
+where $\texttt{lambdaSum}(r,y)=y^{-r}\sum_{1\le\nu\le\lfloor y\rfloor}\lambda(\nu)\nu^{r-1}$, $\lambda(\nu)=\Lambda(\nu)(1-\chi_K(\nu))$ if $\nu\equiv1\pmod M$ and $\lambda(\nu)=0$ otherwise. The logarithmic-derivative mean is the character average given explicitly at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L38}{\texttt{src/New/Endgame/PrimeError.lean:23 to 39}}. This is $R_M=\primeError(d_0,M,\cdot)$, not an absolute error.
+
+For an admissible record $D$ we retain $N_0$ and $d_0$ from its parameter record, and write
+\[
+a=D.\texttt{a},\qquad T=\#D.\texttt{thick},\qquad A=\towerDeg(D.s),
+\qquad \lambda=\frac AT.
+\]
+The \emph{thick places} are the members of \texttt{thick} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L26}{\texttt{src/New/Data/AdmissibleData.lean:26}}. The identity $\#D.\texttt{tops}=A$ is \texttt{Parameters.card\_placeClass\_eq} at \texttt{Different.lean:174}.
+\end{definition}
+
+\begin{lemma}[The exact prime-error identity]\label{lem:prime-error}
+Suppose the admissible record has the values $m$, $a$ and $T$ above and $D.x_1=e^v$. Then
+\[
+\rem(D)=a\bigl(T(R_{N_0}(x)-R_{N_0}(e^v))+AR_1(e^v)\bigr)
+\]
+and
+\[
+R_{N_0}(x)=\frac{m\rem(D)}{maT}
+ +\left(R_{N_0}(e^v)-\lambda R_1(e^v)\right).
+\]
+The first display is \texttt{Data.remainder\_eq} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L86}{\texttt{src/New/Endgame/ShortAndEnough.lean:86}}.
+\end{lemma}
+\begin{proof}
+The first display is the cited source identity after replacing $\#D.\texttt{tops}$ by $A$ and $x_1$ by $e^v$. The source's lower-logarithm interface gives $m>0$, $a>0$ and $T>0$, so $maT$ is nonzero. We divide the first display by $maT$ and rearrange. The factor shared by the two second-scale terms is $R_{N_0}(e^v)-(A/T)R_1(e^v)$, with its sign as shown. \texttt{Section11.prime\_error\_identity} checks this field calculation, including multiplication and division by the whole denominator, rather than cancelling $m$ alone.
+\end{proof}
+
+\begin{definition}[The polar window]
+A \emph{polar} function, with its residue function, satisfies the measurability, exponential growth, Laplace-continuation and punctured-residue conditions in \texttt{IsPolar} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L34}{\texttt{src/Lib/Analytic/Landau/PolarLandau.lean:34}}. For polar $E,E'$, for all sufficiently large $t$ and every $X\in[0,e^t]$, some $u\in[t,t^2]$ satisfies
+\[
+E(u)-XE'(u)\le e^{-t}.
+\]
+This is \texttt{IsPolar.exists\_window\_sub\_mul\_le}, recorded at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L73}{\texttt{OneSidedCriterion.lean:73}}.
+\end{definition}
+
+\begin{definition}[Replacing only the second logarithmic scale]\label{def:window}
+Take $t=10^6\log x$ and apply the polar window to $E=R_{N_0}$, $E'=R_1$ and $X=\lambda$. The source supplies $\lambda\in[0,e^t]$, a point $u\in[t,t^2]$ with $u\le D.\mathrm{logX}_1$, and the inequality
+\[
+R_{N_0}(e^u)-\lambda R_1(e^u)\le e^{-t}.
+\]
+Define $D'$ by changing only $\mathrm{logX}_1$ in $D$ to $u$, with the scale proof transported as at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L159}{\texttt{src/New/Main.lean:159}}. Then $D'.x=D.x=x$, $D'.x_1=e^u$, while $m$, $a$, $T$, $A$, $\log b$ and $\mathcal B$ are unchanged. No new admissible data are constructed from an unrelated collection of fields.
+\end{definition}
+
+\begin{opendep}[Polar moments and the record change]\label{dep:window}
+Supply the integrability, differentiation and moment estimates proving \texttt{IsPolar.exists\_window\_sub\_mul\_le}, together with polarity of the two prime-error functions. Supply also the exact proof that $\lambda$ belongs to the allowed window and that replacing $\mathrm{logX}_1$ preserves every scale field. These inputs are used in Definition \ref{def:window} and Proposition \ref{prop:window}; an algebraic fraction identity alone does not establish them.
+\end{opendep}
+
+\begin{proposition}[Transport to the good window]\label{prop:window}
+The record $D'$ satisfies
+\[
+R_{N_0}(x)\le\frac{(\log b)^2\mathcal B}{maT}+e^{-10^6\log x}.
+\]
+\end{proposition}
+\begin{proof}
+We apply Lemma \ref{lem:prime-error} at $D'$. It gives the equality
+\[
+R_{N_0}(x)=\frac{m\rem(D')}{maT}
+ +\left(R_{N_0}(e^u)-\lambda R_1(e^u)\right).
+\]
+Theorem \ref{thm:star} bounds the first summand by $(\log b)^2\mathcal B/(maT)$, where division preserves the inequality because $maT>0$. Definition \ref{def:window} bounds the second by $e^{-t}=e^{-10^6\log x}$. Adding these two bounds gives the result. The numerator is $(\log b)^2\mathcal B$, not $L^2\mathcal B$, and the window term has not been given an absolute value.
+\end{proof}
+
+\begin{opendep}[Scale normalization and compact replay]\label{dep:replay}
+Supply the comparisons behind the source's intermediate bound $\varphi(N_0)(\log b)^6/\sqrt x$, the absorption of the residual window and their combination with $\log\log b=\varepsilon\log x$, equivalently $\log b=x^\varepsilon$ for positive $x$, including the fixed-parameter bound. These inputs are used in Theorem \ref{thm:one-sided}. A full compact Lean 4.35.0 build, a replay of the cited hierarchy and main-declaration axiom reports remain unperformed.
+\end{opendep}
+
+\begin{theorem}[The eventual one-sided estimate]\label{thm:one-sided}
+For parameter record $P$ with $0<\varepsilon/6$ and $\varepsilon<1/100$,
+\[
+R_{N_0}(x)\le x^{8\varepsilon-1/2}
+\]
+eventually in $x$, using the real-power convention. This is \texttt{eventually\_primeError\_le\_rpow} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L149}{\texttt{src/New/Main.lean:149}}.
+\end{theorem}
+\begin{proof}
+The source's admissible-data construction supplies the records to which Proposition \ref{prop:window} applies. With $\mathcal B=fa(\log b)^3$ and $f=\varphi(N_0)A$, the first term is
+\[
+\frac{(\log b)^2\mathcal B}{maT}=\varphi(N_0)\frac AT\frac{(\log b)^5}{m}.
+\]
+The scale hierarchy gives $A/T\le\log b$ and $m\ge\sqrt x$, hence the intermediate bound $\varphi(N_0)(\log b)^6/\sqrt x$. The source combines this and $e^{-10^6\log x}$ with $\log\log b=\varepsilon\log x$ using \texttt{Data.le\_of\_hasLogBound}. For positive $x$, the real-power definition converts $\exp(\varepsilon\log x)$ to $x^\varepsilon$, so the desired exponent is $8\varepsilon-1/2$. Open dependency \ref{dep:replay} records the unexpanded scale input. The companion only checks the independent exponential identity
+\[
+(e^v)^{\beta-1}=e^{(\beta-1)v}
+\]
+as \texttt{Section11.exponential\_substitution}. No lower or two-sided prime-error estimate is asserted.
+\end{proof}
+\begin{remark}[Faithfulness]
+The hypothesis in Lean is the conjunction $0<\varepsilon/6$ and $\varepsilon<1/100$, which we preserve rather than replace by an unsupported larger range. The exponent $8\varepsilon+2^{-1}-1$ equals $8\varepsilon-1/2$. Our proof identifies the exact source steps; the source declaration itself is not imported by the local companion.
+\end{remark}
+
+\begin{remark}[Parameter normalization for the next section]
+At $\Re\rho>1/2$, the final argument sets
+\[
+\varepsilon=\frac{\min(\Re\rho,1)-1/2}{51},\qquad N_0=18480q,\qquad a_0=9240q-1.
+\]
+At $\Re\rho=4/5$, \texttt{Section11.rho\_epsilon\_model} verifies $\varepsilon=1/170$, $0<\varepsilon<1/100$ and $8\varepsilon+1/2=93/170<4/5$. \texttt{Section11.unit\_class\_squared} proves $(a_0)^2=1$ in $\mathbb Z/18480q\mathbb Z$. These are residue-class calculations, not statements about the modulus of a complex scalar.
+\end{remark}
+
+\begin{remark}[Source locations and proof scope]
+The main inequality is at \texttt{deliver/phase7/paper.pdf}, pp. 155 to 164, and the one-sided continuation begins at p. 164. Those reports are documentary self-review and are not additional proof authority. The present companion checks seven theorems and one definition under Lean 4.33.1. Their reports contain only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. They do not import the compact Lean 4.35.0 project, and they do not establish the four open dependencies.
+\end{remark}
+\end{document}
