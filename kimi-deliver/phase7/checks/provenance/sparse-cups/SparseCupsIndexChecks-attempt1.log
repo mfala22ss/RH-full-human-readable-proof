@@ -1,0 +1,63 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checks/SparseCupsIndexChecks.lean:22:4: error: `simp` made no progress
+checks/SparseCupsIndexChecks.lean:35:6: error: Application type mismatch: The argument
+  hmin (a + J.succ) ⟨?m.97, ?m.98⟩ (propagate_thick_free F hth i a (hmin a ⟨a₀, ha⟩) ta)
+has type
+  False
+but is expected to have type
+  ¬a + J + 1 < l
+in the application
+  LE.le.eq_of_not_lt (not_lt.mp fun e => hl (l - a) ?m.84 ?m.85 ?m.86)
+    (hmin (a + J.succ) ⟨?m.97, ?m.98⟩ (propagate_thick_free F hth i a (hmin a ⟨a₀, ha⟩) ta))
+checks/SparseCupsIndexChecks.lean:34:10: error: Type mismatch: After simplification, term
+  ta
+ has type
+  T (sb F i a)
+but is expected to have type
+  T ((F ^ (l - a)) (sb F i l))
+checks/SparseCupsIndexChecks.lean:35:28: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 1
+  b ≥ 0
+  b - c ≥ 1
+  b - c - d ≤ 1
+where
+ b := ↑l
+ c := ↑a
+ d := ↑J
+checks/SparseCupsIndexChecks.lean:44:31: error: invalid occurrence of `·` notation, it must be surrounded by parentheses (e.g. `(· + 1)`)
+checks/SparseCupsIndexChecks.lean:43:21: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+checks/SparseCupsIndexChecks.lean:43:52: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 1
+  a - b ≤ 0
+where
+ a := ↑n
+ b := ↑J
+checks/SparseCupsIndexChecks.lean:44:61: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 1
+  a - b ≤ 0
+where
+ a := ↑n
+ b := ↑J
+checks/SparseCupsIndexChecks.lean:45:10: error: Tactic `assumption` failed
+
+ι : Type u_1
+F : Equiv.Perm ι
+T : ι → Prop
+J : ℕ
+hth : ∀ (i : ι), ∀ s ∈ Icc 1 J, ∀ t ∈ Icc 1 J, T i → T ((F ^ s) i) → ¬T ((F ^ (s + t)) i)
+i : ι
+h : ¬∃ l ∈ Set.Ioc 0 (2 * J + 1), TF F T J (sb F i l)
+n : ℕ
+x✝ : n ≥ 1
+hn : n ≤ J
+t : T ((F ^ n) (sb F i (J + 1)))
+⊢ T (sb F (sorry ()) (J + 1 - n))
+
+EXIT_STATUS=1

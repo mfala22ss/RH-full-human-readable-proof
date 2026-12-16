@@ -1,0 +1,16 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+FitChecks.lean:41:35: error: unsolved goals
+T : Finset ℕ
+v w x g lam : ℕ → ℝ
+h2 f m k b1 : ℝ
+⊢ ∑ x_1 ∈ T, (h2 ^ 27 * v x_1 * log ↑x_1 + h2 ^ 27 * w x_1 * log ↑x_1 + h2 ^ 27 * x x_1 * log ↑x_1) +
+      ∑ x ∈ T, (f * m * k⁻¹ * b1 * g x * log ↑x * 4000000 + f * m * k⁻¹ * lam x * log ↑x * 4000000) =
+    ∑ x ∈ T, h2 ^ 27 * v x * log ↑x + ∑ x ∈ T, h2 ^ 27 * w x * log ↑x + ∑ x_1 ∈ T, h2 ^ 27 * x x_1 * log ↑x_1 +
+        ∑ x ∈ T, f * m * k⁻¹ * b1 * g x * log ↑x * 4000000 +
+      ∑ x ∈ T, f * m * k⁻¹ * lam x * log ↑x * 4000000

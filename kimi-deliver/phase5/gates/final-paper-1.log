@@ -1,0 +1,1938 @@
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 15 June 2025. Version 4.87.
+Latexmk: applying rule 'xelatex'...
+Rule 'xelatex':  Reasons for rerun
+Changed files or newly in use/created:
+  ../blueprint/simplified-spine.pdf
+  rh-grh-readable-proof.tex
+Category 'changed_user':
+  ../blueprint/simplified-spine.pdf
+  rh-grh-readable-proof.tex
+
+------------
+Run number 1 of rule 'xelatex'
+------------
+------------
+Running 'xelatex -no-pdf -interaction=nonstopmode -halt-on-error -recorder -output-directory="build-phase5"  "rh-grh-readable-proof.tex"'
+------------
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025/Debian) (preloaded format=xelatex)
+ restricted \write18 enabled.
+entering extended mode
+(./rh-grh-readable-proof.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/jknapltx/mathrsfs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/xetex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hxetex.def
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/unicode-math/unicode-math.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-xetex.def))
+(/usr/share/texlive/texmf-dist/tex/latex/unicode-math/unicode-math-xetex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec-xetex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fix-cm.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/ts1enc.def))
+(/usr/share/texlive/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex)))
+(build-phase5/rh-grh-readable-proof.aux)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/jknapltx/ursfs.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(build-phase5/rh-grh-readable-proof.out)
+(build-phase5/rh-grh-readable-proof.out)
+(build-phase5/rh-grh-readable-proof.toc) [1]
+Underfull \hbox (badness 10000) in paragraph at lines 45--45
+[]|\TU/lmr/m/n/10 The Prove2Me
+
+Underfull \hbox (badness 5008) in paragraph at lines 45--45
+[]|\TU/lmr/m/n/10 This paper and
+
+Underfull \hbox (badness 10000) in alignment at lines 45--45
+[][][] 
+
+Overfull \hbox (13.99994pt too wide) in paragraph at lines 45--46
+[][] 
+[2]
+Underfull \hbox (badness 4621) in paragraph at lines 69--69
+[]|\TU/lmr/m/n/10 Family from
+
+Underfull \hbox (badness 10000) in paragraph at lines 69--69
+[]|\TU/lmr/m/n/10 Final ana-
+
+Underfull \hbox (badness 10000) in alignment at lines 69--69
+[][] 
+
+Overfull \hbox (13.99994pt too wide) in paragraph at lines 69--70
+[][] 
+
+Overfull \hbox (12.88087pt too wide) in paragraph at lines 71--72
+ []\TU/lmr/m/n/10 Three statuses, not three kinds of truth.[] \TU/lmr/bx/n/10 P
+roved \TU/lmr/m/n/10 means the formal Lean statement has been accepted by Lean/
+Mathlib
+[3] [4] [5] [6] [7]
+Overfull \hbox (5.8328pt too wide) in paragraph at lines 126--129
+[][]\TU/lmr/bx/n/10 Theorem 5.1 \TU/lmr/m/n/10 (Simultaneous progression-free s
+ets (ch1-behrend))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] [
+] [][][] [] [][][][] [] [][][][][][][][][] []
+
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 138--139
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (1.65532pt too wide) in paragraph at lines 168--171
+[][]\TU/lmr/bx/n/10 Theorem 5.2 \TU/lmr/m/n/10 (Class-group pigeonhole (ch1-cla
+ss-group))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] [] [][][]
+ [] [][][][] [] [][][][][][][][][] [] [][][][] []
+[8]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 179--180
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (4.14862pt too wide) in paragraph at lines 180--181
+[]$[][][][][][] [] [][][] [] [][][][][][][][][]$\TU/lmr/m/it/10 , whose declara
+tion and hypotheses are at $[][][] [] [][][] [] [][][][] [] [][][][][][][][][] 
+[] [][][][] []
+
+Overfull \hbox (4.0633pt too wide) in paragraph at lines 209--212
+[][]\TU/lmr/bx/n/10 Theorem 5.3 \TU/lmr/m/n/10 (Residue classes of thick places
+ (ch1-place-thick))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] 
+[] [][][] [] [][][][] [] [][][][][][][][][][] []
+
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 220--221
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (4.14862pt too wide) in paragraph at lines 221--222
+[]$[][][][] [] [][][][][][][][][][] [] [][] [] [][][][][]$\TU/lmr/m/it/10 , who
+se declaration and hypotheses are at $[][][] [] [][][] [] [][][][] [] [][][][][
+][][][][][] []
+[9]
+Overfull \hbox (53.13686pt too wide) in paragraph at lines 250--253
+[][]\TU/lmr/bx/n/10 Theorem 5.4 \TU/lmr/m/n/10 (The level-prime height estimate
+ (ch1-height-row))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] [
+] [][][] [] [][][][][][][] [] [][][][][][][][][][][][][][] []
+
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 261--262
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (22.21014pt too wide) in paragraph at lines 262--263
+[]$[][][][] [] [][][][][][][][][][][][] [] [][]$\TU/lmr/m/it/10 , whose declara
+tion and hypotheses are at $[][][] [] [][][] [] [][][][][][][] [] [][][][][][][
+][][][][][][][] []
+[10]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 302--303
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+[11]
+Overfull \hbox (37.86627pt too wide) in paragraph at lines 332--335
+[][]\TU/lmr/bx/n/10 Theorem 5.6 \TU/lmr/m/n/10 (A zero-free quadratic twist (ch
+1-quad-twist))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] [] []
+[][] [] [][][][][][][][] [] [][][][][][][][][][][][][][] []
+
+Overfull \hbox (25.12048pt too wide) in paragraph at lines 343--344
+[]$[][][][][][] [] [][][][][][][] [] [][][][][][][][][] [] [][] [] [][][][]$\TU
+/lmr/m/it/10 , at $[][][] [] [][][] [] [][][][][][][][] [] [][][][][][][][][][]
+[][][][] [] [][][][][][][][][][][][][] []
+
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 344--345
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (10.16913pt too wide) in paragraph at lines 345--346
+[]$[][][][][][] [] [][][][][][][] [] [][][][][][][][][] [] [][] [] [][][][]$\TU
+/lmr/m/it/10 , whose declaration and hypotheses are at $[][][] [] [][][] [] [][
+][][][][][][] []
+
+Overfull \hbox (4.76338pt too wide) in paragraph at lines 374--376
+\TU/lmr/m/it/10 where $[]$ is the Mellin transform. $[][][][][][] [] [][][][][]
+[][][][][][][][][][][] [] [][][] [] [][][][][][][]$ ($[][][][][][][][][][][] []
+ [][][][] [] [][][][][][]$)
+[12] [13] [14] [15] [16] [17] [18] [19] [20] [21] [22] [23]
+Overfull \hbox (38.69838pt too wide) in paragraph at lines 1102--1105
+[][]\TU/lmr/bx/n/10 Theorem 5.9 \TU/lmr/m/n/10 (The polar window lemma (spine-w
+indow))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] [] [][][] []
+ [][][][][][][] [] [][][][][][][][][][][][][][][][][] []
+[24] [25] [26] [27] [28]
+Overfull \hbox (40.82762pt too wide) in paragraph at lines 1365--1366
+ []\TU/lmr/m/n/10 4.1 Select the good quadratic twist.[] \TU/lmr/m/it/10 For th
+e fixed target $[]$, $[][][][][][] [] [][][][][][][] [] [][][][][][][][][] [] [
+][] [] [][][][]$ at $[][][][][][][][][][][][][] []
+[29] [30]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 1468--1469
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (34.25116pt too wide) in paragraph at lines 1469--1470
+[]$[][][][][][] [] [][][][][][][]$\TU/lmr/m/it/10 , whose declaration and hypot
+heses are at $[][][] [] [][][] [] [][][][] [] [][][][][][][][][][][] [] [][][][
+][][][][][][][][][] []
+[31]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 1513--1514
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (37.25218pt too wide) in paragraph at lines 1522--1523
+\TU/lmr/m/it/10 ($[][][][][][][][][] [] [][][][] [] [][]$) and the substitution
+ error bound from $[][][][][] [] [][][] [] [][][] [] [][] [] [][][][][][][][][]
+[][][][][][]$ ($[][][][][][][][][] []
+
+Overfull \hbox (19.12775pt too wide) in paragraph at lines 1522--1523
+[][][][][][][][]$\TU/lmr/m/it/10 ). Applying $[][][][][][][][] [] [][][][][]$ (
+$[][][][][][][][][] [] [][][][] [] [][][][][][]$) gives $[] [][][][][] [] [] []
+$ with $[] [] [][][][] [][]$;
+[32]
+Overfull \hbox (29.68001pt too wide) in paragraph at lines 1569--1570
+[]\TU/lmr/bx/it/10 6. Worked example (toy sizes, computed in code). \TU/DejaVuS
+ansMono(0)/m/it/10 r=4, e=2, l=3, and log(bigOmega/gProduct)=log
+
+Overfull \hbox (7.36533pt too wide) in paragraph at lines 1588--1591
+[][]\TU/lmr/bx/n/10 Theorem 6.4 \TU/lmr/m/n/10 (One-sided Poisson induction (ch
+2-poisson))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] [] [][][
+] [] [][][][][][][] [] [][][][][][][][][][][] []
+[33]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 1599--1600
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (34.25116pt too wide) in paragraph at lines 1600--1601
+[]$[][][][][][][] [] [][][] [] [][][][][] [] [][][][][][][]$\TU/lmr/m/it/10 , w
+hose declaration and hypotheses are at $[][][] [] [][][] [] [][][][][][][] [] [
+][][][][][][][][][][] []
+
+Overfull \hbox (4.60922pt too wide) in paragraph at lines 1629--1632
+[][]\TU/lmr/bx/n/10 Theorem 6.5 \TU/lmr/m/n/10 (The crude main-height and remai
+nder bound (spine-crude))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[
+][][] [] [][][] [] [][][][][][][] []
+
+Overfull \hbox (1.03845pt too wide) in paragraph at lines 1639--1640
+[]$[][][][] [] [][][] [] [][][][][][][][][][] [] [][][] [] [][][][][][][][][] [
+] [][]$\TU/lmr/m/it/10 , at $[][][] [] [][][] [] [][][][][][][] [] [][][][][][]
+[][][][][][][][] [] [][][][] [] [][]$ 
+
+Overfull \hbox (6.10931pt too wide) in paragraph at lines 1648--1649
+\TU/lmr/m/n/10 Architecture credit: \TU/lmr/m/it/10 Alpöge with Claude, in the 
+source docstrings: The ”Prime sums” paragraph assigns $[][][][][][][][][] []
+[34]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 1682--1683
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (28.23065pt too wide) in paragraph at lines 1683--1684
+[]$[][][][] [] [][] [] [][][][][][][][][][][]$\TU/lmr/m/it/10 , whose declarati
+on and hypotheses are at $[][][] [] [][][] [] [][][][][][][] [] [][][][][][][][
+][][][][][][][][] []
+[35]
+Overfull \hbox (39.20685pt too wide) in paragraph at lines 1714--1717
+[][]\TU/lmr/bx/n/10 Theorem 6.7 \TU/lmr/m/n/10 (Short ramified columns span (ch
+2-short-span))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] [] []
+[][] [] [][][][][][][] [] [][][][][][][][][][][][][][] []
+
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 1725--1726
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+[36]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 1766--1767
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+[37] [38]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 1854--1855
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (22.21014pt too wide) in paragraph at lines 1855--1856
+[]$[][][][][][][] [] [][][][][][] [] [][][][][][][][][] [] [][]$\TU/lmr/m/it/10
+ , whose declaration and hypotheses are at $[][][] [] [][][] [] [][][][][][][] 
+[] [][][][][][][] []
+
+Overfull \hbox (29.58412pt too wide) in paragraph at lines 1867--1869
+ []\TU/lmr/m/n/10 3.1 The two weighted-energy splits ($[][][][][][][][][][][] [
+] [][][][] [] [][][][][][][][]$).[] \TU/lmr/m/it/10 For every $[] [] []$, $[][]
+[][][][] [] [][][] [] [][]$ ($[][][][][][][][][] []
+
+Overfull \hbox (18.96542pt too wide) in paragraph at lines 1903--1907
+[][][][][] [] [][][][][]$ \TU/lmr/m/it/10 ($[][][][][][][][][][][] [] [][][][] 
+[] [][][][][][][][]$), with exactly assumptions 1-4 above, yields $[][] [] [] [
+] [][][][][][][][] []
+[39] [40] [41]
+Overfull \hbox (9.66325pt too wide) in paragraph at lines 2153--2154
+ []\TU/lmr/m/n/10 1. Packet hypotheses at $[][][][][][][] [] [][][][] [] [][][]
+[][][][][]$.[] \TU/lmr/m/it/10 The block decomposition $[][][][][][] [] [][][][
+][][] [] [][][][][][][][][][][][][][]$
+[42] [43] [44]
+Overfull \hbox (5.57994pt too wide) in paragraph at lines 2286--2287
+\TU/lmr/bx/it/10 Source faithfulness (CHECKED). \TU/lmr/m/it/10 CHECKED (self-r
+eview). CrudeEnergy.lean:180-191 and Moments.lean:105-
+
+Overfull \hbox (2.84685pt too wide) in paragraph at lines 2294--2297
+[][]\TU/lmr/bx/n/10 Theorem 6.11 \TU/lmr/m/n/10 (Theorem B: enough forms (spine
+-B))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] [] [][][] [] []
+[][][][][][] [] [][][][][][][][][][][][][][] []
+
+Underfull \vbox (badness 2302) has occurred while \output is active [45]
+[46] [47]
+Overfull \hbox (39.47786pt too wide) in paragraph at lines 2383--2386
+[][]\TU/lmr/bx/n/10 Theorem 7.1 \TU/lmr/m/n/10 (Exchange of theta integrals (ch
+3-exchange))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] [] [][]
+[] [] [][][][][][][][] [] [][][][][][][][][][][][][][][] []
+
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 2395--2396
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (10.16913pt too wide) in paragraph at lines 2396--2397
+[]$[][][][][][][][] [] [][][][][][][]$\TU/lmr/m/it/10 , whose declaration and h
+ypotheses are at $[][][] [] [][][] [] [][][][][][][][] [] [][][][][][][][][][][
+][][][][] []
+[48]
+Overfull \hbox (24.35625pt too wide) in paragraph at lines 2455--2456
+\TU/lmr/m/it/10 row datum is obtained by completing a row matrix to a square ma
+trix by $[]$ ($[][][] [] [][][][] [] [][][][][][][][] [] [][][][][][][][][][][]
+[][][][] []
+
+Overfull \hbox (2.62585pt too wide) in paragraph at lines 2481--2482
+\TU/lmr/m/it/10 over $[][] [] [][]$ for $[][][][][][][][][][][][][][][]$, inclu
+ding determinant and idele-absolute-value factors ($[][][][][][][][][][][][][][
+][] []
+
+Overfull \hbox (1.1173pt too wide) in paragraph at lines 2488--2490
+\TU/lmr/m/it/10 The composite-slice identities $[][][][][] [] [][][][] [] [][][
+][][]$ and $[][][][][] [] [][][][] [] [][][][]$ ($[][][][][][][][][][][][][][] 
+[] [][][][] [] [][][][][][]$)
+
+Overfull \hbox (27.62546pt too wide) in paragraph at lines 2488--2490
+\TU/lmr/m/it/10 and (3.4) identify the transported real datum on the small side
+ with $[][][][]$. This is the content of $[][][][][][][][][][][][][][] []
+[49]
+Overfull \hbox (32.05304pt too wide) in paragraph at lines 2528--2530
+[]\TU/lmr/m/it/10 Because $[]$ is an integral unit and $[][]$ is tame, $[][][][
+][][][][][][][][][] [] [][][][] [] [][] [] [][][]$ gives $[][][][][][][] [] []$
+ ($[][][][][][][][][][][][][][][] []
+[50]
+Overfull \hbox (46.05066pt too wide) in paragraph at lines 2554--2555
+ \TU/lmr/m/it/10 • $[] [] [][][]$ is the identity on matrices and an isomorphis
+m $[][][][] [][] [] [][][][] [][][]$ ($[][][] [] [][][][][][] [] [][][][] [] []
+[][][][][][][][][][][][][][] []
+[51] [52]
+Overfull \hbox (7.86421pt too wide) in paragraph at lines 2701--2710
+[]\TU/lmr/m/it/10 is \TU/DejaVuSansMono(0)/m/it/10 rankTwist_eq_mul_of_splittin
+g D \TU/lmr/m/it/10 ($[][][] [] [][][][][][][][][][] [] [][][][][] [] [][][][][
+][][][][][][][][][][][][][][][][] [] [][][][] []
+
+Overfull \hbox (11.51457pt too wide) in paragraph at lines 2701--2710
+\TU/lmr/m/it/10 modulus: base change is a circle-valued Hecke character ($[][][
+] [] [][][][][][][][][][] [] [][][][][][][][][][][][][][] [] [][][][][][][][][]
+[][][][] []
+
+Overfull \hbox (11.96909pt too wide) in paragraph at lines 2713--2715
+ []\TU/lmr/m/n/10 2.2 The real theta functional.[] \TU/lmr/m/it/10 For a real v
+ector $[]$ and a finite vector $[]$, abbreviate the definition at $[][][][][][]
+[][][][][][][][][] []
+[53]
+Overfull \hbox (76.35155pt too wide) in paragraph at lines 2874--2882
+[]\TU/lmr/m/it/10 These are just $[][][][][][][][][][]$ and $[][][][][][][][][]
+[]$ unfolded using $[][][][][][][][][][][][][][][][][] [] [][][][] [] [][][][][
+][]$, $[][][][][][][][][][][][][][][][][][] []
+[54]
+Overfull \hbox (25.56728pt too wide) in paragraph at lines 2907--2915
+\TU/DejaVuSansMono(0)/m/it/10 (.inr ..)\TU/lmr/m/it/10 . The stage-unfolding le
+mma $[][][][][][] [] [][][][][][][][] [] [][][][][][] [] [][] [] [][][]$ ($[][]
+[] [] [][][][][][] [] [][][][][][][][][][][][][][][] []
+
+Overfull \hbox (18.38708pt too wide) in paragraph at lines 2988--2992
+[]$[][][][][][][][][][][][][][][][][] [] [][][][][] [] [][][][][][][][][][][] [
+] [][] [] [][][][]$ \TU/lmr/m/it/10 ($[][][] [] [][][][][][][][] [] [][][][][][
+][][][][][][][][][][][][][][] [] [][][][] []
+[55]
+Overfull \hbox (49.77364pt too wide) detected at line 3014
+[][]  [] [][] [][] [][]  [][][][] [][] [][][][][][] []
+
+Overfull \hbox (16.40546pt too wide) in paragraph at lines 3044--3049
+[]\TU/lmr/m/it/10 See $[][][][][][][][][][][][][][][] [] [][][][] [] [][][][][]
+[][][]$ and the exact implication at $[][][][][][][][][][][][][][][][][][] [] [
+][][][] [] [][][][][][][][]$.
+
+Overfull \hbox (11.34308pt too wide) in paragraph at lines 3104--3108
+\TU/lmr/bx/it/10 5. Real pair action. \TU/lmr/m/it/10 Lines 172-173 apply $[][]
+[][][][][][] [] [][][][][][][][][][] [] [][][][][]$ ($[][][] [] [][][][] [] [][
+][][][][][][] [] [][][][][][][][] []
+[56]
+Overfull \hbox (9.7381pt too wide) in paragraph at lines 3134--3140
+\TU/lmr/m/it/10 by the $[][][][]$ call at line 176. Hence the inverse of the la
+rge $[][][][][][][][][]$ value in (3.7) contributes $[][][][] [][][][][] [][][]
+$:
+[57]
+Overfull \hbox (41.26378pt too wide) in paragraph at lines 3292--3338
+\TU/lmr/m/it/10 variable | $[][][][][][][][][][][][][][][] [] [][][][] [] [][][
+][][][]$ | Background for the m2 period, not assumed here | | $[][][][][][][][]
+[][][][][][][][][][][]$
+
+Overfull \hbox (50.5446pt too wide) in paragraph at lines 3292--3338
+\TU/lmr/m/it/10 difference reduction | $[][][][][][][][][][][][][][][] [] [][][
+][] [] [][][][][][][][]$ | Step 2 | | Large/small standard orbit data | $[][][]
+[][][][][][][][][][][][] []
+
+Overfull \hbox (13.36887pt too wide) in paragraph at lines 3292--3338
+\TU/lmr/m/it/10 character factor | | $[][][][][][][][][]$ expansion and $[][][]
+[][][][][][][] [] [][][][][][][][][]$ | $[][][] [] [][][][][][][][][][] [] [][]
+[][][][][][][][][][][][] []
+
+Overfull \hbox (4.76494pt too wide) in paragraph at lines 3292--3338
+[][][][][][][][][][][][][] [] [][][][] [] [][][][][][]$\TU/lmr/m/it/10 ; $[][][
+] [] [][][][][][][][][][] [] [][][][][][][][][][][][][][] [] [][][][][][][][][]
+[][][][][][][][] [] [][][][] [] [][][][][][]$
+
+Overfull \hbox (65.11658pt too wide) in paragraph at lines 3292--3338
+\TU/lmr/m/it/10 | (3.9a), base-change cancellation | | Global finite-character 
+quotient | $[][][] [] [][][][] [] [][][][][][][][][][] [] [][][][][][][][][][][
+][][][][][][][][][][][][] []
+
+Overfull \hbox (22.1042pt too wide) in paragraph at lines 3292--3338
+[][][][] [] [][][][][][]$ \TU/lmr/m/it/10 | (3.12) | | Negative-sign count | $[
+][][] [] [][][][][][][][][][][][][][] [] [][][][][][][][][][][][][][] [] [][][]
+[][][][][][][][][][][][][][][] []
+[58] [59]
+Overfull \hbox (28.98465pt too wide) in paragraph at lines 3372--3374
+[]\TU/lmr/m/it/10 SHA-256 of the checked file: $[][][][][][][][][][][][][][][][
+][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][]
+[][][][][][][][][]$. 
+
+Overfull \hbox (9.37589pt too wide) in paragraph at lines 3433--3434
+[]\TU/lmr/m/it/10 There is no intermediate choice depending on a tame character
+ before the choice of $[][] [][]$. Expanding $[][][][][][][][][][][]$
+
+Underfull \vbox (badness 1067) has occurred while \output is active [60]
+Overfull \hbox (2.29802pt too wide) in paragraph at lines 3471--3474
+\TU/lmr/m/it/10 where $[]$ applies $[] [] [][][][][]$ at every infinite place (
+$[][][] [] [][][][] [] [][][][][][][][] [] [][][][][][][][] [] [][][][] [] [][]
+[][][][]$).
+[61]
+Overfull \hbox (47.40712pt too wide) in paragraph at lines 3515--3516
+\TU/lmr/bx/it/10 1. $[][][][][][][][] [] [][][][][][][][][][]$ \TU/lmr/m/it/10 
+expresses the zero term of an integrated datum using its real zero slice ($[][]
+[][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (25.08899pt too wide) in paragraph at lines 3518--3520
+\TU/lmr/m/it/10 ($[][][] [] [][][][] [] [][][][][][][][] [] [][][][][][][][][][
+][][][] [] [][][][] [] [][][][][][][][]$). This is the two uses of $[][][][] []
+ [][][][][][][][][] [] [][][][][][][][] []
+[62]
+Overfull \hbox (4.40892pt too wide) in paragraph at lines 3522--3523
+\TU/lmr/bx/it/10 5. $[][][][][][][][][]$ \TU/lmr/m/it/10 is measure preserving,
+ so its integral is the real-finite product integral ($[][][] [] [][][][] [] []
+[][][][][][][][][][][] []
+
+Overfull \hbox (33.56892pt too wide) in paragraph at lines 3548--3549
+\TU/lmr/m/it/10 bourhood, $[] [] [] [] []$, and $[][][][][] [] []$ ($[][][][][]
+[]$; $[][][][][][][] [] [][][][][][][][] [] [][][][][][][][] [] [][][][][][][][
+][][][][] [] [][][][][][][][][][][][][][][] []
+[63] [64] [65]
+Overfull \hbox (15.3782pt too wide) in paragraph at lines 3693--3695
+\TU/lmr/m/it/10 where $[]$ is the small $[][][][][][][][][][][][][][][]$ on $[]
+[] [][] [][] [][][] [][]$ with twists $[][][] [][]$, and $[]$ is the standard f
+inite $[][][][][][][][][][][]$.
+
+Overfull \hbox (40.95811pt too wide) in paragraph at lines 3703--3704
+ []\TU/lmr/m/n/10 3.10 The quotient integral and the remaining scalar identity 
+($[][][][][][][][] [] [][][][] [] [][][][][][][][]$).[] \TU/lmr/m/it/10 By defi
+nition, $[][][][][][][][][][][][][]$
+
+Overfull \hbox (1.35907pt too wide) in paragraph at lines 3703--3704
+\TU/lmr/m/it/10 is the integral of $[][][][][][][][][]$ over $[] [] [][][][][][
+][][][][][]$ ($[][][] [] [][][][][][][][][][] [] [][][][][][][][][][][][][][] [
+] [][][][][][][][][][][][][] []
+[66]
+Overfull \hbox (2.41684pt too wide) in paragraph at lines 3715--3716
+\TU/lmr/bx/it/10 1. \TU/lmr/m/it/10 By $[][][][][][][] [] [][][][][][][][][] []
+ [][][][][][][][][][] [] [][][][][] [] [][][]$ ($[][][] [] [][][][][][][][][][]
+ [] [][][][][][] [] [][][][][][][][][][][][][][][][] []
+[67]
+Overfull \hbox (42.67604pt too wide) in paragraph at lines 3754--3798
+[][][][][][] [][] [][][][][][] [][] [][][][][][][][]$ \TU/lmr/m/it/10 | | Smoot
+h global extension near a point | $[][][] [] [][][][][][][] [] [][][][][][][][]
+[][][][][] [] [][][][][][][][][][][][][][] []
+
+Overfull \hbox (21.17038pt too wide) in paragraph at lines 3754--3798
+[][][][][][]$ \TU/lmr/m/it/10 | | Real sign representation and $[][][][] [] [][
+][] [] [][][][]$ | $[][][] [] [][][][][][][][][][] [] [][][][][][][][][][][][][
+][] [] [][][][][][][][][][][][][] []
+
+Overfull \hbox (76.76547pt too wide) in paragraph at lines 3754--3798
+[][][][][][][][] [] [][][][][][][][][][][][][] [] [][][][] [] [][][][][][][][]$
+ \TU/lmr/m/it/10 | | Zero term of integrated data | $[][][] [] [][][][] [] [][]
+[][][][][][] [] [][][][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (66.75081pt too wide) in paragraph at lines 3754--3798
+[][][][] [] [][][][][][] [][] [][][][][][]$ \TU/lmr/m/it/10 | | $[][][][][][][]
+[][][][][][]$ and $[][][][][][][][][]$ normalization | $[][][] [] [][][][] [] [
+][][][][][][][][][][][] [] [][][][][][][][][][][][][][][] []
+
+Overfull \hbox (46.74245pt too wide) in paragraph at lines 3754--3798
+[][][][] [] [][][][][][][][]$\TU/lmr/m/it/10 ; $[][][] [] [][][][] [] [][][][][
+][][][][][][][] [] [][][][][][][][][][][][][] [] [][][][] [] [][][][][][]$; $[]
+[][] [] [][][][] [] [][][][][][][][][][] [] [][][][][][][][][] []
+[68]
+Overfull \hbox (2.1072pt too wide) in paragraph at lines 3834--3835
+ []\TU/lmr/m/n/10 1. Assigned component, provenance, and result.[] \TU/lmr/bx/i
+t/10 Assignment. $[][][] [] [][][] [] [][][][][][][][] [] [][][][][][][][][][][
+][][][] [] [][][][] []
+[69]
+Overfull \hbox (104.02115pt too wide) in paragraph at lines 3898--3899
+ []\TU/lmr/m/n/10 3. The one-plane large-side constant term.[] \TU/lmr/m/it/10 
+This section expands $[][][][][][] [] [][][][][][][][] [] [][][][] [] [][][][][
+][][][][][]$, $[][][][][][][][][][][][][][][][][][][][][] []
+[70]
+Overfull \hbox (8.16441pt too wide) in paragraph at lines 3914--3916
+\TU/lmr/m/it/10 ($[][][][][][][][][][][][][][][][][] [] [][][][] [] [][][][][][
+]$, with the proof at $[][][][][][]$). The application at $[][][][][][][][][][]
+[][][][][][][][][][][] []
+
+Overfull \hbox (29.57118pt too wide) in paragraph at lines 3924--3926
+\TU/lmr/m/it/10 which is $[][][][][][][][][][][]$ ($[][][][][][][][][][][][] []
+ [][][][] [] [][][][][][]$). Its integral over the two radical coordinates is $
+[][][][][][][][][][][] []
+
+Overfull \hbox (4.22559pt too wide) in paragraph at lines 3929--3931
+\TU/lmr/m/it/10 The interchange is $[][][][][][] [] [][][][][][][][][][][]$ ($[
+][][][][][]$): $[][][][][][][][] [] [][][][] [] [][][][][][][][][]$ supplies th
+e norm-summable
+
+Overfull \hbox (12.07634pt too wide) in paragraph at lines 3938--3939
+[][][][][][][][][][][][][][][][][][][][][][][] [] [][][][] [] [][][][][][][][]$
+ \TU/lmr/m/it/10 and $[][][][][][][][][][][][][][][][][] [] [][] [] [][][][][][
+][][][][][] [] [][] [] [][][][]$. Thus
+[71]
+Overfull \hbox (6.34123pt too wide) in paragraph at lines 3961--3963
+\TU/lmr/m/it/10 the vacuum projection and finite Fourier integral from $[][][][
+][][][][][] [] [][][][][][][][][][]$ ($[][][][][][][][][][][][][][][][][][][][]
+[][][] []
+
+Overfull \hbox (15.00891pt too wide) in paragraph at lines 3967--3969
+\TU/lmr/m/it/10 ($[][][][][][][][][][][][][][][] [] [][][][] [] [][][][][][]$).
+ These identities account for every character in the Levi calculation $[][][][]
+[][][][] []
+[72]
+Overfull \hbox (46.45341pt too wide) in paragraph at lines 4014--4015
+[]\TU/lmr/m/it/10 Fubini is applied only to the product of the integrable Tate 
+factor and the integrable $[][]$ factor ($[][][][][][][][][][][][][][][][][][][
+][][] []
+
+Overfull \hbox (13.05927pt too wide) in paragraph at lines 4038--4039
+ \TU/lmr/m/it/10 • $[][][][][] [][]$ is continuous on $[][][] [][]$ by $[][][][
+][][] [] [][][][][][][][][][][][][][][] [] []$ ($[][][][][][][][][][][][][][][]
+[][] [] [][][][] [] [][][][][][][][]$).
+
+Overfull \hbox (68.92476pt too wide) in paragraph at lines 4038--4039
+\TU/lmr/m/it/10 Its nontrivial-character hypothesis is discharged because the n
+onzero weight makes the character nontrivial ($[][][][][][][][][][][][][][][][]
+[] []
+[73]
+Overfull \hbox (68.8248pt too wide) in paragraph at lines 4039--4040
+ \TU/lmr/m/it/10 • $[] [][][][][][]$ is continuous on the interval by the cone 
+integrability and the same Mellin-strip lemma ($[][][][][][][][][][][][][][][][
+][][][][][] []
+[74]
+Overfull \hbox (16.34996pt too wide) in paragraph at lines 4098--4099
+[][][] [] [][] [] [][][][]$ \TU/lmr/m/it/10 make the finite matrix product requ
+ired by $[][][][] [] [][] [] [][][][] [] [][] [] [][][][][][][][][]$ nonzero ($
+[][][][][][][][][][][] []
+[75]
+Overfull \hbox (23.38443pt too wide) in paragraph at lines 4122--4124
+\TU/lmr/m/it/10 which is (2.6). This derivation expands the cancellation \TU/De
+jaVuSansMono(0)/m/it/10 mul_left_cancel0 o \TU/lmr/m/it/10 and the rewrites at 
+$[][][][][][][][][][][][][][] []
+
+Overfull \hbox (37.82387pt too wide) in paragraph at lines 4145--4194
+\TU/lmr/m/it/10 dominated convergence | $[][][][][][][][][][][][] [] [][][][] [
+] [][][][][][]$ | | Constant-term/quotient integral interchange | $[][][][][][]
+[][][][][][] []
+
+Overfull \hbox (28.73734pt too wide) in paragraph at lines 4145--4194
+\TU/lmr/m/it/10 invariance | $[][][][][][][][][][][][][][][][][][][][][] [] [][
+][][] [] [][][][][][][][]$ | | Lower product integrability | $[][][][][][][][][
+][][][][][][][][][][][][] []
+
+Overfull \hbox (42.00572pt too wide) in paragraph at lines 4145--4194
+[][][] [] [][][][][][][][][][] [] [][][][][][] [] [][][][][][][][][][][][][][][
+][] [] [][][][] [] [][][][][][]$ \TU/lmr/m/it/10 | | Continuity of $[][]$ on $[
+][][] [][]$ | $[][][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (13.07913pt too wide) in paragraph at lines 4145--4194
+[][][][] [] [][][][][][][][]$ \TU/lmr/m/it/10 | | Mellin-strip integrability an
+d continuity | $[][][] [] [][][][][][][] [] [][][][][][][][] [] [][][][][][][][
+][][][][][][][][][][][] []
+
+Overfull \hbox (7.3669pt too wide) in paragraph at lines 4145--4194
+[][][][] [] [][][][][][][][]$ \TU/lmr/m/it/10 | | Unit-modulus reindexing and i
+ts measure preservation | $[][][] [] [][][][][][][][] [] [][][][][][][][][][][]
+[][][][][] []
+[76]
+Overfull \hbox (42.06087pt too wide) in paragraph at lines 4228--4228
+[]\TU/DejaVuSansMono(0)/m/n/10 e8c09af913604d6984f749581a2580d9a0113456c02f7422
+e8085d53b8be548e  NormalizationChecks.lean[] 
+
+Overfull \hbox (42.06087pt too wide) in paragraph at lines 4228--4228
+[]\TU/DejaVuSansMono(0)/m/n/10 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934c
+a495991b7852b855  normalization-checks.log[] 
+
+Overfull \hbox (37.13518pt too wide) in paragraph at lines 4249--4250
+ []\TU/lmr/m/n/10 7. Verdict.[] \TU/lmr/bx/it/10 CLOSED for the assigned one-pl
+ane constant-term identity and normalization ($[][][][][][][][][][][][][][] []
+[77]
+Overfull \hbox (169.4303pt too wide) in paragraph at lines 4260--4261
+[]\TU/lmr/m/it/10 All paths below are relative to $[][][][][][][][] [] [][][][]
+[][][][][] [] [][][][][][][][][][][][] [] [][][]$. I verified commit $[][][][][
+][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][]$.
+
+Overfull \hbox (8.21475pt too wide) in paragraph at lines 4277--4279
+[]$ \TU/lmr/m/it/10 has twists $[][][][] [][]$ and $[][]$, transposes the finit
+e column datum, and reads it at $[][][][][]$
+
+Overfull \hbox (1.20575pt too wide) in paragraph at lines 4282--4283
+\TU/lmr/bx/it/10 1. \TU/lmr/m/it/10 for \TU/lmr/bx/it/10 all $[][] []$\TU/lmr/m
+/it/10 , top exchange for $[][][][] [][][] [][] [][][] [][] [][] [][]$ implies 
+exchange for $[][][] [][] [][] [][] [][][][][] [][][][] [][] [][] [][][] [][]$,
+
+[78]
+Overfull \hbox (11.13832pt too wide) in paragraph at lines 4299--4300
+\TU/lmr/m/it/10 cone product appearing in $[][][][][][][][][][][][][]$ ($[][][]
+[][][][][][][][][][][][][][][][][][][][] [] [][][][] [] [][][][][][]$). Its cha
+racter/modulus
+
+Overfull \hbox (30.18309pt too wide) in paragraph at lines 4330--4332
+\TU/lmr/m/it/10 Here $[] [] [][] [][][] [][]$, $[][][][]$ is integral by $[][][
+][][][][][][][][][][] [] [][][][][][] [] [][][][]$ ($[][][][][][][][][][][][][]
+[][] []
+[79]
+Overfull \hbox (2.48772pt too wide) in paragraph at lines 4332--4334
+\TU/lmr/m/it/10 The theorem’s map is $[] [] [][]$ ($[][][][][][][][][][][][][][
+] [] [][][][] [] [][][][][][]$). Since $[] [] []$, $[][][][][][][][][][] [] [][
+][][][][][][][][][][][]$
+
+Overfull \hbox (79.07518pt too wide) in paragraph at lines 4332--4334
+\TU/lmr/m/it/10 gives Bochner integrability, rapidity of $[][][][]$ for rapid $
+[]$, and integrable majorants for all its moments ($[][][][][][][][][][][][][][
+][][][][][][][][][] []
+
+Overfull \hbox (32.93379pt too wide) in paragraph at lines 4332--4334
+[][][][] [] [][][][][][]$\TU/lmr/m/it/10 ). Also $[][][][] [][] [][] [][]$ is r
+apid for rapid $[]$ ($[][][][][][][][][][][][][][][][][] [] [][][][] [] [][][][
+][][]$, $[][][][][][][][][][][][][][] []
+
+Overfull \hbox (78.30399pt too wide) in paragraph at lines 4337--4338
+ []\TU/lmr/m/n/10 3.3 The determinant-vector $[][][][][][]$.[] \TU/lmr/m/it/10 
+This subsection expands $[][][][][][] [] [][][][] [] [][][][][][][][] [] [][][]
+[][][][][][][]$ ($[][][][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (58.00854pt too wide) in paragraph at lines 4353--4355
+\TU/lmr/m/it/10 Substitution into $[][][][][][][][][][][][] [] [][][][][][][][]
+[][]$ ($[][][][][][][][] [] [][][][] [] [][][][][][]$) then yields, at every $[
+]$ ($[][][][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (24.02614pt too wide) in paragraph at lines 4364--4365
+[][][][][][][][]$ \TU/lmr/m/it/10 ($[][][][][][][][][][][][] [] [][][][] [] [][
+][][][][][][]$) and $[][][][][][][][][][][][] [] [][][][][][] [] [][][][][] [] 
+[][]$ ($[][][][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (6.22253pt too wide) in paragraph at lines 4369--4370
+[]\TU/lmr/m/it/10 The first property, applied to the constant polynomial $[]$, 
+preserves the Gaussian exactly ($[][][][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (37.26837pt too wide) in paragraph at lines 4371--4372
+[]\TU/lmr/m/it/10 More precisely, if $[][]$ is the real matrix of $[][][][][][]
+ [][]$, then $[][][][][][][] [] [][][][] [] [][][][][][][]$ ($[][][][][][][][][
+][][][][][][][][][] []
+[80] [81]
+Overfull \hbox (14.91272pt too wide) in paragraph at lines 4417--4418
+[]\TU/lmr/m/it/10 The integral interchange at lines 71-72 is exactly $[][][][][
+][][][] [] [][][][][][][][][][][][][] [] [][][][][][][][][][][]$ ($[][][][][][]
+[][][][][][] []
+[82]
+Overfull \hbox (15.4495pt too wide) in paragraph at lines 4454--4455
+ []\TU/lmr/m/n/10 3.6 Strong induction: two smaller descents and slice comparis
+on.[] \TU/lmr/m/it/10 Now consider $[] [] [] [] []$. $[][][][][][] [] [][][][][
+][][][][][][][][] []
+
+Overfull \hbox (10.28545pt too wide) in paragraph at lines 4475--4505
+[][][] [] [][][][] [] [][][][][][][][] [] [][][][][][][][][][][][][][][][][] []
+ [][][][] [] [][][][][][]$\TU/lmr/m/it/10 ; $[][][] [] [][][][][][][][] [] [][]
+[][][][][][][][][][][][][][][][] [] [][][][] []
+
+Overfull \hbox (18.28516pt too wide) in paragraph at lines 4475--4505
+[][][][][][][][][]$ \TU/lmr/m/it/10 and $[][][][][][][][][][][][]$ | $[][][] []
+ [][][][] [] [][][][][][][][] [] [][][][][][][][][][][][][][][][][] [] [][][][]
+ [] [][][][][][]$ | | $[][][][][][][][][][][]$,
+
+Overfull \hbox (63.15448pt too wide) in paragraph at lines 4475--4505
+\TU/lmr/m/it/10 mial construction | $[][][][][][][][][][][][][][][][][][] [] []
+[][][] [] [][][][][][][]$ | | Cone scalar, normalization, positivity | $[][][][
+][][][][][][][][][][][][][][] []
+
+Overfull \hbox (9.34378pt too wide) in paragraph at lines 4475--4505
+[][][][] [] [][][][][][][][]$ \TU/lmr/m/it/10 | | Unitary frame and block-minor
+ computation | $[][][][][][][][][][][][][][][][][][] [] [][][][] [] [][][][][][
+] [][] [][][][][][][][]$
+
+Overfull \hbox (7.46709pt too wide) in paragraph at lines 4475--4505
+\TU/lmr/m/it/10 Gaussian and principal-minor definitions/laws | $[][][] [] [][]
+[][][][][] [] [][][][][][][][][][][][][] [] [][][][][][][][][][][] [] [][][][] 
+[] [][][][][][] [][]
+
+Overfull \hbox (3.82225pt too wide) in paragraph at lines 4475--4505
+[][][][] [] [][][][][][] [][] [][][][][][]$ \TU/lmr/m/it/10 | | Invariance/supp
+ort criterion for nonzero orbits | $[][][] [] [][][][] [] [][][][][][][][] [] [
+][][][][][][][][][][] []
+
+Overfull \hbox (38.09528pt too wide) in paragraph at lines 4475--4505
+[][][][] [] [][][][][][]$ \TU/lmr/m/it/10 | | Standard data, Schwartz-Bruhat su
+pport, frame integrality | $[][][] [] [][][][] [] [][][][][][][][] [] [][][][][
+][][][][][][][][][][] []
+[83]
+Overfull \hbox (181.33386pt too wide) in paragraph at lines 4542--4546
+[]\TU/lmr/m/it/10 The pinned checkout is $[][][][][][][][] [] [][][][][][][][][
+] [] [][][][][][][][][][][][]$, with \TU/DejaVuSansMono(0)/m/it/10 git rev-pars
+e HEAD = 72fead102f663d5c7a407964a13dc0cf9d977207\TU/lmr/m/it/10 .
+[84] [85]
+Overfull \hbox (8.78665pt too wide) in paragraph at lines 4722--4725
+\TU/lmr/m/it/10 Thus $[][] [][] []$ are selected after $[]$ and $[][]$. For a p
+air $[][][] [][]$ and local datum $[]$, $[][][][][][][][][][][][][]$ is ($[][][
+][][][][][][][][][][] []
+[86]
+Overfull \hbox (72.3947pt too wide) in paragraph at lines 4798--4800
+ []\TU/lmr/m/n/10 Step 5: Reciprocal $[]$-value normalization.[] \TU/lmr/m/it/1
+0 For a natural $[]$, define $[][][][][] [] []$ evaluated at $[]$. $[][][][][][
+][][][][][][][][][][][][][][][] []
+[87]
+Overfull \hbox (3.11363pt too wide) in paragraph at lines 4899--4904
+\TU/lmr/m/it/10 This is the \TU/lmr/bx/it/10 only \TU/lmr/m/it/10 nontrivial do
+uble-integral interchange needed here. The lemma’s proof uses $[][][][][][][][]
+ [] [][][][][][][][] []
+
+Overfull \hbox (54.81691pt too wide) in paragraph at lines 4954--4986
+[][][][][][][][][][][][][][][] [] [][][][] [] [][][][][][]$ \TU/lmr/m/it/10 | |
+ Standard partnership and local constancy/Schwartz-Bruhat input | $[][][][][][]
+[][][][][][][][][] []
+
+Overfull \hbox (4.53096pt too wide) in paragraph at lines 4954--4986
+[][][][] [] [][][][][][]$\TU/lmr/m/it/10 ; $[][][] [] [][][][][][][] [] [][][][
+][][][][][][][][][] [] [][][][][][][][][][][][][][] [] [][][][] [] [][][][][][]
+$ | | Zero-index named-vacuum
+
+Overfull \hbox (2.87103pt too wide) in paragraph at lines 4954--4986
+[][][][][][][][]$ \TU/lmr/m/it/10 | | Nonzero/positive finite real mass (active
+ Mathlib statement) | $[][][][][][][] [] [][][][][][][][][][][][][] [] [][][][]
+[][][] []
+[88]
+Overfull \hbox (54.10188pt too wide) in paragraph at lines 5016--5016
+[]   \TU/DejaVuSansMono(0)/m/n/10 96a1d2ad1240f74ccc57efe514d132313575860b676e5
+9f6cfde259900fd7f3a  normalization_check.lean[] 
+
+Overfull \hbox (48.08138pt too wide) in paragraph at lines 5016--5016
+[]   \TU/DejaVuSansMono(0)/m/n/10 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b9
+34ca495991b7852b855  normalization_check.log[] 
+[89]
+Overfull \hbox (8.82617pt too wide) in paragraph at lines 5047--5048
+ []\TU/lmr/m/n/10 1. Assigned component and scope.[] \TU/lmr/bx/it/10 Assignmen
+t. \TU/lmr/m/it/10 Equal-rank value B in $[][][] [] [][][] [] [][][][][][][][] 
+[] [][][][][][][][][][][][][][] []
+
+Overfull \hbox (7.61343pt too wide) in paragraph at lines 5075--5077
+\TU/lmr/m/it/10 where $[] [] [][][]$ and $[][] [] [][]$. The theta-large twists
+ are both $[][][][][] [][]$ ($[][][][][][][][][][][][][][][][][] []
+[90] [91]
+Overfull \hbox (1.26224pt too wide) in paragraph at lines 5159--5160
+\TU/lmr/m/it/10 measure therefore has mass $[]$. The rational-point subgroup is
+ trivial, so $[][][][][][][][][][][] [] [][][]$ ($[][][][][][][][][][][][][][][
+] []
+[92] [93]
+Overfull \hbox (59.3366pt too wide) in paragraph at lines 5252--5254
+[][][][][][]$\TU/lmr/m/it/10 ) supplies the rational change of coordinates and 
+adelic movement. Applying $[][][][][][][][][][] [] [][][][]$ ($[][][][][][][][]
+[][][][][][][][] []
+
+Overfull \hbox (1.56114pt too wide) in paragraph at lines 5254--5256
+\TU/lmr/m/it/10 The even-rank invariance theorem $[][][][][][][][][][] [] [][] 
+[] [][][][][] [] [][][] [] [][] [] [][][][] [] [][][][]$ ($[][][][][][][][][][]
+[][][][][] [] [][][][] []
+[94]
+Overfull \hbox (52.09505pt too wide) in paragraph at lines 5315--5315
+[]   \TU/DejaVuSansMono(0)/m/n/10 git -C .scratch/grh-lean/grh-compact diff -ex
+it-code - src/New/Exchange/EqualRankValue.lean[] 
+[95]
+Overfull \hbox (36.04036pt too wide) in paragraph at lines 5339--5339
+[]   \TU/DejaVuSansMono(0)/m/n/10 91e6e46e8a8c8b0ce8a905873bd680e85be49788e1740
+d0f787b92d8db819a27  FinalScalarCheck.lean[] 
+
+Overfull \hbox (30.01985pt too wide) in paragraph at lines 5339--5339
+[]   \TU/DejaVuSansMono(0)/m/n/10 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b9
+34ca495991b7852b855  FinalScalarCheck.log[] 
+
+Overfull \hbox (43.57994pt too wide) in paragraph at lines 5364--5365
+\TU/lmr/bx/it/10 Source faithfulness (CHECKED). \TU/lmr/m/it/10 CHECKED (self-r
+eview). ExchangeTheorem.lean:16-46 and EqualRankValue.lean:97-
+
+Overfull \hbox (22.48683pt too wide) in paragraph at lines 5372--5375
+[][]\TU/lmr/bx/n/10 Theorem 7.2 \TU/lmr/m/n/10 (First-order Ribet construction 
+(ch3-ribet))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] [] [][]
+[] [] [][][][][][] [] [][][][][][][][][][][][][][][] []
+[96]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 5383--5384
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (4.14862pt too wide) in paragraph at lines 5384--5385
+[]$[][][][][] [] [][][][][] [] [][][][][]$\TU/lmr/m/it/10 , whose declaration a
+nd hypotheses are at $[][][] [] [][][] [] [][][][][][] [] [][][][][][][][][][][
+][][][][] []
+[97] [98] [99] [100] [101] [102]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 5774--5775
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (76.39471pt too wide) in paragraph at lines 5775--5776
+[]$[][][][] [] [][][][][][][][][][][] [] [][][] [] [][][] [] [][][][][]$\TU/lmr
+/m/it/10 , whose declaration and hypotheses are at $[][][] [] [][][] [] [][][][
+] [] [][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (2.41103pt too wide) in paragraph at lines 5796--5797
+\TU/lmr/bx/it/10 Source faithfulness (INFERRED). \TU/lmr/m/it/10 INFERRED: the 
+use of $[][][][][][][][][][][][][] [] [][][][][][] [] [][][][][][][][][][][][][
+][][] []
+
+Overfull \hbox (5.84421pt too wide) in paragraph at lines 5796--5797
+[][][] [] [][][] [] [][][][][]$ \TU/lmr/m/it/10 at $[][][][][][][][][][][][][][
+][][] [] [][][][] [] [][][][][][]$ is mapped. The deep-constants bound in $[][]
+[][][][][][][][][] []
+[103]
+Overfull \hbox (3.89923pt too wide) in paragraph at lines 5804--5807
+[][]\TU/lmr/bx/n/10 Theorem 7.4 \TU/lmr/m/n/10 (The one-determinant height lemm
+a (ch3-one-determinant))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[]
+[][] [] [][][] [] [][][][][][][] []
+
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 5815--5816
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (9.65924pt too wide) in paragraph at lines 5845--5848
+[][]\TU/lmr/bx/n/10 Theorem 7.5 \TU/lmr/m/n/10 (The finite rational product for
+mula (spine-product-formula))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location
+. $[][][] [] [][][] [] [][][][][][][] []
+[104]
+Overfull \hbox (8.61482pt too wide) in paragraph at lines 5888--5891
+[][]\TU/lmr/bx/n/10 Theorem 7.6 \TU/lmr/m/n/10 (The lift-descent square law (ch
+3-one-square))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] [] []
+[][] [] [][][][][][][][] [] [][][][][][][][][] []
+
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 5899--5900
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+[105]
+Overfull \hbox (15.23137pt too wide) in paragraph at lines 5912--5914
+ []\TU/lmr/m/n/10 3.1 Fix the exchange data and define the family of test perio
+ds.[] \TU/lmr/m/it/10 Apply $[][][][][][][][] [] [][][][][][][]$ to $[][] [][] 
+[][]$ ($[][][][][][][][][] []
+[106] [107] [108] [109]
+Overfull \hbox (57.76736pt too wide) in paragraph at lines 6198--6201
+[][]\TU/lmr/bx/n/10 Theorem 7.7 \TU/lmr/m/n/10 (Sparse thick-letter cup bounds 
+(ch3-sparse-cups))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] [
+] [][][] [] [][][][] [] [][][][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 6209--6210
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (5.43591pt too wide) in paragraph at lines 6210--6211
+[]$[][][][] [] [][][][][][][][][][][] [] [][][][][][][][][][][] [] [][][][][][]
+[][][][][] [] [][][][][][][][][][][][][][][] [] [][][][][][] [] [][][][][]$\TU/
+lmr/m/it/10 , whose dec-
+[110] [111]
+Overfull \hbox (7.79814pt too wide) in paragraph at lines 6294--6295
+[]$[][][][][][][][][][]$\TU/lmr/m/it/10 , $[][][][][][][][][][][][][] [] [][][]
+[][][][]$, and $[][][][][] [] [][][][][][][][][][][][][] [] [][]$, $[][][][][][
+][][][][][][][] [] [][][][] []
+
+Overfull \hbox (2.77159pt too wide) in paragraph at lines 6295--6296
+[]$[][][][][][][][][][][][]$\TU/lmr/m/it/10 , $[][][][][][][][][][][][][] [] []
+[][][] [] [][][][][][]$; $[][][][][] [] [][][][][][][][][][][]$, $[][][][][][][
+][][][] [] [][][][] [] [][][][][][]$ 
+
+Overfull \hbox (20.74892pt too wide) in paragraph at lines 6350--6351
+ []\TU/lmr/m/n/10 3.2 Descent through a weighted chain.[] \TU/lmr/m/it/10 We fi
+rst expand $[][][][][][][][][][] [] [][][][][][][][][][][][][] [] [][][][][][][
+]$ ($[][][][][][][][][][][][][] []
+[112]
+Overfull \hbox (4.12292pt too wide) in paragraph at lines 6410--6411
+ []\TU/lmr/m/n/10 3.3 Injectivity, including zero descent scalars.[] $[][][][][
+][][][][][] [] [][] [] [][][][] [] [][] [] [][][][][][][][][][][][][]$ \TU/lmr/
+m/it/10 ($[][][][][][][][][][][][][] []
+
+Overfull \hbox (21.38324pt too wide) in paragraph at lines 6422--6423
+ []\TU/lmr/m/n/10 3.4 The inner weighted-chain identity $[]$.[] \TU/lmr/m/it/10
+ Now expand $[][][][][][][][][][] [] [][][][][] [] [][][][][][][][][][][][][] [
+] [][]$ ($[][][][][][][][][][][][][] []
+[113] [114]
+Overfull \hbox (78.88841pt too wide) in paragraph at lines 6530--6531
+ []\TU/lmr/m/n/10 3.5 Supplying the concrete Hecke hypothesis $[][]$.[] \TU/lmr
+/m/it/10 At $[][][][][][][][][] [] [][][][] [] [][][][][][]$, instantiate the t
+riangle by \TU/DejaVuSansMono(0)/m/it/10 D.exists_isTriangle
+
+Overfull \hbox (67.5005pt too wide) detected at line 6560
+[][] [] [][][][][][][][][][] [] [][][][][][][][][][][][][][]  [][] [] [][][][][
+][][][] [][][][] [] [][][][][][][][][][][]  [] [] [][][][][][][][] [][][][][][]
+[][][][] [][][][] [][] [][][][][][][][][][][][]
+[115]
+Overfull \hbox (59.41481pt too wide) in paragraph at lines 6605--6607
+[][][][] [] [][][][][][][][]$\TU/lmr/m/it/10 ), and the determinant on $[][]$ i
+s identified with that on $[][]$ by $[][][] [] [][][][][][][][][][][] [] [][]$ 
+($[][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (2.93373pt too wide) in paragraph at lines 6625--6626
+[]\TU/lmr/m/it/10 The cost also matches. Since $[]$ costs $[][]$ squares, while
+ $[]$ is twist-independent and $[][][][][] [] [][]$, $[][][][][][][][][][][][] 
+[]
+
+Overfull \hbox (14.41298pt too wide) in paragraph at lines 6625--6626
+[][] [] [][][][] [] [][] [] [][] [] [][][] [] [][][][] [] [][][][]$ \TU/lmr/m/i
+t/10 gives cost $[]$ for $[] [] [][][]$ ($[][][][][][][][][][][][][] [] [][][][
+] [] [][][][][][]$). $[][][][][][][][][][][][] []
+[116]
+Overfull \hbox (9.93994pt too wide) in paragraph at lines 6645--6646
+\TU/lmr/bx/it/10 Source faithfulness (CHECKED). \TU/lmr/m/it/10 CHECKED (self-r
+eview). TriangleNorms.lean:20-66 and RowVolume.lean:37-
+
+Overfull \hbox (19.53482pt too wide) in paragraph at lines 6653--6656
+[][]\TU/lmr/bx/n/10 Theorem 7.10 \TU/lmr/m/n/10 (Crude auxiliary rows span (spi
+ne-crude-rows))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] [] [
+][][] [] [][][][][][][][] [] [][][][][][][][][] []
+
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 6664--6665
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+[117]
+Overfull \hbox (12.09532pt too wide) in paragraph at lines 6694--6697
+[][]\TU/lmr/bx/n/10 Theorem 7.11 \TU/lmr/m/n/10 (One twist for all Selmer group
+s (ch3-twist))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] [] []
+[][] [] [][][][][][] [] [][][][][][][][][][][][] []
+
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 6705--6706
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+[118]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 6746--6747
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (22.21014pt too wide) in paragraph at lines 6747--6748
+[]$[][][][] [] [][][][][][][][] [] [][][][][][] [] [][][][]$\TU/lmr/m/it/10 , w
+hose declaration and hypotheses are at $[][][] [] [][][] [] [][][][][][][] [] [
+][][][][][][][][] []
+
+Overfull \hbox (44.95403pt too wide) in paragraph at lines 6757--6758
+[]\TU/lmr/bx/it/10 6. Worked example (toy sizes, computed in code). \TU/DejaVuS
+ansMono(0)/m/it/10 V=40, rowDim=2, b=6, delta=3\TU/lmr/m/it/10 : \TU/DejaVuSans
+Mono(0)/m/it/10 V+2*delta+rowDim*b
+[119]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 6787--6788
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (4.14862pt too wide) in paragraph at lines 6788--6789
+[]$[][][][][][] [] [][][][][][][][][][][]$\TU/lmr/m/it/10 , whose declaration a
+nd hypotheses are at $[][][] [] [][][] [] [][][][][][] [] [][][][][][][][][][][
+][][][] []
+
+Overfull \hbox (2.9078pt too wide) in paragraph at lines 6809--6810
+\TU/lmr/bx/it/10 Source faithfulness (INFERRED). \TU/lmr/m/it/10 Existence and 
+scope match. The local representation-theoretic and Kummer-
+
+Overfull \hbox (36.18634pt too wide) in paragraph at lines 6817--6820
+[][]\TU/lmr/bx/n/10 Theorem 7.14 \TU/lmr/m/n/10 (Height of one lift-volume rati
+o (ch3-lift-ratio))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] 
+[] [][][] [] [][][][] [] [][][][][][][][][][][][][][][][] []
+[120]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 6828--6829
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+
+Overfull \hbox (76.39471pt too wide) in paragraph at lines 6829--6830
+[]$[][][][] [] [][][][][][][][] [] [][][][][][][][][][] [] [][][][][]$\TU/lmr/m
+/it/10 , whose declaration and hypotheses are at $[][][] [] [][][] [] [][][][] 
+[] [][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (15.03885pt too wide) in paragraph at lines 6850--6851
+\TU/lmr/bx/it/10 Source faithfulness (INFERRED). \TU/lmr/m/it/10 INFERRED (dete
+rminant factorization and final bound inspected; comparison-
+[121]
+Overfull \hbox (11.13431pt too wide) in paragraph at lines 6901--6904
+[][]\TU/lmr/bx/n/10 Theorem 7.16 \TU/lmr/m/n/10 (Theorem C: integral forms are 
+long (spine-C))\TU/lmr/bx/n/10 . []\TU/lmr/bx/it/10 Lean location. $[][][] [] [
+][][] [] [][][][][][][] [] [][][][][][][][][] []
+[122] [123]
+Overfull \hbox (14.3126pt too wide) in paragraph at lines 6964--6965
+[]$[][][][][][] [] [][][][][][] [] [][][][][][][][][][] [] [][]$\TU/lmr/m/it/10
+ , $[][][][][][][][][] [] [][][][] [] [][][][][][]$; $[][][][][][][][] [] [][][
+][][] [] [][][][]$, $[][][][][][][][][] []
+[124] [125]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 7095--7096
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+[126]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 7136--7137
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+[127]
+Overfull \hbox (11.27847pt too wide) in paragraph at lines 7177--7178
+[]$[][][][]$ \TU/lmr/m/it/10 with parameter $[]$ and the objects named in the d
+eclaration, introduced in $[][][] [] [][][][] [] [][][][][][][][][][][][][][]$ 
+
+[128] [129]
+Underfull \hbox (badness 10000) in paragraph at lines 7254--7254
+[]|\TU/lmr/m/n/7 Internal identi-
+
+Underfull \hbox (badness 10000) in paragraph at lines 7256--7256
+[]|\TU/lmr/m/n/7 Simultaneous
+
+Underfull \hbox (badness 10000) in paragraph at lines 7256--7256
+[]|$[][][] [] [][][] [] [][][][] []
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7257--7257
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7257--7257
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Overfull \hbox (4.72522pt too wide) in paragraph at lines 7258--7258
+[]|$[][][][][][][][][][][][][][][][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7258--7258
+[]|$[][][] [] [][][] [] [][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7258--7259
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7259--7259
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7259--7259
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Overfull \hbox (4.72522pt too wide) in paragraph at lines 7260--7260
+[]|$[][][][][][][][][][][][][][][][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7260--7260
+[]|$[][][][] [] [][][][][][][][][][] [] [][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7260--7260
+[]|$[][][] [] [][][] [] [][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7260--7261
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7261--7261
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7261--7261
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7262--7262
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7262--7262
+[][][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7262--7263
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7263--7263
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7263--7263
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 2772) in paragraph at lines 7264--7264
+[]|\TU/lmr/m/n/7 Moment estimates for
+
+Underfull \hbox (badness 10000) in paragraph at lines 7264--7264
+[]|$[][][][][][][] [] [][][][][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7264--7264
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7264--7264
+[][][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7264--7265
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7265--7265
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7265--7265
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 5592) in paragraph at lines 7266--7266
+[]|\TU/lmr/m/n/7 A zero-free quadratic
+
+Underfull \hbox (badness 10000) in paragraph at lines 7266--7266
+[]|$[][][][][][] [] [][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7266--7266
+[]|$[][][] [] [][][] [] [][][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7266--7266
+[][][][][][][][][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7266--7266
+[][][][][][][][][][][][][] []
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7267--7267
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7267--7267
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7268--7268
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7268--7269
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7269--7269
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7269--7269
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7270--7270
+[]|$[][][] [] [][][] [] [][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7270--7270
+[][][][][][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7270--7270
+[][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7270--7271
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7271--7271
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7271--7271
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7272--7272
+[]|$[][][][][][][][][][][][] [] [][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7272--7272
+[]|$[][][] [] [][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7272--7272
+[][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7272--7273
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7273--7273
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7273--7273
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7274--7274
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7274--7274
+[][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7274--7275
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7275--7275
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7275--7275
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 3407) in paragraph at lines 7276--7276
+[]|\TU/lmr/m/n/7 One-sided Poisson in-
+
+Underfull \hbox (badness 10000) in paragraph at lines 7276--7276
+[]|$[][][][][][][] [] [][][] [] [][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7276--7276
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7276--7276
+[][][][][][][][][][][] [] [][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7276--7277
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7277--7277
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7277--7277
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7278--7278
+[]|$[][][][] [] [][][] [] [][][][][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7278--7278
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7278--7278
+[][][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7278--7279
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7279--7279
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7280--7280
+[]|$[][][] [] [][][] [] [][][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7280--7280
+[][][][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7280--7281
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7281--7281
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7281--7281
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 1852) in paragraph at lines 7282--7282
+[]|\TU/lmr/m/n/7 First-order Ribet con-
+
+Underfull \hbox (badness 10000) in paragraph at lines 7282--7282
+[]|$[][][] [] [][][] [] [][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7282--7282
+[][][][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7282--7283
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7283--7283
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7283--7283
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7284--7284
+[]|$[][][][] [] [][][][][][][][][][][] [] [][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7284--7284
+[]|$[][][] [] [][][] [] [][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7284--7284
+[][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7284--7285
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7285--7285
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7285--7285
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Overfull \hbox (21.58264pt too wide) in paragraph at lines 7286--7286
+[]|$[][][][][][][][][][][][][][][][][][][][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7286--7286
+[]|\TU/lmr/m/n/7 The one-determinant
+
+Underfull \hbox (badness 10000) in paragraph at lines 7286--7286
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7286--7286
+[][][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7286--7287
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7287--7287
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7287--7287
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Overfull \hbox (30.01135pt too wide) in paragraph at lines 7288--7288
+[]|$[][][][][][][][][][][][][][][][][][][][][][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7288--7288
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7288--7289
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7289--7289
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7289--7289
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7290--7290
+[]|$[][][] [] [][][] [] [][][][] []
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7291--7291
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7291--7291
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Overfull \hbox (8.93958pt too wide) in paragraph at lines 7292--7292
+[]|$[][][][][][][][][][][][][][][][][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7292--7292
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7292--7292
+[][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7292--7293
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7293--7293
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7293--7293
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7294--7294
+[]|\TU/lmr/m/n/7 The polar window
+
+Underfull \hbox (badness 10000) in paragraph at lines 7294--7294
+[]|$[][][][][][][] [] [][][][][][] [] [][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7294--7294
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7294--7294
+[][][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7294--7295
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7295--7295
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7295--7295
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 1881) in paragraph at lines 7296--7296
+[]|\TU/lmr/m/n/7 Landau criterion from
+
+Underfull \hbox (badness 10000) in paragraph at lines 7296--7296
+[]|$[][][][][][][] [] [][] [] [][][][] [] [][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7296--7296
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7296--7296
+[][][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7297--7297
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7297--7297
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7298--7298
+[]|$[][][][] [] [][][][] [] [][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7298--7298
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7298--7298
+[][][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7298--7299
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7299--7299
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7299--7299
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7300--7300
+[]|\TU/lmr/m/n/7 The positive-kernel
+
+Underfull \hbox (badness 10000) in paragraph at lines 7300--7300
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7300--7300
+[][][][][][][][][][][] [] [][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7300--7301
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7301--7301
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7301--7301
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7302--7302
+[]|$[][][] [] [][][] [] [][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7302--7303
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7303--7303
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7303--7303
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Overfull \hbox (4.72522pt too wide) in paragraph at lines 7304--7304
+[]|$[][][][][][][][][][][][][][][][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7304--7304
+[]|$[][][][] [] [][][][][][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7304--7304
+[][][][][][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7304--7304
+[][][][][][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7304--7304
+[][][][][][][][][][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7304--7304
+[]|$[][][] [] [][][] [] [][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7304--7305
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7305--7305
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7305--7305
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Overfull \hbox (13.15393pt too wide) in paragraph at lines 7306--7306
+[]|$[][][][][][][][][][][][][][][][][][][]$| 
+
+Underfull \hbox (badness 2351) in paragraph at lines 7306--7306
+[]|\TU/lmr/m/n/7 Nonnegative height of
+
+Underfull \hbox (badness 10000) in paragraph at lines 7306--7306
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7306--7307
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7307--7307
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7307--7307
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7308--7308
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7308--7308
+[][][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7308--7309
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7309--7309
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7309--7309
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 1137) in paragraph at lines 7310--7310
+[]|\TU/lmr/m/n/7 The main-term energy
+
+Underfull \hbox (badness 10000) in paragraph at lines 7310--7310
+[]|$[][][][][][][] [] [][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7310--7310
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7310--7311
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7311--7311
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7311--7311
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 4967) in paragraph at lines 7312--7312
+[]|\TU/lmr/m/n/7 Chain volume factors
+
+Underfull \hbox (badness 10000) in paragraph at lines 7312--7312
+[]|$[][][][] [] [][][][][][] [] [][][][] [] [][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7312--7312
+[]|$[][][] [] [][][] [] [][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7312--7313
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7313--7313
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7313--7313
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Overfull \hbox (8.93958pt too wide) in paragraph at lines 7314--7314
+[]|$[][][][][][][][][][][][][][][][][][]$| 
+
+Underfull \hbox (badness 7186) in paragraph at lines 7314--7314
+[]|\TU/lmr/m/n/7 Crude auxiliary rows
+
+Underfull \hbox (badness 10000) in paragraph at lines 7314--7314
+[]|$[][][] [] [][][] [] [][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7314--7315
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7315--7315
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7315--7315
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7316--7316
+[]|$[][][][][][] [] [][][][][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7316--7316
+[]|$[][][] [] [][][] [] [][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7316--7316
+[][][][][][][][][][][][] [] [][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7316--7317
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7317--7317
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7317--7317
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7318--7318
+[]|\TU/lmr/m/n/7 Theorem B: enough
+
+Underfull \hbox (badness 10000) in paragraph at lines 7318--7318
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7318--7318
+[][][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7318--7319
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7319--7319
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7319--7319
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Overfull \hbox (4.72522pt too wide) in paragraph at lines 7320--7320
+[]|$[][][][][][][][][][][][][][][][][]$| 
+
+Underfull \hbox (badness 1087) in paragraph at lines 7320--7320
+[]|\TU/lmr/m/n/7 Height of twisted row
+
+Underfull \hbox (badness 10000) in paragraph at lines 7320--7320
+[]|$[][][][] [] [][][][][][][][] [] [][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7320--7320
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7320--7321
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7321--7321
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7321--7321
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7322--7322
+[]|$[][][] [] [][][] [] [][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7322--7322
+[][][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7322--7323
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7323--7323
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7323--7323
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7324--7324
+[]|$[][][][] [] [][][][][][] [] [][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7324--7324
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7324--7325
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7325--7325
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7325--7325
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7326--7326
+[]|\TU/lmr/m/n/7 Height of one lift-
+
+Underfull \hbox (badness 10000) in paragraph at lines 7326--7326
+[]|$[][][][] [] [][][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7326--7326
+[]|$[][][] [] [][][] [] [][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7326--7326
+[][][][][][][][][][][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7326--7327
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7327--7327
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7327--7327
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7328--7328
+[]|$[][][][] [] [][][][][][][][] [] [][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7328--7328
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7328--7329
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7329--7329
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7329--7329
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7330--7330
+[]|\TU/lmr/m/n/7 Theorem C: integral
+
+Underfull \hbox (badness 10000) in paragraph at lines 7330--7330
+[]|$[][][][] [] [][][][][][][][] [] [][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7330--7330
+[]|$[][][] [] [][][] [] [][][][][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7330--7331
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7331--7331
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7331--7331
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7332--7332
+[]|$[][][] [] [][][] [] [][][][] [] [][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7332--7333
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7333--7333
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7333--7333
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Overfull \hbox (4.72522pt too wide) in paragraph at lines 7334--7334
+[]|$[][][][][][][][][][][][][][][][][]$| 
+
+Underfull \hbox (badness 5260) in paragraph at lines 7334--7334
+[]|\TU/lmr/m/n/7 The one-sided prime-
+
+Underfull \hbox (badness 10000) in paragraph at lines 7334--7334
+[]|$[][][][][][][][][][] [] [][][][][][][][][][] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 7334--7334
+[]|$[][][] [] [][][] [] [][][][] [] [][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7334--7335
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7335--7335
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7335--7335
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7336--7336
+[]|$[][][] [] [][][] [] [][][][] [] [][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7336--7337
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7337--7337
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Underfull \hbox (badness 1082) in paragraph at lines 7338--7338
+[]|\TU/lmr/m/n/7 Dirichlet zeros on the
+
+Underfull \hbox (badness 10000) in paragraph at lines 7338--7338
+[]|$[][][] [] [][][] [] [][][][] [] [][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7338--7339
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7339--7339
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7339--7339
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Overfull \hbox (13.15393pt too wide) in paragraph at lines 7340--7340
+[]|$[][][][][][][][][][][][][][][][][][][]$| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 7340--7340
+[]|$[][][] [] [][][] [] [][][][] [] [][][][] []
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7340--7341
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7341--7341
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7341--7341
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7342--7343
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7343--7343
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Underfull \hbox (badness 2591) in paragraph at lines 7344--7344
+[]|\TU/lmr/m/n/7 The critical-strip Rie-
+
+Overfull \hbox (3.18687pt too wide) in paragraph at lines 7344--7345
+[]|\TU/lmr/m/n/7 NOT_NEEDED| 
+
+Overfull \hbox (59.51907pt too wide) in paragraph at lines 7345--7345
+[]|[][]$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][][][]$[][]| 
+
+Overfull \hbox (74.3916pt too wide) in paragraph at lines 7345--7345
+[]|$[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
+][][]$| 
+ignored error: Infinite glue shrinkage found in box being split [130]
+ignored error: Infinite glue shrinkage found in box being split [131] [132]
+[133] [134] [135] (build-phase5/rh-grh-readable-proof.aux) )
+(see the transcript file for additional information)
+Output written on build-phase5/rh-grh-readable-proof.xdv (135 pages, 5029868 by
+tes).
+Transcript written on build-phase5/rh-grh-readable-proof.log.
+Latexmk: Getting log file 'build-phase5/rh-grh-readable-proof.log'
+Latexmk: Examining 'build-phase5/rh-grh-readable-proof.fls'
+Latexmk: Examining 'build-phase5/rh-grh-readable-proof.log'
+Latexmk: Log file says output to 'build-phase5/rh-grh-readable-proof.xdv'
+Latexmk: Log file says output to 'build-phase5/rh-grh-readable-proof.xdv'
+Latexmk: Using bibtex to make bibliography file(s).
+Latexmk: applying rule 'xdvipdfmx'...
+Rule 'xdvipdfmx':  Reasons for rerun
+Changed files or newly in use/created:
+  build-phase5/rh-grh-readable-proof.xdv
+Category 'changed_source_rules':
+  xelatex
+
+------------
+Run number 1 of rule 'xdvipdfmx'
+------------
+------------
+Running 'xdvipdfmx -E -o "build-phase5/rh-grh-readable-proof.pdf"  "build-phase5/rh-grh-readable-proof.xdv"'
+------------
+build-phase5/rh-grh-readable-proof.xdv -> build-phase5/rh-grh-readable-proof.pdf
+[1][2][3][4][5][6][7][8][9][10][11][12][13][14][15][16][17][18][19][20][21][22][23][24][25][26][27][28][29][30][31][32][33][34][35][36][37][38][39][40][41][42][43][44][45][46][47][48][49][50][51][52][53][54][55][56][57][58][59][60][61][62][63][64][65][66][67][68][69][70][71][72][73][74][75][76][77][78][79][80][81][82][83][84][85][86][87][88][89][90][91][92][93][94][95][96][97][98][99][100][101][102][103][104][105][106][107][108][109][110][111][112][113][114][115][116][117][118][119][120][121][122][123][124][125][126][127][128][129][130][131][132][133][134][135]
+882019 bytes written
+Latexmk: All targets (build-phase5/rh-grh-readable-proof.xdv build-phase5/rh-grh-readable-proof.pdf) are up-to-date
+

@@ -1,0 +1,26 @@
+{
+  "label": "Toy rational arithmetic only, not character or L-function data",
+  "transform": {
+    "s": "3",
+    "F": "1",
+    "G_at_s": "6",
+    "kappa": "1",
+    "D": "15/2",
+    "I0": "15/4",
+    "I1": "5/2",
+    "J0": "1/2",
+    "J1": "1/4",
+    "laplace_difference": "1/2",
+    "candidate": "1/2"
+  },
+  "residue": {
+    "rho": "1/2",
+    "F": "1",
+    "untwisted_order": "1",
+    "twisted_order": "0",
+    "B": "-1",
+    "A": "1",
+    "direct": "4",
+    "target": "4"
+  }
+}

@@ -1,0 +1,42 @@
+date: 2026-12-15T16:38:21Z
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+grh start 16:38:21Z
+path: .ultramath/smxowuwo4/m1/checks/GRHChecks.lean
+command: lean .ultramath/smxowuwo4/m1/checks/GRHChecks.lean
+exit_status: 0
+'grh_class_mul_self' depends on axioms: [propext, Quot.sound]
+'grh_epsilon_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+grh: rc=0 with output
+window start 16:38:23Z
+path: .ultramath/smxowuwo4/m3/checks/WindowChecks.lean
+command: lean .ultramath/smxowuwo4/m3/checks/WindowChecks.lean
+exit_status: 0
+window: rc=0 empty
+crude start 16:38:26Z
+path: .ultramath/smxowuwo4/m4/checks/CrudeArithmeticChecks.lean
+command: lean .ultramath/smxowuwo4/m4/checks/CrudeArithmeticChecks.lean
+exit_status: 0
+crude: rc=0 empty
+height-arith start 16:38:29Z
+path: .ultramath/smxowuwo4/m5/checks/HeightArithmeticChecks.lean
+command: lean .ultramath/smxowuwo4/m5/checks/HeightArithmeticChecks.lean
+exit_status: 0
+height-arith: rc=0 empty
+height-toy start 16:38:31Z
+path: .ultramath/smxowuwo4/m5/checks/HeightToyChecks.lean
+command: lean .ultramath/smxowuwo4/m5/checks/HeightToyChecks.lean
+exit_status: 0
+height-toy: rc=0 empty
+polar start 16:38:33Z
+path: .ultramath/smxowuwo4/m2/PolarChecks.lean
+command: lean .ultramath/smxowuwo4/m2/PolarChecks.lean
+exit_status: 0
+polar: rc=0 empty
+ratio start 16:38:36Z
+path: .ultramath/smxowuwo4/m6/checks/RatioSqToy.lean
+command: lean .ultramath/smxowuwo4/m6/checks/RatioSqToy.lean
+exit_status: 0
+ratio: rc=0 empty
+grh-toy toy exit: 1
+window-toy toy exit: 0
+polar-toy toy exit: 0

@@ -1,0 +1,33 @@
+{
+  "label": "formula toy, not admissible Data and not a global proof",
+  "prime": 2,
+  "interval": [
+    0,
+    31
+  ],
+  "factor_count": 31,
+  "lambda_integer_formula": "2! * (31!)^1",
+  "v_2_lambda_integer": 27,
+  "loss": 28000000.0,
+  "crudeUnit_at_2": 1.25,
+  "v_2_odd_integer": 1,
+  "rowBudget_at_2": 112000002.25,
+  "gamma_equals_rowBudget_log_2": 77632485.78229503,
+  "toy_denominator_cap": 100000000,
+  "good_lift_dimension": 2,
+  "good_lift_rank": 1,
+  "good_lift_exponent": 155264971.56459007,
+  "rank_one_exponent": 77632485.78229503,
+  "ratio_local_exponent": 7.797905781299384,
+  "toy_ratio_cap": 8,
+  "valuation_toy_T": [
+    2,
+    3,
+    5
+  ],
+  "valuation_toy_a": 60,
+  "valuation_sum": 4.0943445622221,
+  "log_60": 4.0943445622221,
+  "geometric_sum": 0.36090826598706566,
+  "geometric_cap": 2
+}

@@ -1,6 +1,6 @@
 ---
 title: "Checklist: from Alpöge's Lean to a human-readable proof"
-date: "15 December 2026"
+date: "16 December 2026"
 ---
 
 # 1. The method in one picture
@@ -35,7 +35,9 @@ and sent for review ([docs/04](04-getting-it-reviewed.md)).
 | 3 | Kimi | Introduced EXPLAINED (stage 4). Its final report was not shown to us | 13 EXPLAINED claimed (see 3.2) |
 | 4 | Kimi swarm | Eight deep dives on the hardest stage 3 gaps | 4 steps promoted to CHECKED; 4 narrowed to exact lines |
 | 5 | Kimi | Export, rebuild PDFs, split maths from textbook credit, close the remaining gaps | 15 EXPLAINED / 21 CHECKED / 9 INFERRED |
-| 6 | Kimi (running) | Compare with other write-ups, re-audit EXPLAINED, close last gaps, readable paper | 11 EXPLAINED / 27 CHECKED / 7 INFERRED so far |
+| 6 | Kimi | Compare with other write-ups, re-audit EXPLAINED (6 demoted), close 2 gaps, readable paper | 11 EXPLAINED / 27 CHECKED / 7 INFERRED; [summary](../phase6/SUMMARY.md) |
+| 7 | Kimi | Repair the 6 demotions, close the last 7 INFERRED, compare with Rubinstein v2, referee packet | 24 EXPLAINED / 21 CHECKED / 0 INFERRED; [delivery](../kimi-deliver/phase7/README.md) |
+| Check | Claude Code (us) | Proof status against primary sources; all 45 locations; 9 steps line by line | 45 / 45 locations correct; 1 wrong statement (`spine-rh`); [docs/12](12-verification.md) |
 
 # 3. Checklist
 
@@ -52,20 +54,22 @@ and sent for review ([docs/04](04-getting-it-reviewed.md)).
 
 ## 3.2 In progress or not yet confirmed
 
-- [ ] Stage 3 for all 45 steps: 38 done (11 EXPLAINED + 27 CHECKED), **7 still INFERRED** (phase 6, 16 Dec)
+- [x] Stage 3 for all 45 steps: 45 done (24 EXPLAINED + 21 CHECKED), 0 INFERRED (phase 7)
 - [x] ch3-ribet, ch2-energy, ch3-exchange (3 parts) closed in phase 5
-- [x] EXPLAINED re-audit (phase 6): 6 of 15 demoted; [docs/06](06-what-understanding-means.md) itself still not in Kimi's workspace
-- [ ] We have not seen the phase 5 files ourselves; checksums and content to be checked when they arrive
+- [x] EXPLAINED re-audit (phase 6): 6 of 15 demoted; all 6 repaired in phase 7, with [docs/06](06-what-understanding-means.md) read in full
+- [x] Kimi's deliveries copied here and checked against Kimi's own SHA256SUMS: phase 5 and 6 ([`kimi-deliver/`](../kimi-deliver/)), phase 7 256 of 256 files
+- [x] Proof status confirmed from primary sources; all 45 step locations checked; 9 steps read line by line ([docs/12](12-verification.md))
+- [ ] Correct the `spine-rh` statement (critical strip in the prose, full statement in Lean) and re-grade it
 
 ## 3.3 Remaining
 
-- [ ] Close the last 7 INFERRED steps
-- [ ] Compare with Rubinstein, Banks, [Adriazola](https://github.com/jimjamzola/RH-Alpoge-Reconstruction) (phase 6 running; see [docs/10](10-plan-and-status.md))
-- [ ] Stage 4 for all 45 steps, spine first: the star inequality (Main.lean:121), spine-data, spine-volume
+- [ ] Rubinstein v2: 8 of 13 hypotheses open and 5 partial against the compact route ([`RUBINSTEIN-V2-13.md`](../kimi-deliver/phase7/reports/RUBINSTEIN-V2-13.md)); Banks and [Adriazola](https://github.com/jimjamzola/RH-Alpoge-Reconstruction) compared in phase 6 ([`LANDMINES-AUDIT.md`](../kimi-deliver/phase7/reports/LANDMINES-AUDIT.md))
+- [ ] Stage 4 for the remaining 21 CHECKED steps, each gap named in [`GAPS.md`](../kimi-deliver/phase7/reports/GAPS.md)
+- [ ] Explain the deep inputs named in [`DEEP-INPUTS.md`](../kimi-deliver/phase7/reports/DEEP-INPUTS.md), or cite each as a standard result
 - [ ] Textbook credit: spine-data, spine-landau (Montgomery and Vaughan Lemma 15.1), ch3-exchange, plus the 8 background citations from phase 2. Needs someone with the books
 - [ ] Decide the depth: which of the many supporting lemmas (69% of the Lean lines) are explained and which are cited as standard results, as a journal paper would
 - [ ] Definition checks flagged in phase 1: non-vacuity, finite supports, choice objects; keep the "kappa may be zero" caveat in one_square
-- [ ] Final paper passes every PAPER STANDARD gate (chktex was unavailable on Kimi's machine)
+- [ ] Final paper passes every PAPER STANDARD gate: 73 of 73 package gates passed, but `chktex` was not run and 29 overfull lines remain ([`VALIDATION.md`](../kimi-deliver/phase7/VALIDATION.md))
 - [ ] Human review: send to at least one expert (routes in [docs/04](04-getting-it-reviewed.md)). Until then all grades are Kimi checking Kimi
 - [ ] Preprint (Zenodo or arXiv): only on your explicit yes
 - [ ] Optional: link the finished paper from [mission 16fb55a5](https://prove2.me/missions/The_compact_Lean_edition_of_the_Alp%C3%B6ge_and_Claude_proof_of_GRH_for_Dirichlet_L-functions%3A_a_guided_formal_reading); deprecate the empty submission 8dbd017d (your yes)
@@ -78,5 +82,5 @@ and sent for review ([docs/04](04-getting-it-reviewed.md)).
 # 4. How you know it is finished
 
 All 45 steps EXPLAINED, no INFERRED left, every citation verified, the paper passes its gates,
-and at least one independent expert has reviewed it. Counting on 16 Dec: stage 3 is about 84%
-(38 of 45), stage 4 is 11 of 45, stage 5 has not started.
+and at least one independent expert has reviewed it. Counting on 16 Dec (phase 7): stage 3 is 45 of 45,
+stage 4 is 24 of 45 (one of them, `spine-rh`, needs its statement corrected), stage 5 has not started.

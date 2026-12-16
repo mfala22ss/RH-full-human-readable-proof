@@ -12,4 +12,4 @@ QRBCWT+DejaVuSansMono-Bold           CID TrueType      Identity-H       yes yes 
 JOEDWP+LMSans10-Regular              CID Type 0C       Identity-H       yes yes yes    482  0
 TEQJIV+LMSans8-Regular               CID Type 0C       Identity-H       yes yes yes    483  0
 CUJHND+CMMI10                        Type 1            Builtin          yes yes no     627  0
-MSYNWW+TeXGyrePagella-Bold           CID Type 0C       Identity-H       yes yes yes    772  0
+MSYNWW+TeXGyrePagella-Bold           CID Type 0C       Identity-H       yes yes yes    776  0

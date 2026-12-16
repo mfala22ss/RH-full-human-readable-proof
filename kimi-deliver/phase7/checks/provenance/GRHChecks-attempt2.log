@@ -1,0 +1,6 @@
+checks/GRHChecks.lean:13:2: error: 'change' tactic failed, pattern
+  18480 * ↑q = 0
+is not definitionally equal to target
+  ↑(18480 * q) = 0
+'grh_class_mul_self' depends on axioms: [propext, sorryAx, Quot.sound]
+'grh_epsilon_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

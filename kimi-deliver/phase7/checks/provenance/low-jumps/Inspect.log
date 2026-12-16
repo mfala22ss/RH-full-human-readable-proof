@@ -1,0 +1,77 @@
+existsUnique_add_zsmul_mem_Ico.{u_1} {G : Type u_1} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G]
+  [Archimedean G] {a : G} (ha : 0 < a) (b c : G) : ∃! m, b + m • a ∈ Set.Ico c (c + a)
+sub_one_mul_padicValNat_factorial {p : ℕ} [hp : Fact (Nat.Prime p)] (n : ℕ) :
+  (p - 1) * padicValNat p n.factorial = n - (p.digits n).sum
+checks/Inspect.lean:8:7: error(lean.unknownIdentifier): Unknown identifier `not_dvd_iff_lt_mul_succ`
+Int.card_Ico (a b : ℤ) : (Finset.Ico a b).card = (b - a).toNat
+Finset.sum_Ico_eq_sum_range.{u_3} {M : Type u_3} [AddCommMonoid M] (f : ℕ → M) (m n : ℕ) :
+  ∑ k ∈ Finset.Ico m n, f k = ∑ k ∈ Finset.range (n - m), f (m + k)
+theorem existsUnique_add_zsmul_mem_Ico.{u_1} : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : LinearOrder G]
+  [IsOrderedAddMonoid G] [Archimedean G] {a : G}, 0 < a → ∀ (b c : G), ∃! m, b + m • a ∈ Set.Ico c (c + a) :=
+fun {G} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G] [Archimedean G] {a} ha b c =>
+  (Function.Bijective.existsUnique_iff (Equiv.bijective (Equiv.neg ℤ))).mpr
+    (Eq.mpr
+      (id
+        (congrArg ExistsUnique
+          (funext fun x =>
+            Eq.trans
+              (Eq.trans
+                (congr (congrArg Membership.mem (congrArg (Set.Ico c) ((fun b => add_comm c b) a)))
+                  (Eq.trans
+                    (congrArg (HAdd.hAdd b)
+                      (Eq.trans (congrArg (fun a_1 => a_1 • a) (congrFun (Equiv.neg_apply ℤ) x)) (neg_zsmul a x)))
+                    (Eq.symm (sub_eq_add_neg b (x • a)))))
+                (propext Set.mem_Ico))
+              (congr
+                (congrArg And
+                  (Eq.trans (propext le_sub_iff_add_le)
+                    (congrFun' (congrArg LE.le ((fun b => add_comm c b) (x • a))) b)))
+                (Eq.trans (propext sub_lt_iff_lt_add)
+                  (congrArg (LT.lt b)
+                    (Eq.trans (add_assoc a c (x • a)) (congrArg (HAdd.hAdd a) ((fun b => add_comm c b) (x • a))))))))))
+      (Eq.mp
+        (congrArg ExistsUnique
+          (funext fun k =>
+            congr
+              (congrArg And
+                (Eq.trans (propext le_sub_iff_add_le)
+                  (Eq.trans (congrFun' (congrArg LE.le (zero_add (k • a))) (b - c)) (propext le_sub_iff_add_le))))
+              (Eq.trans (propext sub_lt_iff_lt_add)
+                (Eq.trans (propext sub_lt_iff_lt_add) (congrArg (LT.lt b) (add_assoc a (k • a) c))))))
+        (existsUnique_zsmul_near_of_pos' ha (b - c))))
+theorem sub_one_mul_padicValNat_factorial : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (n : ℕ),
+  (p - 1) * padicValNat p n.factorial = n - (p.digits n).sum :=
+fun {p} [Fact (Nat.Prime p)] n =>
+  Eq.mpr
+    (id
+      (congrArg (fun _a => (p - 1) * _a = n - (p.digits n).sum)
+        (padicValNat_factorial (Nat.lt_succ_of_lt (lt_add_one (Nat.log p n))))))
+    (Eq.mpr
+      (id
+        (congrArg (fun _a => (p - 1) * ∑ i ∈ Finset.Ico _a (Nat.log p n + 1).succ, n / p ^ i = n - (p.digits n).sum)
+          (Eq.symm (zero_add 1))))
+      (Eq.mpr
+        (id
+          (congrArg (fun _a => (p - 1) * ∑ i ∈ Finset.Ico (0 + 1) _a, n / p ^ i = n - (p.digits n).sum)
+            (Nat.succ_eq_add_one (Nat.log p n + 1))))
+        (Eq.mpr
+          (id
+            (congrArg (fun _a => (p - 1) * _a = n - (p.digits n).sum)
+              (Eq.symm (Finset.sum_Ico_add' (fun i => n / p ^ i) 0 (Nat.log p n + 1) 1))))
+          (Eq.mpr
+            (id
+              (congrArg (fun _a => (p - 1) * ∑ x ∈ _a, n / p ^ (x + 1) = n - (p.digits n).sum)
+                (Nat.Ico_zero_eq_range (Nat.log p n + 1))))
+            (Eq.mpr
+              (id
+                (congrArg (fun _a => (p - 1) * ∑ x ∈ Finset.range (Nat.log p n + 1), n / p ^ (x + 1) = _a)
+                  (Eq.symm (Nat.sub_one_mul_sum_log_div_pow_eq_sub_sum_digits n))))
+              (Eq.mpr
+                (id
+                  (congrArg
+                    (fun _a =>
+                      (p - 1) * ∑ x ∈ Finset.range (Nat.log p n + 1), n / p ^ (x + 1) =
+                        (p - 1) * ∑ i ∈ Finset.range _a, n / p ^ i.succ)
+                    (Nat.succ_eq_add_one (Nat.log p n))))
+                (Eq.refl ((p - 1) * ∑ x ∈ Finset.range (Nat.log p n + 1), n / p ^ (x + 1)))))))))
+checks/Inspect.lean:13:7: error(lean.unknownIdentifier): Unknown constant `not_dvd_iff_lt_mul_succ`

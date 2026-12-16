@@ -24,7 +24,7 @@ this" usually does not.
 arXiv asks first-time submitters to be endorsed per category. The endorser should know you or
 have seen the paper, and endorsement "is not peer review". It is only for authors submitting
 their own work. Do not email many endorsers at once.
-(https://info.arxiv.org/help/endorsement.html)
+([arXiv endorsement policy](https://info.arxiv.org/help/endorsement.html))
 
 ### [Annals of Formalized Mathematics](https://afm.episciences.org/) (the best-fitting journal)
 Aims: papers on the mathematics of formalization, written for mathematicians. The paper must
@@ -36,9 +36,9 @@ Two points that matter here:
   The Kimi draft is a starting point; you must rewrite it in your own words and take
   responsibility for every statement.
 - AI-derived insight without a formal artifact is out of scope. Here the artifact exists
-  (grh-lean), so the paper qualifies only as an exposition tied to that code.
-(https://afm.episciences.org/page/aims-and-scope,
-https://afm.episciences.org/page/instructions-for-authors)
+  ([grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207)), so the paper qualifies only as an exposition tied to that code.
+([aims and scope](https://afm.episciences.org/page/aims-and-scope);
+[instructions for authors](https://afm.episciences.org/page/instructions-for-authors))
 
 ## What to send a reviewer
 

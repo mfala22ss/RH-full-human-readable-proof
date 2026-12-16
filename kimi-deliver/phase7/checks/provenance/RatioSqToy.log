@@ -1,0 +1,7 @@
+Module-independent focused check; not a compact-source replay.
+Working directory: /workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.ultramath/smxowuwo4/m6
+Command: lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Command: lean checks/RatioSqToy.lean
+Exit status: 0
+Diagnostics: none above this line when status is zero and no earlier diagnostics appear.

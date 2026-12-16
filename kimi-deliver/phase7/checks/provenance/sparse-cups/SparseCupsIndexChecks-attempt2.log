@@ -1,0 +1,41 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checks/SparseCupsIndexChecks.lean:14:43: error: unsolved goals
+ι : Type u_1
+F : Equiv.Perm ι
+i : ι
+a n : ℕ
+h : n ≤ a
+⊢ (F ^ n) ((Equiv.symm (F ^ (a - n))) ((Equiv.symm (F ^ n)) i)) = (Equiv.symm (F ^ (a - n))) i
+checks/SparseCupsIndexChecks.lean:27:4: error: Type mismatch: After simplification, term
+  fun x1 x2 =>
+    hth ((F ^ n) (sb F i (a + J.succ))) (J.succ - n)
+      (Eq.mpr
+        (id
+          (Eq.trans mem_Icc._simp_1
+            (congrArg (And (1 ≤ J + 1 - n)) (Eq.trans tsub_le_iff_right._simp_1 (add_le_add_iff_left._simp_1 J)))))
+        (Decidable.byContradiction fun a => propagate_thick_free._proof_1_1 n x✝ hn a))
+      x1 x2 tn
+ has type
+  ∀ (x1 : ℕ), 1 ≤ x1 → x1 ≤ J → ¬T ((F ^ x1) ((Equiv.symm (F ^ a)) i))
+but is expected to have type
+  TF F T J ((Equiv.symm (F ^ a)) i)
+checks/SparseCupsIndexChecks.lean:63:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  sb F i (n.succ - 1)
+in the target expression
+  T (sb F i (J + 1 - n))
+
+ι : Type u_1
+F : Equiv.Perm ι
+T : ι → Prop
+J : ℕ
+hth : ∀ (i : ι), ∀ s ∈ Icc 1 J, ∀ t ∈ Icc 1 J, T i → T ((F ^ s) i) → ¬T ((F ^ (s + t)) i)
+i : ι
+h : ¬∃ l ∈ Set.Ioc 0 (2 * J + 1), TF F T J (sb F i l)
+n : ℕ
+hn : n ≥ 1
+hnJ : n ≤ J
+tn : T ((F ^ n) (sb F i (J + 1)))
+hnot : ¬TF F T J (sb F i (J + 1 - n))
+⊢ T (sb F i (J + 1 - n))
+
+EXIT_STATUS=1

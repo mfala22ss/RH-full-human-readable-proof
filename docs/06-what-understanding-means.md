@@ -50,7 +50,7 @@ lemma star_inequality {P} {D : Data P} : D.m * D.remainder ≤ D.logB ^ 2 * D.bu
 > Take the family from Theorems A and B and put d = r_D, L = B log b, and h = h_main − m rem + L.
 > Theorem C gives d(h_main − 3L) ≤ dh + (d − n)(−h) + 2δ. Use |h_main| + m|rem| ≤ b²x⁹⁹ for −h,
 > the bound d − n ≤ 4d/b², and the index bound 2δ ≤ 10 d log(1 + b²) B. Divide by d > 0. Then
-> h_main cancels [...]. This is exactly Main.lean:123-145.
+> h_main cancels [...]. This is exactly [New/Main.lean:123-145](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L123-L145).
 
 This is correct and faithful. But it is the Lean, line by line, in different symbols. A reader
 still does not know what h_main is, why it cancels, why that cancellation is the heart of the
@@ -146,5 +146,5 @@ Credit Alpöge's own code comments wherever they supply part 3 or 4.
    rewrite in your own words, which is easier once every step has the eight parts.
 
 *Status: analysis by Claude Code from the Lean source at commit 72fead1 and the phase 2 paper,
-15 Dec 2026. The toy numbers were computed; the real sizes are in Main.lean lines 85 to 110.
+15 Dec 2026. The toy numbers were computed; the real sizes are in [New/Main.lean lines 85 to 110](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L85-L110).
 Not refereed.*

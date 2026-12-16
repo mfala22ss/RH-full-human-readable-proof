@@ -1,0 +1,23 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+RootLemmaChecks.lean:13:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+RootLemmaChecks.lean:13:6: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RootLemmaChecks.lean:33:21: error: Application type mismatch: The argument
+  hP'
+has type
+  P ≤ q / 5
+but is expected to have type
+  P ≤ 1.6
+in the application
+  mul_le_mul hP'
+RootLemmaChecks.lean:54:21: error: Application type mismatch: The argument
+  hP'
+has type
+  P ≤ q / 5
+but is expected to have type
+  P ≤ 1.6
+in the application
+  mul_le_mul hP'

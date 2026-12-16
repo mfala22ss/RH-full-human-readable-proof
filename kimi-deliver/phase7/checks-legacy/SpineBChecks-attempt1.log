@@ -1,0 +1,1 @@
+work/phase6/checks/SpineBChecks.lean:15:2: error: Failed to find 101 < Real.exp 5 as the type of a parameter of Real.exp ?m.87 < Real.exp ?m.88 → ?m.87 < ?m.88.

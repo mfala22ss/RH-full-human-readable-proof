@@ -1,0 +1,17 @@
+O : Type u_1
+G : Type u_2
+inst✝¹ : CommRing O
+inst✝ : Group G
+z : G → G →₀ O
+Ψ : (G →₀ O) →ₗ[O] O
+ξ : G →* O
+m y C p₀ w : O
+n : G →₀ ℕ
+γ a g : G
+L : ∀ (g : G), Ψ (z g) = (ξ g - 1) * m
+hγ : ξ γ = 1
+W : (ξ a - 1) * w = C
+ω : G →₀ O := (Finsupp.linearCombination O z) (testNormaliser γ a y (p₀ * C) n)
+r : O := (Finsupp.linearCombination O fun x => ξ x - 1) ((Finsupp.linearCombination ℕ fun x => fun₀ | x => 1) n)
+K : Ψ ω = (ξ a - 1 - y * (ξ a - 1) + p₀ * C * r) * m
+⊢ True

@@ -1,0 +1,117 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "checks": [
+    {
+      "name": "grh",
+      "path": ".ultramath/smxowuwo4/m1/checks/GRHChecks.lean",
+      "sha256": "156188ec11419a295047dbd111f1151a377fbac2804e6ebf3028a45ce8ee7355",
+      "returncode": 0,
+      "stdout": "'grh_class_mul_self' depends on axioms: [propext, Quot.sound]\n'grh_epsilon_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "name": "polar",
+      "path": ".ultramath/smxowuwo4/m2/PolarChecks.lean",
+      "sha256": "66a0511fcb0e1bdb5b4cfa77d039ca3a88e31bc86e215ec514f30f61b49e8aea",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "window",
+      "path": ".ultramath/smxowuwo4/m3/checks/WindowChecks.lean",
+      "sha256": "aefd12d86f045a44b2209d3c797016ff8662c5cc2649f847cf7c9dee4acbb85a",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "crude",
+      "path": ".ultramath/smxowuwo4/m4/checks/CrudeArithmeticChecks.lean",
+      "sha256": "2025ee0dd8172abcf140d7a1d9f9b746c880d35552fec1a8d0ccf1f4355a1970",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "height-arith",
+      "path": ".ultramath/smxowuwo4/m5/checks/HeightArithmeticChecks.lean",
+      "sha256": "7c67bb9515dfd7aefe170688b534236c5edbb0a7754f74cd8704c0a6d9a460d2",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "height-toy",
+      "path": ".ultramath/smxowuwo4/m5/checks/HeightToyChecks.lean",
+      "sha256": "0401e91a3394f8a295a08adae5604cf2975eea8abe1fc6e74af0be86250f1804",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "ratio-sq",
+      "path": ".ultramath/smxowuwo4/m6/checks/RatioSqToy.lean",
+      "sha256": "70c1b0ed2d06007a7c6b3ead0a65897b4c0318298dc71b3dccba688d6ce94e21",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "twist",
+      "path": ".ultramath/smxoxhta6/m1/TwistToyChecks.lean",
+      "sha256": "d4c7a4e382771f989b9d8a035aa8fe8af5e6c540e7623b902de3d79f646f7631",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "sparse-cups",
+      "path": ".ultramath/smxoxhta6/m2/checks/SparseCupsChecks.lean",
+      "sha256": "c136b61970b84c7b699e3c96d3880582e2817b4b86c79a622f542d9faf64b8b8",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "root",
+      "path": ".ultramath/smxoxhta6/m3/RootLemmaChecks.lean",
+      "sha256": "27be41b9b52a8339801608d454a2b0645193924fc1f838ed306417fdb51b2ee2",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "lift-ratio",
+      "path": ".ultramath/smxoxhta6/m4/Checks.lean",
+      "sha256": "4433297d1b75b4095370755917266b6391d9ef5a52b1a43bf6bf769989e0c9a1",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "crude-rows",
+      "path": ".ultramath/smxoxhta6/m5/CrudeRowsChecks.lean",
+      "sha256": "01774799d0db760886c90cca09988f364b2cd1f6949e8c4adb9bb1e38f4db108",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "low-jumps",
+      "path": ".ultramath/smxoxhta6/m6/checks/ArithmeticChecks.lean",
+      "sha256": "d41b563da6cb113238bccd6705ee7f07707b89a14933dea52901e9f8b720dfce",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "fit",
+      "path": ".ultramath/smxoxhta6/m7/FitChecks.lean",
+      "sha256": "b522f840585b018728e2230c21c9103521b6180bef109248b908cc526be1f3d9",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

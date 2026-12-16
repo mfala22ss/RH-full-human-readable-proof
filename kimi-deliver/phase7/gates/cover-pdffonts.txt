@@ -1,0 +1,8 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+HYFOSC+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     13  0
+IGMDDV+LMRoman9-Regular              CID Type 0C       Identity-H       yes yes yes     14  0
+KCNJHG+LMRomanCaps10-Regular         CID Type 0C       Identity-H       yes yes yes     15  0
+HGHROI+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     17  0
+EQNKTX+LMRoman9-Italic               CID Type 0C       Identity-H       yes yes yes     18  0
+QCRIBJ+LMRoman8-Regular              CID Type 0C       Identity-H       yes yes yes     19  0

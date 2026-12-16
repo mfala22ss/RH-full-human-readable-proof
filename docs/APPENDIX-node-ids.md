@@ -1,6 +1,6 @@
 # Appendix: every node, with its Prove2Me id (read from the API on 2026-12-15)
 
-Theorem pages: search the name at https://prove2.me or call `GET https://prove2.me/api/v1/theorems/<id>` with an API token.
+Theorem pages: search the name at [prove2.me](https://prove2.me) or call `GET https://prove2.me/api/v1/theorems/<id>` with an API token.
 
 Search by namespace also returns nodes by other accounts where names overlap (for example `GlobalTheory.*` under ExplicitFormula); only the namespaces named in `03-uploads.md` are attributed to this account.
 

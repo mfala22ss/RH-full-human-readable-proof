@@ -1,0 +1,74 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+HYFOSC+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     13  0
+IGMDDV+LMRoman9-Regular              CID Type 0C       Identity-H       yes yes yes     14  0
+KCNJHG+LMRomanCaps10-Regular         CID Type 0C       Identity-H       yes yes yes     15  0
+HGHROI+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     17  0
+EQNKTX+LMRoman9-Italic               CID Type 0C       Identity-H       yes yes yes     18  0
+QCRIBJ+LMRoman8-Regular              CID Type 0C       Identity-H       yes yes yes     19  0
+YMZVCQ+LMRoman10-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes     69  0
+HLAYAV+LMRoman8-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     71  0
+YTWOMY+LMRomanCaps10-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes     73  0
+OCIUJT+LMRoman9-Bold-Identity-H      CID Type 0C       Identity-H       yes yes yes     75  0
+KWHZQS+LMRoman9-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     77  0
+OIKTKD+LMRoman10-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes     79  0
+FBUCJO+LMRoman8-Italic-Identity-H    CID Type 0C       Identity-H       yes yes yes    100  0
+JXUBQW+LMRoman7-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    102  0
+NTRQXQ+DejaVuSansMono                CID TrueType      Identity-H       yes yes yes    110  0
+QMGDRD+LatinModernMath-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes    118  0
+QFHPZL+DejaVuSans                    TrueType          WinAnsi          yes yes yes    129  0
+RJECIN+DejaVuSans                    TrueType          WinAnsi          yes yes yes    136  0
+VYJTSO+DejaVuSans                    CID TrueType      Identity-H       yes yes yes    142  0
+UDOQXG+LMRoman10-BoldItalic-Identity-H CID Type 0C       Identity-H       yes yes yes    153  0
+TLBGKL+DejaVuSansMono-Oblique        CID TrueType      Identity-H       yes yes yes    155  0
+ROITUF+LMRoman10-Italic-Identity-H   CID Type 0C       Identity-H       yes yes yes    158  0
+LVMKVT+LMRoman9-Italic-Identity-H    CID Type 0C       Identity-H       yes yes yes    160  0
+DPFLII+LMSans10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    171  0
+ENTFNQ+CMMI10                        Type 1C           Builtin          yes yes yes    282  0
+TIIVNZ+LMSans8-Regular-Identity-H    CID Type 0C       Identity-H       yes yes yes    325  0
+UFMEBD+LMRoman7-Italic-Identity-H    CID Type 0C       Identity-H       yes yes yes    333  0
+DRCBOC+DejaVuSansMono-BoldOblique    CID TrueType      Identity-H       yes yes yes    338  0
+UGXLLF+LMRoman5-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    379  0
+DHGCAX+MSAM10                        Type 1C           Builtin          yes yes yes    426  0
+OKSWHL+LMRoman6-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    639  0
+OZFYNB+LMSans9-Regular-Identity-H    CID Type 0C       Identity-H       yes yes yes    641  0
+RYWWXI+LMRoman8-Bold-Identity-H      CID Type 0C       Identity-H       yes yes yes    655  0
+NVFBLV+LMRoman10-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes   1478  0
+VZUJIL+LMRoman9-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes   1480  0
+NQEBWJ+LMRoman10-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes   1482  0
+STGGUK+LMRomanCaps10-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes   1484  0
+DYBDTE+LMRoman10-BoldItalic-Identity-H CID Type 0C       Identity-H       yes yes yes   1486  0
+QCRTAT+DejaVuSansMono-Oblique        CID TrueType      Identity-H       yes yes yes   1488  0
+AWXCPO+LMRoman10-Italic-Identity-H   CID Type 0C       Identity-H       yes yes yes   1492  0
+OLGILV+LatinModernMath-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes   1494  0
+AYBIYU+LMRoman8-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes   1496  0
+AZTPDG+LMSans10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes   1507  0
+TQLKVY+DejaVuSansMono                CID TrueType      Identity-H       yes yes yes   1575  0
+BBUUZR+LMSans8-Regular-Identity-H    CID Type 0C       Identity-H       yes yes yes   1586  0
+OTMLDU+LMRoman8-Italic-Identity-H    CID Type 0C       Identity-H       yes yes yes   1591  0
+CKOVFV+DejaVuSansMono-BoldOblique    CID TrueType      Identity-H       yes yes yes   1596  0
+NMTWYI+CMMI10                        Type 1C           Builtin          yes yes yes   1619  0
+DVOMMX+LMRoman5-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes   1641  0
+TWGXGO+MSAM10                        Type 1C           Builtin          yes yes yes   1691  0
+NOLAVW+TeXGyrePagella-Bold           CID Type 0C       Identity-H       yes yes yes   2746  0
+TXIHOE+TeXGyrePagella-Regular        CID Type 0C       Identity-H       yes yes yes   2747  0
+KYSPSV+TeXGyrePagella-Italic         CID Type 0C       Identity-H       yes yes yes   2749  0
+PWEVXJ+DejaVuSansMono                CID TrueType      Identity-H       yes yes yes   2759  0
+VMQYID+TeXGyrePagella-Regular        CID Type 0C       Identity-H       yes yes yes   2778  0
+VAKRKC+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes   2779  0
+QSSKJX+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes   2782  0
+LLKPWF+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes   2789  0
+GUZLCA+DejaVuSansMono-Bold           CID TrueType      Identity-H       yes yes yes   2847  0
+IZFCQB+TeXGyrePagella-Bold           CID Type 0C       Identity-H       yes yes yes   3290  0
+REAUVD+TeXGyrePagella-Regular        CID Type 0C       Identity-H       yes yes yes   3291  0
+KYSPSV+TeXGyrePagella-Italic         CID Type 0C       Identity-H       yes yes yes   3293  0
+TYVZWC+DejaVuSansMono                CID TrueType      Identity-H       yes yes yes   3319  0
+UHMMSQ+TeXGyrePagella-Regular        CID Type 0C       Identity-H       yes yes yes   3338  0
+NOSHQF+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes   3339  0
+BQJCQD+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes   3342  0
+VXAYFP+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes   3349  0
+QRBCWT+DejaVuSansMono-Bold           CID TrueType      Identity-H       yes yes yes   3378  0
+JOEDWP+LMSans10-Regular              CID Type 0C       Identity-H       yes yes yes   3579  0
+TEQJIV+LMSans8-Regular               CID Type 0C       Identity-H       yes yes yes   3580  0
+CUJHND+CMMI10                        Type 1            Builtin          yes yes no    3724  0
+MSYNWW+TeXGyrePagella-Bold           CID Type 0C       Identity-H       yes yes yes   3873  0

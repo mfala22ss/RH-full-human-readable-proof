@@ -1,0 +1,38 @@
+CrudeRowsChecks.lean:15:51: error: No goals to be solved
+CrudeRowsChecks.lean:19:41: warning: Variable name `hW` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hW
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CrudeRowsChecks.lean:38:57: error: unsolved goals
+K : ℝ := 64 * rexp 6
+hK : 0 < K
+hK0 : 0 ≤ K
+hsqrt : √(K ^ 2) = K
+⊢ 12 + log 64 * 2 = 12 + log 2 * 12
+CrudeRowsChecks.lean:46:2: error: unsolved goals
+case left
+K : ℝ := 64 * rexp 6
+hK : 0 < K
+hK0 : 0 ≤ K
+hsqrt : √(K ^ 2) = K
+hlog : log (K ^ 2) = 12 * log 2 + 12
+hlog2 : log 2 ≤ 1
+⊢ (64 * rexp 6) ^ 2 ≤ 64 * rexp 6 * K
+CrudeRowsChecks.lean:47:4: error: `dsimp` made no progress
+CrudeRowsChecks.lean:39:41: warning: This simp argument is unused:
+  hK.ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [K, Real.log_mul, Real.log_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Command exited with non-zero status 1
+elapsed=0:02.31 maxrss=6774992KB

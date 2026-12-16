@@ -1,0 +1,167 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checks/CrudeArithmeticChecks.lean:12:8: error: unexpected identifier; expected '(', '[', '{' or '⦃'
+checks/CrudeArithmeticChecks.lean:17:5: warning: Variable name `hXX₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hXX₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+checks/CrudeArithmeticChecks.lean:17:27: warning: Variable name `hX₁B` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hX₁B
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+checks/CrudeArithmeticChecks.lean:29:25: error: linarith failed to find a contradiction
+C L X X₁ B : Float
+hC : 64 ≤ C
+hCL : 1e12 * C ≤ L
+hLX : 100 * L ≤ X
+hXX₁ : 1e6 * X ≤ X₁
+hX₁B : 1e6 * X₁ ≤ B
+⊢ False
+failed
+checks/CrudeArithmeticChecks.lean:30:25: error: linarith failed to find a contradiction
+C L X X₁ B : Float
+hC : 64 ≤ C
+hCL : 1e12 * C ≤ L
+hLX : 100 * L ≤ X
+hXX₁ : 1e6 * X ≤ X₁
+hX₁B : 1e6 * X₁ ≤ B
+hC0 : 0 < C
+⊢ False
+failed
+checks/CrudeArithmeticChecks.lean:31:25: error: linarith failed to find a contradiction
+C L X X₁ B : Float
+hC : 64 ≤ C
+hCL : 1e12 * C ≤ L
+hLX : 100 * L ≤ X
+hXX₁ : 1e6 * X ≤ X₁
+hX₁B : 1e6 * X₁ ≤ B
+hC0 : 0 < C
+hL0 : 0 < L
+⊢ False
+failed
+checks/CrudeArithmeticChecks.lean:32:27: error: linarith failed to find a contradiction
+C L X X₁ B : Float
+hC : 64 ≤ C
+hCL : 1e12 * C ≤ L
+hLX : 100 * L ≤ X
+hXX₁ : 1e6 * X ≤ X₁
+hX₁B : 1e6 * X₁ ≤ B
+hC0 : 0 < C
+hL0 : 0 < L
+hX0 : 0 < X
+⊢ False
+failed
+checks/CrudeArithmeticChecks.lean:33:28: error: linarith failed to find a contradiction
+C L X X₁ B : Float
+hC : 64 ≤ C
+hCL : 1e12 * C ≤ L
+hLX : 100 * L ≤ X
+hXX₁ : 1e6 * X ≤ X₁
+hX₁B : 1e6 * X₁ ≤ B
+hC0 : 0 < C
+hL0 : 0 < L
+hX0 : 0 < X
+hX11 : 11 < X
+⊢ False
+failed
+checks/CrudeArithmeticChecks.lean:34:27: error: linarith failed to find a contradiction
+C L X X₁ B : Float
+hC : 64 ≤ C
+hCL : 1e12 * C ≤ L
+hLX : 100 * L ≤ X
+hXX₁ : 1e6 * X ≤ X₁
+hX₁B : 1e6 * X₁ ≤ B
+hC0 : 0 < C
+hL0 : 0 < L
+hX0 : 0 < X
+hX11 : 11 < X
+hXX₁' : X ≤ X₁
+⊢ False
+failed
+checks/CrudeArithmeticChecks.lean:35:28: error: linarith failed to find a contradiction
+C L X X₁ B : Float
+hC : 64 ≤ C
+hCL : 1e12 * C ≤ L
+hLX : 100 * L ≤ X
+hXX₁ : 1e6 * X ≤ X₁
+hX₁B : 1e6 * X₁ ≤ B
+hC0 : 0 < C
+hL0 : 0 < L
+hX0 : 0 < X
+hX11 : 11 < X
+hXX₁' : X ≤ X₁
+hX₁0 : 0 < X₁
+⊢ False
+failed
+checks/CrudeArithmeticChecks.lean:36:25: error: linarith failed to find a contradiction
+C L X X₁ B : Float
+hC : 64 ≤ C
+hCL : 1e12 * C ≤ L
+hLX : 100 * L ≤ X
+hXX₁ : 1e6 * X ≤ X₁
+hX₁B : 1e6 * X₁ ≤ B
+hC0 : 0 < C
+hL0 : 0 < L
+hX0 : 0 < X
+hX11 : 11 < X
+hXX₁' : X ≤ X₁
+hX₁0 : 0 < X₁
+hX₁B' : X₁ ≤ B
+⊢ False
+failed
+checks/CrudeArithmeticChecks.lean:37:37: error: linarith failed to find a contradiction
+C L X X₁ B : Float
+hC : 64 ≤ C
+hCL : 1e12 * C ≤ L
+hLX : 100 * L ≤ X
+hXX₁ : 1e6 * X ≤ X₁
+hX₁B : 1e6 * X₁ ≤ B
+hC0 : 0 < C
+hL0 : 0 < L
+hX0 : 0 < X
+hX11 : 11 < X
+hXX₁' : X ≤ X₁
+hX₁0 : 0 < X₁
+hX₁B' : X₁ ≤ B
+hB0 : 0 < B
+⊢ False
+failed
+checks/CrudeArithmeticChecks.lean:44:63: error: Application type mismatch: The argument
+  X
+has type
+  Float
+of sort `Type` but is expected to have type
+  64 ≤ ?m.123
+of sort `Prop` in the application
+  scale_auxiliaries X
+checks/CrudeArithmeticChecks.lean:44:9: error: Tactic `rcases` failed: `x✝ : ?m.129` is not an inductive datatype
+checks/CrudeArithmeticChecks.lean:56:63: error: Application type mismatch: The argument
+  X
+has type
+  Float
+of sort `Type` but is expected to have type
+  64 ≤ ?m.167
+of sort `Prop` in the application
+  scale_auxiliaries X
+checks/CrudeArithmeticChecks.lean:56:9: error: Tactic `rcases` failed: `x✝ : ?m.173` is not an inductive datatype
+checks/CrudeArithmeticChecks.lean:68:63: error: Application type mismatch: The argument
+  X
+has type
+  Float
+of sort `Type` but is expected to have type
+  64 ≤ ?m.134
+of sort `Prop` in the application
+  scale_auxiliaries X
+checks/CrudeArithmeticChecks.lean:68:9: error: Tactic `rcases` failed: `x✝ : ?m.140` is not an inductive datatype
+checks/CrudeArithmeticChecks.lean:84:63: error: Application type mismatch: The argument
+  X
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  64 ≤ ?m.364
+of sort `Prop` in the application
+  scale_auxiliaries X
+checks/CrudeArithmeticChecks.lean:84:9: error: Tactic `rcases` failed: `x✝ : ?m.370` is not an inductive datatype

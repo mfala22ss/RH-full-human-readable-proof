@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.ultramath/smxoxhta6/m7/toy_fit.py", line 31, in <module>
+    lambda_loss = v_p(lambda_integer, p)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.ultramath/smxoxhta6/m7/toy_fit.py", line 7, in v_p
+    assert n > 0
+           ^^^^^
+AssertionError

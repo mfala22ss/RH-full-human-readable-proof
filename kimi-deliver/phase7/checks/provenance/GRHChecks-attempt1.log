@@ -1,0 +1,7 @@
+checks/GRHChecks.lean:14:21: warning: this constant has no effect on the linear combination; it can be dropped from the term
+checks/GRHChecks.lean:14:2: error: ring failed, ring expressions not equal
+q : ℕ
+h : True
+⊢ -(↑q * 18480) + ↑q ^ 2 * 85377600 = 0
+'grh_class_mul_self' depends on axioms: [propext, sorryAx, Quot.sound]
+'grh_epsilon_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

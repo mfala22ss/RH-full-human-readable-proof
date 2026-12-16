@@ -51,7 +51,7 @@ through. The existing prose has limits:
 
 | Prose | Length | Limit |
 |---|---|---|
-| Alpöge, remark.pdf | 4 pages | no proof |
+| Alpöge, [remark.pdf](https://alpo.ge/remark.pdf) | 4 pages | no proof |
 | [Robin Zhang, preliminary note](https://hexagonmath.org/2611.00809v2), 22 Nov 2026 | 76 pages | most of Section 2 onward written by AI; the author does not claim it is faithful to the Lean |
 | Baiying Liu, [arXiv 2611.38136](https://arxiv.org/abs/2611.38136) (v2, 1 Dec 2026) | full prose proof claimed | not refereed; follows Sernau's arrangement |
 | [Rubinstein](https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/), Waterloo exposition | 265 pages, zeta case | working draft |

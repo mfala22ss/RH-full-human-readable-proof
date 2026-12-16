@@ -1,0 +1,2 @@
+Build: xelatex rh-grh-guided-reading.tex (run 3 times). Needs spine.pdf in the same folder.
+Fonts: Latin Modern (TeX Live), Menlo (macOS).

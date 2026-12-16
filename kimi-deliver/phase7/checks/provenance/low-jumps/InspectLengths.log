@@ -1,0 +1,15 @@
+IsLocalRing.length_restrictScalars.{u_1, u_2, u_3} (A : Type u_1) (B : Type u_2) (M : Type u_3) [CommRing A]
+  [CommRing B] [IsLocalRing A] [IsLocalRing B] [Algebra A B] [IsLocalHom (algebraMap A B)] [AddCommGroup M] [Module A M]
+  [Module B M] [IsScalarTower A B M] : length A M = length B M * length (ResidueField A) (ResidueField B)
+IsLocalRing.finrank_quotient_map.{u_1, u_2} {R : Type u_1} {S : Type u_2} [CommRing R] [CommRing S] [Algebra R S]
+  [IsLocalRing R] [Module.Finite R S] [Free R S] :
+  finrank (R ⧸ maximalIdeal R) (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R)) = finrank R S
+Module.length_eq_of_surjective.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [Ring R] [AddCommGroup M] [Module R M]
+  {S : Type u_3} [CommRing S] [Algebra S R] [Module S M] [IsScalarTower S R M]
+  (h : Function.Surjective ⇑(algebraMap S R)) : length S M = length R M
+Module.length_pos.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Ring R] [AddCommGroup M] [Module R M] [Nontrivial M] :
+  0 < length R M
+Module.length_ne_top.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Ring R] [AddCommGroup M] [Module R M] [IsArtinian R M]
+  [IsNoetherian R M] : length R M ≠ ⊤
+checks/InspectLengths.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `PadicIntegerRing.residue_surjective`
+IsLocalRing.residue_surjective.{u_1} {R : Type u_1} [CommRing R] [IsLocalRing R] : Function.Surjective ⇑(residue R)

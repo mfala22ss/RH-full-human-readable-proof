@@ -4,6 +4,9 @@ Source: Kimi K3.1 Pro "Ultramath" swarm run, pasted into chat by the user on 202
 The full reports live only in Kimi's workspace (`.ultramath/smxoe4jkm/m1..m8/` and
 `work/phase4/STATUS.md`). They are NOT in this repo yet; phase 5 step 1 exports them.
 
+> Update, 16 Dec 2026: the eight reports and their Lean checks are now in
+> [`kimi-work/phase4-swarm/`](../kimi-work/phase4-swarm/).
+
 Run: 8 agents, 8 reports accepted, 1 dead end, 11 findings, 432 of 1,920 model calls used,
 "6 direction registrations declined" (not explained in the output).
 
@@ -14,8 +17,8 @@ Run: 8 agents, 8 reports accepted, 1 dead end, 11 findings, 432 of 1,920 model c
 | ch1-quad-twist | supports CHECKED | Jutila is background, not a direct match |
 | ch3-one-square | supports CHECKED | kappa may be zero; the caveat is mandatory |
 | spine-landau | stays INFERRED | comparison with Montgomery and Vaughan Lemma 15.1 not done |
-| ch2-energy | stays INFERRED | packet hypotheses and sieve normalisation, Moments.lean:131-182 |
-| ch3-ribet | stays INFERRED | normaliser K and module equality, RibetFirstOrder.lean:178-184 |
+| ch2-energy | stays INFERRED | packet hypotheses and sieve normalisation, [Moments.lean:131-182](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L131-L182) |
+| ch3-ribet | stays INFERRED | normaliser K and module equality, [RibetFirstOrder.lean:178-184](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetFirstOrder.lean#L178-L184) |
 | ch3-exchange | stays INFERRED | top StdExchange period, one-plane descent, exists_equalRankThetaRatio_value |
 
 If integrated: 32 CHECKED and 13 INFERRED (phase 2 was 28 and 17). The guide and PDF were
@@ -30,6 +33,6 @@ NOT regenerated in this run.
    EXPLAINED, CHECKED and INFERRED counted separately. No report shows the 8-part standard
    (worked numerical example, what breaks without each hypothesis), so the EXPLAINED count
    should be assumed 0 until shown.
-4. spine-landau: the Lean itself proves the Landau step (PolarLandau.lean:88-136) and the report
+4. spine-landau: the Lean itself proves the Landau step ([PolarLandau.lean:88-136](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L88-L136)) and the report
    expands that proof. Its only open item is attribution to a textbook. That is a citation task,
    not a gap in the mathematics. Phase 5 splits the two.

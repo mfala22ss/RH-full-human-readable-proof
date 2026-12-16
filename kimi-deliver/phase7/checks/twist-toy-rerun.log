@@ -1,0 +1,14 @@
+{
+  "label": "toy only, not an existence or nonvacuity witness",
+  "ell": 2,
+  "crudeUnit": "5/4",
+  "crudeUnit_decimal": 1.25,
+  "eight_c_plus_eta": "45/4",
+  "eight_c_plus_eta_decimal": 11.25,
+  "balanced_base_10_f_rank_c": "75",
+  "selmer_10_f_rank_plus_1_c": "305/4",
+  "selmer_decimal": 76.25,
+  "ratio_lower_norm_ell_pow_minus_9c": 0.0004105939527606028,
+  "inverse_ratio_upper_exp_9c_log_ell": 2435.4961715255718,
+  "ell_pow_9c": 2435.4961715255727
+}

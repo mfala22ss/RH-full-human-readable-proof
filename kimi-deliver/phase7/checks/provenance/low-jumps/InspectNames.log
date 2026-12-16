@@ -1,0 +1,14 @@
+Int.not_dvd_iff_lt_mul_succ {n : ℤ} (m : ℤ) (hn : 0 < n) : ¬n ∣ m ↔ ∃ k, n * k < m ∧ m < n * (k + 1)
+checks/InspectNames.lean:7:7: error(lean.unknownIdentifier): Unknown constant `Module.length_restrictScalars`
+checks/InspectNames.lean:8:7: error(lean.unknownIdentifier): Unknown identifier `length_restrictScalars`
+checks/InspectNames.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `finrank_quotient_map`
+Multiset.toFinset_sum_count_eq.{u_1} {ι : Type u_1} [DecidableEq ι] (s : Multiset ι) :
+  ∑ a ∈ s.toFinset, Multiset.count a s = s.card
+Multiset.toFinset_sum_count_eq.{u_1} {ι : Type u_1} [DecidableEq ι] (s : Multiset ι) :
+  ∑ a ∈ s.toFinset, Multiset.count a s = s.card
+Finset.card_biUnion.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [DecidableEq M] {t : ι → Finset M}
+  (h : (↑s).PairwiseDisjoint t) : #(s.biUnion t) = ∑ u ∈ s, #(t u)
+Ideal.Quotient.divisionRing.{u_3} {R : Type u_3} [Ring R] (I : Ideal R) [I.IsTwoSided] [I.IsMaximal] :
+  DivisionRing (R ⧸ I)
+PadicInt.maximalIdeal_eq_span_p {p : ℕ} [hp : Fact (Nat.Prime p)] : IsLocalRing.maximalIdeal ℤ_[p] = Ideal.span {↑p}
+ENat.mul_le_mul_right_iff {a x y : ℕ∞} (ha : a ≠ 0) (h_top : a ≠ ⊤) : x * a ≤ y * a ↔ x ≤ y

@@ -1,0 +1,2 @@
+'grh_class_mul_self' depends on axioms: [propext, Quot.sound]
+'grh_epsilon_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

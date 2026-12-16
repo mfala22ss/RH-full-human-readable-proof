@@ -1,0 +1,30 @@
+{
+  "scope": "Explicitly toy finite calculations, not analytic evidence or a compact replay",
+  "rho_re": "4/5",
+  "epsilon": "1/170",
+  "beta": "93/170",
+  "rho_re_with_common_denominator": "4/5",
+  "epsilon_checks": {
+    "epsilon_over_six_positive": true,
+    "epsilon_less_than_one_hundredth": true,
+    "beta_greater_than_half": true,
+    "beta_less_than_rho_re": true
+  },
+  "class_q_1": {
+    "q": 1,
+    "N0": 18480,
+    "a": 9239,
+    "a_squared": 85359121,
+    "N0_times_4619_plus_1": 85359121,
+    "a_squared_mod_N0": 1,
+    "d": 9239,
+    "d_prime_by_trial_division": true,
+    "d_mod_N0_equals_a": true,
+    "N0_divides_twice_d_plus_1": true,
+    "N0_does_not_divide_d_plus_1": true,
+    "d_mod_8": 7,
+    "gcd_N0_d": 1,
+    "N1_at_zero": 4490640,
+    "gcd_N1_at_zero_d": 1
+  }
+}

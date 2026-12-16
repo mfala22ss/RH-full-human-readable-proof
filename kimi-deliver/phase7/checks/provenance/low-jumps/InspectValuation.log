@@ -1,0 +1,6 @@
+padicValInt (p : ℕ) (z : ℤ) : ℕ
+padicValNat (p n : ℕ) : ℕ
+Finset.sum_nonpos.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N] {f : ι → N} {s : Finset ι}
+  [AddLeftMono N] (h : ∀ i ∈ s, f i ≤ 0) : ∑ i ∈ s, f i ≤ 0
+Finset.sum_nonneg.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N] {f : ι → N} {s : Finset ι}
+  [AddLeftMono N] (h : ∀ i ∈ s, 0 ≤ f i) : 0 ≤ ∑ i ∈ s, f i

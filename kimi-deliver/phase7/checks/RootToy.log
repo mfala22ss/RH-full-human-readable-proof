@@ -1,0 +1,25 @@
+{
+  "label": "arithmetic toy, not a model of TwistingData and not a vacuity proof",
+  "P": 5,
+  "q": 25,
+  "P_s": 5,
+  "alpha": {
+    "Y_i": 1,
+    "Y_s": 1,
+    "X_s": 7
+  },
+  "E": 30,
+  "M": 875,
+  "E_times_q": 750,
+  "count_against_degree": [
+    750,
+    875
+  ],
+  "excess_exact": "-1/5",
+  "excess_decimal": -0.2,
+  "omega_exact": "2/125",
+  "omega_decimal": 0.016,
+  "q_times_P_s_times_omega": 2.0,
+  "P_s_times_Delta_i_over_q": 0.08,
+  "Delta_s_minus_loss": 0.32
+}

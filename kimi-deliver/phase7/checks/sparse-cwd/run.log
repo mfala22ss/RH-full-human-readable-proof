@@ -1,0 +1,129 @@
+{
+  "label": "TOY: numerical scale and backward-index model, not a pairing witness",
+  "parameters": {
+    "p": 7,
+    "J": 2,
+    "W": 80,
+    "V": 2,
+    "eta": 10,
+    "G": 8,
+    "b": 50000,
+    "X": 2560,
+    "chart_e": 1,
+    "differentExp": 0,
+    "nat_log_p_2b": 5
+  },
+  "hypothesis_computations": {
+    "V_plus_4eta": [
+      42,
+      80
+    ],
+    "G_plus_V": [
+      10,
+      10
+    ],
+    "11_times_pJ_plus_1_times_W": [
+      44000,
+      50000
+    ],
+    "four_times_window_sum_times_W": [
+      2560,
+      2560
+    ],
+    "h_delta": [
+      100000,
+      878080
+    ],
+    "h_eight": [
+      8,
+      343
+    ]
+  },
+  "cut_window_specialization": {
+    "inner_n": 160,
+    "inner_G": 160,
+    "kappa": 92161,
+    "E": 76800000,
+    "51_kappa": 4700211,
+    "51_kappa_le_E": true,
+    "size_left": 1280,
+    "size_right": 2560,
+    "depth_bound": [
+      80,
+      1120
+    ]
+  },
+  "geometric": {
+    "terms": [
+      1,
+      7,
+      49
+    ],
+    "S": 57,
+    "S_lt_2_pJ": true,
+    "s0": 30000,
+    "2W_S": 9120,
+    "actual_thick_cost": 39120,
+    "actual_thick_cost_lt_b": true,
+    "real_upper_exact": "530000/11",
+    "real_upper_approx": 48181.818181818184,
+    "real_upper_lt_b": true
+  },
+  "index_toy": {
+    "thick_offsets_on_integer_line": [
+      0,
+      1
+    ],
+    "all_other_integer_offsets_thin": true,
+    "C_at_positive_offsets_1_to_4": [
+      false,
+      false,
+      false,
+      true
+    ],
+    "nearest_cut_l": 4,
+    "distinguished_t": 1,
+    "no_third_instances": [
+      {
+        "base": 1,
+        "s": 1,
+        "t": 1,
+        "second": 0,
+        "third": -1
+      },
+      {
+        "base": 1,
+        "s": 1,
+        "t": 2,
+        "second": 0,
+        "third": -2
+      }
+    ],
+    "backward_rows_excluding_t": [
+      {
+        "a": 0,
+        "thick": true,
+        "beta": 50000,
+        "epsilon": -1,
+        "sign_or_thin": true,
+        "trailing_window": true
+      },
+      {
+        "a": 2,
+        "thick": false,
+        "beta": 8,
+        "epsilon": 1,
+        "sign_or_thin": true,
+        "trailing_window": true
+      },
+      {
+        "a": 3,
+        "thick": false,
+        "beta": 8,
+        "epsilon": 1,
+        "sign_or_thin": true,
+        "trailing_window": true
+      }
+    ]
+  }
+}

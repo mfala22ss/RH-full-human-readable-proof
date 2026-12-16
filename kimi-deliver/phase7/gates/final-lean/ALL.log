@@ -1,0 +1,32 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Installed Lean 4.33.1 only. These checks do not import or replay compact Lean 4.35.0.
+grh: exit 0, 141 diagnostic characters
+'grh_class_mul_self' depends on axioms: [propext, Quot.sound]
+'grh_epsilon_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+polar: exit 0, 0 diagnostic characters
+
+window: exit 0, 0 diagnostic characters
+
+crude: exit 0, 0 diagnostic characters
+
+height-arith: exit 0, 0 diagnostic characters
+
+height-toy: exit 0, 0 diagnostic characters
+
+ratio-sq: exit 0, 0 diagnostic characters
+
+twist: exit 0, 0 diagnostic characters
+
+sparse-cups: exit 0, 0 diagnostic characters
+
+root: exit 0, 0 diagnostic characters
+
+lift-ratio: exit 0, 0 diagnostic characters
+
+crude-rows: exit 0, 0 diagnostic characters
+
+low-jumps: exit 0, 0 diagnostic characters
+
+fit: exit 0, 0 diagnostic characters
+

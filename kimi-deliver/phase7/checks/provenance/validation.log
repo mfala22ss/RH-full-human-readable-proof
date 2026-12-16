@@ -1,0 +1,14 @@
+FINAL LOCAL VALIDATION
+compact_commit=72fead102f663d5c7a407964a13dc0cf9d977207
+compact_status_lines=0
+required_files=ok
+eight_sections=ok
+math_delimiters=ok
+no_em_or_en_dashes=ok
+lean_forbidden_tokens=none
+failed_log_retained=yes; passing_log_4.33.1=yes
+toy_script=exit_0
+bf8a8d26b9bc7495ebcdb2d777a0a87813c140df3bbc9b4a6ebc3755b37d73d3  ch3-twist.report.md
+e708cac63b6dfe4b9b9e7df2efac31bc6ae9e4c2b136fbbc0e396e15dc67722b  attempts.md
+d4c7a4e382771f989b9d8a035aa8fe8af5e6c540e7623b902de3d79f646f7631  TwistToyChecks.lean
+555a479717e010b93773032b6c2864816b3185ea09a2ef7c9c4033747a0897c8  twist_toy.json

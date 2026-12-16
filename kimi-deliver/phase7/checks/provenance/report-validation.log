@@ -1,0 +1,8 @@
+PASS: eight required parts appear exactly once and in order.
+PASS: first paragraph is the required plain-word statement.
+PASS: no em dash, en dash, forbidden proof placeholder, or new axiom declaration.
+PASS: all 22 fully qualified source line references exist and are in bounds.
+PASS: source commit is exactly 72fead102f663d5c7a407964a13dc0cf9d977207
+PASS: exact Fraction arithmetic reproduces every toy coefficient and product value.
+PASS: focused-check log records Lean 4.33.1 and exit status zero.
+All local report validations passed.

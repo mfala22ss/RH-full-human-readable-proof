@@ -1,0 +1,7 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+HRNKOL+TeXGyrePagella-Bold           CID Type 0C       Identity-H       yes yes yes      8  0
+MHPISF+TeXGyrePagella-Regular        CID Type 0C       Identity-H       yes yes yes      9  0
+JTOAND+DejaVuSansMono                CID TrueType      Identity-H       yes yes yes     12  0
+FOMVRE+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     14  0
+KYSPSV+TeXGyrePagella-Italic         CID Type 0C       Identity-H       yes yes yes     15  0

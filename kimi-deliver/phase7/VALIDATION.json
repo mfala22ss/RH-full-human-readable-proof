@@ -1,0 +1,1586 @@
+{
+  "status": "pass_with_recorded_limitations",
+  "review_verdict": "accepted local self-review; not independent referee approval",
+  "grade_counts": {
+    "EXPLAINED": 24,
+    "CHECKED": 21,
+    "INFERRED": 0
+  },
+  "phase6_starting_counts_used_in_phase7": {
+    "EXPLAINED": 11,
+    "CHECKED": 27,
+    "INFERRED": 7
+  },
+  "entries_total": 45,
+  "coverage_agreement": {
+    "ch1-behrend": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "ch1-class-group": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "ch1-place-thick": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "ch1-height-row": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "ch1-moments": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "ch1-quad-twist": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "spine-polar": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "ch2-seesaw": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "ch2-root": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "ch2-jet-size": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "ch2-poisson": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "spine-crude": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "ch3-exchange": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "ch3-ribet": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "ch3-low-jumps": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "ch3-one-determinant": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "spine-product-formula": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "spine-data": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "ch2-jet-exponent": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "spine-window": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "spine-landau": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "ch2-short-span": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "ch2-sieve": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "ch3-one-square": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "ch3-sparse-cups": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "ch3-height-nonneg": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "spine-A": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "ch2-energy": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "spine-volume": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "spine-crude-rows": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "ch3-twist": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "spine-B": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "ch3-volume-rows": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "spine-fit": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "spine-family": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "ch3-lift-ratio": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "spine-ratio-sq": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "spine-C": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "spine-star": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "spine-one-sided": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "spine-grh": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    },
+    "spine-grh-line": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "spine-rh-transfer": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "spine-rh-full": {
+      "ledger": "CHECKED",
+      "current_grade": "CHECKED",
+      "explanation_status": "CHECKED"
+    },
+    "spine-rh": {
+      "ledger": "EXPLAINED",
+      "current_grade": "EXPLAINED",
+      "explanation_status": "EXPLAINED"
+    }
+  },
+  "promotions": [
+    {
+      "label": "spine-grh",
+      "sha256": "557f0e9e328976c2a532d1b7a934df8870c6fb51d816461c43b8b04dcb6cc031",
+      "accepted": true,
+      "original_and_copies_match": true,
+      "entry_explained": true,
+      "report": ".ultramath/smxowuwo4/m1/spine-grh.report.md"
+    },
+    {
+      "label": "spine-polar",
+      "sha256": "38f32d14753985f0d86fe518e9f06e8c33740ab637de4ab0332bf3aabc463b15",
+      "accepted": true,
+      "original_and_copies_match": true,
+      "entry_explained": true,
+      "report": ".ultramath/smxowuwo4/m2/spine-polar.report.md"
+    },
+    {
+      "label": "spine-window",
+      "sha256": "5ada0a1e2f1dfd5f85df9ac5b87e785c04b39a6aa421e97b55f131e14eb13d4b",
+      "accepted": true,
+      "original_and_copies_match": true,
+      "entry_explained": true,
+      "report": ".ultramath/smxowuwo4/m3/spine-window.report.md"
+    },
+    {
+      "label": "spine-crude",
+      "sha256": "ad1151c63e2606fd074b422997ce3486a149816855219c4575233eaccfe028cb",
+      "accepted": true,
+      "original_and_copies_match": true,
+      "entry_explained": true,
+      "report": ".ultramath/smxowuwo4/m4/spine-crude.report.md"
+    },
+    {
+      "label": "ch3-height-nonneg",
+      "sha256": "a277bc21d55d0387ced890adbf2284159f6fb50b41424f921883b9b73c8ff735",
+      "accepted": true,
+      "original_and_copies_match": true,
+      "entry_explained": true,
+      "report": ".ultramath/smxowuwo4/m5/ch3-height-nonneg.report.md"
+    },
+    {
+      "label": "spine-ratio-sq",
+      "sha256": "0f65a672c21e08d668781fd56872deafeea787c651d9e42e83b6196a140011c5",
+      "accepted": true,
+      "original_and_copies_match": true,
+      "entry_explained": true,
+      "report": ".ultramath/smxowuwo4/m6/spine-ratio-sq.report.md"
+    },
+    {
+      "label": "ch3-twist",
+      "sha256": "bf8a8d26b9bc7495ebcdb2d777a0a87813c140df3bbc9b4a6ebc3755b37d73d3",
+      "accepted": true,
+      "original_and_copies_match": true,
+      "entry_explained": true,
+      "report": ".ultramath/smxoxhta6/m1/ch3-twist.report.md"
+    },
+    {
+      "label": "ch3-sparse-cups",
+      "sha256": "47f0cf8be04f05ad6692a2a606d4f3e91f6408734fdb600b63bdc4a9d011ff22",
+      "accepted": true,
+      "original_and_copies_match": true,
+      "entry_explained": true,
+      "report": ".ultramath/smxoxhta6/m2/ch3-sparse-cups.report.md"
+    },
+    {
+      "label": "ch2-root",
+      "sha256": "8f35613c86db71d810ff3c156d8ccead0eb4017a3a24a32d6cc3c967efde93bd",
+      "accepted": true,
+      "original_and_copies_match": true,
+      "entry_explained": true,
+      "report": ".ultramath/smxoxhta6/m3/ch2-root.report.md"
+    },
+    {
+      "label": "ch3-lift-ratio",
+      "sha256": "9c340994fab3c631a7bd27fe9c5bcf9be1e472f45cd81ee362f1455d29f3ff5f",
+      "accepted": true,
+      "original_and_copies_match": true,
+      "entry_explained": true,
+      "report": ".ultramath/smxoxhta6/m4/ch3-lift-ratio.report.md"
+    },
+    {
+      "label": "spine-crude-rows",
+      "sha256": "86b2934522b53d4b0d7748744f9cc9b77e6c76d603c315f91bfc03849a64b2d5",
+      "accepted": true,
+      "original_and_copies_match": true,
+      "entry_explained": true,
+      "report": ".ultramath/smxoxhta6/m5/spine-crude-rows.report.md"
+    },
+    {
+      "label": "ch3-low-jumps",
+      "sha256": "0594e0c75cb690c7d00a67d05f173dc5511dae46cf88975d58b16f437f379eaa",
+      "accepted": true,
+      "original_and_copies_match": true,
+      "entry_explained": true,
+      "report": ".ultramath/smxoxhta6/m6/ch3-low-jumps.report.md"
+    },
+    {
+      "label": "spine-fit",
+      "sha256": "9298fae6d0b39762591400a191792087b03132e8fa5d4da4df12534f6d68e92b",
+      "accepted": true,
+      "original_and_copies_match": true,
+      "entry_explained": true,
+      "report": ".ultramath/smxoxhta6/m7/spine-fit.report.md"
+    }
+  ],
+  "rubinstein_v2": {
+    "verdicts": {
+      "H0": "PARTIAL",
+      "H1": "PARTIAL",
+      "H2": "OPEN",
+      "H3": "OPEN",
+      "H4": "PARTIAL",
+      "H5": "OPEN",
+      "H6": "OPEN",
+      "H7": "PARTIAL",
+      "H8": "OPEN",
+      "H9": "OPEN",
+      "H10": "OPEN",
+      "H11": "OPEN",
+      "H12": "PARTIAL"
+    },
+    "counts": {
+      "CLOSED BY COMPACT": 0,
+      "PARTIAL": 5,
+      "OPEN": 8
+    }
+  },
+  "sources_read": [
+    "06-what-understanding-means.md",
+    "rh-outline.pdf",
+    "zeta-paper_v2.pdf",
+    "zeta-paper_v2.tex"
+  ],
+  "eight_part_gate_quote": "Every step in the paper gets these eight parts, in this order. A step is **EXPLAINED** only when all eight are present; CHECKED remains the lower grade \"prose matches the Lean\".",
+  "attribution": {
+    "spine-data": {
+      "reference": "Montgomery and Vaughan Corollary 11.19",
+      "status": "PENDING",
+      "lean": "exists_prime_modEq_one_log_mem",
+      "location": "AuxiliaryPrimes.lean:69-71"
+    },
+    "spine-landau": {
+      "reference": "Montgomery and Vaughan Lemma 15.1",
+      "status": "PENDING",
+      "lean": "IsPolar.landau",
+      "location": "PolarLandau.lean:88-89"
+    }
+  },
+  "official_preview": {
+    "pages": 58,
+    "sha256": "4fdda5f0df33b0fea40d0a98a5f8b033de1f4843ce0d9296a0d97f4164f99a99",
+    "scope": "Metadata and contents only; neither exact primary statement obtained."
+  },
+  "pages": {
+    "paper": 193,
+    "derivations": 481,
+    "supplement": 175,
+    "cover": 2,
+    "referee_packet": 5
+  },
+  "bundle_sum": 481,
+  "legacy": {
+    "phase5": {
+      "manifest_file_checks": 80,
+      "exit_code": 0
+    },
+    "documents": {
+      "phase5_paper": {
+        "pages": 135,
+        "byte_identical": true,
+        "sha256": "34445815fc7fc460b43bc3d9fc96e58844570a4803777252e5468ade732b6dde"
+      },
+      "phase5_blueprint": {
+        "pages": 127,
+        "byte_identical": true,
+        "sha256": "44783021d9be8a8d44a3581d8517f11cb38f261d19841d37837ff108dc22c5a9"
+      },
+      "phase6_supplement_snapshot": {
+        "pages": 42,
+        "sha256": "5667d6b7c6d6ac5481cd23b893112cb8dd1e76a0844f47e78e756c4c31efe1be",
+        "current_live_phase6_pages": 246,
+        "current_live_phase6_sha256": "eadf1b7150dcb18a9348e8d83fb6a7fa4509cb398d981819a13a92e5e075f47b",
+        "byte_identical_to_current_live_phase6": false,
+        "handoff_report": "The handoff report compared this then-current 42-page file as byte-identical. Later Phase 6 output is not substituted for the snapshot."
+      }
+    },
+    "phase6": {
+      "handoff_metadata_checksum_discrepancies": [
+        "README.md",
+        "VALIDATION.md",
+        "reports/GAPS.md",
+        "reports/RESIDUAL-WORK.md",
+        "reports/coverage.json",
+        "reports/entries.json",
+        "scripts/render_paper.py",
+        "scripts/validate_package.py"
+      ],
+      "current_manifest_file_checks": 130,
+      "current_manifest_matching_entries": 130,
+      "current_metadata_checksum_discrepancies": [],
+      "whole_current_tree_passes_current_manifest": true,
+      "exit_code": 0,
+      "note": "The eight discrepancies belong to the recorded handoff state. The live Phase 6 tree and manifest subsequently changed and are measured independently. The retained 42-page snapshot is not claimed byte-identical to the later live 246-page supplement."
+    }
+  },
+  "log_metrics": {
+    "paper": {
+      "overfull_hbox": 29,
+      "underfull_hbox": 552,
+      "overfull_vbox": 1,
+      "underfull_vbox": 17,
+      "fatal_errors": 0,
+      "unresolved_references_and_citations": 0,
+      "missing_characters": 0,
+      "multiply_defined_labels": 0,
+      "rerun_required": 0,
+      "infinite_glue_shrinkage_notices": 15,
+      "log_path": ".scratch/phase7/final-build/paper.log",
+      "log_sha256": "95c2337682a48959cf164526ad5a220ed8e81d6486f96174196e6d25e12ee8da"
+    },
+    "supplement": {
+      "overfull_hbox": 115,
+      "underfull_hbox": 676,
+      "overfull_vbox": 0,
+      "underfull_vbox": 17,
+      "fatal_errors": 0,
+      "unresolved_references_and_citations": 0,
+      "missing_characters": 0,
+      "multiply_defined_labels": 0,
+      "rerun_required": 0,
+      "infinite_glue_shrinkage_notices": 26,
+      "log_path": ".scratch/phase7/final-evidence-build/phase7-supplement.log",
+      "log_sha256": "af3243b7ec6c917b7b87fd398c2bfb7fc00098a11673df2893abd9695405aaf2"
+    },
+    "cover": {
+      "overfull_hbox": 0,
+      "underfull_hbox": 0,
+      "overfull_vbox": 0,
+      "underfull_vbox": 0,
+      "fatal_errors": 0,
+      "unresolved_references_and_citations": 0,
+      "missing_characters": 0,
+      "multiply_defined_labels": 0,
+      "rerun_required": 0,
+      "infinite_glue_shrinkage_notices": 0,
+      "log_path": ".scratch/phase7/final-evidence-build/cover.log",
+      "log_sha256": "b22a992987a2b5f5b8b013eac161ece9d5d78514375a8059ef3ea8484a50e810"
+    },
+    "referee_packet": {
+      "overfull_hbox": 0,
+      "underfull_hbox": 14,
+      "overfull_vbox": 0,
+      "underfull_vbox": 2,
+      "fatal_errors": 0,
+      "unresolved_references_and_citations": 0,
+      "missing_characters": 0,
+      "multiply_defined_labels": 0,
+      "rerun_required": 0,
+      "infinite_glue_shrinkage_notices": 0,
+      "log_path": ".scratch/phase7/final-referee-build/REFEREE-PACKET.log",
+      "log_sha256": "45951ce3fb3752ebb6df2a4debfd1a24495d8d15e7009db4c2dfc62e487963ef"
+    }
+  },
+  "fonts": {
+    "paper": {
+      "font_rows": 14,
+      "all_embedded": true,
+      "returncode": 0
+    },
+    "derivations": {
+      "font_rows": 72,
+      "all_embedded": true,
+      "returncode": 0
+    },
+    "supplement": {
+      "font_rows": 13,
+      "all_embedded": true,
+      "returncode": 0
+    },
+    "cover": {
+      "font_rows": 6,
+      "all_embedded": true,
+      "returncode": 0
+    },
+    "referee_packet": {
+      "font_rows": 5,
+      "all_embedded": true,
+      "returncode": 0
+    }
+  },
+  "selected_lean": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "checks": [
+      {
+        "name": "grh",
+        "source_sha_matches": true,
+        "mathlib_only": true,
+        "no_placeholders": true,
+        "no_custom_axioms": true,
+        "diagnostics_expected": true
+      },
+      {
+        "name": "polar",
+        "source_sha_matches": true,
+        "mathlib_only": true,
+        "no_placeholders": true,
+        "no_custom_axioms": true,
+        "diagnostics_expected": true
+      },
+      {
+        "name": "window",
+        "source_sha_matches": true,
+        "mathlib_only": true,
+        "no_placeholders": true,
+        "no_custom_axioms": true,
+        "diagnostics_expected": true
+      },
+      {
+        "name": "crude",
+        "source_sha_matches": true,
+        "mathlib_only": true,
+        "no_placeholders": true,
+        "no_custom_axioms": true,
+        "diagnostics_expected": true
+      },
+      {
+        "name": "height-arith",
+        "source_sha_matches": true,
+        "mathlib_only": true,
+        "no_placeholders": true,
+        "no_custom_axioms": true,
+        "diagnostics_expected": true
+      },
+      {
+        "name": "height-toy",
+        "source_sha_matches": true,
+        "mathlib_only": true,
+        "no_placeholders": true,
+        "no_custom_axioms": true,
+        "diagnostics_expected": true
+      },
+      {
+        "name": "ratio-sq",
+        "source_sha_matches": true,
+        "mathlib_only": true,
+        "no_placeholders": true,
+        "no_custom_axioms": true,
+        "diagnostics_expected": true
+      },
+      {
+        "name": "twist",
+        "source_sha_matches": true,
+        "mathlib_only": true,
+        "no_placeholders": true,
+        "no_custom_axioms": true,
+        "diagnostics_expected": true
+      },
+      {
+        "name": "sparse-cups",
+        "source_sha_matches": true,
+        "mathlib_only": true,
+        "no_placeholders": true,
+        "no_custom_axioms": true,
+        "diagnostics_expected": true
+      },
+      {
+        "name": "root",
+        "source_sha_matches": true,
+        "mathlib_only": true,
+        "no_placeholders": true,
+        "no_custom_axioms": true,
+        "diagnostics_expected": true
+      },
+      {
+        "name": "lift-ratio",
+        "source_sha_matches": true,
+        "mathlib_only": true,
+        "no_placeholders": true,
+        "no_custom_axioms": true,
+        "diagnostics_expected": true
+      },
+      {
+        "name": "crude-rows",
+        "source_sha_matches": true,
+        "mathlib_only": true,
+        "no_placeholders": true,
+        "no_custom_axioms": true,
+        "diagnostics_expected": true
+      },
+      {
+        "name": "low-jumps",
+        "source_sha_matches": true,
+        "mathlib_only": true,
+        "no_placeholders": true,
+        "no_custom_axioms": true,
+        "diagnostics_expected": true
+      },
+      {
+        "name": "fit",
+        "source_sha_matches": true,
+        "mathlib_only": true,
+        "no_placeholders": true,
+        "no_custom_axioms": true,
+        "diagnostics_expected": true
+      }
+    ]
+  },
+  "compact": {
+    "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "source_lean": "4.35.0",
+    "source_mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "global_replay": false,
+    "lake_build_run": false,
+    "print_axioms_riemannHypothesis_run": false,
+    "print_axioms_New_grh_run": false,
+    "source_full_build_allowance": "24 GB",
+    "observed_memory_gib": 15.61,
+    "observed_swap_kib": 0,
+    "selected_scope": "Fourteen module-independent files import installed Mathlib only. No compact module is replayed."
+  },
+  "independent_referee": false,
+  "prove2me_writes": 0,
+  "prove2me_authentication_imports": 0,
+  "chktex": "unavailable, not passed",
+  "synchronization": [
+    {
+      "source": "work/phase7/paper/paper.tex",
+      "delivered": "deliver/phase7/paper/paper.tex",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/paper/spine.dot",
+      "delivered": "deliver/phase7/paper/spine.dot",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/paper/spine.pdf",
+      "delivered": "deliver/phase7/paper/spine.pdf",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/evidence/cover.tex",
+      "delivered": "deliver/phase7/evidence/cover.tex",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/evidence/phase7-supplement.tex",
+      "delivered": "deliver/phase7/evidence/phase7-supplement.tex",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/chapters/01-introduction.tex",
+      "delivered": "deliver/phase7/chapters/01-introduction.tex",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/chapters/02-architecture.tex",
+      "delivered": "deliver/phase7/chapters/02-architecture.tex",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/chapters/03-relation.tex",
+      "delivered": "deliver/phase7/chapters/03-relation.tex",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/chapters/04-analytic.tex",
+      "delivered": "deliver/phase7/chapters/04-analytic.tex",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/chapters/05-data.tex",
+      "delivered": "deliver/phase7/chapters/05-data.tex",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/chapters/06-upper-bound.tex",
+      "delivered": "deliver/phase7/chapters/06-upper-bound.tex",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/chapters/06b-analytic-components.tex",
+      "delivered": "deliver/phase7/chapters/06b-analytic-components.tex",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/chapters/06c-arithmetic-components.tex",
+      "delivered": "deliver/phase7/chapters/06c-arithmetic-components.tex",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/chapters/06e-residuals.tex",
+      "delivered": "deliver/phase7/chapters/06e-residuals.tex",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/chapters/07-lower-bound.tex",
+      "delivered": "deliver/phase7/chapters/07-lower-bound.tex",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/chapters/08-final-bound.tex",
+      "delivered": "deliver/phase7/chapters/08-final-bound.tex",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/chapters/09-conclusion.tex",
+      "delivered": "deliver/phase7/chapters/09-conclusion.tex",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/RatioSqToy.log",
+      "delivered": "deliver/phase7/checks/RatioSqToy.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/RootLemmaChecks.log",
+      "delivered": "deliver/phase7/checks/RootLemmaChecks.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/RootToy.log",
+      "delivered": "deliver/phase7/checks/RootToy.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/crude-a-rerun.log",
+      "delivered": "deliver/phase7/checks/crude-a-rerun.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/determinant-costs-rerun.log",
+      "delivered": "deliver/phase7/checks/determinant-costs-rerun.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/final-residuals-lean.log",
+      "delivered": "deliver/phase7/checks/final-residuals-lean.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/focused-run-all.log",
+      "delivered": "deliver/phase7/checks/focused-run-all.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/gre-oid-run-all.log",
+      "delivered": "deliver/phase7/checks/gre-oid-run-all.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/grh-a-rerun.log",
+      "delivered": "deliver/phase7/checks/grh-a-rerun.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/grh-toy-a-rerun.log",
+      "delivered": "deliver/phase7/checks/grh-toy-a-rerun.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/height-arith-a-rerun.log",
+      "delivered": "deliver/phase7/checks/height-arith-a-rerun.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/height-toy-a-rerun.log",
+      "delivered": "deliver/phase7/checks/height-toy-a-rerun.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/numerical-run.log",
+      "delivered": "deliver/phase7/checks/numerical-run.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/polar-a-rerun.log",
+      "delivered": "deliver/phase7/checks/polar-a-rerun.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/polar-toy-a-rerun.log",
+      "delivered": "deliver/phase7/checks/polar-toy-a-rerun.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/Checks.lean",
+      "delivered": "deliver/phase7/checks/provenance/Checks.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/CrudeArithmeticChecks-attempt1.log",
+      "delivered": "deliver/phase7/checks/provenance/CrudeArithmeticChecks-attempt1.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/CrudeArithmeticChecks-attempt2.log",
+      "delivered": "deliver/phase7/checks/provenance/CrudeArithmeticChecks-attempt2.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/CrudeArithmeticChecks-attempt3.log",
+      "delivered": "deliver/phase7/checks/provenance/CrudeArithmeticChecks-attempt3.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/CrudeArithmeticChecks.lean",
+      "delivered": "deliver/phase7/checks/provenance/CrudeArithmeticChecks.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/CrudeArithmeticChecks.log",
+      "delivered": "deliver/phase7/checks/provenance/CrudeArithmeticChecks.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/CrudeRowsChecks-attempt1.log",
+      "delivered": "deliver/phase7/checks/provenance/CrudeRowsChecks-attempt1.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/CrudeRowsChecks-attempt2.log",
+      "delivered": "deliver/phase7/checks/provenance/CrudeRowsChecks-attempt2.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/CrudeRowsChecks-attempt3.log",
+      "delivered": "deliver/phase7/checks/provenance/CrudeRowsChecks-attempt3.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/CrudeRowsChecks-final2.log",
+      "delivered": "deliver/phase7/checks/provenance/CrudeRowsChecks-final2.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/CrudeRowsChecks.lean",
+      "delivered": "deliver/phase7/checks/provenance/CrudeRowsChecks.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/FitChecks-attempt1.log",
+      "delivered": "deliver/phase7/checks/provenance/FitChecks-attempt1.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/FitChecks-repair2.log",
+      "delivered": "deliver/phase7/checks/provenance/FitChecks-repair2.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/FitChecks-repair3.log",
+      "delivered": "deliver/phase7/checks/provenance/FitChecks-repair3.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/FitChecks.lean",
+      "delivered": "deliver/phase7/checks/provenance/FitChecks.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/FitChecks.log",
+      "delivered": "deliver/phase7/checks/provenance/FitChecks.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/GRHChecks-attempt1.log",
+      "delivered": "deliver/phase7/checks/provenance/GRHChecks-attempt1.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/GRHChecks-attempt2.log",
+      "delivered": "deliver/phase7/checks/provenance/GRHChecks-attempt2.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/GRHChecks-attempt3.log",
+      "delivered": "deliver/phase7/checks/provenance/GRHChecks-attempt3.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/GRHChecks.lean",
+      "delivered": "deliver/phase7/checks/provenance/GRHChecks.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/HeightArithmeticChecks.lean",
+      "delivered": "deliver/phase7/checks/provenance/HeightArithmeticChecks.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/HeightArithmeticChecks.log",
+      "delivered": "deliver/phase7/checks/provenance/HeightArithmeticChecks.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/HeightToyChecks.lean",
+      "delivered": "deliver/phase7/checks/provenance/HeightToyChecks.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/HeightToyChecks.log",
+      "delivered": "deliver/phase7/checks/provenance/HeightToyChecks.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/PolarChecks-attempt1.log",
+      "delivered": "deliver/phase7/checks/provenance/PolarChecks-attempt1.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/PolarChecks.lean",
+      "delivered": "deliver/phase7/checks/provenance/PolarChecks.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/PolarChecks.log",
+      "delivered": "deliver/phase7/checks/provenance/PolarChecks.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/RatioSqToy.lean",
+      "delivered": "deliver/phase7/checks/provenance/RatioSqToy.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/RatioSqToy.log",
+      "delivered": "deliver/phase7/checks/provenance/RatioSqToy.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/RootLemmaChecks-attempt1.log",
+      "delivered": "deliver/phase7/checks/provenance/RootLemmaChecks-attempt1.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/RootLemmaChecks.lean",
+      "delivered": "deliver/phase7/checks/provenance/RootLemmaChecks.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/RootToy.log",
+      "delivered": "deliver/phase7/checks/provenance/RootToy.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/RootToy.py",
+      "delivered": "deliver/phase7/checks/provenance/RootToy.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/SHA256SUMS",
+      "delivered": "deliver/phase7/checks/provenance/SHA256SUMS",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/TwistToyChecks-attempt1.log",
+      "delivered": "deliver/phase7/checks/provenance/TwistToyChecks-attempt1.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/TwistToyChecks-attempt2.log",
+      "delivered": "deliver/phase7/checks/provenance/TwistToyChecks-attempt2.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/TwistToyChecks.lean",
+      "delivered": "deliver/phase7/checks/provenance/TwistToyChecks.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/WindowChecks-attempt1.log",
+      "delivered": "deliver/phase7/checks/provenance/WindowChecks-attempt1.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/WindowChecks.lean",
+      "delivered": "deliver/phase7/checks/provenance/WindowChecks.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/checks-lean.log",
+      "delivered": "deliver/phase7/checks/provenance/checks-lean.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/crude_numeric.json",
+      "delivered": "deliver/phase7/checks/provenance/crude_numeric.json",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/crude_numeric.py",
+      "delivered": "deliver/phase7/checks/provenance/crude_numeric.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/final-validation.log",
+      "delivered": "deliver/phase7/checks/provenance/final-validation.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/lean-version.log",
+      "delivered": "deliver/phase7/checks/provenance/lean-version.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/lean-version.txt",
+      "delivered": "deliver/phase7/checks/provenance/lean-version.txt",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/low-jumps/ArithmeticChecks.lean",
+      "delivered": "deliver/phase7/checks/provenance/low-jumps/ArithmeticChecks.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/low-jumps/ArithmeticChecks.log",
+      "delivered": "deliver/phase7/checks/provenance/low-jumps/ArithmeticChecks.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/low-jumps/Inspect.lean",
+      "delivered": "deliver/phase7/checks/provenance/low-jumps/Inspect.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/low-jumps/Inspect.log",
+      "delivered": "deliver/phase7/checks/provenance/low-jumps/Inspect.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/low-jumps/InspectLengths.lean",
+      "delivered": "deliver/phase7/checks/provenance/low-jumps/InspectLengths.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/low-jumps/InspectLengths.log",
+      "delivered": "deliver/phase7/checks/provenance/low-jumps/InspectLengths.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/low-jumps/InspectNames.lean",
+      "delivered": "deliver/phase7/checks/provenance/low-jumps/InspectNames.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/low-jumps/InspectNames.log",
+      "delivered": "deliver/phase7/checks/provenance/low-jumps/InspectNames.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/low-jumps/InspectValuation.lean",
+      "delivered": "deliver/phase7/checks/provenance/low-jumps/InspectValuation.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/low-jumps/InspectValuation.log",
+      "delivered": "deliver/phase7/checks/provenance/low-jumps/InspectValuation.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/low-jumps/explore_cup.py",
+      "delivered": "deliver/phase7/checks/provenance/low-jumps/explore_cup.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/low-jumps/toy.json",
+      "delivered": "deliver/phase7/checks/provenance/low-jumps/toy.json",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/low-jumps/toy.log",
+      "delivered": "deliver/phase7/checks/provenance/low-jumps/toy.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/low-jumps/toy.py",
+      "delivered": "deliver/phase7/checks/provenance/low-jumps/toy.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/numerical.json",
+      "delivered": "deliver/phase7/checks/provenance/numerical.json",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/numerical.log",
+      "delivered": "deliver/phase7/checks/provenance/numerical.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/numerical.py",
+      "delivered": "deliver/phase7/checks/provenance/numerical.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/report-validation.log",
+      "delivered": "deliver/phase7/checks/provenance/report-validation.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/sparse-cups/SparseCupsChecks-attempt1.log",
+      "delivered": "deliver/phase7/checks/provenance/sparse-cups/SparseCupsChecks-attempt1.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/sparse-cups/SparseCupsChecks-attempt2.log",
+      "delivered": "deliver/phase7/checks/provenance/sparse-cups/SparseCupsChecks-attempt2.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/sparse-cups/SparseCupsChecks.lean",
+      "delivered": "deliver/phase7/checks/provenance/sparse-cups/SparseCupsChecks.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/sparse-cups/SparseCupsIndexChecks-attempt1.log",
+      "delivered": "deliver/phase7/checks/provenance/sparse-cups/SparseCupsIndexChecks-attempt1.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/sparse-cups/SparseCupsIndexChecks-attempt2.log",
+      "delivered": "deliver/phase7/checks/provenance/sparse-cups/SparseCupsIndexChecks-attempt2.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/sparse-cups/SparseCupsIndexChecks.lean",
+      "delivered": "deliver/phase7/checks/provenance/sparse-cups/SparseCupsIndexChecks.lean",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/sparse-cups/numerical.json",
+      "delivered": "deliver/phase7/checks/provenance/sparse-cups/numerical.json",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/sparse-cups/numerical.log",
+      "delivered": "deliver/phase7/checks/provenance/sparse-cups/numerical.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/sparse-cups/numerical.py",
+      "delivered": "deliver/phase7/checks/provenance/sparse-cups/numerical.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/toy-check.json",
+      "delivered": "deliver/phase7/checks/provenance/toy-check.json",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/toy-check.log",
+      "delivered": "deliver/phase7/checks/provenance/toy-check.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/toy.json",
+      "delivered": "deliver/phase7/checks/provenance/toy.json",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/toy_check.py",
+      "delivered": "deliver/phase7/checks/provenance/toy_check.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/toy_fit-run.log",
+      "delivered": "deliver/phase7/checks/provenance/toy_fit-run.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/toy_fit-run2.log",
+      "delivered": "deliver/phase7/checks/provenance/toy_fit-run2.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/toy_fit.json",
+      "delivered": "deliver/phase7/checks/provenance/toy_fit.json",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/toy_fit.py",
+      "delivered": "deliver/phase7/checks/provenance/toy_fit.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/twist_toy.json",
+      "delivered": "deliver/phase7/checks/provenance/twist_toy.json",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/twist_toy.log",
+      "delivered": "deliver/phase7/checks/provenance/twist_toy.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/twist_toy.py",
+      "delivered": "deliver/phase7/checks/provenance/twist_toy.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/validation.log",
+      "delivered": "deliver/phase7/checks/provenance/validation.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/window_toy.json",
+      "delivered": "deliver/phase7/checks/provenance/window_toy.json",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/provenance/window_toy.py",
+      "delivered": "deliver/phase7/checks/provenance/window_toy.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/ratio-a-rerun.log",
+      "delivered": "deliver/phase7/checks/ratio-a-rerun.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/sparse-a-rerun.log",
+      "delivered": "deliver/phase7/checks/sparse-a-rerun.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/sparse-cwd/run.log",
+      "delivered": "deliver/phase7/checks/sparse-cwd/run.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/sparse-numerical-rerun.log",
+      "delivered": "deliver/phase7/checks/sparse-numerical-rerun.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/twist-a-rerun.log",
+      "delivered": "deliver/phase7/checks/twist-a-rerun.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/twist-toy-rerun.log",
+      "delivered": "deliver/phase7/checks/twist-toy-rerun.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/window-a-rerun.log",
+      "delivered": "deliver/phase7/checks/window-a-rerun.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/checks/window-toy-a-rerun.log",
+      "delivered": "deliver/phase7/checks/window-toy-a-rerun.log",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/attempts.md",
+      "delivered": "deliver/phase7/promotions/attempts.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/ch2-root.attempts.md",
+      "delivered": "deliver/phase7/promotions/ch2-root.attempts.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/ch2-root.report.md",
+      "delivered": "deliver/phase7/promotions/ch2-root.report.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/ch3-height-nonneg.report.md",
+      "delivered": "deliver/phase7/promotions/ch3-height-nonneg.report.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/ch3-lift-ratio.attempts.md",
+      "delivered": "deliver/phase7/promotions/ch3-lift-ratio.attempts.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/ch3-lift-ratio.report.md",
+      "delivered": "deliver/phase7/promotions/ch3-lift-ratio.report.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/ch3-low-jumps.attempts.md",
+      "delivered": "deliver/phase7/promotions/ch3-low-jumps.attempts.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/ch3-low-jumps.report.md",
+      "delivered": "deliver/phase7/promotions/ch3-low-jumps.report.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/ch3-sparse-cups.attempts.md",
+      "delivered": "deliver/phase7/promotions/ch3-sparse-cups.attempts.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/ch3-sparse-cups.report.md",
+      "delivered": "deliver/phase7/promotions/ch3-sparse-cups.report.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/ch3-twist.attempts.md",
+      "delivered": "deliver/phase7/promotions/ch3-twist.attempts.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/ch3-twist.report.md",
+      "delivered": "deliver/phase7/promotions/ch3-twist.report.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/spine-crude-rows.attempts.md",
+      "delivered": "deliver/phase7/promotions/spine-crude-rows.attempts.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/spine-crude-rows.report.md",
+      "delivered": "deliver/phase7/promotions/spine-crude-rows.report.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/spine-crude.report.md",
+      "delivered": "deliver/phase7/promotions/spine-crude.report.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/spine-fit.attempts.md",
+      "delivered": "deliver/phase7/promotions/spine-fit.attempts.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/spine-fit.report.md",
+      "delivered": "deliver/phase7/promotions/spine-fit.report.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/spine-grh.attempts.md",
+      "delivered": "deliver/phase7/promotions/spine-grh.attempts.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/spine-grh.report.md",
+      "delivered": "deliver/phase7/promotions/spine-grh.report.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/spine-polar.attempts.md",
+      "delivered": "deliver/phase7/promotions/spine-polar.attempts.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/spine-polar.report.md",
+      "delivered": "deliver/phase7/promotions/spine-polar.report.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/spine-ratio-sq.report.md",
+      "delivered": "deliver/phase7/promotions/spine-ratio-sq.report.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/promotions/spine-window.report.md",
+      "delivered": "deliver/phase7/promotions/spine-window.report.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/reports/ATTRIBUTION.md",
+      "delivered": "deliver/phase7/reports/ATTRIBUTION.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/reports/DEEP-INPUTS.md",
+      "delivered": "deliver/phase7/reports/DEEP-INPUTS.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/reports/GAPS.md",
+      "delivered": "deliver/phase7/reports/GAPS.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/reports/LEGACY-CHECKS.md",
+      "delivered": "deliver/phase7/reports/LEGACY-CHECKS.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/reports/OUTLINE-V1.5.15.md",
+      "delivered": "deliver/phase7/reports/OUTLINE-V1.5.15.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/reports/RESIDUAL-WORK.md",
+      "delivered": "deliver/phase7/reports/RESIDUAL-WORK.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/reports/SOURCE-REVISIONS.md",
+      "delivered": "deliver/phase7/reports/SOURCE-REVISIONS.md",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/render_paper.py",
+      "delivered": "deliver/phase7/scripts/render_paper.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/render_evidence.py",
+      "delivered": "deliver/phase7/scripts/render_evidence.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/prepare_renderer.py",
+      "delivered": "deliver/phase7/scripts/prepare_renderer.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/make_referee.py",
+      "delivered": "deliver/phase7/scripts/make_referee.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/make_coverage.py",
+      "delivered": "deliver/phase7/scripts/make_coverage.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/apply_verified_promotions.py",
+      "delivered": "deliver/phase7/scripts/apply_verified_promotions.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/run_selected_checks.py",
+      "delivered": "deliver/phase7/scripts/run_selected_checks.py",
+      "matches": true
+    },
+    {
+      "source": "work/phase7/validate_package.py",
+      "delivered": "deliver/phase7/scripts/validate_package.py",
+      "matches": true
+    }
+  ],
+  "checks": {
+    "ledger_45_and_24_21_0": true,
+    "ledger_45_unique_labels": true,
+    "coverage_exact_45_labels": true,
+    "all_45_current_coverage_grades_match": true,
+    "all_45_coverage_statuses_match": true,
+    "delivered_ledgers_synchronized": true,
+    "promotion_order_and_entries_exact_13": true,
+    "all_13_promotion_hashes_match_all_copies": true,
+    "gaps_exactly_21_checked_entries": true,
+    "all_13_v2_hypotheses_present": true,
+    "v2_counts_exact_0_5_8": true,
+    "v2_partial_exact_H0_H1_H4_H7_H12": true,
+    "v2_report_delivered": true,
+    "four_attached_source_documents_present": true,
+    "docs06_exact_gate_quote_matches_residual_report": true,
+    "two_textbook_comparisons_pending": true,
+    "official_preview_sha_and_58_pages": true,
+    "attribution_and_gaps_delivered": true,
+    "phase5_all_80_manifest_entries_pass": true,
+    "phase6_handoff_exact_eight_discrepancies_explicitly_recorded": true,
+    "phase6_current_manifest_every_listed_file_passes": true,
+    "phase6_handoff_and_current_states_both_disclosed": true,
+    "phase5_paper_preserved_and_page_count": true,
+    "phase5_blueprint_preserved_and_page_count": true,
+    "phase6_retained_42page_snapshot_hash_and_pages": true,
+    "phase6_newer_live_file_is_separate_not_claimed_identical": true,
+    "legacy_verification_report_delivered": true,
+    "five_current_pdfs_have_pages": true,
+    "bundle_components_exact_page_sum": true,
+    "final_main_pdf_copied_from_clean_build": true,
+    "final_evidence_pdfs_copied_from_clean_build": true,
+    "final_referee_copied_from_clean_build": true,
+    "paper_fatal_errors_zero": true,
+    "paper_unresolved_references_and_citations_zero": true,
+    "paper_missing_characters_zero": true,
+    "paper_multiply_defined_labels_zero": true,
+    "paper_rerun_required_zero": true,
+    "supplement_fatal_errors_zero": true,
+    "supplement_unresolved_references_and_citations_zero": true,
+    "supplement_missing_characters_zero": true,
+    "supplement_multiply_defined_labels_zero": true,
+    "supplement_rerun_required_zero": true,
+    "cover_fatal_errors_zero": true,
+    "cover_unresolved_references_and_citations_zero": true,
+    "cover_missing_characters_zero": true,
+    "cover_multiply_defined_labels_zero": true,
+    "cover_rerun_required_zero": true,
+    "referee_packet_fatal_errors_zero": true,
+    "referee_packet_unresolved_references_and_citations_zero": true,
+    "referee_packet_missing_characters_zero": true,
+    "referee_packet_multiply_defined_labels_zero": true,
+    "referee_packet_rerun_required_zero": true,
+    "paper_text_extraction_exit_zero": true,
+    "supplement_text_extraction_exit_zero": true,
+    "cover_text_extraction_exit_zero": true,
+    "referee_packet_text_extraction_exit_zero": true,
+    "no_em_or_en_dash_in_new_rendered_text": true,
+    "clean_aux_has_repaired_bibliography_key": true,
+    "paper_fonts_embedded": true,
+    "derivations_fonts_embedded": true,
+    "supplement_fonts_embedded": true,
+    "cover_fonts_embedded": true,
+    "referee_packet_fonts_embedded": true,
+    "selected_lean_exact_version": true,
+    "selected_14_checks_passed": true,
+    "all_selected_sources_hash_safe_and_module_independent": true,
+    "grh_toy_expected_foundational_axioms_only": true,
+    "compact_source_pin_unchanged": true,
+    "source_mathlib_and_build_allowance_recorded": true,
+    "required_work_sources_scripts_synchronized": true,
+    "generated_tex_has_no_em_or_en_dash": true,
+    "readme_measured_counts_and_limits": true,
+    "final_manifest_verifies": true
+  },
+  "checks_passed": 73,
+  "limitations": [
+    "All grades and source comparisons are self-review, not independent referee approval.",
+    "Twenty-one entries remain CHECKED with precise prose gaps.",
+    "No global Lean 4.35.0 compact replay or global axiom printout was run. Only fourteen module-independent checks ran under Lean 4.33.1.",
+    "Deep inputs remain cited at exact Lean interfaces and are not independently reproved by these presentation grades.",
+    "Both primary textbook comparisons remain PENDING.",
+    "Overfull and underfull box warnings are measured on the final logs, not zeroed.",
+    "The handoff record has exactly eight Phase 6 metadata discrepancies. The live Phase 6 supplement and manifest subsequently changed: current manifest status and snapshot identity are reported separately, with no false byte-identity claim.",
+    "chktex is unavailable, not passed. No browser or UI verification is claimed.",
+    "No Prove2Me writes or authentication imports were part of this packaging work."
+  ],
+  "checksum_manifest": {
+    "files": 256,
+    "returncode": 0,
+    "failed_checks": [],
+    "verified": true,
+    "excluded": [
+      "SHA256SUMS",
+      "gates/phase7-sha256-verify.txt"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checks/CrudeArithmeticChecks.lean:17:5: warning: Variable name `hXX₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hXX₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+checks/CrudeArithmeticChecks.lean:17:27: warning: Variable name `hX₁B` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hX₁B
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+checks/CrudeArithmeticChecks.lean:71:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  max (13 * X + 22 * B) (-20 * B)
+in the target expression
+  max (99 + L) (max (-20 * B) (13 * X + 22 * B) - 99 * B) = 99 + L
+
+X X₁ B L C : ℝ
+hC : 64 ≤ C
+hCL : 1e12 * C ≤ L
+hLX : 100 * L ≤ X
+hXX₁ : 1e6 * X ≤ X₁
+hX₁B : 1e6 * X₁ ≤ B
+hL0 : 0 < L
+hX11 : 11 < X
+hXX₁' : X ≤ X₁
+hX₁B' : X₁ ≤ B
+hX₁B2 : X₁ < 2 * B + 1
+hX0 : 0 < X
+hB0 : 0 < B
+⊢ max (99 + L) (max (-20 * B) (13 * X + 22 * B) - 99 * B) = 99 + L
+checks/CrudeArithmeticChecks.lean:88:27: error: Application type mismatch: The argument
+  max_eq_right ?m.414
+has type
+  max ?m.412 ?m.413 = ?m.413
+but is expected to have type
+  max (102 + L) (C + 6 / 5 * L + 100) = 102 + L
+in the application
+  And.intro (max_eq_right ?m.414)

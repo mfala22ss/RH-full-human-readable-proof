@@ -1,0 +1,38 @@
+CrudeRowsChecks.lean:16:41: error: unsolved goals
+W c0 cv t beta P N eta adot : ℂ
+hW : W ≠ 0
+hc0 : c0 ≠ 0
+hcv : cv ≠ 0
+ht : t * beta = beta / beta
+hp : adot = W * beta * P / cv
+⊢ eta * N * (beta / beta) * P = eta * (beta / beta * (N * P))
+CrudeRowsChecks.lean:19:41: warning: Variable name `hW` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hW
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CrudeRowsChecks.lean:60:2: error: unsolved goals
+case left
+K : ℝ := 64 * rexp 6
+hK : 0 < K
+hK0 : 0 ≤ K
+hsqrt : √(K ^ 2) = K
+h64 : log 64 = 6 * log 2
+hlog : log (K ^ 2) = 12 * log 2 + 12
+hlog2 : log 2 ≤ 1
+⊢ K ^ 2 ≤ K * K
+CrudeRowsChecks.lean:62:4: error: linarith failed to find a contradiction
+case right
+K : ℝ := 64 * rexp 6
+hK : 0 < K
+hK0 : 0 ≤ K
+hsqrt : √(K ^ 2) = K
+h64 : log 64 = 6 * log 2
+hlog : log (K ^ 2) = 12 * log 2 + 12
+hlog2 : log 2 ≤ 1
+a✝ : 22 < 12 * log 2 + 12
+⊢ False
+failed
+Command exited with non-zero status 1
+elapsed=0:02.28 maxrss=6777932KB
