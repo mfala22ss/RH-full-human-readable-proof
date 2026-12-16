@@ -1,0 +1,60 @@
+{
+  "section": 1,
+  "title": "Introduction and the covolume comparison",
+  "verdict": "sound as a conditional overview, not an independent compact-project replay",
+  "status": "pass_with_recorded_limitations",
+  "paper": "section-01.pdf",
+  "lean": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "command": "lean -DautoImplicit=false deliver/section-audits/01-introduction/section-01.lean",
+    "exit_code": 0,
+    "axiom_reports": 3,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "placeholders_present": false,
+    "custom_axioms_present": false,
+    "module_independent": true,
+    "imports_compact_project": false
+  },
+  "tex": "section-01.tex",
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "references": {
+    "guided_paper": "deliver/phase7/paper.pdf",
+    "derivations_bundle": "deliver/phase7/derivations.pdf",
+    "phase7_supplement_bundle_start": 307
+  },
+  "pages": 4,
+  "pdf_log_metrics": {
+    "overfull_hbox": 0,
+    "underfull_hbox": 0,
+    "overfull_vbox": 0,
+    "underfull_vbox": 0,
+    "fatal_errors": 0,
+    "missing_characters": 0,
+    "unresolved_references": 0,
+    "rerun_required": 0
+  },
+  "embedded_font_rows": 19,
+  "checks": [
+    "exact source statement comparisons",
+    "covolume cancellation algebra",
+    "positive-scale side condition",
+    "symbolic reflection logic",
+    "epsilon example",
+    "source and derivation page mapping"
+  ],
+  "findings": [
+    "No internal mathematical contradiction found in Section 1",
+    "The introduction is conditional on later inputs",
+    "Two editorial descriptions are stale"
+  ],
+  "limitations": [
+    "No independent referee review",
+    "No compact Lean 4.35.0 replay",
+    "No global main-theorem axiom printout",
+    "Later analytic and automorphic inputs remain to be reviewed"
+  ]
+}

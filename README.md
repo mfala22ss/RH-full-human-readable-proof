@@ -66,19 +66,39 @@ Grades: **INFERRED** means a summary only; **CHECKED** means the prose matches t
 | 6 | 11 / 27 / 7 | Re-audit demoted 6; compared other write-ups | [`phase6/SUMMARY.md`](phase6/SUMMARY.md), [delivery](kimi-deliver/phase6/README.md) |
 | 7 | **24 / 21 / 0** | Repaired the 6 demotions, closed the last 7, compared with Rubinstein v2, referee packet | [delivery](kimi-deliver/phase7/README.md), [`RESIDUAL-WORK.md`](kimi-deliver/phase7/reports/RESIDUAL-WORK.md) |
 
+## Section-by-section soundness review
+
+After phase 7 produced the readable form, Kimi K3.1 Pro began a further breakdown: one review per
+section of the [guided paper](kimi-deliver/phase7/paper.pdf). Each review asks whether that
+section's reasoning holds, compares every statement with the pinned Lean source, and gives a short
+Lean companion that checks the section's elementary algebra.
+
+What "sound" means here, and what it does not: the theorem itself is already machine-checked (see
+[Status](#status)). A section review adds a human-readable reason why each step is valid, and names
+exactly which premises the step takes from later sections. It is not a new proof, not a replay of the
+compact project, and not a referee's approval.
+
+| Section | Verdict (Kimi) | Why it holds | Limits recorded | Files | Independent recheck |
+|---|---|---|---|---|---|
+| 1. Introduction and the covolume comparison | Sound as a conditional overview; no internal mathematical error | The star inequality's two-sided cancellation follows from four named inputs: the crude height bound, the `4/b²` share of missing dimensions, the index bound and the lower bound for integral forms. The companion proves the cancellation from exactly those inputs, with `d, b, x > 0` made explicit. The critical-line step is pure logic once the functional equation and a zero-free right half-plane are given. | Inputs come from Theorems A to C and the analytic sections, not yet reviewed. Two stale editorial passages (Rubinstein v2 status, description of the derivations bundle). | [PDF, 4 pp](kimi-deliver/section-audits/01-introduction/section-01.pdf), [Lean](kimi-deliver/section-audits/01-introduction/section-01.lean), [README](kimi-deliver/section-audits/01-introduction/README.md), [`VALIDATION.json`](kimi-deliver/section-audits/01-introduction/VALIDATION.json), [zip as received](releases/section-01-soundness-review-kimi-k3.1-pro.zip) | [Compiles under the pinned Lean 4.35.0 and Mathlib, standard axioms only; hypotheses match `star_inequality` line by line](data/section-01-recheck-2026-12-16.md) |
+
+The zip as received held 5 of the 12 files in its own `SHA256SUMS`. The full folder above was
+downloaded from Kimi's workspace (`deliver/section-audits/01-introduction`) and passes all 12
+checksums; its manifest is byte-identical to the one in the zip.
+
 ## Repository map
 
 | Path | Contents |
 |---|---|
 | [`docs/`](#documents) | This project's documents, each with a typeset PDF |
 | [`derivations/`](derivations/README.md) | One page per step: statement, derivation, grade, Lean and Prove2Me links, reports |
-| [`kimi-deliver/`](kimi-deliver/phase7/README.md) | Kimi's deliveries for phases 5 to 7, unchanged; [phase 7 passes Kimi's own `SHA256SUMS`](kimi-deliver/phase7/SHA256SUMS) (256 of 256 files) |
+| [`kimi-deliver/`](kimi-deliver/phase7/README.md) | Kimi's deliveries for phases 5 to 7 and the [section reviews](kimi-deliver/section-audits/01-introduction/README.md), unchanged; [phase 7 passes Kimi's own `SHA256SUMS`](kimi-deliver/phase7/SHA256SUMS) (256 of 256 files) |
 | [`kimi-work/`](kimi-work/README.md) | Kimi's working folders: the phase 4 swarm and the work for phases 2 to 6 |
 | [`kimi/`](kimi/PROMPT.md) | The prompts given to Kimi ([phase 2](kimi/PROMPT-phase2.md), [3](kimi/PROMPT-phase3.md), [5](kimi/PROMPT-phase5.md), [6](kimi/PROMPT-phase6.md), [7](kimi/PROMPT-phase7.md)) and the [skills](kimi/skills/SKILL-human-proof-blueprint.md) it reads first |
 | [`phase1/`](phase1/FINAL-REPORT.md) to [`phase6/`](phase6/SUMMARY.md) | Kimi's per-phase reports |
 | [`openmath-chats/`](openmath-chats/pathway-rh-chat.md) | Chat exports: [phases 1 to 3](openmath-chats/pathway-rh-chat.md), [3 to 7](openmath-chats/pathway-rh-continuation-chat.md), [phase 7 delivery](openmath-chats/pathway-rh-continuation-tail-chat.md), [paper review](openmath-chats/paper6-review-chat.md) |
-| [`releases/`](releases/) | [The phase 7 bundle as downloaded](releases/rh-grh-readable-form-kimi-k3.1-pro-phase7.zip), and the [superseded phase 6 guided reading](releases/guided-reading-phase6/rh-grh-guided-reading.pdf) (75 pp) |
-| [`data/`](data/entry-check-2026-12-16.md) | [Entry check output](data/entry-check-2026-12-16.md), [Prove2Me inventory](data/prove2me-inventory-2026-12-15.json), [Prove2Me mission screenshots](data/prove2me-grh-mission-2026-12-16/04-milestones.png) |
+| [`releases/`](releases/) | [The phase 7 bundle as downloaded](releases/rh-grh-readable-form-kimi-k3.1-pro-phase7.zip), and the [superseded phase 6 guided reading](releases/guided-reading-phase6/rh-grh-guided-reading.pdf) (75 pp), [section 1 review zip](releases/section-01-soundness-review-kimi-k3.1-pro.zip) |
+| [`data/`](data/entry-check-2026-12-16.md) | [Entry check output](data/entry-check-2026-12-16.md), [section 1 recheck](data/section-01-recheck-2026-12-16.md), [Prove2Me inventory](data/prove2me-inventory-2026-12-15.json), [Prove2Me mission screenshots](data/prove2me-grh-mission-2026-12-16/04-milestones.png) |
 | [`scripts/`](#scripts) | The two scripts below |
 | [`paper/`](paper/rh-readable-proof-status.pdf) | The earlier status report, typeset |
 

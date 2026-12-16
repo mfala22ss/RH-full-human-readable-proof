@@ -1,0 +1,143 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,fvextra}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{.45em}
+\newcommand{\source}[1]{\textup{\nolinkurl{#1}}}
+\newtheorem*{observation}{Finding}
+\newcommand{\status}[1]{\textbf{#1}}
+\title[Section 1 soundness review]{Soundness review: Section 1\\
+\large Introduction and the covolume comparison}
+\author{Local mathematical review with AI assistance}
+\date{16 December 2026}
+\begin{document}
+\begin{abstract}
+This is a source-linked mathematical review of Section 1 of the guided reading of the compact Alp\"oge with Claude proof. The introductory overview is coherent, and its central cancellation is valid when its named premises are supplied. No internal mathematical error was found in that overview. This is not an independent replay of the compact Lean project, not a new proof of RH or GRH, and not independent referee approval. The deep premises of Theorems A to C and the analytic inputs remain to be reviewed in their own sections.
+\end{abstract}
+\maketitle
+
+\section*{Scope and verdict}
+\textit{Section 1 does not present itself as a complete proof.} It gives the source statements, the mechanism of the two-sided comparison, and the limitations of the exposition. I check the deductions it makes from its named inputs, rather than silently assigning those inputs a new proof status.
+
+The review has three outcomes. First, the final zero statements use the same exclusions and carrier as the pinned source. Second, the cancellation behind the star estimate has been reconstructed and checked in Lean, including the missing-dimension and index terms. Third, the positive scale of $x$ is a required side condition in this algebra. The companion makes that condition explicit rather than deriving it incorrectly from $b^2$.
+
+No kernel verification of the compact project is claimed. The local companion imports installed Mathlib under Lean 4.33.1, while the pinned compact source requests Lean 4.35.0 and was not imported by this file.
+
+\section{Original source and document map}
+The mathematical reference is the fixed compact formal source at commit
+\begin{center}
+\source{72fead102f663d5c7a407964a13dc0cf9d977207}
+\end{center}
+located at \source{.scratch/grh-lean/grh-compact}. Its upstream repository is \url{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207}. Sections and page numbers below locate the corresponding explanation; they do not replace comparison with the source declarations.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.68\linewidth}}
+\toprule
+Material and section & Exact reference used in this review\\
+\midrule
+Guided \S1.1 to \S1.4 & \source{deliver/phase7/paper.pdf}, pp. 4 to 5. Scope, comparison, grading and remaining limits.\\
+Formal statement wrappers & \source{src/Statements.lean:2-14}; \source{src/Main.lean:6-16}.\\
+Star cancellation and final zero route & \source{src/New/Main.lean:121-190,194-204}. The reviewed cancellation is specifically at lines 123 to 146.\\
+Scales & \source{src/New/Data/AdmissibleData.lean:23-30}. In particular, \source{Data.m_mem} at lines 27 to 28.\\
+Prime error and one-sided argument & \source{src/New/Endgame/PrimeError.lean:27-40}; \source{src/New/Endgame/OneSidedCriterion.lean:28-36,73-99}.\\
+Nonvanishing independence & \source{src/New/Exchange/OneSquare.lean:59-134}; \source{src/New/Rows/RowVolume.lean:37-58}.\\
+Derivations: determinant factorization & Phase 7 supplement \S8, p. 21, in \source{deliver/phase7/derivations.pdf}, bundle p. 327.\\
+Derivations: crude bound & Phase 7 supplement \S23, report \source{spine-crude}, p. 109, bundle p. 415.\\
+Derivations: squared-volume ratio & Phase 7 supplement \S28, report \source{spine-ratio-sq}, p. 151, bundle p. 457.\\
+Derivations: window and reflection limits & Phase 7 supplement \S29, p. 157, bundle p. 463; \S30, p. 165, bundle p. 471.\\
+\bottomrule
+\end{longtable}
+
+The new Phase 7 supplement occupies bundle pages 307 to 481. Its own printed page plus 306 gives the page in \source{derivations.pdf}. The derivations are an evidence archive for the same argument, not an independent proof or referee report.
+
+\section{The claims, one at a time}
+\subsection{Exact zero statements and the one-sided prime bound}
+The source's \source{DirichletLNonvanishingRightOfHalf}, in \source{Statements.lean:6-8}, asks for nonzero values strictly to the right of $\Re(s)=1/2$, with the explicit condition $\chi\ne1$ or $s\ne1$. This is the principal-character pole exclusion described in the introduction. The critical-line statements are separately defined at \source{Statements.lean:10-14}. At modulus one, \source{src/Main.lean:6} supplies the ordinary Mathlib \texttt{RiemannHypothesis} statement; its negative even trivial zeros and $s=1$ are excluded in the statement itself.
+
+The arithmetic estimate at \source{New/Main.lean:149-167} is not a global bound on the absolute error of every ordinary prime count. It concerns a specified \texttt{primeError}, defined by a finite weighted non-split prime sum at \source{PrimeError.lean:36-39}. Its conclusion is a one-sided eventual bound
+\[
+\operatorname{primeError}(P,d,N_0,x)\le x^{8\varepsilon-1/2},
+\qquad 0<\varepsilon<1/100.
+\]
+The source hypothesis literally has $0<\varepsilon/6$ and $\varepsilon<1/100$; that is equivalent to the simple positive smallness condition in the introduction.
+
+\observation{The overview is faithful to the source statement. It must not be strengthened into an unrestricted absolute-error claim for all primes. The proof of this estimate belongs to the later analytic and scale reviews, not to Section 1 itself.}
+
+\subsection{Why the two-sided comparison is valid}
+Set $H=\texttt{mainHeight}$, $R=\texttt{remainder}$, $L=(\log b)\,\mathrm{budget}$, and $d=\texttt{rowDim}$. Put
+\[
+h=H-mR+L.
+\]
+Theorem C supplies $d(H-3L)\le nh+2\delta$. The family has nonnegative missing dimension $d-n$, with
+\[
+d-n\le \frac{4}{b^2}d,\qquad -h\le b^2x^{99},
+\qquad \delta\le5d\log(1+b^2)\,\mathrm{budget}.
+\]
+Both missing-dimension factors are nonnegative on the chosen scales. In particular, $d-n\ge0$ and $x>0$. Hence
+\[
+(d-n)(-h)\le \left(\frac{4}{b^2}d\right)(b^2x^{99})=4dx^{99}.
+\]
+Using the identity $dh+(d-n)(-h)=nh$ and the index bound gives
+\[
+d(H-3L)\le dh+4dx^{99}+10d\log(1+b^2)\,\mathrm{budget}.
+\]
+Dividing by $d>0$ and cancelling the common main-height term yields
+\[
+mR\le4L+4x^{99}+10\log(1+b^2)\,\mathrm{budget}.
+\]
+The separate source comparison \source{D.le_of_hasLogBound} then concludes
+\[
+mR\le(\log b)^2\,\mathrm{budget}.
+\]
+\observation{The cancellation itself is sound. Its content comes from Theorems A to C, the crude missing-dimension bound, the index bound and the scale comparison. The introductory citation of these results is not a substitute for their later proofs.}
+
+\subsection{Why the square-root saving and the second scale matter}
+\source{Data.m_mem} requires
+\[
+e^{\log x/2}\le m\le2e^{\log x/2},
+\]
+so $m$ is comparable to $\sqrt{x}$, not asserted to equal $\sqrt{x}$ exactly. The final one-sided construction also divides by the scale $a$ and the thick-place count, uses its density estimate, and applies a window correction. \source{IsPolar.exists_window_sub_mul_le} chooses a logarithmic second scale in $[t,t^2]$ where the auxiliary correction is at most $e^{-t}$.
+
+\observation{The square-root explanation is sound as a summary. The apparently simple inequality $1/m\le1/\sqrt{x}$ is only one factor in the full scale-and-window estimate. Those extra bounds are indispensable.}
+
+\subsection{Why no nonzero sequential scalar is smuggled in}
+The declaration \source{one_square}, \source{OneSquare.lean:59-134}, allows its sequential scalar $\kappa$ to vanish while proving its denominator $c$ nonzero. Thus $\kappa/c$ carries no automatic nonvanishing conclusion. The sequential value also does not acquire modulus one merely by lying in $\mathbb{C}^{\times}$.
+
+The actual nonzero chain volume is delivered independently by \source{volume_iota_eq_prod_liftVolume} at \source{RowVolume.lean:37-58}. That proof invokes injectivity and kernel calculations. The height argument then uses the reciprocal squared volume ratios whose product is one.
+
+\observation{The introduction's warning is correct and load-bearing. Chain nonvanishing is not being inferred from the possibly zero sequential scalar. The detailed proofs of the separate nonvanishing and height interfaces remain dependencies for the component sections.}
+
+\section{What the section's Lean companion checks}
+The companion file is \source{deliver/section-audits/01-introduction/section-01.lean}. It contains exactly three local mathematical checks:
+\begin{enumerate}
+\item \texttt{covolume\_cancellation}: the abstract algebraic deduction above, with $d>0$, $b>0$, $x>0$, $d-n\ge0$, and the displayed lower, crude and index hypotheses.
+\item \texttt{critical\_line\_of\_reflection}: for an abstract zero predicate, if zero at $\rho$ gives zero at $1-\rho$ and the right half-plane is zero-free, then $\Re\rho=1/2$. This does not prove the analytic functional equation or gamma-factor side conditions.
+\item \texttt{epsilonAtFourFifths\_bounds}: the exact source example $\varepsilon=1/170$, with $0<\varepsilon<1/100$ and $8\varepsilon+1/2<4/5$.
+\end{enumerate}
+The executed command was
+\begin{Verbatim}[breaklines=true,breakanywhere=true]
+lean -DautoImplicit=false deliver/section-audits/01-introduction/section-01.lean
+\end{Verbatim}
+It returned 0 under Lean 4.33.1, commit
+\begin{center}
+\source{819816b2e0a3bf405af45ae5c7af2491d8f5bee6}.
+\end{center}
+All three printed axiom reports are exactly \texttt{[propext, Classical.choice, Quot.sound]}. The log is \source{deliver/section-audits/01-introduction/lean-check.log}. These checks are module-independent algebraic and logical consequences at the stated boundaries, not a compact-source import, a global axiom audit, or a proof of RH or GRH.
+
+Earlier draft errors in the companion were corrected, not concealed: the real logarithm had to be distinguished from the complex logarithm, and an omitted positive-$x$ condition had to be supplied. The second correction is why the delivered abstraction uses the same exponential-scale positivity present in the source.
+
+\section{Editorial findings and remaining mathematical work}
+Two p. 5 descriptions are stale rather than mathematically wrong:
+\begin{itemize}
+\item The introduction says the Rubinstein v2 hypotheses were not audited, while the later Phase 7 supplement audits all thirteen: 0 closed by compact, 5 partial and 8 open.
+\item The introduction describes \source{derivations.pdf} as appending Phase 6 reports. The current bundle also includes the new Phase 7 supplement used in this reference map.
+\end{itemize}
+Neither changes a formal statement or a proof step. Both should be retained as errata of the exposition rather than used as evidence about the theorem's correctness.
+
+For Section 1, the remaining mathematical work is precise. Theorem A's short-form and index bounds, Theorem B's spanning dimension, Theorem C's lower covolume bound, the existence of admissible data, the polar window and the analytic zero-free argument each require their own proof review. The companion's reflection statement tests logic only; the actual functional equation and its ordinary/gamma-completed normalization are dealt with in the reflection review. The section therefore passes as a \textbf{conditional overview}, not as an independently completed soundness verification of RH or GRH.
+
+\section*{Reader's summary}
+Measure the same large arithmetic family in two ways. Bound its shortness from above using Theorems A and B, and its length from below using Theorem C. Its large common main-height term cancels, leaving a controlled prime error. This simple cancellation is correct after the missing dimensions, index errors and positive scales are tracked. Everything hard now lies in proving those controls and turning the resulting one-sided prime bound into zero information. That later work is not skipped by this review.
+\end{document}

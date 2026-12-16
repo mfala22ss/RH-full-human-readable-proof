@@ -1,0 +1,4 @@
+'Section01.covolume_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section01.critical_line_of_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section01.epsilonAtFourFifths_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean elapsed=0:02.88 max_rss=6786408KiB
