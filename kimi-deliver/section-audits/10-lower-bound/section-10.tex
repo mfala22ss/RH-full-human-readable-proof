@@ -1,0 +1,216 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,fvextra}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{opendep}[theorem]{Open dependency}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\HeightLe}{HeightLe}
+\DeclareMathOperator{\finrank}{finrank}
+\DeclareMathOperator{\IndexLe}{IndexLe}
+\DeclareMathOperator{\mainHeight}{mainHeight}
+\DeclareMathOperator{\dirCost}{dirCost}
+\DeclareMathOperator{\rowDim}{rowDim}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{.35em}
+\title[Section 10: The lower bound]{Section 10: The lower bound\\
+\large Volumes, twists and reciprocal heights}
+\author{Local mathematical review with AI assistance}
+\date{16 December 2026}
+\begin{document}
+\begin{abstract}
+We follow the lower-bound assembly from the chain determinant factorization through two reciprocal height packages to Theorem C. The nonzero chain determinant comes from injectivity of its map, not from nonvanishing of the sequential square scalar. A fit family, comparison forms and denominator bounds remain named inputs. The product $(\mathfrak z(\theta)/\mathfrak z(1))^2\cdot \mathfrak z(1)^2/\mathfrak z(\theta)^2$ supplies the constant one. Its height makes the main-height correction explicit while retaining the $d b\le d L$ scale comparison.
+\end{abstract}
+\maketitle
+
+\section{The chain determinant and the nonzero chain}
+\begin{definition}[Scales, main height and height bounds]
+Let $D$ be an admissible-data record and put $x=e^{\mathrm{logX}}$, $x_1=e^{\mathrm{logX}_1}$, $b=e^{\mathrm{logB}}$, $d=\rowDim(D)$, $L=\log b\,\mathcal B$, and $L_0=L$. Here $\mathcal B=fa(\log b)^3$ is the budget of the record. The \emph{main height} is $h_{\mathrm{main}}=\mainHeight(D)=mk\dirCost(D)$, where $\dirCost$ is the source's normalized measure of one direction at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L151}{\texttt{src/New/Data/AdmissibleData.lean:151}}. The \emph{row dimension} is $d=\finrank_{\mathbb C}D.\texttt{rows}$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean#L121}{\texttt{src/New/Trace/GoodIdempotent.lean:121}}.
+
+The \emph{height bound} $\HeightLe(c,y)$ says there are a nonzero $H$, a real $\alpha$ and local exponents $e_\ell$ with $|\sigma H|\le e^\alpha$ for each automorphism $\sigma$, $|\iota(Hy_\iota)|\le e^{e_\ell}$ at every prime-indexed isomorphism $\iota$, and $\alpha+\sum_{\ell<M}e_\ell\le c$ eventually. This is at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L21}{\texttt{src/New/Heights/Heights.lean:21}}. A \emph{fit family} has the stated coprimality, denominator and ramified-ratio conditions at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean#L256}{\texttt{src/New/Selmer/FitTwists.lean:256}}. The variable $L_0$ may be used only as notation for $\log b\,\mathcal B$, not as a separate independent scale.
+\end{definition}
+
+\begin{definition}[Lift volumes and the chain volume]
+For a multi-fold twist $\vartheta$ and $j$,
+\[
+\lambda_j(\vartheta)=
+ \bigl((D.\texttt{goodLift}(\vartheta.pow(j),j)).\texttt{normDet}:\mathbb C\bigr)^2,
+\qquad
+\mathfrak z(\vartheta)=\bigl((D.\Theta\vartheta).\texttt{normDet}:\mathbb C\bigr)^2,
+\]
+at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L21}{\texttt{src/New/Rows/RowVolume.lean:21}}. These are Gram determinants in the source's finite-dimensional complex Hilbert-space setting, not moduli of the quotient $\mathfrak z(1)/\mathfrak z(\vartheta)$.
+\end{definition}
+
+\begin{lemma}[The scalar Gram identity]
+Let $u,S$ be endomorphisms of a finite-dimensional complex inner product space and suppose there is $a$ with
+\[
+\langle u(x),u(y)\rangle=a\langle x,Sy\rangle\quad\text{for all }x,y.
+\]
+Then
+\[
+\operatorname{normDet}(u)^2=a^{\dim U}\det S.
+\]
+This is the content of \texttt{normDet\_sq\_eq\_pow\_mul\_det} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L15}{\texttt{src/New/Rows/RowVolume.lean:15}}. The companion checks its finite matrix form, $\det(U^*U)=a^n\det S$ for any scalar $a$ and square matrix $S$, without dividing by any determinant.
+\end{lemma}
+\begin{proof}
+The adjoint of $au$ is $\overline a u^*$, so $\det(u^*u)=a^{\dim U}\det S$ after transporting between the chosen basis and its image. In the nondegenerate field model \texttt{Section10.gram\_determinant\_model}, matrix multiplication and the determinant of $a\mathbin{\bullet}S$ show this statement directly. No division by $a$ or by $\det S$ is used.
+\end{proof}
+
+\begin{proposition}[Covolume factors and injectivity]\label{prop:volume}
+The source supplies $c$, with square costs at most $m^2$, such that for every $\vartheta$,
+\[
+\mathfrak z(\vartheta)=\|c(\vartheta)\|^d
+ \prod_{j=1}^{m}\lambda_j(\vartheta),
+\qquad \mathfrak z(\vartheta)\ne0.
+\]
+This is \texttt{Data.volume\_iota\_eq\_prod\_liftVolume} at line 37 of \texttt{RowVolume.lean}.
+\end{proposition}
+\begin{remark}[Faithfulness]
+The scalar $c$ is a function of $\vartheta$, not a constant. The induction produces a deterministic Gram identity whose scalar recurrence is padded to the uniform $m^2$ bound, not an assertion that exactly $m^2$ geometric steps occur. The sequential square-law scalar may be zero. The nonzero chain determinant instead follows from injectivity of $\Theta_\vartheta$ and $\texttt{normDet\_eq\_zero\_iff\_ker\_ne\_bot}$; in particular, the chain's nonvanishing does not come from dividing by a square-law scalar. This distinction is also why the later determinant quotient is nonzero where the source proves it, not by general membership in $\mathbb C^\times$.
+\end{remark}
+
+\begin{opendep}[Triangle and Hecke-pairing inputs]\label{dep:triangle}
+The abstract weighted-chain theorem at \texttt{TriangleNorms.lean:36-66}, its first-arrow and zero-scalar inductions, the two common Hecke/Rallis pairing identities, and \texttt{iotaAtLevel\_injective}'s chain proof remain outside this restricted normalization review. We have not independently constructed the triangle or the analytic exchange underpinning its scalar law. The source has the actual chain induction but this package does not recompile it.
+\end{opendep}
+
+\section{Reciprocal height computations}
+\begin{definition}[The factor $B_0$]
+Set $B_0=\mathcal B/(mk)$ as at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean#L250}{\texttt{src/New/Selmer/FitTwists.lean:250}}, and write $\mathsf U=\dirCost(D)$. The two multiplication identities used below are
+\[
+mkB_0=\mathcal B,\qquad mk\mathsf U=h_{\mathrm{main}}.
+\]
+The nonzero product $mk$ is supplied by the scale hypotheses, so this is an actual denominator cancellation, not optional notation. The companion checks this algebra as \texttt{Section10.two\_scale\_normalization}.
+\end{definition}
+
+\begin{proposition}[One lift and then every lift]\label{prop:lift-height}
+For a fit-family twist $\theta$ and lift index $j$,
+\[
+\HeightLe\left(dk(\log b\,B_0-\mathsf U)\right)
+ \left(\iota\mapsto \frac{\lambda_j(1)}{\lambda_j(\theta\iota)}\right).
+\]
+Finite products up to $m$ and inversion give
+\[
+\HeightLe\left(d( L-h_{\mathrm{main}})\right)
+ \left(\iota\mapsto \prod_j\frac{\lambda_j(1)}{\lambda_j(\theta\iota)}\right).
+\]
+The constant family has bound $2L$. Squaring these gives
+\[
+\HeightLe\left(2d(2L-h_{\mathrm{main}})\right)
+ \left(\iota\mapsto\frac{\mathfrak z(1)^2}{\mathfrak z(\theta\iota)^2}\right),
+\]
+at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L19}{\texttt{src/New/Endgame/LongForms.lean:19}}. Its input is Proposition \ref{prop:volume} for the constant family and the one-lift estimate used at line 103 of \texttt{LiftVolumeHeight.lean}.
+\end{proposition}
+
+\begin{proposition}[Height after almost spanning]\label{prop:row-height}
+If a linearly independent family $y$ has specified $\IndexLe(y,\delta)$ and and its untwisted covolume has upper bound $\exp V$ at every automorphism, where the stated $(1-4/b^2)d$ lower bound on the number of independent rows holds, then
+\[
+\HeightLe(V+2\delta+db)
+ \left(\iota\mapsto\frac{\mathfrak z(\theta\iota)}{\mathfrak z(1)}\right).
+\]
+This is \texttt{Data.heightLe\_volume\_rows} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L39}{\texttt{src/New/Endgame/LongForms.lean:39}}. It packages crude auxiliary forms for basis completion, index matrices and the archimedean size estimate of the supplied rows.
+\end{proposition}
+
+\begin{lemma}[Affine algebra behind the reciprocal bounds]\label{lem:height-algebra}
+Let $d,V,\delta,L$ be real and $db\le dL$. A common height bound
+\[
+0\le2(V+2\delta+db)+2d(2L-h_{\mathrm{main}})
+\]
+implies
+\[
+d(h_{\mathrm{main}}-3L)\le V+2\delta.
+\]
+\end{lemma}
+\begin{proof}
+The left side is $2V+4\delta+4db+4dL-2dh_{\mathrm{main}}$. Nonnegativity and subtracting $2db+2dL$ from that expression give $2dh_{\mathrm{main}}-2dL\le2V+4\delta+2db+2dL$. Cancellation by $2$ yields $dh_{\mathrm{main}}-dL\le V+2\delta+db+dL$, whereupon $db\le dL$ gives $dh_{\mathrm{main}}-dL\le V+2\delta+2dL$. Subtracting $2dL$ again proves the conclusion. The companion records this in both affine and numerical forms as \texttt{Section10.formal\_volume\_bound} and \texttt{Section10.reciprocal\_volume\_bound}.
+\end{proof}
+
+\begin{remark}[The scalar bound has two reciprocal routes]
+The first factor is $(\mathfrak z(\theta)/\mathfrak z(1))^2$, while $\mathfrak z(1)^2/\mathfrak z(\theta)^2$ is its reciprocal. Their product is the constant one, verified independently at the field level by \texttt{Section10.reciprocal\_ratio\_product}. The reciprocal factors, not any individual height assignment, provide the inequality behind Lemma \ref{lem:height-algebra}.
+\end{remark}
+
+\begin{opendep}[Comparison forms and fit-family construction]\label{dep:fit}
+The inputs from compressed Gram determinants, comparison forms, $p$-adic denominator bounds and the global twist selection remain outside this local calculation. They include injectivity and surjectivity, Auerbach bases, split-place projection, the odd-class integer and common modulus compatibility. The actual construction of a fit family through \texttt{exists\_isFitFamily} is not proved again here. In particular, the nonzero untwisted determinant cannot be inferred merely from membership in the character group of complex scalars.
+\end{opendep}
+
+\section{Nonnegativity from the product identity and Theorem C}
+\begin{lemma}[The rational product formula]\label{lem:product-formula}
+For every nonzero $q\in\mathbb Q$ whose reduced numerator and denominator are less than $M$,
+\[
+\log q+\sum_{p<M,\;p\text{ prime}}\log|q|_p=0.
+\]
+The source uses the convention $\log q$ for its real logarithm on $\mathbb Q$, interpreting the absolute value in ordinary analytic language. This is \texttt{log\_product\_formula} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L28}{\texttt{src/New/Heights/Heights.lean:28}}.
+\end{lemma}
+\begin{remark}[A signed explicit example]
+At $q=-6/5$ and $M=13$, all relevant primes $2,3,5$ are included. The valuations are $v_2(q)=v_3(q)=1$ and $v_5(q)=-1$, and the nonarchimedean logarithms carry opposite coefficients. Hence the logarithmic absolute terms add $\log2+\log3-\log5=\log(6/5)$, and they cancel the local terms $-\log2-\log3+\log5$. The companion verifies the reduced cutoff and every value at $2,3,5,7,11$, in addition to this real logarithm cancellation. The sign of $q$ is removed by the absolute value convention rather than by assuming $q>0$.
+\end{remark}
+
+\begin{proposition}[Height of constant one is bounded below by zero]\label{prop:height-nonneg}
+If $\HeightLe(c,1)$, then $c\ge0$. This is \texttt{HeightLe.nonneg} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L65}{\texttt{src/New/Heights/Heights.lean:65}}. It follows by forming the number field generated by $H$, normalizing algebraic norm by field degree, applying the bounds to every embedding and replacing both local norm normalizations. The archimedean and finite-place logarithms combine using Lemma \ref{lem:product-formula}. It does not require positivity of any individual summand of $\alpha$ or $e_\ell$.
+\end{proposition}
+
+\begin{theorem}[Theorem C: integral forms are long]\label{thm:C}
+Under the independence and covolume hypotheses of Proposition \ref{prop:row-height},
+\[
+d(h_{\mathrm{main}}-3L)\le V+2\delta.
+\]
+This is \texttt{Data.integral\_forms\_long} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63}{\texttt{src/New/Endgame/LongForms.lean:63}}.
+\end{theorem}
+\begin{proof}
+A fit family is selected before the ratio calculation. The nonzero family $\mathfrak z$ makes
+\[
+\frac{\mathfrak z(\theta)^2}{\mathfrak z(1)^2}\cdot
+\frac{\mathfrak z(1)^2}{\mathfrak z(\theta)^2}=1.
+\]
+By squaring Proposition \ref{prop:row-height}, multiplying by Proposition \ref{prop:lift-height} and applying Proposition \ref{prop:height-nonneg}, the constant family has height at most
+\[
+2(V+2\delta+db)+2d(2L-h_{\mathrm{main}}),
+\]
+and that bound is nonnegative. Lemma \ref{lem:height-algebra}, together with the source's scale comparison $db\le dL$, proves the required conclusion. This is exactly the source's logical combination at lines 68 to 71 of \texttt{LongForms.lean}.
+\end{proof}
+
+\begin{remark}[A numerical sign check]
+Take $d=2$, $h_{\mathrm{main}}=50$, $L=3$, $V=100$, $\delta=10$, and $db=6$. The final bound is $2(50-9)=82\le120$. The intermediate bound is
+\[
+2(100+20+6)+2\cdot2(6-50)=252-176=76.
+\]
+The negative summand $2d(2L-h_{\mathrm{main}})=-176$ is not discarded by claiming positivity. It is canceled only because the reciprocal factors multiply to one.
+\end{remark}
+
+\begin{section}{The independent family and the remaining scale step}
+\begin{proposition}[The family from Theorems A and B]
+One can choose linearly independent rows $y$ of size $n$ with
+\[
+(1-4/b^2)d\le n
+\]
+and $\IndexLe(y,\delta)$ for some $\delta\le5d\log(1+b^2)\mathcal B$. For every automorphism $\sigma$,
+\[
+\operatorname{covolumeSq}(\Theta_1\circ y)(\sigma)
+ \le\exp\left(n(h_{\mathrm{main}}-m\operatorname{rem}+L)\right).
+\]
+This is \texttt{Data.exists\_family\_covolumeSq\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L78}{\texttt{src/New/Endgame/LongForms.lean:78}}. Theorem C now reads
+\[
+d(h_{\mathrm{main}}-3L)\le V+2\delta,
+\]
+where $V=n(h_{\mathrm{main}}-m\operatorname{rem}+L)$.
+\end{proposition}
+\begin{proof}
+Choose the short spanning set and translates from earlier sections. A spanning subset of their image yields $y$, using linear independence by selection. The archimedean estimate comes from the same short-form factor and the common rational $q\ne0$. Since multiplying by $q$ does not alter range spans over $\mathbb C$, their sup is the span of that image. The index bound follows from $\#t\,\dim(\texttt{Column})\le5d\log(1+b^2)$, with $\mathcal B\ge0$. That's the assembly at lines 82 to 92 of \texttt{LongForms.lean}; the proof constructs an independent basis rather than inferring independence from a dimension estimate alone.
+\end{proof}
+
+\begin{opendep}[Common family and scalable coarse axioms]\label{dep:assembly}
+The new family premise requires the span topologies, basis association through the span of the image, positivity of $\mathcal B$, and all earlier height definitions in their exact embedding-sensitive forms. No independent ordinary proof of every underlying short form, spread selection, fit family or comparison orthogonality step was supplied. This review does not remove \texttt{Data.le\_of\_hasLogBound} from either of the final scale consumptions. The full compact Lean 4.35 replay remains open.
+\end{opendep}
+
+\begin{remark}[Review scope and documentary locations]
+The original guide places these declarations at \texttt{deliver/phase7/paper.pdf}, pp. 137 to 154. The supplementary expanded reports give weighted-chain, comparison, explicit-height and family proofs. They are records of earlier self-review. The local companion alone establishes only nine elementary identities or numerical instantiations under Lean 4.33.1, with axiom reports containing only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\end{remark}
+\end{section}
+\end{document}

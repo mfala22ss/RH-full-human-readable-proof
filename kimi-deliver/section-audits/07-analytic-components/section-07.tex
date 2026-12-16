@@ -1,0 +1,392 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,fvextra}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{opendep}[theorem]{Open dependency}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\IsPolar}{IsPolar}
+\DeclareMathOperator{\primeError}{primeError}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{.35em}
+\title[Section 7: Two analytic components]{Section 7: Two analytic components\\
+\large One-sided transforms and quadratic twists}
+\author{Local mathematical review with AI assistance}
+\date{16 December 2026}
+\begin{document}
+\begin{abstract}
+We expand the corrected-measure argument in `IsPolar.landau` and the Gaussian-smoothed selection of a quadratic twist. The initial interval is treated separately in the positivity proof, and the endpoint residue argument includes the real and imaginary parts explicitly. The smoothed Jacobi mean-square is separated into square and nonsquare pairs. Finally, the bad-prime count is obtained from a positive lower bound rather than from an informal appeal to zero density. The primary comparison with Montgomery and Vaughan's Lemma 15.1 remains open, as does an independent replay of the compact project.
+\end{abstract}
+\maketitle
+
+\section{Polar data, the corrected measure and the positive transform}
+\begin{definition}[Polar data]
+Let $E:\mathbb R\to\mathbb R$ and $r:\mathbb C\to\mathbb C$. Say that $E$ is \emph{polar} with residue function $r$ when it satisfies $\IsPolar(E,r)$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L34}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:34}}. This requires measurability of $E$ and a meromorphic $\Phi$ with a real $C$ such that
+\[
+|E(v)|\le Ce^v\quad(v\ge0),\qquad
+\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}\,dv\quad(\re s>2).
+\]
+Also $(s-1)\Phi(s)$ is analytic on $\{\re s\ge1\}$ and, whenever $\re\rho>0$,
+\[
+\lim_{\substack{z\to\rho\\z\ne\rho}}(z-\rho)\Phi(z)=r(\rho).
+\]
+The last condition is a punctured limit. In particular, the source does not merely assume slow growth of $E$, and the possible residues are not required to be real at nonreal arguments.
+\end{definition}
+
+\begin{definition}[The entire $L$-function]
+For a Dirichlet character $\chi$ of modulus $M$, the \emph{entire $L$-function} $\widetilde L(s,\chi)$ is $L(s,\chi)$ if $\chi\ne1$, and the analytic continuation of $(s-1)L(s,\chi)$ if $\chi=1$. This is $\texttt{entireL}$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/QuadField.lean#L31}{\texttt{src/\allowbreak{}Lib/\allowbreak{}General/\allowbreak{}NumberTheory/\allowbreak{}QuadField.lean:31}}. It is not identified with the ordinary principal function at its pole.
+\end{definition}
+
+\begin{definition}[Corrected density]
+Let $\beta>0$, and suppose $E(v)\le e^{(\beta-1)v}$ eventually, say for $v\ge Y$. Define
+\[
+K=\max(1,|C|e^{2Y}),\qquad Q(v)=Ke^{\beta v}-E(v)e^v,
+\qquad \Psi(s)=\frac K{s-\beta}-\Phi(s).
+\]
+The measure $\mu$ on $(0,\infty)$ has nonnegative density $Q(v)_+$, so its moment-generating transform is
+\[
+\mathcal G(s)=\int_0^\infty e^{-sv}\,d\mu(v).
+\]
+Let $\mathcal S=\{t\in\mathbb R:e^{-t\bullet}\in L^1(\mu)\}$ be the real integrability set, and put $\mathcal N=\mathcal S^c\cup\{\beta\}$. These are the source's $\mu,S,\Psi$ and its lower-bounded exceptional set at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L91}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:91}}.
+\end{definition}
+
+\begin{lemma}[Global nonnegativity of the correction]\label{lem:positive-density}
+For every $v>0$, $Q(v)\ge0$. The nonnegative coercion in the measure is therefore equal to $Q(v)$.
+\end{lemma}
+\begin{proof}
+If $v\ge Y$, the assumed bound and $K\ge1$ give
+\[
+E(v)e^v\le e^{(\beta-1)v}e^v=e^{\beta v}\le Ke^{\beta v}.
+\]
+The companion calls this elementary comparison \texttt{Section07.corrected\_density\_large}.
+
+If instead $0\le v\le Y$, then the growth assumption on $E$ supplies
+\[
+E(v)e^v\le |E(v)e^v|
+\le |C|(e^v)^2\le |C|(e^Y)^2\le K.
+\]
+Since $\beta v\ge0$ and $K\ge1$, we have $K\le Ke^{\beta v}$. The relevant input is $|C|(e^Y)^2\le K$, which the companion verifies in \texttt{Section07.corrected\_density\_initial}. Combining the two cases proves the assertion. The endpoint residue-sign hypothesis is not used in either interval.
+\end{proof}
+
+\begin{lemma}[Positive transform on the far right]\label{lem:far-right}
+If $\re s>2$ and $\re s>\beta$, then $\re s\in\mathcal S$ and
+\[
+\mathcal G(s)=\Psi(s)=\frac K{s-\beta}-\Phi(s).
+\]
+Moreover, whenever $\re\rho>\beta$,
+\[
+\lim_{\substack{z\to\rho\\z\ne\rho}}(z-\rho)\Psi(z)=-r(\rho).
+\]
+\end{lemma}
+\begin{proof}
+On the support of $\mu$, Lemma \ref{lem:positive-density} removes the positive-part coercion and gives
+\[
+e^{-sv}Q(v)=Ke^{(\beta-s)v}-E(v)e^{(1-s)v}.
+\]
+Both terms are integrable: the first decreases with rate $\beta-\re s<0$; the second can be bounded by $Ce^{(2-\re s)v}$. Subtracting them and integrating gives
+\[
+K\int_0^\infty e^{(\beta-s)v}\,dv-\Phi(s)
+=\frac K{s-\beta}-\Phi(s).
+\]
+The sign and integrability argument occurs at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L94}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:94}}. It is not an extrapolation from the convergence of a Dirichlet series.
+
+For the last assertion, expand
+\[
+(z-\rho)\Psi(z)
+=K\frac{z-\rho}{z-\beta}-(z-\rho)\Phi(z).
+\]
+Since $\rho\ne\beta$ and $\re\rho>0$, the first term tends to $0$ and the second to $r(\rho)$. The punctured-limit implementation is at lines 105 to 106 of that file.
+\end{proof}
+
+\section{The endpoint and the Taylor contradiction}
+\begin{proposition}[Endpoint analyticity of the corrected transform]\label{prop:endpoint}
+Define $a=\sup\mathcal N$. Then $\beta\le a\le\beta+2$, and $\Psi$ agrees with $\mathcal G$ locally on $\{\re s>a\}$, with agreement at every point where both are analytic. If $a=\beta$ and $\re\rho>\beta$, then $r(\rho)=0$.
+\end{proposition}
+\begin{proof}
+If $t>\beta+2$, then $t\ne\beta$ and Lemma \ref{lem:far-right} gives $t\in\mathcal S$. Hence $\beta+2$ bounds $\mathcal N$ above. Because $\beta\in\mathcal N$, the least upper bound exists and lies in the stated interval. Also every $t>a$ belongs to $\mathcal S$, so $(a,\infty)$ is in its interior.
+
+Analyticity of the moment-generating transform on that half-plane, the meromorphic identity theorem and the equality of Lemma \ref{lem:far-right} on $\re s>\beta+2$ propagate the local identity $\Psi=\mathcal G$ to $\re s>a$. This is the connected-half-plane argument at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L107}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:107}}. At an analytic point, agreement on a punctured neighborhood upgrades to agreement on a full analytic neighborhood.
+
+If $a=\beta$, analyticity of $\mathcal G$ at $\rho$ gives $(z-\rho)\mathcal G(z)\to0$. Comparing this with the residue formula of Lemma \ref{lem:far-right} through the local identity gives $-r(\rho)=0$.
+\end{proof}
+
+\begin{lemma}[Removing a real endpoint pole]\label{lem:endpoint-zero}
+Suppose $a>\beta$, and assume $\re r(x)\ge0$ for every real $x>\beta$. Then $r(a)=0$, and there is $\varepsilon>0$ for which $(z-a)\Psi(z)$ is analytic in the disk $B(a,\varepsilon)$.
+\end{lemma}
+\begin{proof}
+Approach $a$ from the right through real $x>a$. Proposition \ref{prop:endpoint} eventually gives a neighborhood on which $\Psi$ agrees with the moment-generating transform. For real $x$ values,
+$\Psi(x)\ge0$ by the nonnegativity of $\mu$, so $(x-a)\Psi(x)\ge0$. The residue-limit formula at $a$ therefore gives $\re(-r(a))\ge0$, while the explicit reality of that limit gives $\im r(a)=0$. The standing residue condition supplies $\re r(a)\ge0$. Combining the two real-part inequalities with the imaginary-part condition yields $r(a)=0$; \texttt{Section07.real\_residue\_zero\_of\_both\_signs} checks this logical reduction.
+
+Consequently $(z-a)\Psi(z)$ has zero punctured limit. Meromorphicity, together with its defining value zero at $a$, turns that limit into analytic continuation on a disk. This is the precise role of the residue-sign hypothesis at lines 118 to 123 of the source. It does not establish Lemma \ref{lem:positive-density}.
+\end{proof}
+
+\begin{proposition}[Elimination of the endpoint case $a>\beta$]\label{prop:no-long-endpoint}
+Under the conditions of Lemma \ref{lem:endpoint-zero}, choose $z\in(a,a+\varepsilon/2)$ where $\Psi=\mathcal G$ locally. Then one can choose $\sigma\notin\mathcal S$ with $\beta<\sigma\le a$ and $0<z-\sigma<\varepsilon/2$. The Taylor series of $\Psi$ at $z$ summates at $\sigma$, which contradicts nonintegrability of $e^{-\sigma v}$ against $\mu$. Hence $a>\beta$ is impossible.
+\end{proposition}
+\begin{proof}
+Put $b=\max(\beta,z-\varepsilon/2)<a$. The least-upper-bound property gives $\sigma\in\mathcal N$ with $b<\sigma\le a$. Since $\sigma>\beta$, it belongs to $\mathcal N\setminus\{\beta\}$, hence $\sigma\notin\mathcal S$. The disk geometry follows from $|z-a|<\varepsilon/2$ and $b<\sigma$.
+
+Lemma \ref{lem:endpoint-zero} shows that $(w-a)\Psi(w)$ is analytic in $B(z,\varepsilon/2)$ and $a\ne z$. The Taylor helper at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L78}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:78}} therefore gives summability at $\sigma$, which is also in that disk.
+
+Differentiation under the integral is valid at $z$, because $z>a$ lies in the interior of $\mathcal S$. Its moments give
+\[
+\Psi^{(k)}(z)=\int_0^\infty(-v)^ke^{-zv}\,d\mu(v).
+\]
+With $\delta=z-\sigma>0$, the signs multiply as
+\[
+(\sigma-z)^k(-v)^k=(\delta v)^k,
+\]
+checked in \texttt{Section07.taylor\_coefficient\_signs}. Hence the $k$-th Taylor term is the nonnegative integral
+\[
+\int_0^\infty\frac{(\delta v)^k}{k!}e^{-zv}\,d\mu(v).
+\]
+Tonelli's theorem for these nonnegative terms gives
+\[
+\sum_{k\ge0}\int_0^\infty\frac{(\delta v)^k}{k!}e^{-zv}\,d\mu(v)
+=\int_0^\infty e^{(\delta-z)v}\,d\mu(v)
+=\int_0^\infty e^{-\sigma v}\,d\mu(v).
+\]
+Taylor summability makes the left side finite, while $\sigma\notin\mathcal S$ makes the right side infinite. In the formal source the comparison is carried out with extended nonnegative integrals, so the convention assigning zero to a nonintegrable Bochner integral cannot weaken the contradiction. This is the calculation at lines 124 to 136.
+\end{proof}
+
+\begin{theorem}[One-sided Landau criterion for residues]\label{thm:landau}
+If $E$ is polar with residue $r$, $\beta>0$, $\re r(x)\ge0$ for all real $x>\beta$, and eventually $E(v)\le e^{(\beta-1)v}$, then $r(\rho)=0$ whenever $\re\rho>\beta$. This is $\texttt{IsPolar.landau}$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L88}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:88}}.
+\end{theorem}
+\begin{proof}
+Proposition \ref{prop:no-long-endpoint} forces $a=\beta$. Proposition \ref{prop:endpoint} then gives the desired conclusion at every $\re\rho>\beta$. The sign used in the proof is an upper bound on $E$, not nonnegativity of $E$ itself.
+\end{proof}
+
+\begin{opendep}[Primary comparison with Lemma 15.1]\label{dep:landau-book}
+The source comment attributes this form of the criterion to Montgomery and Vaughan's \emph{Multiplicative Number Theory I}, 2007, Lemma 15.1, and also names Widder, \emph{The Laplace Transform}, 1941, II Theorem 5b. The retained publisher preview supplies contents and metadata, not the primary statement. Thus this review verifies the source reduction internally but does not claim a hypothesis-for-hypothesis match with either literature reference. An exact statement, sign convention and endpoint comparison is still required for that bibliographic assertion.
+\end{opendep}
+
+\begin{opendep}[General analytic theorem library]\label{dep:landau-library}
+Inside the source reduction, we have not independently reconstructed the general theorems on analyticity of moment-generating transforms, differentiation under the integral, the meromorphic identity theorem, removable singularities, Taylor summability and Tonelli integration. Their applications in \texttt{PolarLandau.lean:107-136} are explicitly identified above. A separate ordinary proof of those deeper analytic hypotheses is outside this review. Nor does the local real-algebra companion establish the \texttt{IsPolar} package of the prime error, whose direct source is \texttt{PrimeError.lean:69-111}.
+\end{opendep}
+
+\section{The residue associated with a prime error}
+\begin{definition}[Prime error and its orders]
+For a prime parameter $d$ and positive modulus $M$, write $R_{d,M}(t)$ for the source's $\primeError(d,M,t)$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L38}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:38}}. We use the exponential change of variables $E(v)=R_{d,M}(e^v)$. If $d\equiv7\pmod8$ and $\gcd(M,d)=1$, its polar residue is verified in Lean as
+\[
+r(s)=\frac{\displaystyle
+ \sum_{\xi\bmod M}\left(
+ \ord_s\widetilde L(s,\xi)-\ord_s\widetilde L(s,\xi(\cdot/d))\right)}
+ {\varphi(M)\,s(1-s)},
+\]
+at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:69}}. The order difference is taken after coercion to $\mathbb C$, not by truncated natural subtraction. The twist is the \emph{quadratic twist} $\xi(\cdot/d)$, a product with the Legendre symbol, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/QuadField.lean#L24}{\texttt{src/\allowbreak{}Lib/\allowbreak{}General/\allowbreak{}NumberTheory/\allowbreak{}QuadField.lean:24}}.
+\end{definition}
+
+\begin{proposition}[One-sided prime bounds imply nonvanishing]\label{prop:prime-criterion}
+Let $\beta>1/2$ and let $a\in(\mathbb Z/M\mathbb Z)^\times$ be a unit class. Suppose every prime $d\equiv a\pmod M$ satisfies
+\[
+d\equiv7\pmod8,\qquad\gcd(d,M)=1,\qquad
+R_{d,M}(x)\le x^{\beta-1}\quad\text{eventually}.
+\]
+Then $\widetilde L(\rho,\chi)\ne0$ for every $\chi$ modulo $M$ with $\re\rho>\beta$. The declaration is \texttt{entireL\_\allowbreak{}ne\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}primeError\_\allowbreak{}le}, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}OneSidedCriterion.lean:28}}.
+\end{proposition}
+\begin{proof}
+Assume first $\re\rho\ge1$. Then \texttt{entireL\_ne\_zero} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L55}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Landau/\allowbreak{}PolarLandau.lean:55}} proves the conclusion. Otherwise choose the twist described in Proposition \ref{prop:good-twist} below at height $|\im\rho|$. This does not change the supplied prime-error bound.
+
+Substituting $x=e^v$ after that choice gives
+\[
+E(v)=R_{d,M}(e^v)
+ \le(e^v)^{\beta-1}=e^{(\beta-1)v}
+\]
+eventually. For real $x>\beta$ with $x\ge1$, every relevant order vanishes, hence $r(x)=0$. For $\beta<x\le1$, the good twist makes every twisted order zero, while all untwisted orders are nonnegative. Moreover $0\le\re((x(1-x))^{-1})$ for $0<x\le1$, and $\varphi(M)>0$. Thus Theorem \ref{thm:landau} applies and gives $r(\rho)=0$.
+
+Suppose now $\re\rho<1$ and $\widetilde L(\rho,\chi)=0$. Every twisted order is zero by the twist choice, but the untwisted order at $\chi$ is at least one, so the order numerator is positive. The exact denominator calculation is
+\[
+\re\!\left(\frac1{\rho(1-\rho)}\right)
+=\frac{x(1-x)+y^2}{(x(1-x)+y^2)^2+y^2(1-2x)^2},
+\qquad\rho=x+iy.
+\]
+It is checked by \texttt{Section07.reciprocal\_re\_formula} using $z(1-z)$ in the denominator's squared norm. With $1/2<x<1$, $x(1-x)+y^2>0$ and the denominator is positive, so $\re r(\rho)>0$, contradicting $r(\rho)=0$.
+\end{proof}
+
+\begin{remark}[Faithfulness]
+The two nonvanishing branches remain distinct: $\re\rho\ge1$ uses the ordinary half-plane result directly, whereas $1/2<\re\rho<1$ extracts a strictly positive order from the character whose zero was assumed. The good twist has the opposite sign in the residue numerator, so it cancels the twisted channel rather than providing a positivity assertion for every untwisted value. The denominator formula remains meaningful under Lean's inverse-zero convention, but the strict contradiction uses the fact that $\rho,\rho-1$ and $\rho(1-\rho)$ are nonzero.
+\end{remark}
+
+\begin{opendep}[The prime-error polar construction]\label{dep:prime-polar}
+The residue formula used above is supplied by \texttt{isPolar\_primeError} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:69}}. Its derivation involves logarithmic-derivative mean values at $1$, the two power-integral identities and analytic continuation past the removable $s=1$ denominator. We use that exact interface but do not independently reconstruct those calculations here. It is separate from Theorem \ref{thm:landau}, which operates on an arbitrary polar pair $(E,r)$.
+\end{opendep}
+
+\section{Gaussian three-lines and Jacobi mean-square}
+\begin{definition}[Gaussian and bad primes]
+Fix a positive modulus $N$ and a character $\xi$ modulo $N$. For $j\in\{0,1\}$ write
+\[
+g_j(x)=x^je^{-\pi x^2},\qquad
+\theta_{j,c}(t)=\sum_{n\ge1}c(n)g_j(nt),
+\]
+\[
+I_{j,c}(r)=\int_r^\infty |\theta_{j,c}(t)|\frac{dt}{\sqrt t},
+\qquad
+\Gamma_j(s)=\int_0^\infty g_j(t)t^{s-1}\,dt.
+\]
+These are respectively \texttt{gaussianMonomial}, \texttt{gaussianTheta}, \texttt{thetaTailIntegral} and \texttt{gaussianMellin}, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/DirichletTheta/MellinTheta.lean#L16}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}DirichletTheta/\allowbreak{}MellinTheta.lean:16}}. For the fixed base character $\xi,\eta>0$ and height $y$, $\mathcal B_\xi(x;\eta,y)$ is the set of primes $d\le x$, congruent to $7\bmod8$ and coprime to $N$, for which some $s$ with $\re s\ge1/2+9\eta$, $|\im s|\le y$ satisfies $\widetilde L(s,\xi(\cdot/d))=0$.
+\end{definition}
+
+\begin{proposition}[Three-lines estimate]\label{prop:three-lines}
+There is $K=K(j)$ such that if $\chi$ is primitive, nonprincipal, modulo $q$ and of parity $j$, $q\le T^2$, $L(s,\chi)=0$, $1/2+9\eta\le\re s\le1$, and
+\[
+J:=I_{j,\chi}(T^{-1})+I_{j,\chi\mu}(T^{-1})\le T^{2\eta},
+\]
+then $|\Gamma_j(s)|^2\le K T^{-2\eta}$. This is \texttt{three\_lines\_bound\_of\_LFunction\_eq\_zero} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L25}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}QuadraticTwist/\allowbreak{}ZeroFreeTwist.lean:25}}.
+\end{proposition}
+\begin{proof}
+Let $f$ denote $\Theta_\chi^\mu$ cut off at $t>T^{-1}$. The interpolated function is
+\[
+F(z)=\Gamma_j(z)^2-\Gamma_j(z)L(z,\chi)\mathcal M f(z).
+\]
+It is holomorphic for $\re z>0$ and bounded on $\re z\in[1/2,2]$, and $F(s)=\Gamma_j(s)^2$ because $L(s,\chi)=0$.
+
+On $\re z=1/2$, the theta functional equation and endpoint comparison $I_{j,\chi}(0)\le2I_{j,\chi}(T^{-1})$ give
+\[
+|F(z)|\le G^2+A^2+B^2\le G^2+T^{4\eta},
+\]
+where $A,B$ are the two tail integrals, $J=A+B$, and $G$ bounds $|\Gamma_j|$ on the strip. On $\re z=2$, inverse Dirichlet series and Mellin calculus give
+\[
+F(z)=\mathcal M\Theta_\chi(z)\int_0^{1/T}\Theta_\chi^\mu(t)t^{z-1}\,dt.
+\]
+The elementary Gaussian bounds yield $|\mathcal M\Theta_\chi(z)|\le3$ and an integral at most $3(1-e^{-1/T})\le3/T$. Thus $|F(z)|\le9/T$.
+
+Set $a_\ast=(9+G^2)T^{4\eta}$ and $b_\ast=a_\ast/T$. Then $9/T\le b_\ast$, so $b_\ast$ is an admissible upper bound on the line $\re z=2$. Hadamard three lines at $r=\re s$ gives
+\[
+|F(s)|\le a_\ast^{1-\lambda}b_\ast^\lambda
+=a_\ast T^{-\lambda},\qquad\lambda=\frac{2r-1}{3}.
+\]
+The assumption $r\ge1/2+9\eta$ implies $\lambda\ge6\eta$. Therefore
+\[
+4\eta-\lambda\le-2\eta,
+\]
+and since $T\ge1$ from $q\le T^2$, $a_\ast T^{-\lambda}\le(9+G^2)T^{-2\eta}$. The companion verifies the last exponent comparison as \texttt{Section07.three\_lines\_exponent}. The source calculation at lines 49 to 69 also uses Mellin holomorphy, absolute convergence and the theta functional equation; these remain numbered inputs below rather than consequences of this real exponent algebra.
+\end{proof}
+
+\begin{opendep}[Gaussian theta and interpolation inputs]\label{dep:theta}
+The absolute-convergence and Mellin identities, theta functional equation, endpoint comparison, and nonvanishing $\Gamma_j(s)=\Gamma_{\mathbb R}(s+j)/2$ for $\re s>0$ are used as source inputs. Their exact location starts at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/DirichletTheta/MellinTheta.lean#L62}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}DirichletTheta/\allowbreak{}MellinTheta.lean:62}}. Hadamard's three-lines bound is used through the wrapper at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L25}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}QuadraticTwist/\allowbreak{}ZeroFreeTwist.lean:25}}. None follows merely from \texttt{Section07.three\_lines\_exponent}, and none is supplied by an unexamined citation to a paper with a different character family.
+\end{opendep}
+
+\begin{lemma}[The Jacobi mean-square]\label{lem:mean-square}
+For every $\eta>0$ there is $C_0(j,\eta)$ for which, whenever $T>0$, $t\ge1/T$, $X\le T^2$ and $|c(n)|\le1$,
+\[
+\sum_{v\le X}\left|\theta_{j,c_v}(t)\right|^2
+\le C_0T^2t^{-1-2\eta},
+\qquad c_v(n)=c(n)J(-v\mid n).
+\]
+This is \texttt{sum\_sq\_gaussianTheta\_jacobiSym\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L91}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}QuadraticTwist/\allowbreak{}ZeroFreeTwist.lean:91}}.
+\end{lemma}
+\begin{proof}
+Expanding the square and using $J(-v\mid n)J(-v\mid m)=J(-v\mid nm)$ reduces the estimate to Gaussian weights times the character sum $\sum_{v\le X}J(-v\mid nm)$. Separation occurs into two groups.
+
+If $nm$ or $2nm$ is square, we use the trivial character-sum bound. Choosing $k\in\{1,2\}$ for which $knm$ is square, one can write $kn=ab^2$ and $m=au^2$. Hence
+\[
+(nm)^{-1/2-\eta}
+=k^{1/2+\eta}a^{-1-2\eta}b^{-1-2\eta}u^{-1-2\eta}.
+\]
+Overcounting by the three variables and $k$ makes the double sum finite via $\zeta(1+2\eta)^3$.
+
+If neither product is square, the character-sum estimate at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L73}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}QuadraticTwist/\allowbreak{}ZeroFreeTwist.lean:73}} gives
+\[
+\left|\sum_{v\le X}J(-v\mid nm)\right|
+\le2\sqrt{nm}\,(1+\log(nm)),
+\]
+a P\'olya-Vinogradov bound. Using $\log(e\,nm)\le Ce^{\eta/2}(nm)^{\eta/2}$ and Gaussian decay of order $3/2+\eta$ produces the pair exponent
+\[
+-(\tfrac32+\eta)+\tfrac12+\tfrac\eta2=-1-\tfrac\eta2,
+\]
+which \texttt{Section07.nonsquare\_pair\_exponent} verifies. A double convergent sum with exponent $1+\eta/2$ results, and $t\ge T^{-1}$ converts $t^{-3-2\eta}$ to $T^2t^{-1-2\eta}$; the companion checks this as \texttt{Section07.nonsquare\_time\_absorption}. Adding the two finite majorants proves the displayed mean-square.
+\end{proof}
+
+\begin{opendep}[P\'olya-Vinogradov and the summable reductions]\label{dep:polya}
+The nontrivial character sum uses P\'olya-Vinogradov, not just multiplicativity of the Jacobi symbol. The general proof of \texttt{norm\_sum\_jacobiSym\_le} constructs a character whose nonprincipality follows from the nonsquare hypotheses at lines 73 to 87. The absolute convergence of the Gaussian double sums, the parameterization used for square pairs and interchange of summation and integration remain deeper source inputs to this report. The square-pair and nonsquare-pair exponent calculations have been checked, but the analytic constants and measure-theoretic reductions have not all been replayed.
+\end{opendep}
+
+\begin{proposition}[Integrated tail estimate]\label{prop:integrated-tail}
+There is $C=C(j,\eta)$ with
+\[
+\sum_{v\le X}I_{j,c_v}(T^{-1})\le CT^{2+\eta}
+\]
+under the same hypotheses as Lemma \ref{lem:mean-square}. In particular, summing the Gaussian tails for two coefficient systems bounded by $1$ contributes at most $2CT^{2+\eta}$. This is \texttt{sum\_thetaTailIntegral\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L129}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}QuadraticTwist/\allowbreak{}ZeroFreeTwist.lean:129}}.
+\end{proposition}
+\begin{proof}
+Cauchy-Schwarz and $X\le T^2$ give
+\[
+\left(\sum_{v\le X}|\theta_{j,c_v}(t)|\right)^2
+\le C_0T^4t^{-1-2\eta}.
+\]
+After taking square roots, dividing by $\sqrt t$ and integrating $t\ge1/T$, the integrand is bounded by a constant times $t^{-1-\eta}$. Since
+\[
+\int_{1/T}^\infty t^{-1-\eta}\,dt=\frac{T^\eta}{\eta},
+\]
+the resulting bound is $CT^{2+\eta}$. This does not introduce a logarithmic factor. The source uses squared-cardinality summation and the explicit improper-integral formula, with the compact size conditions supplied at each application.
+\end{proof}
+
+\section{Selection of a good quadratic twist}
+\begin{proposition}[Bad-prime density]\label{prop:zero-density}
+For each fixed $\xi,\eta>0,y$,
+\[
+\#\mathcal B_\xi(x;\eta,y)=O(x^{1-\eta/2})
+\]
+as natural $x\to\infty$. This is \texttt{zero\_density\_quadTwist} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L147}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}QuadraticTwist/\allowbreak{}ZeroFreeTwist.lean:147}}.
+\end{proposition}
+\begin{proof}
+After inducing $\xi$ from a primitive $\psi$ of conductor $M$, choose the parity $j$, let $K$ be the three-lines constant, $C$ the integrated-tail constant, and let $c>0$ be a positive lower bound for $|\Gamma_j(s)|$ on the compact strip $1/2\le\re s\le1,|\im s|\le y$. Take $T=\sqrt{Mx}$.
+
+For each bad prime $d$, the twisted character is primitive at modulus $Md$, because conductor divisibility both ways implies equality to $Md$. Its parity is fixed by $\psi$, and reciprocity applied to $d\equiv7\bmod8$ gives
+\[
+(n/d)=J(-d\mid n).
+\]
+Thus its two Gaussian tails in $J_d$ are covered by Proposition \ref{prop:integrated-tail}. For $\re s\ge1$, nonvanishing excludes a bad prime, so $1/2+9\eta\le\re s<1$. A zero at an imprimitive level descends because nonzero finite Euler factors preserve it.
+
+Set $J_d=I_{j,\chi_d}(T^{-1})+I_{j,\chi_d\mu}(T^{-1})$. If $J_d<T^{2\eta}$ and $x^\eta>K/c^2$, Proposition \ref{prop:three-lines} would give
+\[
+c^2\le|\Gamma_j(s)|^2\le K T^{-2\eta}.
+\]
+But $x\le Mx=T^2$ gives $x^\eta\le T^{2\eta}$, a contradiction with the strong threshold. Hence $T^{2\eta}\le J_d$ for each bad $d$. Summing the nonnegative tails over all integers $v\le x$ gives
+\[
+T^{2\eta}\#\mathcal B_\xi(x;\eta,y)
+\le\sum_{v\le x}J_v\le2CT^{2+\eta}.
+\]
+Division by the positive $T^{2\eta}$ leaves $2CT^{2-\eta}$. This division step is checked by \texttt{Section07.bad\_\allowbreak{}prime\_\allowbreak{}count\_\allowbreak{}division}. Since
+\[
+T^{2-\eta}=(Mx)^{1-\eta/2},
+\]
+we obtain the asymptotic bound after absorbing the fixed constant $M^{1-\eta/2}$ into $C$. The source's explicit eventual threshold and constants are therefore more precise than the final big-O notation.
+\end{proof}
+
+\begin{proposition}[A good quadratic twist]\label{prop:good-twist}
+Let $\beta>1/2$, $y\in\mathbb R$, and let $a$ be a unit modulo $N$ whose prime representatives satisfy $d\equiv7\bmod8$ and $\gcd(d,N)=1$. Then there is a prime $d\equiv a\pmod N$ such that for every $\xi$ modulo $N$ and every $s$ with $\re s\ge\beta$ and $|\im s|\le y$,
+\[
+\widetilde L(s,\xi(\cdot/d))\ne0.
+\]
+This is \texttt{exists\_entireL\_quadTwist\_ne\_zero} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L193}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}QuadraticTwist/\allowbreak{}ZeroFreeTwist.lean:193}}.
+\end{proposition}
+\begin{proof}
+Choose $0<\eta<\min(1,\beta-1/2)/9$. Then $\beta>1/2+9\eta$. If there were no prime in the unit class whose twists are nonzero for all $\xi$ on the rectangle, every prime there would be certified bad for one of the finitely many $\xi$. This would turn the source's progressions in $(N,a)$ into sets with zero-density exponent at most $1-\eta/2<1$. Such a set cannot contain the positive-density Dirichlet prime progression.
+
+The source implements this comparison with absolute convergence of $\sum_{d\equiv a}d^{-1}$ against an $L$-series abscissa-of-convergence bound and the explicit zero-density estimate for each $\xi$, then takes a finite union over $\xi$. At Proposition \ref{prop:prime-criterion} we use the existence at $y=|\im\rho|$, so it is a choice made after specifying the target point, not a claim that all quadratic twists are zero-free in a half-plane.
+\end{proof}
+
+\begin{remark}[Faithfulness and scope]
+Bad primes are counted once per prime, not zeros with multiplicity, and the big-O exponent is $1-\eta/2$, not $1-\eta$. The character coefficients in the mean-square may be $\psi(n)$ or $\psi(n)\mu(n)$, each bounded by $1$. The final existence assertion quantifies simultaneously over every $\xi$ and every point of the rectangle for one selected $d$. It does not identify the principal and nonprincipal definitions of $\widetilde L$ where that identity is unavailable.
+\end{remark}
+
+\begin{opendep}[Primitive reduction, primitive twists, reciprocity and progressions]\label{dep:twist-final}
+The good-twist application requires the exact primitive-character reduction, the primitive and nonprincipal properties after twisting, finite Euler factors, the Jacobi reciprocity signs, and divergence of the sum over an arithmetic progression. These deeper applications at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L140}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}QuadraticTwist/\allowbreak{}ZeroFreeTwist.lean:140}} and lines 165 to 206 thereof have not all been reconstructed as ordinary proofs here. They are distinct from the numerical selection inequalities.
+\end{opendep}
+
+\begin{opendep}[Independent replay and documentary coverage]\label{dep:replay}
+No full compact Lean 4.35.0 build or main-theorem axiom check was run. The companion has nine separate real and complex algebra checks under Lean 4.33.1, each using only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The previous guided account occupies \texttt{deliver/phase7/paper.pdf}, pp. 39 to 44. The expanded Landau report is at \texttt{deliver/phase7/derivations.pdf}, bundle pages 224 to 228, and numerical twist calculations start at bundle page 142. Those reports remain self-review and are not independent kernel verification.
+\end{opendep}
+\end{document}

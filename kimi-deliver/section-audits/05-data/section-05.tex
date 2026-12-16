@@ -1,0 +1,335 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,fvextra}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{opendep}[theorem]{Open dependency}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\source}[1]{\textup{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{.35em}
+\title[Section 5: Admissible data]{Section 5: Admissible data\\
+\large Construction at sufficiently large scales}
+\author{Local mathematical review with AI assistance}
+\date{16 December 2026}
+\begin{document}
+\begin{abstract}
+We review the admissible-data constructor at compact commit 72fead1. The two-dimensional rank choices, the separated prime windows, the class-group selection, the Behrend-based place set, the scale inequalities and the density calculation are derived from their named inputs. The analytic prime-window theorem, elementary combinatorial bounds and their coercions are kept separate from the eventual existence statement. No external theorem is upgraded to an independent kernel replay or an ordinary proof it does not supply.
+\end{abstract}
+\maketitle
+
+\section{The record and its numerical hypotheses}
+\begin{definition}[Admissible data and places]
+A term $D:\operatorname{Data}(P)$ has fields $\mathrm{logX}$, $\mathrm{logB}$, $\mathrm{logX}_1$, $s$, $m$ and $r$, a finite set $\texttt{thick}$, two primes $g_0,g_1$ and $\pi_G\in\mathcal O(P.K)$, as stated in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L22}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}AdmissibleData.lean:22}}. Its scales are $x=e^{\mathrm{logX}}$, $x_1=e^{\mathrm{logX}_1}$ and $b=e^{\mathrm{logB}}$. The field \texttt{norm\_piG} requires $\pi_G\pi_G^*=g_0g_1$, with a complex-multiplication conjugation, rather than identifying $\pi_G$ with an ideal equivalence class. Here $\mathcal O(P.K)$ denotes the integers of the chosen quadratic field. The bounds $g_i\in[b^{10},b^{11}]$ are part of the record.
+
+A \emph{thick place} is a member of $\texttt{thick}$. The \emph{place class} is \texttt{Parameters.placeClass}, whose application to finite-place constructions is used at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L86}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:86}}. The \emph{row dimension} is $\operatorname{finrank}_{\mathbb C}\texttt{rows}$, defined at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean#L121}{\texttt{src/\allowbreak{}New/\allowbreak{}Trace/\allowbreak{}GoodIdempotent.lean:121}}; it is not implied by $\sqrt{x}\le m\le2\sqrt x$.
+\end{definition}
+
+\begin{definition}[Fixed data and the logarithmic choice]
+Fix the parameter record $P$ and $0<\varepsilon<1/100$. For real $X$ tending to infinity, put
+\[
+y=\log X,\qquad a=\varepsilon/6,\qquad W=e^{ay}=X^a.
+\]
+Here $a>0$ and $a<1/600$. The character and level moduli are $Q=N_0p_d$ and $M_\omega(s)=Q^{s+6}$, following \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean#L39}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}Different.lean:39}}. Also put
+\[
+A_s=3^{\lfloor\log_3s\rfloor+5},\qquad L=324s,\qquad Z_s=A_s2^s.
+\]
+The source identifies $Z_s$ with \texttt{towerDeg} and has $N_1(s)=N_0Z_s$ at those definitions. We write $h$ for $\operatorname{classNumber}(P.K)$ in the ideal-class-group application; the notation $h$ here is not the real main-height-minus-error expression defined in other sections.
+\end{definition}
+
+\begin{lemma}[Numerical conditions available at all sufficiently large $y$]
+For some fixed positive integer $n$, independent of $X$, all of the following hold with $99Q<na$:
+\[
+\begin{array}{ll}
+10^{12}y^2\le W,&(8019N_0+2)10368^n\,y^{n+1}\le W,\\
+y\ge2,\qquad W\ge2h+10^6,&
+10^{12}P.c\le ay,\qquad
+8019\,2^nny\le W.
+\end{array}
+\]
+These inequalities imply $W>1$, $W^i\le W^j$ when $i\le j$, and $10^{12}P.c\le\log\log b$.
+\end{lemma}
+\begin{proof}
+Choose $n>\max(99Q/a,6)$, exactly as at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L52}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:52}}. Exponential growth $e^{ay}/y^k\to\infty$ supplies each polynomial bound with $k\in\{0,1,2,n+1\}$ in the eventual registration at lines 53 to 60. The latter's exponent $k=n+1$ supplies the long line on the right side of the first display. The other entries are the respective constant multiples of powers of $y$; in particular, $k=1$ gives the last line on the right side. Because $W>1$, powers preserve order. The last scale assertion follows from the definition $b=e^{W^6}$ and $\log W=ay$. The source's fixed constants, including $P.c$, do not vary with $X$.
+\end{proof}
+
+\begin{remark}[Faithfulness of the numerical window]
+The equivalence between $0<\varepsilon<1/100$ and $0<\varepsilon/6$ with $\varepsilon<1/100$ is immediate from positivity. The chosen $n$ remains fixed before the eventual $X$ quantifier; there is no asserted explicit numerical value of the threshold inherited from the analytic prime-window input. A real-analytic prime-window statement supplies the eventual upper bound used below, and the class-number constant supplies an upper bound to first index $i\le h$.
+\end{remark}
+
+\section{The rank and modulus constructions}
+\begin{lemma}[Rank intervals and the tower exponent]
+Choose integers $o,r_0$ with
+\[
+2^o\le e^{y/2}<2^{o+1},\qquad 3^{r_0}\le e^{5y}<3^{r_0+1}.
+\]
+Set $m=2^{o+1}$, $r=3^{r_0+1}$ and $s=22(o+1)$. Then
+\[
+\sqrt x\le m\le2\sqrt x,\qquad x^5\le r\le3x^5,
+\qquad 2^s=m^{22},\qquad s\le32y.
+\]
+The rank brackets are the fields \texttt{m\_mem} and \texttt{r\_mem} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L27}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}AdmissibleData.lean:27}}.
+\end{lemma}
+\begin{proof}
+The bracketing lemma used at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L61}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:61}} is not a claim that a power is unique or the nearest exponential. It provides exactly the two stated inequalities, proving the intervals and the definition of the exponents. The identity $2^s=m^{22}$ follows by substitution and repeated squaring: $2^{22(o+1)}=(2^{o+1})^{22}$. For the final inequality, take logarithms in $2^o\le e^{y/2}$ to obtain $o\log2\le y/2$. Using the numerical inequality established by the source for $\log2$ gives $o\le3y/4$. If $y\ge2$, then
+\[
+s=22(o+1)\le22(3y/4+1)\le32y.
+\]
+The resulting estimates do not invoke arbitrary real rank brackets; they are consequences of the explicitly chosen integer powers.
+\end{proof}
+
+\begin{lemma}[The two modulus comparisons]
+In the notation fixed above,
+\[
+Q^{2(s+6)}\le W^n \quad\text{and}\quad 2^s\le W^n.
+\]
+Consequently $M_\omega(s)^2=(Q^{2})^{s+6}\le W^n$.
+\end{lemma}
+\begin{proof}
+Using $s\le32y$, $y\ge2$ and $99Q<na$,
+\[
+2(s+6)\le64y+12\le70y<99y.
+\]
+Since $\log Q\le Q$ for $Q>0$,
+\[
+\log(Q^{2(s+6)})=2(s+6)\log Q
+\le2(s+6)Q<99Qy<nay=n\log W.
+\]
+This proves the first comparison by taking exponentials. In particular, $M_\omega(s)^2\le W^n$. The parameter-specific fact $Q>2$ then supplies $2^s\le Q^{2(s+6)}$, because $Q^2\ge2$ and powers are nondecreasing for this base. Combining the two gives $2^s\le W^n$. The source's instantiation is at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L70}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:70}}, and it does not replace the prime-window hypothesis; it makes the required modulus exponent admissible there.
+\end{proof}
+
+
+
+\begin{lemma}[The intermediate power bracket]
+Set $H=2^k$ for a suitable natural $k$. Then $H^nW\le2^s<W2^nH^n$, and $H<W$.
+\end{lemma}
+\begin{proof}
+The source applies the power-bracketing lemma to $2^s/W\ge1$ and base $2^n>1$, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L66}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:66}}. This supplies the displayed pair. Also $H^n\le2^s/W<2^s\le W^n$, where the last inequality is from the modulus comparisons and $W>1$. Taking nonnegative $n$-th roots of positive quantities gives $H<W$.
+\end{proof}
+
+
+
+\begin{remark}[Faithfulness of the exponent types]
+The weight $W$ is not $b$. Putting $D.\mathrm{logB}=W^6$ gives $b=e^{W^6}$ and $\log b=W^6$; putting $D.\mathrm{logX}_1=W$ gives $\log D.x_1=W$. The localization and normalization proofs need these distinct definitions rather than silently identifying the literal scale $W$ with the scale $b$ or with the logarithm $\log b$.
+\end{remark}
+
+\section{Two uses of the prime-window theorem}
+\begin{proposition}[The analytic prime-window input]
+For every positive $M$ divisible by $4$, eventually in $W$ at infinity, for every $k>1$ with $M^k\le W^A$, and every $U\in[W,W^A]$, there is a prime $p\equiv1\pmod{M^k}$ such that $\log p\in[U,U+W]$. This is the exact interface of \texttt{exists\_prime\_modEq\_one\_log\_mem} in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean#L69}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Primes/\allowbreak{}AuxiliaryPrimes.lean:69}}.
+\end{proposition}
+
+\begin{lemma}[Separated principal-level primes]
+For each $i\le h$, take $U_i=10W^6+2iW$. For every such $i$, there is a prime $p_i$ satisfying
+\[
+p_i\equiv1\pmod{M_\omega(s)^2},\qquad
+10W^6\le\log p_i\le11W^6.
+\]
+If $i<j$, then $p_i<p_j$. Hence these primes furnish distinct prime selections for the final data. This is the use at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L75}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:75}}.
+\end{lemma}
+\begin{proof}
+The parameter-range comparison is
+\[
+2(i+1)\le2h+2\le2h+10^6\le W.
+\]
+Multiplying by $W>0$ gives $2(i+1)W\le W^2$. Thus
+\[
+U_i+W\le10W^6+2(i+1)W\le11W^6\le W^7\le W^n,
+\]
+where $n\ge7$, $W\ge11$ and $W^2\le W^6$ are all used. Also $U_i\ge W$, so the analytic input applies. The congruence is inherited directly. Since $2iW\ge0$, its logarithm satisfies the displayed bounds.
+
+For $i<j$, the interval endpoints give
+\[
+\log p_i\le U_i+W=10W^6+(2i+1)W
+<10W^6+2(i+1)W\le U_j\le\log p_j.
+\]
+This stronger strict separation shows that $p_i<p_j$. No identity is inferred between the primes from two distinct window intervals, either on the available class of the interval or on the selected index $i$.
+\end{proof}
+
+
+
+\begin{lemma}[The general prime-window condition]
+For every $U\in[100W^6,2^s]$, there is a prime $p$ with
+\[
+p\equiv1\pmod{M_\omega(s)^2},\qquad
+\log p\in[U,U+\sqrt{W^6}].
+\]
+This supplies \texttt{Data.exists\_prime\_window}, as used at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L102}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:102}}.
+\end{lemma}
+\begin{proof}
+Because $100W^6\ge W$, and the modulus comparison gives $2^s\le W^n$, each such $U$ belongs to $[W,W^n]$. The analytic input produces a prime in $[U,U+W]$ with the required congruence. It remains to enlarge the interval endpoint. The monotonicity $W^2\le W^6$ implies $W\le\sqrt{W^6}$ by applying square roots to both sides, not by asserting an unsupported equality stronger than the source monotonicity. Hence $U+W\le U+\sqrt{W^6}$.
+\end{proof}
+
+
+
+
+\begin{remark}[Faithfulness of level primality]
+The general window condition is needed to select the level prime. \texttt{N\_prime} proves that $N$ is prime at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean#L149}{\texttt{src/\allowbreak{}New/\allowbreak{}Seesaw/\allowbreak{}IndexTypes.lean:149}}; this is not an independently added numerical premise. Nor should the separated principal-level choices be identified automatically with the level chosen by the general window condition.
+\end{remark}
+
+\section{Ideal classes and principal products}
+\begin{lemma}[A cross-product free of assumptions beyond classes]
+Let $(I_i,J_i)$ be ordered pairs in a commutative group, with $I_iJ_i=1$ for every $i$. If $I_i=I_j$, then $I_iJ_j=1$.
+\end{lemma}
+\begin{proof}
+Substitution of the equality of the first members gives $I_iJ_j=I_jJ_j$, which is the prescribed identity from the pair $j$.
+\end{proof}
+
+
+
+\begin{remark}[Faithfulness of the ideal interpretation]
+At the ideal level, $h+1$ pairs $(I_i,J_i)$ have each $I_iJ_i$ principal. Because there are more pairs than ideal classes, two have the same class of first ideals. The generator class of the other ideal in each pair has the inverse class to that of the first ideal. Consequently, the two classes of second ideals also coincide, and the product of $I_i$ with $J_j$ is principal for some $i\ne j$. The exact Lean statement is \texttt{exists\_mul\_principal} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L41}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:41}}. The companion proves the identical commutative-group implication as \texttt{Section05.cross\_principal\_of\_same\_class}. In the constructor, the primes are distinct before this argument is specialized, and the norm of the principal product produces $\pi_G$ with $\pi_G\pi_G^*=g_0g_1$.
+\end{remark}
+
+\begin{opendep}[Norm of the principal product]
+To obtain $\pi_G$ from the ideal-group argument, one must carry ideals to their norms, with multiplicativity of absolute ideal norm and appropriate relation to the CM-conjugate. Those calculations are used in the data proof at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L79}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:79}} and in the record \texttt{norm\_piG} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L43}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}AdmissibleData.lean:43}}. The elementary class-group identity alone does not prove that functional decomposition of absolute ideal norm.
+\end{opendep}
+
+\begin{definition}[Behrend's non-three-term statement]
+For a homomorphism $\varphi:G\to H$ of commutative groups, and $c>0$, $g\in G$, and natural numbers $n,M,L$ with $L>0$ and $(LM)^n\le\operatorname{ord}(\varphi g)$, \texttt{exists\_three\_term\_free} returns a finite $T$ satisfying:
+\begin{itemize}
+\item every $\sigma\in T$ is some $cg^e$;
+\item $M^n/(nM^2)\le\#T$, as a real inequality;
+\item if $0<i<j\le L$, $\sigma,\tau,\rho\in T$ and $\varphi(\tau/\sigma)^j=\varphi(\rho/\sigma)^i$, then $\varphi(\tau/\sigma)=1$.
+\end{itemize}
+The exact declaration is at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L20}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:20}}. The $T$ is not characterized merely by the cardinality bound. In the constructor, $\varphi$ is determined by place classes, and $c$ corresponds to the place of $-1$, as explicitly applied at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L86}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:86}}.
+\end{definition}
+
+\begin{remark}[The finite construction]
+The proof injects a Behrend sphere with side $LM$ into the indicated cyclic coset. The order hypothesis on $\varphi g$ prevents wraparound on the mixed-radix exponents, so injectivity follows on the indicated image. A two-power relation is converted to a sphere relation. The squared-distance identity given by the lattice's quadratic norm forbids a non-inner pair when $0<i<j$. These steps are present in the source proof, with the outer finite set taken from \texttt{exists\_large\_sphere}. We do not identify this explicitly quantified statement with a different asymptotic Behrend formulation from a paper with a different sphere-density normalization.
+\end{remark}
+
+\begin{lemma}[The Behrend order condition]
+With $\mathcal M=N_0A_s$ and $L=324s$, we have $(L H)^n\le\operatorname{ord}(\varphi g)$ for the place $g$ attached to $\mathcal M+1$. This supplies the hypothesis required by \texttt{exists\_three\_term\_free}, not merely a bound on the size of $H$.
+\end{lemma}
+\begin{proof}
+The source's place/order construction converts the equality $(\mathcal M+1)^o=1$ modulo $2^{s+1}$ to $2^s\le(\mathcal M+2)o$, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/QuadFieldSplitting.lean#L86}{\texttt{src/\allowbreak{}Lib/\allowbreak{}General/\allowbreak{}NumberTheory/\allowbreak{}QuadFieldSplitting.lean:86}}. It therefore suffices to prove $(\mathcal M+2)(LH)^n\le2^s$.
+
+We have $\mathcal M+2\le8019N_0y+2\le(8019N_0+2)y$, and $324s\le10368y$. The supplied exponential inequality gives
+\[
+(\mathcal M+2)L^n H^n\le WH^n\le2^s,
+\]
+where the first inequality uses the line with $(8019N_0+2)10368^n y^{n+1}\le W$ and the second uses $WH^n\le2^s$. Cancelling the positive $\mathcal M+2$ gives the order bound. Also $s=22(o+1)>0$, which ensures $L>0$, as required by the Behrend statement.
+\end{proof}
+
+\begin{proposition}[The finite thick-place construction]
+The Behrend statement supplies $T$ with
+\[
+\frac{H^n}{nH^2}\le\#T
+\]
+as real numbers, together with its specified three-term condition. Each element belongs to the stated cyclic coset, so its place class reduces to $-1$ under the corresponding divisor condition. This is the explicit input packaged at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L92}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:92}}; it is not an assertion that every possible subset has the required class condition.
+\end{proposition}
+
+\begin{remark}[Faithfulness]
+The thick-place order and strict condition are local to the resulting $T$. The cardinality lower bound does not by itself imply that $\varphi(\tau/\sigma)=1$ for arbitrary places. The non-three-term assertion is separately part of the returned structure. Norms, multipliers and exponents are all instantiated with the modulus given above, not guessed from an earlier asymptotic Behrend-style argument.
+\end{remark}
+
+\section{The five scale fields and the density calculation}
+\begin{lemma}[Scale separation]
+The assignments $D.\mathrm{logX}=y$, $D.\mathrm{logB}=W^6$, and $D.\mathrm{logX}_1=W$ give:
+\begin{enumerate}
+\item $10^{12}P.c\le\log\log b$;
+\item $100\log\log b\le\log x$;
+\item $10^6\log x\le\log x_1$;
+\item $10^6\log x_1\le\log b$;
+\item $6\log\log x_1\le\log\log b$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+These are read from the source record at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L29}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}AdmissibleData.lean:29}}. They imply:
+\begin{enumerate}
+\item From $\log\log b=6ay$, $6ay\ge10^{12}P.c$.
+\item Since $6a=\varepsilon$, $100\log\log b=100\varepsilon y\le y=\log x$.
+\item From $y\ge2$ and $10^{12}y^2\le W$, $10^6y\le W$, so $10^6\log x\le\log x_1$.
+\item Since $W\ge10^6$, $10^6W\le W^6$, proving $10^6\log x_1\le\log b$.
+\item Since $\log D.x_1=W$ and $\log W=ay$, $6\log\log D.x_1=6ay=\log\log b$, which establishes equality and hence the required inequality.
+\end{enumerate}
+No inequality is obtained by selecting the data abstractly; the named numerical assignments make each of them explicit.
+\end{proof}
+
+\begin{proposition}[The density chain]
+With $Z_s=\operatorname{towerDeg}(s)$, the construction yields
+\[
+\frac{Z_s}{\log b}\le\#T.
+\]
+In particular, its denominator is positive and the constructed $T$ is not empty.
+\end{proposition}
+\begin{proof}
+First, the tower-degree definition and power bracket imply
+\[
+Z_s=A_s2^s\le A_sW2^nH^n.\tag{D0}
+\]
+Using $A_s\le8019y$ and the numerical input with $8019\,2^n ny\le W$,
+\[
+A_sn2^n\le W.\tag{D1}
+\]
+Also $H^2\le W^2$. Define $q=H^n/(nH^2)$. Because $n,H>0$,
+\[
+A_sW2^nH^n=q(A_sn2^nWH^2).\tag{D2}
+\]
+Now the Behrend bound $q\le\#T$, together with the nonnegativity of all ordinary factors, gives
+\[
+Z_s\le q(A_sn2^nWH^2)\le(\#T)W^4\le(\#T)W^6.
+\tag{D3}
+\]
+The middle step simultaneously uses (D1), $H^2\le W^2$, and the finite-set bound. It is not an equality between $Z_s$ and $(\#T)W^4$. Finally $\log b=W^6>0$, so division by that positive number gives the stated density, and positive tower degree excludes an empty finite set.
+\end{proof}
+
+\begin{remark}[A model case for the cardinality normalization]
+For an isolated arithmetic check, take $A_s=1,n=2,W=100,H=2,Z=20,\#T=1$. Then
+\[
+q=\frac{H^n}{nH^2}=\frac12,
+\qquad qA_sn2^nWH^2=\frac12\cdot1\cdot2\cdot2^2\cdot100\cdot2^2=1600.
+\]
+The comparison is $A_sZ=20\le1600\le\#T\,W^4=10^8\le\#T\,W^6=10^{12}$. The first relation is an inequality, not an asserted equality of $20$ and $\#T W^4$. The companion verifies both this arithmetic and its inequality chain; it does not construct an admissible datum by assigning these model values.
+\end{remark}
+
+\begin{proposition}[Eventual existence of admissible data]
+Given all the fields verified above, a term $D:\operatorname{Data}(P)$ exists with
+\begin{gather*}
+D.x=X,\qquad \log D.x_1=X^{\varepsilon/6},\\
+(10^6\log X)^2\le\log D.x_1,\qquad
+\log(\log D.b)=\varepsilon\log X,\\
+\frac{\operatorname{towerDeg}(D.s)}{\log D.b}\le\#D.\texttt{thick}.
+\end{gather*}
+This is the formal conclusion \texttt{exists\_data} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L49}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:49}}. The numerical substitution $D.\mathrm{logB}=W^6$ makes $\log\log D.b=\varepsilon\log X$, while $D.\mathrm{logX_1}=W$ yields $\log D.x_1=X^{\varepsilon/6}$ by the real-power law.
+\end{proposition}
+
+\begin{remark}[Faithfulness and what is not proved by scale algebra]
+This theorem supplies an eventuality of existence, not a closed-form numerical threshold for the construction. Nor does it prove a nonzero row dimension: that separate input is supplied by \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L173}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:173}}. Partial monotonicities and logarithmic normalizations do not replace positivity of denominator arguments, prime-window witnesses or norm computations.
+\end{remark}
+
+\section{Open dependencies}
+\begin{opendep}[The analytic proof of the prime-window theorem]
+The analytic proof of \texttt{exists\_prime\_modEq\_one\_log\_mem} is not reconstructed here; it is used only through the exact interface quoted above. Its implementation at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean#L72}{\texttt{src/\allowbreak{}Lib/\allowbreak{}Analytic/\allowbreak{}Primes/\allowbreak{}AuxiliaryPrimes.lean:72}} remains a required input for the eventual ranges and congruences used in the construction.
+\end{opendep}
+
+\begin{opendep}[Primary textbook attribution for the prime windows]
+Montgomery and Vaughan's Corollary 11.19 has not been compared against that implementation in the primary book here. In particular, eventual uniformity with respect to $k>1$, modulus powers $M^k\le W^A$, $4\mid M$, $U\in[W,W^A]$ and $\log p\in[U,U+W]$ is not claimed to have been verified by the previewed contents page alone.
+\end{opendep}
+
+\begin{opendep}[The elementary sphere and factorization inputs]
+The proof of \texttt{exists\_large\_sphere}, the quadratic-norm computation, and the absolute ideal-norm factorization are not reconstructed as self-contained proofs here. The local construction and class-group identity are checked separately. The remaining non-three-term and norm embodiments of the Behrend application must be supplied by \texttt{exists\_three\_term\_free} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L20}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:20}} and the subsequent norm calculation at lines 79 to 83.
+\end{opendep}
+
+\begin{opendep}[Filling and row-space nonvanishing]
+The current statement supplies admissible data eventually, not a construction of a nonzero row space. The row-dimension condition comes from the filling theorem as used at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L173}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:173}}. Removing the analytic prime-window order or coercive density assumptions affects both the cardinalities and the ordinary scale inequalities.
+\end{opendep}
+
+\begin{opendep}[Independent replay and library verification]
+No global Lean 4.35.0 replay, full \texttt{lake build}, or global axiom printout was performed. This review inspected the compact declarations at commit 72fead1 and compiled only its elementary companion under Lean 4.33.1. The local companion is not a verification of the complete constructor or its formal analytic and algebraic dependencies.
+\end{opendep}
+
+\begin{remark}[Companion checks and document map]
+The expanded constructor analysis occurs at \texttt{deliver/phase7/derivations.pdf}, bundle pages 321 to 326. The guided presentation occurs at \texttt{deliver/phase7/paper.pdf}, pp. 29 to 34, and deep inputs are listed at bundle page 473. The compact source itself is at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L49}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}DataExist.lean:49}}; references to other documents are documentary, not additional proof authority.
+
+The companion checks six declarations: the class-group cross-product, level-modulus divisibility, the tower-power identity, logarithm comparison, the density model equality and its ordered inequalities. Formal source inspection and these checks do not assign an axiom to any unspecified geometric object or treat interval endpoints as proof of existence. Every printed axiom report contains no more than \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\end{remark}
+\end{document}

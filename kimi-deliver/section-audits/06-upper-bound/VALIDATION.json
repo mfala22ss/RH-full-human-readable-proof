@@ -1,0 +1,141 @@
+{
+  "title": "Short forms and enough translates",
+  "section": 6,
+  "house_style": "STYLE.md at project root",
+  "status": "complete_local_review_with_open_dependencies",
+  "verdict": "Conditional on the six numbered open dependencies; no global compact replay or independent referee approval is claimed",
+  "pdf": "section-06.pdf",
+  "tex": "section-06.tex",
+  "lean": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "exit_code": 0,
+    "axiom_reports": 9,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "signed_placeholder_found": false,
+    "custom_axioms": false,
+    "imports_compact_project": false,
+    "scope": "Nine elementary and numerical companion checks, not global proof verification."
+  },
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "pages": 8,
+  "open_dependencies": [
+    {
+      "number": "2.3",
+      "title": "The final scale and place-count comparison",
+      "need": "Reconstruct the final numerical comparison of the top-place count times the Stirling and level corrections with the budget, including f = #T phi(N_0), positivity and coercions.",
+      "location": "ShortAndEnough.lean:70; Magnitudes.lean:117"
+    },
+    {
+      "number": "3.5",
+      "title": "Short spanning and archimedean norm inputs",
+      "need": "Prove the spanning theorem and the local archimedean and class-sum norm estimates used in Theorem A, with the relevant seesaw normalization.",
+      "location": "ChainValuation.lean:251; LocalStatement.lean:201; MonomialCoefficientVector.lean:58"
+    },
+    {
+      "number": "3.6",
+      "title": "Local divisibility and the index comparison",
+      "need": "Establish the local IndexDvd construction, preservation of integrality by the good projection and the allowed-loss sum bound used to prove IndexLe.",
+      "location": "LocalStatement.lean:285; MonomialCoefficientVector.lean:47; SizeEstimates.lean:88"
+    },
+    {
+      "number": "4.5",
+      "title": "The analytic spread and filling construction",
+      "need": "Prove the Poincare-family spread estimate at eta = b^-2 and its application to nonzero row dimension and the projected-Poincare ranges.",
+      "location": "FillingTheorem.lean:22-47; Moments.lean:301"
+    },
+    {
+      "number": "5.4",
+      "title": "Packet, correlation and analytic main-term inputs",
+      "need": "Supply the packet injectivity, product correlation, head-density equality, packet and face estimates and limit arguments behind the energy bound and positive-kernel sieve.",
+      "location": "Moments.lean:105; GlobalSieve.lean:172"
+    },
+    {
+      "number": "6.4",
+      "title": "Complete scale-bound derivation and global replay",
+      "need": "Reconstruct the complete scale comparison for the main height and remainder and run a full compact Lean 4.35.0 replay with main-declaration axiom checks.",
+      "location": "ShortAndEnough.lean:74-82; local companion only under Lean 4.33.1"
+    }
+  ],
+  "previewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "rendered_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "selected_checks": [
+    "Factorial coefficient sign",
+    "Finite rational prime-power product and logarithm",
+    "Height cancellation",
+    "Positive-part class-weight summand bound",
+    "Strict potential decrease",
+    "Integer model case",
+    "Numerical polynomial comparison",
+    "Tail power absorption"
+  ],
+  "limitations": [
+    "No global compact replay or main-theorem axiom printout",
+    "No independent referee review",
+    "Deep archimedean, local integral, analytic spread and scale constructions are not reconstructed as complete ordinary proofs"
+  ],
+  "source_references": {
+    "guided_paper": "deliver/phase7/paper.pdf, pages 34 to 36",
+    "derivations": "deliver/phase7/derivations.pdf; Theorem B at bundle pages 335 to 338, energy at page 242 and crude scale expansion at page 424"
+  },
+  "log_metrics": {
+    "overfull_hbox": 0,
+    "underfull_hbox": 12,
+    "overfull_vbox": 0,
+    "underfull_vbox": 0,
+    "fatal_errors": 0,
+    "missing_characters": 0,
+    "unresolved_references": 0,
+    "rerun_required": 0,
+    "duplicate_destinations": 0
+  },
+  "embedded_font_rows": 22,
+  "format_checks": {
+    "environment_counts_match": true,
+    "no_xml_end_tags": true,
+    "forbidden_words": [],
+    "quot_sound_exception": "mandatory literal Lean axiom identifier",
+    "em_or_en_dashes": 0,
+    "duplicate_destinations": 0,
+    "pinned_source_links_checked": 36
+  },
+  "bundle": {
+    "file": "section-06.zip",
+    "includes": [
+      "PDF",
+      "TeX",
+      "Lean",
+      "README.md",
+      "VALIDATION.json",
+      "lean logs",
+      "PDF logs and font report",
+      "extracted text",
+      "eight rendered page images",
+      "SHA256SUMS",
+      "sha256-verify.txt"
+    ],
+    "self_included": false,
+    "member_count": 20
+  }
+}

@@ -1,0 +1,431 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,fvextra}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{opendep}[theorem]{Open dependency}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\finrank}{finrank}
+\DeclareMathOperator{\IndexLe}{IndexLe}
+\DeclareMathOperator{\heightPerRow}{heightPerRow}
+\DeclareMathOperator{\jetSize}{jetSize}
+\DeclareMathOperator{\mainHeight}{mainHeight}
+\DeclareMathOperator{\mainAsk}{mainAsk}
+\DeclareMathOperator{\primeSum}{primeSum}
+\newcommand{\rem}{\operatorname{rem}}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{.35em}
+\title[Section 6: The upper bound]{Section 6: The upper bound\\
+\large Short forms and enough translates}
+\author{Local mathematical review with AI assistance}
+\date{16 December 2026}
+\begin{document}
+\begin{abstract}
+We review the upper-bound declarations in the compact proof at commit 72fead1. The factorial-size comparison, the level-window cancellation and the finite rational product are derived explicitly. Theorem B is reduced to an inclusion-maximal span and a logarithmic potential, with the analytic spread estimate kept as a separate input. The numerical sieve comparison is checked independently, but it is not identified with a proof of the analytic estimates that justify its hypotheses. Short forms, the local index construction and the remaining scale comparisons retain numbered open dependencies.
+\end{abstract}
+\maketitle
+
+\section{Scales, local sizes and the factorial correction}
+\begin{definition}[Data, main height and remainder]
+The \emph{admissible data} are a term $D:\operatorname{Data}(P)$ in the record at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L22}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}AdmissibleData.lean:22}}. Their scales are $x=e^{\mathrm{logX}}$, $x_1=e^{\mathrm{logX}_1}$ and $b=e^{\mathrm{logB}}$. We write $m,k,a,f$ for the corresponding integers or real coercions supplied by the record, and $N$ for its selected prime level. The \emph{row dimension} is $d=\finrank_{\mathbb C}D.\texttt{rows}$, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean#L121}{\texttt{src/\allowbreak{}New/\allowbreak{}Trace/\allowbreak{}GoodIdempotent.lean:121}}. The set of top infinite places is denoted $\mathcal T=D.\texttt{tops}$.
+
+With $U=D.\texttt{dirCost}$, the \emph{main height} and \emph{remainder} are
+\[
+h_{\mathrm{main}}=mkU,
+\qquad
+\rem(D)=\sum_{\tau\in\mathcal T}
+ (\primeSum(D.a,\tau)-\mainAsk(D)),
+\]
+at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L32}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:32}} and lines 36 to 42 of that file. The \emph{budget} is the named real quantity $\mathcal B=fa(\log b)^3$, from \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L143}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}AdmissibleData.lean:143}}. It is not a new independent parameter chosen in this review.
+\end{definition}
+
+\begin{definition}[The level and the logarithmic variables]
+The chosen prime satisfies
+\[
+\log N\in[\lambda,\lambda+\sqrt{\log b}],
+\]
+where $\lambda$ is the source quantity $\texttt{logLevelTarget}$. This is the interface at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean#L157}{\texttt{src/\allowbreak{}New/\allowbreak{}Seesaw/\allowbreak{}IndexTypes.lean:157}}. Put
+\[
+\bar w=\frac1f\sum_{\tau}\log D.\texttt{nominalWeight}(\tau),
+\qquad
+G=\log\frac{g\operatorname{rootDisc}}{2\pi},
+\]
+as in the proof at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L49}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:49}}. The period-ratio size is
+\[
+\operatorname{st}(l)=\log(l!)-l\log(\Omega/g),
+\]
+where $\Omega=P.\texttt{bigOmega}(D.s)$ and $g=g_0g_1$. This is $\jetSize(l)$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L147}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}AdmissibleData.lean:147}}. Its relationship to $G$ is provided by the period normalization already present in the source, not by an assumption added here.
+\end{definition}
+
+\begin{lemma}[Factorial correction and the sign condition]
+For natural numbers $l,r,e$ with $l\le r+e$,
+\[
+\operatorname{st}(l)\le \operatorname{st}(r)
+ +e\bigl(\log(r+e+1)-\log(\Omega/g)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Factorial monotonicity and the ascending-factorial identity give
+\[
+\log(l!)\le\log((r+e)!)
+ \le\log(r!)+e\log(r+e+1).
+\]
+This is the same factorial bound used at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/SizeEstimates.lean#L55}{\texttt{src/\allowbreak{}New/\allowbreak{}Columns/\allowbreak{}SizeEstimates.lean:55}}, with $0^{0}=1$ covering the boundary cases in the formal identity. Since $g/\Omega\ge1$ by the period comparison used there, $c=\log(\Omega/g)\le0$. Consequently $l\le r+e$ implies $-lc\le-(r+e)c$. Adding this to the factorial inequality and expanding completes the calculation. The abstract coefficient step is checked by \texttt{Section06.jet\_size\_of\_log\_nonpos} in the companion.
+\end{proof}
+
+\begin{remark}[A necessary sign hypothesis]
+Positivity of $\Omega/g$ alone would permit $c>0$ and would reverse the required coefficient comparison. For example, $l=0$, $r=1$, $e=0$ and $c=3$ would assert $0\le-3$. The companion therefore takes $c\le0$ as an explicit premise rather than deriving it from positivity.
+\end{remark}
+
+\section{The level-window cancellation}
+\begin{definition}[Height per row]
+Define $\heightPerRow(D)$ to be
+\[
+m\left(\sum_{\tau\in\mathcal T}
+ (\jetSize(a)-\primeSum(a,\tau))+kU\right)-\#\mathcal T\,a\log N,
+\]
+as at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/SizeEstimates.lean#L16}{\texttt{src/\allowbreak{}New/\allowbreak{}Columns/\allowbreak{}SizeEstimates.lean:16}}.
+\end{definition}
+
+\begin{proposition}[Level-window estimate]\label{prop:height}
+The source bound
+\[
+\heightPerRow(D)\le h_{\mathrm{main}}-m\rem(D)+\mathcal B
+\]
+is the conclusion of \texttt{Data.heightPerRow\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L48}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:48}}.
+\end{proposition}
+\begin{proof}
+Stirling's estimate and logarithm decomposition give
+\[
+\jetSize(a)-\mainAsk(D)
+ \le a(\bar w+G)+1+\frac{\log a}{2},
+\]
+and the left endpoint of the level window gives
+\[
+m(\bar w+G)-G-\frac{15}{2}\log b\le\log N.
+\]
+These are the local estimates at source lines 51 to 61. Direct expansion yields the exact identity
+\[
+\heightPerRow(D)=h_{\mathrm{main}}-m\rem(D)
+ +\#\mathcal T\left(m(\jetSize(a)-\mainAsk(D))-a\log N\right).
+\]
+This is checked in arbitrary finite type by \texttt{Section06.heightPerRow\_cancellation}. Substitution of the two displayed estimates cancels $ma(\bar w+G)$ and leaves
+\[
+\heightPerRow(D)\le h_{\mathrm{main}}-m\rem(D)
+ +\#\mathcal T\left(m\Bigl(1+\frac{\log a}{2}\Bigr)
+ +a\Bigl(G+\frac{15}{2}\log b\Bigr)\right).
+\]
+The final comparison of the last term with $\mathcal B$ is \ref{dep:height-scale}, using the source's scale-monomial and place-counting definitions.
+\end{proof}
+
+\begin{opendep}[The final scale and place-count comparison]\label{dep:height-scale}
+The displayed remainder in Proposition \ref{prop:height} uses
+\[
+\#\mathcal T\left(m\Bigl(1+\frac{\log a}{2}\Bigr)
+ +a\Bigl(G+\frac{15}{2}\log b\Bigr)\right)\le fa(\log b)^3.
+\]
+This review does not reconstruct the complete final monomial bound, including $f=\#\mathcal T\,\varphi(N_0)$ and its positivity and coercion details. That final comparison occurs at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L70}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:70}}, via the logarithmic comparison interface at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Magnitudes.lean#L117}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}Magnitudes.lean:117}} and the cardinality identity it supplies. It is used only at the final step of the level-window estimate.
+\end{opendep}
+
+\begin{remark}[Faithfulness]
+The identity and allocation of factors above agree with the source in both directions. In particular, $\mathcal B$ enters as an additive bound, whereas the short-form exponent in the next section contains $\log b\,\mathcal B$. The term $h_{\mathrm{main}}-m\rem$ is not assumed positive.
+\end{remark}
+
+\section{One rational scalar and short forms}
+\begin{lemma}[The finite product and its logarithm]
+Let $T$ be a finite set of primes and let $g_\ell$ be integers. Then
+\[
+q=\prod_{\ell\in T}\ell^{g_\ell}\in\mathbb Q
+\]
+is positive and satisfies
+\[
+\log q=\sum_{\ell\in T}g_\ell\log\ell.
+\]
+\end{lemma}
+\begin{proof}
+Each rational prime power is positive, so the finite product is positive. The real logarithm of this product is the sum of the logarithms of its factors, and $\log(\ell^g)=g\log\ell$ for every integer $g$. These two conclusions are checked by \texttt{Section06.finite\_zpow\_prod\_pos} and \texttt{Section06.finite\_zpow\_prod\_log}. No support condition is needed for these two algebraic statements.
+\end{proof}
+
+\begin{proposition}[Global and local normalizations of the same scalar]
+If moreover $g_\ell=0$ outside $T$, there is a positive rational $q$ satisfying the displayed logarithmic identity and, at every prime $\ell$,
+\[
+\left\|q\right\|_{\ell}=\left\|\ell\right\|_{\ell}^{g_\ell}.
+\]
+The norms here are the source's $\ell$-adic algebraic closures and $\mathbb Z$-powers. The conclusion also holds for $T$ by restriction of the global formula. This is exactly \texttt{exists\_rat\_log\_eq\_and\_padic\_norm\_eq} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L21}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:21}}.
+\end{proposition}
+\begin{remark}[Faithfulness and a model calculation]
+Taking exponents $3$ at $2$ and $2$ at $3$ gives $q=2^33^2=72$ and $\log72=3\log2+2\log3$. The same fixed rational is used at every place. It supplies neither an independent scalar for every automorphism nor a modulus-one assertion about any complex scalar occurring in the seesaw normalization. The expression $2\log q$ is relevant because the norm comparisons are quadratic.
+\end{remark}
+
+\begin{definition}[Projected maps in Theorem A]
+The projected Poincar\'e map is
+\[
+\mathcal P_s=D.\texttt{goodProjTranslate}(s)\circ D.\texttt{poincare}
+ \circ D.\texttt{scaledInclusion},
+\]
+at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L120}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:120}}. Its domain is the ramified-column subtype. With $A_\ell=D.\texttt{allowedLoss}(\ell)$ and $\Gamma_\ell=D.\texttt{gain}(\ell)$, define $\mathcal P$ to be the finite set of nonsplit primes and use
+\[
+g_\ell=\left\lfloor A_\ell-
+ \mathbf 1_{\mathcal P}(\ell)\Gamma_\ell\right\rfloor,
+\qquad
+q=\prod_{\ell\in\mathcal P\cup\{N\}}\ell^{g_\ell}.
+\]
+The maps used for short forms are $B_s=(q:\mathbb C)\mathcal P_s$. Let $\mathcal D_{\mathrm{int}}$ be the collection of integral ramified columns, exactly $\texttt{Data.integralRamified}$ at line 125 of that file. It is distinct from the particular spanning subset selected by the theorem.
+\end{definition}
+
+\begin{proposition}[Theorem A: short forms]
+For the maps above, there is a spanning subset $S$ of the integral ramified columns such that, for $\phi\in S$ and every $s,\sigma$,
+\[
+\left\|D.\Theta_1(B_s\phi)\right\|_\sigma^2
+ \le\exp(h_{\mathrm{main}}-m\rem(D)+\log b\,\mathcal B).
+\]
+Moreover, for every finite set $t$ of level translates and every finite family $(y_i)$ in the images $B_s(\mathcal D_{\mathrm{int}})$ with $s\in t$, the predicate $\IndexLe(y,\delta)$ holds with
+\[
+\delta=\#t\,\finrank_{\mathbb C}D.\texttt{Column}\,\mathcal B.
+\]
+The predicate $\IndexLe(y,\delta)$ is defined at line 130 of that file. It asks for real exponents $e_\ell$, whose sum over every finite prime set is at most $\delta$, and, at every prime $\ell$, place $\iota$ above $\ell$ and twist $\vartheta$ with $\ell$ coprime to $\vartheta.\texttt{levelNorm}$, a local integral matrix $u$ satisfying
+\[
+|\det u|_\iota\ge\exp(-e_\ell),\qquad
+D.\Theta_\vartheta\Bigl(\sum_k u_{ik}y_k\Bigr)\in
+ \operatorname{integralForms}(\iota)
+\]
+for every index $i$. This reproduces the existence statement \texttt{Data.short\_forms} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L138}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:138}}. The existential witnesses for $q$ and the spanning subset precede the universally quantified translates, places and vectors.
+\end{proposition}
+
+\begin{remark}[Faithfulness]
+The source does not assert integrality of the image of every $B_s$ without local recombination. Its integrality statement is precisely the determinant-controlled $\IndexLe$ statement above. For the norm estimate, an initial short kind of column is bounded by $\exp\mathcal B$; multiplication by $q$ contributes $2\log q$ to its quadratic size. The subsequent height estimate contributes $h_{\mathrm{main}}-m\rem+\mathcal B$. The prime sums involving $\log q$ and the allowed-loss budget provide the missing $(\log b-1)\mathcal B$, after using $\log b>1$ and collecting the other constant contributions into the same numerical bound. The source comparison is at lines 151 to 154.
+\end{remark}
+
+\begin{opendep}[Short spanning and archimedean norm inputs]\label{dep:short-norm}
+The source statement cited above is not accompanied here by an ordinary proof of the following inputs. The spanning set uses \texttt{Data.span\_short\_ramifiedColumns} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean#L251}{\texttt{src/\allowbreak{}New/\allowbreak{}Columns/\allowbreak{}ChainValuation.lean:251}}. The local norm comparison and class-sum translation use \texttt{Data.weylNormSq\_Bmu\_le} and \texttt{Data.normSqAt\_goodProjTranslate\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean#L201}{\texttt{src/\allowbreak{}New/\allowbreak{}Columns/\allowbreak{}LocalStatement.lean:201}} and \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean#L58}{\texttt{src/\allowbreak{}New/\allowbreak{}Rows/\allowbreak{}MonomialCoefficientVector.lean:58}}. Those estimates and the seesaw normalization supplying their middle forms remain open to an independent ordinary reconstruction here. They are used in Theorem A before \ref{dep:height-scale} supplies the level-window comparison.
+\end{opendep}
+
+\begin{opendep}[Local divisibility and the index comparison]\label{dep:index}
+The finite-place construction requires \texttt{Data.exists\_indexDvd\_Bmu\_divisible} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean#L285}{\texttt{src/\allowbreak{}New/\allowbreak{}Columns/\allowbreak{}LocalStatement.lean:285}}, preservation of integrality by the good projection at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean#L47}{\texttt{src/\allowbreak{}New/\allowbreak{}Rows/\allowbreak{}MonomialCoefficientVector.lean:47}}, and the allowed-loss sum bound at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/SizeEstimates.lean#L88}{\texttt{src/\allowbreak{}New/\allowbreak{}Columns/\allowbreak{}SizeEstimates.lean:88}}. In particular, there may be negative $\ell$-adic exponents and rational denominators. Positivity of $q$ alone does not prove local integrality. These inputs are used to construct $\IndexLe$ over all finite families of translates in Theorem A; the elementary rational-product checks do not replace them.
+\end{opendep}
+
+\section{The abstract selection of translates}
+\begin{definition}[Spread of a family of maps]
+For finite-dimensional complex vector spaces $V,W$, define
+\[
+C=\dim V,\qquad D_W=\dim W.
+\]
+A family $B_s:V\to W$ is \emph{spread} with parameter $\eta>0$ if, for every subspace $F\le W$, some $s$ satisfies
+\[
+\dim(B_s^{-1}F)\le
+\left(\frac{1+\dim F/D_W}{2}+\eta\right)C.
+\]
+Here $\dim F/D_W$ is the source quotient $\phi$, not an integer quotient. The exact predicate is \texttt{IsSpread} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L90}{\texttt{src/\allowbreak{}New/\allowbreak{}Heights/\allowbreak{}OneDeterminant.lean:90}}.
+\end{definition}
+
+\begin{proposition}[A bounded number of almost-spanning translates]\label{prop:selector}
+If $V\ne0$ and the family is spread with parameter $\eta>0$, there is a finite index set $t$ with
+\[
+\#t\,C\le5D_W\log(1+\eta^{-1}),\qquad
+(1-4\eta)D_W\le\dim\Bigl(\sup_{s\in t}\operatorname{range}B_s\Bigr).
+\]
+The declaration is \texttt{exists\_few\_translates}. Its exact statement is at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L97}{\texttt{src/\allowbreak{}New/\allowbreak{}Heights/\allowbreak{}OneDeterminant.lean:97}}.
+\end{proposition}
+\begin{proof}
+If $D_W=0$, we take $t=\varnothing$. Otherwise both dimensions are positive. For a finite set $t$, put
+\[
+T(t)=\sup_{s\in t}\operatorname{range}B_s,\qquad
+\Psi(F)=5D_W\log\left(1+\frac{\dim(W/F)}{D_W\eta}\right),
+\]
+and $E(t)=\#t\,C+\Psi(T(t))$. We choose $t$ with $E(t)\le E(\varnothing)$ and with $T(t)$ inclusion-maximal among these sets. Initial quotient estimates give $E(\varnothing)\le5D_W\log(1+\eta^{-1})$.
+
+Suppose $k=\dim(W/T(t))>4D_W\eta$. Apply spread to $F=T(t)$ and let $R=\operatorname{range}(B_s)$ for the resulting $s$. Writing $p=\dim(B_s^{-1}F)$ and $r=\dim(F+R)-\dim F$, rank-nullity for $V\to W/F$ gives
+\[
+r=C-p\ge C\left(\frac{k}{2D_W}-\eta\right)>0.
+\]
+The equality uses the kernel $B_s^{-1}F$ and the identified quotient $(F+R)/F$.
+
+Now set $a=D_W\eta$. Since $0\le r\le k$, the logarithm inequality $\log z\ge1-z^{-1}$ for $z>0$ yields
+\[
+\Psi(F)-\Psi(F+R)
+=5D_W\log\frac{a+k}{a+k-r}
+\ge\frac{5D_Wr}{a+k}.
+\]
+The abstract comparison \texttt{Section06.potential\_strict\_decrease} shows
+\[
+k>4a,\qquad r\ge C\left(\frac{k}{2D_W}-\eta\right)
+\quad\Longrightarrow\quad\frac{5D_Wr}{a+k}>C.
+\]
+Indeed, write the preceding inequality after clearing its positive denominator as
+\[
+k>4a\quad\Longrightarrow\quad a+k<5D_W(k/(2D_W)-\eta).
+\]
+Thus inserting $s$ increases $\#t\,C$ by at most $C$, strictly decreases $\Psi$ by more than $C$, and strictly enlarges $T(t)$ without exceeding $E(\varnothing)$. This contradicts inclusion-maximality. Hence $k\le4D_W\eta$. The desired rank follows from $\dim(W/T(t))+\dim T(t)=D_W$, and the cardinality estimate follows from the nonnegativity of $\Psi(T(t))$.
+\end{proof}
+
+\begin{remark}[Faithfulness and the maximization object]
+The theorem is not obtained by maximizing the real number $E(t)$. The source maximizes $T(t)$ by inclusion subject to $E(t)\le E(\varnothing)$. A largest scalar value could be attained by a span that omits the range needed here. Nor does this abstract selection prove any second-moment estimate: its whole input is existence of a suitable spread translate for every $F$.
+\end{remark}
+
+\begin{definition}[The filling domain and the range comparison]
+The analytic spread input uses the maps
+\[
+s\longmapsto D.\texttt{goodProjTranslate}(s)
+ \circ D.\texttt{poincare}\circ
+ (c\bullet D.\texttt{ramifyingOp}(\mathrm{univ})),
+\]
+whose domain is the full $D.\texttt{Column}$. This is \texttt{Data.ramifiedColumns\_fill\_rows} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean#L22}{\texttt{src/\allowbreak{}New/\allowbreak{}Filling/\allowbreak{}FillingTheorem.lean:22}}, with $\eta=b^{-2}$ and $c\ne0$ in the nonzero units of the source. The range of the ramifying operator onto the ramified-column subtype and the nonzero scalar in $D.\texttt{scaledInclusion}$ are used to compare these ranges with the ranges of $\mathcal P_s$.
+\end{definition}
+
+\begin{proposition}[Theorem B: enough forms]
+For the admissible data,
+\[
+0<\finrank_{\mathbb C}D.\texttt{Column},\qquad 0<d,
+\]
+and there is a finite set $t$ with
+\[
+\#t\,\finrank_{\mathbb C}D.\texttt{Column}
+ \le5d\log(1+b^2),
+\]
+and
+\[
+(1-4/b^2)d\le
+ \dim\left(\sup_{s\in t}\operatorname{range}\mathcal P_s\right).
+\]
+This is \texttt{Data.enough\_forms} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L173}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:173}}.
+\end{proposition}
+\begin{proof}
+Nonzero column dimension follows from $D.\texttt{columnCoords.nontrivial}$. If $d=0$, applying the spread input at $F=D.\texttt{rows}$ would give source dimension at most $(1/2+b^{-2})$ times itself. But $b^{-2}<1/2$ from the data scales, contradicting the nonzero source dimension. This is the argument used at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean#L45}{\texttt{src/\allowbreak{}New/\allowbreak{}Filling/\allowbreak{}FillingTheorem.lean:45}}. Hence both positivity conclusions follow.
+
+We apply Proposition \ref{prop:selector} on $V=D.\texttt{Column}$, not on the ramified-column subtype, with $\eta=b^{-2}>0$. The selected cardinality bound contains
+\[
+\log(1+\eta^{-1})=\log(1+b^2).
+\]
+Range comparison through the surjectivity of the ramifying operator onto the ramified-column subtype and the nonzero scaled inclusion gives the final displayed bound. A selection having $\dim(\texttt{ramifiedColumns})$ instead of $C$ in its cardinality estimate would not prove the theorem.
+\end{proof}
+
+\begin{remark}[Faithfulness and a model case]
+Let $b=10$, $D_W=20$ and $C=5$. Then $\eta=1/100$ and
+\[
+(1-4/b^2)D_W=96/5=19.2,
+\qquad
+\#t\,C\le100\log101.
+\]
+A subspace of a $20$-dimensional target having integer dimension at least $19.2$ has dimension $20$. The companion theorem \texttt{Section06.enough\_forms\_model} checks the integer step, with the necessary upper bound $n\le20$ supplied explicitly. This is a numerical normalization example, not an admissible datum or a construction of a spread family.
+\end{remark}
+
+\begin{opendep}[The analytic spread and filling construction]\label{dep:spread}
+The proof of \texttt{Data.ramifiedColumns\_fill\_rows} uses Poincar\'e unfolding, unitary average formulas and \texttt{Fits.exists\_translate\_finrank\_comap\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L301}{\texttt{src/\allowbreak{}New/\allowbreak{}Filling/\allowbreak{}Moments.lean:301}}, together with the mass-dimension and torsion-free quotient arguments at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean#L25}{\texttt{src/\allowbreak{}New/\allowbreak{}Filling/\allowbreak{}FillingTheorem.lean:25}}. The full proof that the associated Poincar\'e family is spread at $b^{-2}$ remains an open ordinary-proof dependency here. Theorem B uses this input both for its nonzero row dimension and for the range estimate.
+\end{opendep}
+
+\section{Second-moment normalization and the polynomial tail}
+\begin{definition}[Notation for the numerical energy comparison]
+In the filling construction, set $u=b^{-1}$ and put
+\[
+y=u^{6km},\qquad d_E=\texttt{mainEnergy},\qquad
+\nu=\texttt{unipCovolume},\qquad
+q_{\deg}=\texttt{besselDegree}.
+\]
+Here $m=\#Sg$ and the exponent $k$ belongs to the filling shape record, rather than the column rank of Section 1. The parameter $b$ belongs to the filling record and satisfies $b\ge1000$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Setup.lean#L53}{\texttt{src/\allowbreak{}New/\allowbreak{}Filling/\allowbreak{}Setup.lean:53}}. This local distinction is retained instead of proving any comparison for all positive reals.
+\end{definition}
+
+\begin{lemma}[The tail and the reduced polynomial inequality]\label{lemma:sieve-poly}
+For $0<u\le10^{-3}$,
+\[
+(1+u^6)^2(1+u^9)^2+u^{10}(1+u^6)(1+u^9)\le1+u^4.
+\]
+Moreover, for natural numbers $k,f,m$ with $m\le f$ and $u\le1$,
+\[
+u^{6kf+10}\le u^{10}u^{6km}.
+\]
+\end{lemma}
+\begin{proof}
+Expanding the first difference from the right side leaves
+\[
+u^{30}+u^{25}+2u^{24}+2u^{21}+u^{19}+u^{18}+u^{16}
+ +4u^{15}+u^{12}+u^{10}+2u^9+2u^6-u^4.
+\]
+Factor out $u^4$. Every remaining exponent except $2$ is strictly larger than $2$, and their coefficients sum to $19$. Thus its bracket is at most $19u^2<1$. The companion \texttt{Section06.small\_sieve\_polynomial} verifies this exact factorization and comparison.
+
+The second assertion follows by writing
+$6kf+10=6km+(6k(f-m)+10)$ and bounding the additional nonnegative exponent against $10$ alone. This is checked by \texttt{Section06.tail\_power\_absorption}. Both results are independent of the unproved analytic spread input.
+\end{proof}
+
+\begin{proposition}[The normalized energy bound]
+The principal-factor product using $u$ and a tail exponent that depends on $f$ thus reduces to the comparison above. In the source, the resulting folded energy estimate is
+\[
+\operatorname{energy}(\texttt{fixingSet}\ Sg\ D)
+ \le(1-b^{-4})(1+9b^{-4})d_E b^{-6k\#Sg}.
+\]
+This is \texttt{Filling.energy\_fixingSet\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L105}{\texttt{src/\allowbreak{}New/\allowbreak{}Filling/\allowbreak{}Moments.lean:105}}.
+\end{proposition}
+\begin{remark}[Faithfulness]
+The correlation normalization identifies $r^2$ with the archimedean factor. After cancellation, the archimedean packet term uses
+\[
+\frac{\texttt{packetConst}\,V}{r^2}
+ \le(1+u^9)d_Eq_{\deg}\nu^2.
+\]
+The product term contributes $(1+u^6)^2(1+u^9)^2$, while the tail contains $u^{6kf+10}(1+u^6)(1+u^9)$. Division by the common nonnegative factor leaves Lemma \ref{lemma:sieve-poly}. These exact normalizations are the ones expanded in the legacy report at bundle page 44. No factor $\nu^{-2}$ is discarded by declaring it positive; the source's algebra cancels it explicitly.
+\end{remark}
+
+\begin{opendep}[Packet, correlation and analytic main-term inputs]\label{dep:energy}
+The analytic construction supplies packet injectivity, product-of-local-correlations, head-density equality, the estimates behind the packet and face factors, and two limit passages before applying the numerical comparison. These are not reconstructed as ordinary proofs here. Their immediate implementations are \texttt{Filling.energy\_fixingSet\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L105}{\texttt{src/\allowbreak{}New/\allowbreak{}Filling/\allowbreak{}Moments.lean:105}} and \texttt{Filling.sieve} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/GlobalSieve.lean#L172}{\texttt{src/\allowbreak{}New/\allowbreak{}Filling/\allowbreak{}GlobalSieve.lean:172}}. They enter \ref{dep:spread}, but the elementary polynomial and tail identities do not establish them.
+\end{opendep}
+
+\section{The remainder and elementary summand bounds}
+\begin{definition}[Prime error and complement of the leading terms]
+For a fixed prime parameter $d$ and positive modulus $M$, define $R_M$ by
+\[
+R_M(t)=\Lambda_{d,M,0}(t)-\Lambda_{d,M,1}(t)
+ -\frac{\log t}{\varphi(M)}
+ -\operatorname{Re}\texttt{logDerivMean}(d,M,1),
+\]
+with $\Lambda_{d,M,j}$ denoting $\texttt{lambdaSum}$. The function $R_M$ is $\texttt{primeError}$. Its declaration is at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L38}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}PrimeError.lean:38}}. It supplies the error function in the following statement, not a separate definition of $\rem(D)$.
+
+A \emph{thick place} is a member of the finite set $\texttt{thick}$. This field belongs to the admissible-data record at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L26}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}AdmissibleData.lean:26}}.
+\end{definition}
+
+\begin{proposition}[Two interfaces used later in the main comparison]
+The remainder has the exact decomposition
+\[
+\rem(D)=a\left(\#\texttt{thick}\,(R_{N_0}(x)-R_{N_0}(x_1))
+ +\#\mathcal T\,R_1(x_1)\right),
+\]
+Also
+\[
+|h_{\mathrm{main}}|+m|\rem(D)|\le b^2x^{99}.
+\]
+These are respectively \texttt{Data.remainder\_eq} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L86}{\texttt{src/\allowbreak{}New/\allowbreak{}Endgame/\allowbreak{}ShortAndEnough.lean:86}} and \texttt{Data.abs\_mainHeight\_add\_remainder\_le} at line 74 of that file. Neither statement requires $h_{\mathrm{main}}$ or $\rem(D)$ to be nonnegative.
+\end{proposition}
+\begin{remark}[Faithfulness]
+The normalizations in these identities agree with the source formulas. In particular, $x$ is used in the left term $R_{N_0}(x)$, while $x_1$ occurs in both terms on the right of the remainder decomposition. The second bound is a separate scale control used later to bound $-h$, not an independent short-form estimate.
+\end{remark}
+
+\begin{lemma}[An elementary prime-summand estimate]
+Let $\nu>0$, $w\ge0$, and $|\lambda|\le2\nu$. Then
+\[
+\left|\lambda\max(y/\nu-w,0)\right|\le|2y|.
+\]
+Consequently, if $A$ terms of this form contribute to one prime sum, then the sum has absolute value at most $A|2y|$.
+\end{lemma}
+\begin{proof}
+Both $0$ and $y/\nu-w$ are at most $|y|/\nu$. Hence
+\[
+0\le\max(y/\nu-w,0)\le|y|/\nu,
+\]
+and multiplication by $|\lambda|\le2\nu$ cancels the positive denominator. This is compiled as \texttt{Section06.positivePart\_class\_weight\_bound}. Adding $A$ such bounds gives the finite-sum estimate.
+\end{proof}
+
+\begin{opendep}[Complete scale-bound derivation and global replay]\label{dep:replay}
+The absolute scale estimate requires the source's full expansion of direction contributions, factorial logarithms and finite sums, culminating in \texttt{Data.le\_of\_hasLogBound} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Magnitudes.lean#L117}{\texttt{src/\allowbreak{}New/\allowbreak{}Data/\allowbreak{}Magnitudes.lean:117}}. The companion proves only the local summand estimate, not that closed scale comparison. No full compact Lean 4.35.0 build, main declaration axiom printout or independent referee check has been run. The local companion imports only \texttt{Mathlib} and compiles with Lean 4.33.1.
+\end{opendep}
+
+\begin{remark}[Companion checks and documentary references]
+The guided presentation of this material is at \texttt{deliver/phase7/paper.pdf}, pp. 34 to 36. The expanded Theorem B argument is at \texttt{deliver/phase7/derivations.pdf}, bundle pages 335 to 338; the numerical energy residual begins at bundle page 242; and the crude scale expansion begins at bundle page 424. These documents are historical evidence and exposition, not substitutes for the exact source references above. None supplies an independent replay for the present review.
+
+The companion contains nine declarations. It covers the jet-size coefficient, positivity and logarithm of a finite prime-power product, the height identity, a class-weight summand bound, the strict potential comparison, the model integer bound, the numerical polynomial and the tail exponent. Every axiom report uses only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\end{remark}
+\end{document}

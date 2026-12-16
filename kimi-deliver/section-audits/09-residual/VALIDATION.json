@@ -1,0 +1,149 @@
+{
+  "title": "Seven residual local expansions",
+  "section": 9,
+  "house_style": "STYLE.md at project root",
+  "status": "complete_local_review_with_open_dependencies",
+  "verdict": "Conditional on the eight numbered open dependencies; no global compact replay or independent referee approval is claimed",
+  "pdf": "section-09.pdf",
+  "tex": "section-09.tex",
+  "lean": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "exit_code": 0,
+    "axiom_reports": 12,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "signed_placeholder_found": false,
+    "custom_axioms": false,
+    "imports_compact_project": false,
+    "scope": "Twelve independent arithmetic, logarithmic and model checks, not global proof verification."
+  },
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "pages": 7,
+  "open_dependencies": [
+    {
+      "number": "1.4",
+      "title": "The anticyclotomic selection and balanced rows",
+      "need": "Supply the common twisting theorem and balanced finite-family inputs not established in the wrapper or numerical models.",
+      "location": "TwistTheorem.lean:103-195"
+    },
+    {
+      "number": "2.3",
+      "title": "Construction of cuts and cut-window walk",
+      "need": "Reconstruct the compact thin-block propagation and safe cup walk; the two rejected helper attempts are excluded rather than counted.",
+      "location": "SparseThickLetters.lean:198-270; SparseCupsIndexChecks attempts"
+    },
+    {
+      "number": "3.4",
+      "title": "Substitutions, residue field and minimality",
+      "need": "Supply Gauss substitutions, finite roots, nonvanishing and degree estimates and consumer-specific twisting/minimality inputs.",
+      "location": "RootLemma.lean:24-154"
+    },
+    {
+      "number": "4.5",
+      "title": "Comparison forms, projection and preceding Hecke height",
+      "need": "Supply comparison forms, Auerbach selection, tested projection, denominator inputs and the inverse Hecke height bound.",
+      "location": "LiftVolumeHeight.lean:104-127; HeckeValueHeight.lean:154-237"
+    },
+    {
+      "number": "5.3",
+      "title": "Grid periods, dual pairings and normalization",
+      "need": "Supply the tidy grid identity, shared units, endpoint periods, dual pairings, short basis and size normalization.",
+      "location": "CrudeRows.lean:23-189"
+    },
+    {
+      "number": "6.3",
+      "title": "Safe pairing and depth operators",
+      "need": "Supply cokernel killers, points, depth operators, multiplicity relations and safe pairing, with positive finite residual length for cancellation.",
+      "location": "FewLowJumps.lean; LongGap.lean:161-404; ExponentLattices.lean"
+    },
+    {
+      "number": "7.6",
+      "title": "Rows, odd classes and final denominator arguments",
+      "need": "Supply row existence, common twist and odd-class integer, eigensystem/rank bounds, and the Selmer denominator theorem.",
+      "location": "RowsExist.lean:29-89; OddShaBound.lean:69-134; DenominatorBound.lean:47-166"
+    },
+    {
+      "number": "7.7",
+      "title": "Independent replay and final scale comparisons",
+      "need": "Verify the instanced logarithmic derivation, the two final scale comparisons and the full compact Lean 4.35.0 build.",
+      "location": "Magnitudes.lean:63-193; FitTwistsExist.lean:39-54"
+    }
+  ],
+  "previewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "rendered_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "selected_checks": [
+    "Twist normalization and sparse exponent",
+    "Geometric tail and root normalization",
+    "Cross inequalities and low-jump coefficient",
+    "Zero-safe square-root cancellation",
+    "Valuation and geometric sums",
+    "Row-budget expansion and Gram model"
+  ],
+  "limitations": [
+    "No full compact replay or main-theorem axiom printout",
+    "No independent referee review",
+    "Rejected SparseCupsIndexChecks attempts excluded from verification",
+    "Deep arithmetic and analytic inputs remain named dependencies"
+  ],
+  "source_references": {
+    "guided_paper": "deliver/phase7/paper.pdf, residual sections beginning at pages 67, 77, 85, 94, 105, 114 and 127",
+    "derivations": "Supporting reports include the failed SparseCupsIndexChecks attempts at EXIT_STATUS=1 and are not acceptance evidence for those helpers"
+  },
+  "log_metrics": {
+    "overfull_hbox": 0,
+    "underfull_hbox": 10,
+    "overfull_vbox": 0,
+    "underfull_vbox": 0,
+    "fatal_errors": 0,
+    "missing_characters": 0,
+    "unresolved_references": 0,
+    "rerun_required": 0,
+    "duplicate_destinations": 0
+  },
+  "embedded_font_rows": 23,
+  "format_checks": {
+    "environment_counts_match": true,
+    "no_xml_end_tags": true,
+    "forbidden_words": [],
+    "quot_sound_exception": "mandatory literal Lean axiom identifier",
+    "em_or_en_dashes": 0,
+    "duplicate_destinations": 0,
+    "pinned_source_links_checked": 19
+  },
+  "bundle": {
+    "file": "section-09.zip",
+    "includes": [
+      "PDF",
+      "TeX",
+      "Lean",
+      "README.md",
+      "VALIDATION.json",
+      "lean logs",
+      "PDF logs and font report",
+      "seven rendered page images",
+      "SHA256SUMS",
+      "sha256-verify.txt"
+    ],
+    "self_included": false,
+    "member_count": 19
+  }
+}

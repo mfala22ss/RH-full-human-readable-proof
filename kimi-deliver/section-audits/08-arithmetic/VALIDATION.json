@@ -1,0 +1,131 @@
+{
+  "title": "Ribet normalizers, packet normalization and one square",
+  "section": 8,
+  "house_style": "STYLE.md at project root",
+  "status": "complete_local_review_with_open_dependencies",
+  "verdict": "Conditional on the six numbered open dependencies; no global compact replay or independent referee approval is claimed",
+  "pdf": "section-08.pdf",
+  "tex": "section-08.tex",
+  "lean": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "exit_code": 0,
+    "axiom_reports": 8,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "signed_placeholder_found": false,
+    "custom_axioms": false,
+    "imports_compact_project": false,
+    "scope": "Eight elementary scalar and integer checks, not global proof verification."
+  },
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "pages": 5,
+  "open_dependencies": [
+    {
+      "number": "1.4",
+      "title": "Fitting ideals and the determinant construction",
+      "need": "Provide the Fitting-ideal element, its constant-coefficient valuation relation and characteristic-polynomial and Cramer determinant expansions.",
+      "location": "RibetFirstOrder.lean:30 and 114-245"
+    },
+    {
+      "number": "1.5",
+      "title": "Character ties and channel-length inputs",
+      "need": "Supply the row generation, fixed-character, trace-ideal, divisibility, cocycle-length and channelwise triangular-length conditions.",
+      "location": "RibetFirstOrder.lean:91-108"
+    },
+    {
+      "number": "2.5",
+      "title": "Packet, local correlation and positive-type passage",
+      "need": "Reconstruct packet injectivity, correlation/head-density products, sieve inputs and the two limit passages.",
+      "location": "Moments.lean:131-182,301; GlobalSieve.lean:172"
+    },
+    {
+      "number": "3.3",
+      "title": "Equal-rank, top-exchange and plane-descent analysis",
+      "need": "Supply top period identities, plane-descent calculations and equal-rank nonvanishing input.",
+      "location": "RealPair.lean:56; EqualRankValue.lean:44,160-209"
+    },
+    {
+      "number": "4.4",
+      "title": "Sequential limits, rapidity and simultaneous equivariance",
+      "need": "Reconstruct weighted-moment estimates, approximation, sequential limits, reference periods and determinant equivariance.",
+      "location": "OneSquare.lean:33-134"
+    },
+    {
+      "number": "4.5",
+      "title": "Independent replay and other components",
+      "need": "Run a full compact Lean 4.35.0 replay with declaration axiom reports; Section 9 remains separately assigned.",
+      "location": "Local auxiliary modules only under Lean 4.33.1."
+    }
+  ],
+  "previewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rendered_pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "selected_checks": [
+    "Ribet normalized scalar and torsion contradiction",
+    "Module unit cancellation and factoring",
+    "Exchange rank, nonzero constants and unit phases",
+    "Square-law ratio without nonvanishing of kappa"
+  ],
+  "limitations": [
+    "No full compact replay or main-declaration axiom printout",
+    "No independent referee review",
+    "Deep Fitting, channel, energy and analytic exchange inputs remain named dependencies"
+  ],
+  "source_references": {
+    "guided_paper": "deliver/phase7/paper.pdf, pages 50 to 63",
+    "derivations": "deliver/phase7/derivations.pdf, normalizer calculation at bundle pages 212 to 213"
+  },
+  "log_metrics": {
+    "overfull_hbox": 0,
+    "underfull_hbox": 5,
+    "overfull_vbox": 0,
+    "underfull_vbox": 0,
+    "fatal_errors": 0,
+    "missing_characters": 0,
+    "unresolved_references": 0,
+    "rerun_required": 0,
+    "duplicate_destinations": 0
+  },
+  "embedded_font_rows": 20,
+  "format_checks": {
+    "environment_counts_match": true,
+    "no_xml_end_tags": true,
+    "forbidden_words": [],
+    "quot_sound_exception": "mandatory literal Lean axiom identifier",
+    "em_or_en_dashes": 0,
+    "duplicate_destinations": 0,
+    "pinned_source_links_checked": 19
+  },
+  "bundle": {
+    "file": "section-08.zip",
+    "includes": [
+      "PDF",
+      "TeX",
+      "Lean",
+      "README.md",
+      "VALIDATION.json",
+      "lean logs",
+      "PDF logs and font report",
+      "extracted text",
+      "five rendered page images",
+      "SHA256SUMS",
+      "sha256-verify.txt"
+    ],
+    "self_included": false,
+    "member_count": 17
+  }
+}

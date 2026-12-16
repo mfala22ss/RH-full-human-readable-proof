@@ -1,0 +1,147 @@
+{
+  "title": "One-sided transforms and quadratic twists",
+  "section": 7,
+  "house_style": "STYLE.md at project root",
+  "status": "complete_local_review_with_open_dependencies",
+  "verdict": "Conditional on the seven numbered open dependencies; no global compact replay or independent referee approval is claimed",
+  "pdf": "section-07.pdf",
+  "tex": "section-07.tex",
+  "lean": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "exit_code": 0,
+    "axiom_reports": 9,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "signed_placeholder_found": false,
+    "custom_axioms": false,
+    "imports_compact_project": false,
+    "scope": "Nine elementary analytic-normalization checks, not global proof verification."
+  },
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "pages": 8,
+  "open_dependencies": [
+    {
+      "number": "2.5",
+      "title": "Primary comparison with Lemma 15.1",
+      "need": "Check the exact statement, residue sign and endpoint normalization against the primary Montgomery-Vaughan statement and Widder reference.",
+      "location": "PolarLandau.lean:3-6,88-136"
+    },
+    {
+      "number": "2.6",
+      "title": "General analytic theorem library",
+      "need": "Supply independent proofs of the moment-generating, differentiation, identity, removable-singularity, Taylor and Tonelli applications.",
+      "location": "PolarLandau.lean:107-136; PrimeError.lean:69-111"
+    },
+    {
+      "number": "3.3",
+      "title": "The prime-error polar construction",
+      "need": "Expand the mean logarithmic derivative, two power-integral identities and removable s=1 normalization behind isPolar_primeError.",
+      "location": "PrimeError.lean:69-111"
+    },
+    {
+      "number": "4.3",
+      "title": "Gaussian theta and interpolation inputs",
+      "need": "Supply the absolute convergence, Mellin, theta functional-equation, endpoint, nonvanishing-factor and three-lines inputs.",
+      "location": "DirichletTheta/MellinTheta.lean:62; ZeroFreeTwist.lean:25-69"
+    },
+    {
+      "number": "4.5",
+      "title": "Polya-Vinogradov and the summable reductions",
+      "need": "Prove the nonprincipal character sum and the double-sum convergence, square-pair parameterization and summation-integral interchanges.",
+      "location": "ZeroFreeTwist.lean:73-140"
+    },
+    {
+      "number": "5.3",
+      "title": "Primitive reduction, primitive twists, reciprocity and progressions",
+      "need": "Supply primitive reduction, primitive/nonprincipal twist arguments, finite-factor descent, reciprocity signs and arithmetic-progression divergence.",
+      "location": "ZeroFreeTwist.lean:140-206"
+    },
+    {
+      "number": "5.4",
+      "title": "Independent replay and documentary coverage",
+      "need": "Run a full compact Lean 4.35.0 build and main-declaration axiom checks; older records remain self-review.",
+      "location": "Local companion under installed Lean 4.33.1 only."
+    }
+  ],
+  "previewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "rendered_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "selected_checks": [
+    "Density positivity on two intervals",
+    "Real-part denominator formula",
+    "Taylor signs",
+    "Three-lines exponent",
+    "Jacobi exponents",
+    "Real endpoint residue compatibility",
+    "Bad-prime count division"
+  ],
+  "limitations": [
+    "No global compact replay or main-declaration axiom printout",
+    "No independent referee review",
+    "Primary Montgomery-Vaughan comparison remains pending",
+    "Deep analytic constructions remain named inputs"
+  ],
+  "source_references": {
+    "guided_paper": "deliver/phase7/paper.pdf, pages 39 to 44",
+    "derivations": "deliver/phase7/derivations.pdf, Landau report at bundle pages 224 to 228 and twist normalization at page 142"
+  },
+  "log_metrics": {
+    "overfull_hbox": 0,
+    "underfull_hbox": 6,
+    "overfull_vbox": 0,
+    "underfull_vbox": 0,
+    "fatal_errors": 0,
+    "missing_characters": 0,
+    "unresolved_references": 0,
+    "rerun_required": 0,
+    "duplicate_destinations": 0
+  },
+  "embedded_font_rows": 21,
+  "format_checks": {
+    "environment_counts_match": true,
+    "no_xml_end_tags": true,
+    "forbidden_words": [],
+    "quot_sound_exception": "mandatory literal Lean axiom identifier",
+    "em_or_en_dashes": 0,
+    "duplicate_destinations": 0,
+    "pinned_source_links_checked": 23
+  },
+  "bundle": {
+    "file": "section-07.zip",
+    "includes": [
+      "PDF",
+      "TeX",
+      "Lean",
+      "README.md",
+      "VALIDATION.json",
+      "lean logs",
+      "PDF logs and font report",
+      "extracted text",
+      "eight rendered page images",
+      "SHA256SUMS",
+      "sha256-verify.txt"
+    ],
+    "self_included": false,
+    "member_count": 20
+  }
+}

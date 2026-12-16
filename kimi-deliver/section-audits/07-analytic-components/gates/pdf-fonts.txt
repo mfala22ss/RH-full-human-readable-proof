@@ -1,0 +1,23 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+FAWSHV+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     31  0
+NYDSIU+LMRoman12-Bold                CID Type 0C       Identity-H       yes yes yes     32  0
+FVALVM+LMRoman9-Regular              CID Type 0C       Identity-H       yes yes yes     33  0
+GIMWBX+LMRomanCaps10-Regular         CID Type 0C       Identity-H       yes yes yes     34  0
+CYRYLC+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     35  0
+GFUPAU+CMMI10                        Type 1            Builtin          yes yes no      37  0
+BOSOCL+CMR10                         Type 1            Builtin          yes yes no      38  0
+CGTGIN+MSBM10                        Type 1            Builtin          yes yes no      39  0
+QNGZRP+CMSY10                        Type 1            Builtin          yes yes no      40  0
+QEOBEM+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes     41  0
+WNJIFD+LMMono10-Regular              CID Type 0C       Identity-H       yes yes yes     42  0
+FMLRKV+CMMI8                         Type 1            Builtin          yes yes no      43  0
+OEQETA+CMEX10                        Type 1            Builtin          yes yes no      44  0
+NODZYT+CMSY8                         Type 1            Builtin          yes yes no      45  0
+YWQWLN+CMR8                          Type 1            Builtin          yes yes no      46  0
+EQNKTX+LMRoman9-Italic               CID Type 0C       Identity-H       yes yes yes     51  0
+KXAWVA+LMRoman8-Regular              CID Type 0C       Identity-H       yes yes yes     52  0
+TMHVPV+MSAM10                        Type 1            Builtin          yes yes no      66  0
+UHSHBQ+LMMono10-Italic               CID Type 0C       Identity-H       yes yes yes     85  0
+PJZRLC+CMR6                          Type 1            Builtin          yes yes no     117  0
+CMXCIK+CMMI6                         Type 1            Builtin          yes yes no     132  0

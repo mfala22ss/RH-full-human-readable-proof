@@ -1,0 +1,216 @@
+                            SECTION 10: THE LOWER BOUND
+              VOLUMES, TWISTS AND RECIPROCAL HEIGHTS
+
+                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+       Abstract. We follow the lower-bound assembly from the chain determinant factorization through
+       two reciprocal height packages to Theorem C. The nonzero chain determinant comes from injec-
+       tivity of its map, not from nonvanishing of the sequential square scalar. A fit family, comparison
+       forms and denominator bounds remain named inputs. The product (z(θ)/z(1))2 · z(1)2 /z(θ)2 sup-
+       plies the constant one. Its height makes the main-height correction explicit while retaining the
+       db ≤ dL scale comparison.
+
+
+
+
+                     1. The chain determinant and the nonzero chain
+
+Definition 1.1 (Scales, main height and height bounds). Let D be an admissible-data
+record and put x = elogX , x1 = elogX1 , b = elogB , d = rowDim(D), L = log b B,
+and L0 = L. Here B = f a(log b)3 is the budget of the record. The main height is
+hmain = mainHeight(D) = mk dirCost(D), where dirCost is the source’s normalized mea-
+sure of one direction at src/New/Data/AdmissibleData.lean:151. The row dimension is
+d = finrankC D.rows at src/New/Trace/GoodIdempotent.lean:121.
+   The height bound HeightLe(c, y) says there are a nonzero H, a real α and local exponents
+e` with |σH| ≤ eαPfor each automorphism σ, |ι(Hyι )| ≤ ee` at every prime-indexed isomor-
+phism ι, and α + `<M e` ≤ c eventually. This is at src/New/Heights/Heights.lean:21.
+A fit family has the stated coprimality, denominator and ramified-ratio conditions at
+src/New/Selmer/FitTwists.lean:256. The variable L0 may be used only as notation for log b B,
+not as a separate independent scale.
+Definition 1.2 (Lift volumes and the chain volume). For a multi-fold twist ϑ and j,
+                                                   2                               2
+    λj (ϑ) = (D.goodLift(ϑ.pow(j), j)).normDet : C ,      z(ϑ) = (D.Θϑ).normDet : C ,
+at src/New/Rows/RowVolume.lean:21. These are Gram determinants in the source’s finite-
+dimensional complex Hilbert-space setting, not moduli of the quotient z(1)/z(ϑ).
+Lemma 1.3 (The scalar Gram identity). Let u, S be endomorphisms of a finite-dimensional com-
+plex inner product space and suppose there is a with
+                                  hu(x), u(y)i = ahx, Syi for all x, y.
+Then
+                                       normDet(u)2 = adim U det S.
+This is the content of normDet_sq_eq_pow_mul_det at src/New/Rows/RowVolume.lean:15. The
+companion checks its finite matrix form, det(U ∗ U ) = an det S for any scalar a and square matrix
+S, without dividing by any determinant.
+
+Proof. The adjoint of au is au∗ , so det(u∗ u) = adim U det S after transporting between the chosen
+basis and its image. In the nondegenerate field model Section10.gram_determinant_model,
+matrix multiplication and the determinant of a • S show this statement directly. No division by a
+or by det S is used.                                                                              
+
+  Date: 16 December 2026.
+                                                       1
+2                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+Proposition 1.4 (Covolume factors and injectivity). The source supplies c, with square costs at
+most m2 , such that for every ϑ,
+                                               m
+                                               Y
+                              z(ϑ) = kc(ϑ)kd         λj (ϑ),    z(ϑ) 6= 0.
+                                               j=1
+
+This is Data.volume_iota_eq_prod_liftVolume at line 37 of RowVolume.lean.
+Remark (Faithfulness). The scalar c is a function of ϑ, not a constant. The induction produces
+a deterministic Gram identity whose scalar recurrence is padded to the uniform m2 bound,
+not an assertion that exactly m2 geometric steps occur. The sequential square-law scalar
+may be zero. The nonzero chain determinant instead follows from injectivity of Θϑ and
+normDet_eq_zero_iff_ker_ne_bot; in particular, the chain’s nonvanishing does not come from
+dividing by a square-law scalar. This distinction is also why the later determinant quotient is
+nonzero where the source proves it, not by general membership in C× .
+Open dependency 1.5 (Triangle and Hecke-pairing inputs). The abstract weighted-chain the-
+orem at TriangleNorms.lean:36-66, its first-arrow and zero-scalar inductions, the two common
+Hecke/Rallis pairing identities, and iotaAtLevel_injective’s chain proof remain outside this re-
+stricted normalization review. We have not independently constructed the triangle or the analytic
+exchange underpinning its scalar law. The source has the actual chain induction but this package
+does not recompile it.
+
+                            2. Reciprocal height computations
+
+Definition 2.1 (The factor B0 ). Set B0 = B/(mk) as at src/New/Selmer/FitTwists.lean:250,
+and write U = dirCost(D). The two multiplication identities used below are
+                                  mkB0 = B,            mkU = hmain .
+The nonzero product mk is supplied by the scale hypotheses, so this is an actual de-
+nominator cancellation, not optional notation. The companion checks this algebra as
+Section10.two_scale_normalization.
+Proposition 2.2 (One lift and then every lift). For a fit-family twist θ and lift index j,
+                                                                    
+                                                             λj (1)
+                         HeightLe (dk(log b B0 − U)) ι 7→              .
+                                                             λj (θι)
+Finite products up to m and inversion give
+                                                                            
+                                                               Y λj (1)
+                           HeightLe (d(L − hmain )) ι 7→                    .
+                                                                   λj (θι)
+                                                               j
+
+The constant family has bound 2L. Squaring these gives
+                                                           z(1)2
+                                                                 
+                           HeightLe (2d(2L − hmain )) ι 7→          ,
+                                                           z(θι)2
+at src/New/Endgame/LongForms.lean:19. Its input is Proposition 1.4 for the constant family
+and the one-lift estimate used at line 103 of LiftVolumeHeight.lean.
+Proposition 2.3 (Height after almost spanning). If a linearly independent family y has specified
+IndexLe(y, δ) and and its untwisted covolume has upper bound exp V at every automorphism, where
+the stated (1 − 4/b2 )d lower bound on the number of independent rows holds, then
+                                                                
+                                                           z(θι)
+                                HeightLe(V + 2δ + db) ι 7→         .
+                                                            z(1)
+This is Data.heightLe_volume_rows at src/New/Endgame/LongForms.lean:39. It packages
+crude auxiliary forms for basis completion, index matrices and the archimedean size estimate
+of the supplied rows.
+                                   SECTION 10: THE LOWER BOUND                                         3
+
+
+Lemma 2.4 (Affine algebra behind the reciprocal bounds). Let d, V, δ, L be real and db ≤ dL. A
+common height bound
+                           0 ≤ 2(V + 2δ + db) + 2d(2L − hmain )
+implies
+                                 d(hmain − 3L) ≤ V + 2δ.
+
+Proof. The left side is 2V +4δ +4db+4dL−2dhmain . Nonnegativity and subtracting 2db+2dL from
+that expression give 2dhmain − 2dL ≤ 2V + 4δ + 2db + 2dL. Cancellation by 2 yields dhmain − dL ≤
+V + 2δ + db + dL, whereupon db ≤ dL gives dhmain − dL ≤ V + 2δ + 2dL. Subtracting 2dL
+again proves the conclusion. The companion records this in both affine and numerical forms as
+Section10.formal_volume_bound and Section10.reciprocal_volume_bound.                           
+Remark (The scalar bound has two reciprocal routes). The first factor is (z(θ)/z(1))2 , while
+z(1)2 /z(θ)2 is its reciprocal. Their product is the constant one, verified independently at the
+field level by Section10.reciprocal_ratio_product. The reciprocal factors, not any individual
+height assignment, provide the inequality behind Lemma 2.4.
+Open dependency 2.5 (Comparison forms and fit-family construction). The inputs from com-
+pressed Gram determinants, comparison forms, p-adic denominator bounds and the global twist
+selection remain outside this local calculation. They include injectivity and surjectivity, Auerbach
+bases, split-place projection, the odd-class integer and common modulus compatibility. The actual
+construction of a fit family through exists_isFitFamily is not proved again here. In particular,
+the nonzero untwisted determinant cannot be inferred merely from membership in the character
+group of complex scalars.
+
+              3. Nonnegativity from the product identity and Theorem C
+
+Lemma 3.1 (The rational product formula). For every nonzero q ∈ Q whose reduced numerator
+and denominator are less than M ,
+                                        X
+                               log q +         log |q|p = 0.
+                                           p<M, p prime
+
+The source uses the convention log q for its real logarithm on Q, interpreting the absolute value in or-
+dinary analytic language. This is log_product_formula at src/New/Heights/Heights.lean:28.
+Remark (A signed explicit example). At q = −6/5 and M = 13, all relevant primes 2, 3, 5 are in-
+cluded. The valuations are v2 (q) = v3 (q) = 1 and v5 (q) = −1, and the nonarchimedean logarithms
+carry opposite coefficients. Hence the logarithmic absolute terms add log 2+log 3−log 5 = log(6/5),
+and they cancel the local terms − log 2 − log 3 + log 5. The companion verifies the reduced cutoff
+and every value at 2, 3, 5, 7, 11, in addition to this real logarithm cancellation. The sign of q is
+removed by the absolute value convention rather than by assuming q > 0.
+Proposition 3.2 (Height of constant one is bounded below by zero). If HeightLe(c, 1), then
+c ≥ 0. This is HeightLe.nonneg at src/New/Heights/Heights.lean:65. It follows by forming
+the number field generated by H, normalizing algebraic norm by field degree, applying the bounds to
+every embedding and replacing both local norm normalizations. The archimedean and finite-place
+logarithms combine using Lemma 3.1. It does not require positivity of any individual summand of
+α or e` .
+Theorem 3.3 (Theorem C: integral forms are long). Under the independence and covolume hy-
+potheses of Proposition 2.3,
+                                d(hmain − 3L) ≤ V + 2δ.
+This is Data.integral_forms_long at src/New/Endgame/LongForms.lean:63.
+
+Proof. A fit family is selected before the ratio calculation. The nonzero family z makes
+                                           z(θ)2 z(1)2
+                                                ·      = 1.
+                                           z(1)2 z(θ)2
+4                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+By squaring Proposition 2.3, multiplying by Proposition 2.2 and applying Proposition 3.2, the
+constant family has height at most
+                                2(V + 2δ + db) + 2d(2L − hmain ),
+and that bound is nonnegative. Lemma 2.4, together with the source’s scale comparison db ≤ dL,
+proves the required conclusion. This is exactly the source’s logical combination at lines 68 to 71
+of LongForms.lean.                                                                              
+Remark (A numerical sign check). Take d = 2, hmain = 50, L = 3, V = 100, δ = 10, and db = 6.
+The final bound is 2(50 − 9) = 82 ≤ 120. The intermediate bound is
+                        2(100 + 20 + 6) + 2 · 2(6 − 50) = 252 − 176 = 76.
+The negative summand 2d(2L − hmain ) = −176 is not discarded by claiming positivity. It is
+canceled only because the reciprocal factors multiply to one.
+
+                4. The independent family and the remaining scale step
+
+Proposition 4.1 (The family from Theorems A and B). One can choose linearly independent
+rows y of size n with
+                                        (1 − 4/b2 )d ≤ n
+and IndexLe(y, δ) for some δ ≤ 5d log(1 + b2 )B. For every automorphism σ,
+                      covolumeSq(Θ1 ◦ y)(σ) ≤ exp (n(hmain − m rem +L)) .
+This is Data.exists_family_covolumeSq_le at src/New/Endgame/LongForms.lean:78. Theo-
+rem C now reads
+                                d(hmain − 3L) ≤ V + 2δ,
+where V = n(hmain − m rem +L).
+
+Proof. Choose the short spanning set and translates from earlier sections. A spanning subset of
+their image yields y, using linear independence by selection. The archimedean estimate comes
+from the same short-form factor and the common rational q 6= 0. Since multiplying by q does
+not alter range spans over C, their sup is the span of that image. The index bound follows
+from #t dim(Column) ≤ 5d log(1 + b2 ), with B ≥ 0. That’s the assembly at lines 82 to 92 of
+LongForms.lean; the proof constructs an independent basis rather than inferring independence
+from a dimension estimate alone.                                                             
+Open dependency 4.2 (Common family and scalable coarse axioms). The new family premise
+requires the span topologies, basis association through the span of the image, positivity of B, and
+all earlier height definitions in their exact embedding-sensitive forms. No independent ordinary
+proof of every underlying short form, spread selection, fit family or comparison orthogonality step
+was supplied. This review does not remove Data.le_of_hasLogBound from either of the final scale
+consumptions. The full compact Lean 4.35 replay remains open.
+Remark (Review scope and documentary locations). The original guide places these declarations at
+deliver/phase7/paper.pdf, pp. 137 to 154. The supplementary expanded reports give weighted-
+chain, comparison, explicit-height and family proofs. They are records of earlier self-review. The
+local companion alone establishes only nine elementary identities or numerical instantiations under
+Lean 4.33.1, with axiom reports containing only propext, Classical.choice and Quot.sound.
+

@@ -1,0 +1,257 @@
+       SECTION 8: ARITHMETIC AND AUTOMORPHIC COMPONENTS
+     RIBET NORMALIZERS, PACKET NORMALIZATION AND ONE
+                          SQUARE
+
+                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+       Abstract. This review isolates three precise mechanisms: the scalar normalizer and nonunit
+       argument in the first-order Ribet construction, the packet and correlation normalizations feeding
+       Theorem B, and the exchange and sequential constants in one square. We expand the scalar
+       identity, cancellation and index arithmetic checked by the companion. The Fitting-ideal, analytic-
+       exchange, Poincaré-energy and Galois-module inputs remain explicit dependencies rather than
+       being subsumed by those local checks. In particular, the sequential square scalar is not asserted
+       nonzero.
+
+
+
+
+                            1. The first-order Ribet construction
+
+Definition 1.1 (The normalizer and its scalar relation). Let O be a discrete valuation ring, G a
+finite group and ξ : G → O× a character. Fix γπ , a ∈ G, a scalar y = yπ , p0 , C ∈ O and a finitely
+supported coefficient family n : G → N. The normalizer is
+                                                           X
+                                  ω = [γπ a] − y[a] + p0 C   ng [g],
+                                                                 g
+
+at src/New/Selmer/RibetCramer.lean:79. Assume ξ(γπ a) = ξ(a), and set
+                                    X
+                                 r=     ng (ξ(g) − 1).
+                                                  g
+
+The coboundary relation is recorded by a linear form Ψ with Ψ(z(g)) = (ξ(g) − 1)m. Under the
+full module construction, an application of this Ψ to ω therefore gives
+                                                                                         (N)
+                                                                
+                              Ψ(ω) = (ξ(a) − 1)(1 − y) + p0 Cr m.
+The two summands combine as (1 − y)(ξ(a) − 1)m, so there is no sign change on that term.
+This evaluation occurs at src/New/Selmer/RibetFirstOrder.lean:178. Here C = (ξ(a) − 1)w is
+obtained from the character-difference divisibility relation in the source, rather than freely chosen.
+Lemma 1.2 (The scalar contradiction behind nonvanishing of a torsion term). With the above
+notation, (y − 1 − p0 wr) cannot be a unit. The subsequent local-ring argument also forces p0 wr to
+be a nonunit, so y − 1 must be a nonunit.
+
+Proof. The module relation (ξ(g) − 1)Ψ(ω) = 0 gives, after substituting (N),
+                        (ξ(a) − 1)(1 − y)(ξ(g) − 1)m + p0 Cr(ξ(g) − 1)m = 0.
+By commutativity and C = (ξ(a) − 1)w, this is equivalent to
+                               (y − 1 − p0 wr)(ξ(a) − 1)(ξ(g) − 1)m = 0.                                    (T)
+Indeed, this signed equality is exactly Section08.ribet_normalizer_evaluation in the compan-
+ion. If y − 1 − p0 wr were a unit, cancellation in (T) would yield (ξ(a) − 1)(ξ(g) − 1)m = 0, contrary
+to the required nonzero torsion input. The companion uses the same module cancellation as the
+compact source, rather than an inverse on the whole coefficient ring.
+
+  Date: 16 December 2026.
+                                                       1
+2                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+   Moreover, if p0 wr were a unit, then factoring the product would make p0 a unit. But b0 <
+addVal(p0 ) implies that p0 is a nonunit. Thus p0 wr is a nonunit. In the local ring, nonunits are
+closed under addition, so
+                                  y − 1 = (y − 1 − p0 wr) + p0 wr
+is a nonunit. The companion verifies cancellation and unit-product factoring separately as
+Section08.zero_smul_of_unit_eq_zero and Section08.unit_factor_of_mul. The conclusion
+contradicts the source premise IsUnit(yπ − 1) exactly where the channel hypothesis requires that
+contradiction.                                                                                  
+Remark (The role of the calculation). The condition (ξ(a)−1)(ξ(g)−1)m 6= 0 is an explicit channel
+hypothesis in the construction. It is not inferred from block nondegeneracy, from ξ being nontrivial
+or from a determinant being nonzero. Likewise, the term p0 is not cancelled silently in the module
+relation.
+Proposition 1.3 (The global first-order output). Use the exact block, trace-ideal,
+polynomial, character-tie, cocycle-length and channel hypotheses at src/New/Selmer/
+RibetFirstOrder.lean:91. Under them, there is c satisfying the source’s IsRibetElement output
+and the quantitative bound
+                                                                !!
+                  X            X
+addVal(c) ≤ b0 +        be + t   addVal(ov (1)) + 2#s addVal(C)     + (card J + 1) addVal(C).
+                    e            v
+This is ribet_first_order. Here t is the positive number of character channels including the
+trivial one, J is the polynomial variable set and ov is each tied auxiliary polynomial. The other
+terms retain their meanings in the displayed hypotheses rather than being replaced with an undefined
+universal constant.
+Remark (Faithfulness). The conclusion is an existence of a coefficient with the exact top-monomial
+and vanishing conditions packaged by IsRibetElement. No assertion is made here that the Ribet
+construction supplies the global Selmer theory. The normalizer calculation closes a specific scalar-
+torsion step under all the preceding hypotheses.
+Open dependency 1.4 (Fitting ideals and the determinant construction). The conclusion re-
+quires exists_mem_fittingIdeal_block, which exhibits some G with
+        Y
+      G    Xj ∈ fittingIdeal(N ), addVal(constantCoeff G) ≤ b + (#I + #s) addVal(C),
+        j∈I
+
+under the source’s HasTriangleCost premise at src/New/Selmer/RibetFirstOrder.lean:30. It
+also requires the characteristic-polynomial and Cramer determinant expansions at lines 114 to
+245. The coefficient collection, block-triangular determinant and fitting-ideal arguments are used
+through these exact declarations. They are not all reconstructed as ordinary proofs in this section
+or verified by the scalar companion.
+Open dependency 1.5 (Character ties and channel-length inputs). The theorem assumes full
+row generation, IsUnit(yπ − 1), fixed-character conditions at the tied auxiliary primes, trace ideals,
+character-difference divisibility, cocycle-length bounds and the channelwise triangular-length
+bounds. Their module-theoretic and Galois-theoretic constructions are not supplied here. In
+particular, ξ(γπ a) = ξ(a) and the nonzero torsion input in Lemma 1.2 are permissions under
+those hypotheses, not general identities for arbitrary characters.
+
+              2. Packet and correlation normalization behind Theorem B
+
+Definition 2.1 (Energy and the filling spread parameter). A spread family of maps is one for
+which some translate has preimage dimension at most ((1 + φ)/2 + η) times the domain dimension
+for each target subspace, as at src/New/Heights/OneDeterminant.lean:90. For the Poincare
+filling maps, η = b−2 and the domain is the full column space, not its ramified subtype. This is
+used at src/New/Filling/FillingTheorem.lean:22. The second-moment constant is therefore
+part of the almost-spanning conclusion, not a decorative normalization.
+                     SECTION 8: ARITHMETIC AND AUTOMORPHIC COMPONENTS                                  3
+
+
+Proposition 2.2 (The folded main-term estimate). With mainEnergy written as dE , the source
+has
+                     energy(fixingSet SgD) ≤ (1 − b−4 )(1 + 9b−4 )dE b−6k#Sg .
+This is Filling.energy_fixingSet_le at src/New/Filling/Moments.lean:105. Its link and
+off-diagonal contributions feed the positive-type estimate before the mass-dimension statistic used
+to obtain spread. This is a bound for a particular filling model, not a general claim that any second
+moment gives a spread.
+Lemma 2.3 (The numerical normalization for the folded comparison). Let u = b−1 , d ∈ N and
+m ≤ f . Set y = u6km . For 0 < u ≤ 10−3 ,
+              (1 + u6 )2 (1 + u9 )2 + u10 (1 + u6 )(1 + u9 ) ≤ 1 + u4 ,   u6kf +10 ≤ u10 y.
+
+Proof. Expanding the first inequality and factoring u4 leaves a coefficient sum of 19 and exponents
+at least 2. It is bounded by 19u2 < 1 at the stated range. For the second assertion,
+                                 6kf + 10 = 6km + (6k(f − m) + 10),
+so 0 < u ≤ 1 reduces the additional factor to u10 or a smaller power. The exact poly-
+nomial and exponent checks were compiled independently in the Section 6 companion as
+Section06.small_sieve_polynomial and Section06.tail_power_absorption; no replay of an
+analytic proof is inferred from them.                                               
+Definition 2.4 (Packet and correlation expressions). Write r for the archimedean normalization,
+V for the volume factor, ν for unipCovolume and qdeg for besselDegree in the energy calculation.
+Then the source has
+                                packetConst V
+                                              ≤ (1 + u9 )dE qdeg ν 2 .
+                                      r2
+This follows from the packet mass estimate and the frame-scale equality, not from declaring ν −2
+to be nonnegative and dropping it. The local correlation and head-density equalities package
+the Gram matrix and density at the indicated blocks. These are the substitutions at src/New/
+Filling/Moments.lean:156.
+Open dependency 2.5 (Packet, local correlation and passage to a positive-type estimate). The
+construction uses injectivity of big-cell labels in each packet, the product-of-local-correlations iden-
+tity, head density, the positive-kernel sieve and two limit passages, at Moments.lean:131-182 and
+GlobalSieve.lean:172. The source also uses Fits.exists_translate_finrank_comap_le at
+Moments.lean:301 and its mass-dimension hypothesis. Those inputs are not replaced by Lemma
+2.3. A finer ordinary reconstruction of the amplitude decompositions and their convergence proofs
+remains open here.
+
+                        3. Exchange normalization and nonvanishing
+
+Definition 3.1 (Equal-rank exchange and its intermediate constants). The intermediate
+exchange_of_partners, at src/New/Exchange/EqualRankValue.lean:97, chooses a constant
+Cex and a rapid datum uniformly in a tame character c. It then chooses cc satisfying
+                       Cex kcc k2 = Λc (R − N/2) equalRankThetaRatio(Y, c, z)
+and the theta-integral equality for locally constant partners. This declaration does not assert that
+cc or Cex is nonzero. Its theta measures are the development’s fixed quotient measures, not a new
+Tamagawa-measure convention. The public exchange_theorem adds matching signature, rank and
+weight hypotheses at src/New/Exchange/ExchangeTheorem.lean:16.
+Proposition 3.2 (Index arithmetic and the final exchange constant). If N and the ranks of the
+complementary spaces are A + B and A, B, and A = B + 2e, then A − N/2 = e. After the public
+nonvanishing construction, the normalized scalar satisfies c 6= 0 and
+                                 kck2 = C lValueProd(m. places, ν, e)
+for a uniform real C. The leading exponent is e, not a separate integer R − N/2. This is
+exchange_theorem at src/New/Exchange/ExchangeTheorem.lean:18.
+4                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+Proof. The index statement is checked by Section08.exchange_index. In the source, positivity of
+the L-value product and the nonvanishing equal-rank constant imply that kck2 is nonzero under its
+defining normalization. This proves the exchange denominator Cex and c nonzero before dividing.
+The companion abstraction is Section08.exchange_nonzero_before_division: from Cex X =
+C0 L, L > 0 and C0 6= 0, it obtains Cex 6= 0, X 6= 0 and X = (C0 /Cex )L. Cancellation is not used
+to create that nonvanishing.
+  The final modification of the scalar uses two independently established units of modulus one, one
+coming from the tame-character evaluation and one from the flip phase. They multiply squared
+norms by one, which Section08.exchange_unit_phases checks. No assertion that an arbitrary
+complex unit has modulus one is involved.                                                        
+Remark (Weight and signature arithmetic). For k = N/2 − q, the public source uses
+N = 2q + 2µv and computes k = µv , verified as an ordinary natural-number identity by
+Section08.exchange_weight_identity. Negative-signature counts and the hyperbolic descent’s
+even-rank condition are separate side conditions; they do not follow from the scalar proof.
+Open dependency 3.3 (Equal-rank, top-exchange and plane-descent analysis). The preceding
+argument depends on exists_stdExchange_top, exists_stdExchange_removing_planes and
+exists_equalRankThetaRatio_value, at
+src/New/Exchange/RealPair.lean:56,       src/New/Exchange/EqualRankValue.lean:44 and
+src/New/Exchange/EqualRankValue.lean:160. Their period identities, one-plane constant
+terms, local partner extension and nonzero ratio proofs remain analytical inputs outside this
+local normalization review. We do not identify those with a literature theorem having different
+measures or partner hypotheses.
+
+                             4. One square of lift and descent
+
+Definition 4.1 (The partner sums). At each index i, let Ri be the residue ring of mi . Given the
+two paths from the source, define
+                            Li (x) = `(ui (x)f ),   L0i (y) = `(vi (y)f ),
+where ` is an arbitrary linear functional and f an arbitrary input form. A square law consists of
+left and right determinant equivariance and, whenever Φ, Ψ are partners,
+                                                                                            (SL)
+                                 X                   X
+                                     Ψ(y)L0i (y) = c   Φ(x)Li (x).
+                                  y                 x
+
+The source’s structure also includes the exact left and right domain types and determinant char-
+acters at src/New/Exchange/SquareLawFourier.lean:69, not just scalar multiplication of indi-
+vidual forms.
+Proposition 4.2 (The common scalar and the per-index exchange scalar). Under the four edge-
+family, signature, rank, weight, tameness and character-product hypotheses at src/New/Exchange/
+OneSquare.lean:59, the declaration one_square chooses C and κ before i, then a scalar ci 6= 0
+for each i, with
+                              kci k2 = C lValueProd(mi . places, νi , e),
+such that Definition 4.1 holds at c = κ/ci for every input f and linear functional `. The ci do not
+depend on f or `. Both κ and C are uniform in I.
+Remark (Faithfulness and the cancellation rule). Only ci is asserted nonzero. No nonvanishing of
+κ follows, and κ/ci can be zero when κ = 0. If h is the square-law partner identity at that scalar,
+then
+                                               κ
+                                                  ci = κ
+                                               ci
+by Section08.square_law_cancellation, but this cancels only the already-established ci 6= 0.
+It does not normalize κ away or show κ 6= 0. Nonzero chain volume is supplied separately by
+injectivity declarations, not by this sequential scalar.
+                    SECTION 8: ARITHMETIC AND AUTOMORPHIC COMPONENTS                              5
+
+
+Definition 4.3 (The sequential test periods). After invoking the exchange, the proof chooses a
+common moment order N , a norm coefficient Dj , and approximate the reference rapid datum
+in the designated weighted norm. For each polynomial vector P` and for every pair of forms
+under study, exact integrability statements and a finite quotient-measure bound are selected at
+src/New/Exchange/OneSquare.lean:33. This constructs κ by picking a limit of matching scalar
+multiples of a reference period, not an indexwise independent phase. The two sides of (SL) arise
+after integrating out the two quotient variables, using rapidity and support conditions for each
+summand.
+Open dependency 4.4 (Sequential limits, rapidity and simultaneous equivariance). The proof
+requires the estimation of weighted Fock norms, approximation by polynomial data, convergence of
+reference periods and the closed finite-dimensional span of scalar multiples at src/New/Exchange/
+OneSquare.lean:79. The final partner identification must check all edge-family assumptions and
+both determinant equivariance conditions, and then use exchange_theorem through matched lo-
+cally constant partner data. These analytic steps are not supplied by the scalar cancellation. They
+remain separate from the equal-rank analysis in 3.3.
+Open dependency 4.5 (Independent replay and the other components). No compact Lean 4.35.0
+replay or own-declaration axiom printout was performed for Ribet, energy, exchange or one square.
+The eight elementary companion declarations were checked using installed Lean 4.33.1. This review
+addresses the three subsections of Chapter 8, not the seven residual expansions covered by the next
+section, and does not subsume those later arithmetic and automorphic constructions.
+Remark (Companion checks and references). The companion records eight proof declarations:
+exchange integer rank, nonzero exchange division, Ribet normalizer identity, unit cancellation on
+modules, unit-product factorization, square-ratio cancellation, unit-phase norm preservation and
+weight arithmetic. Each report uses only propext, Classical.choice and Quot.sound.
+  The relevant guide text is at deliver/phase7/paper.pdf, pp. 50 to 63. The normalizer
+evaluation and nonunit calculation is preserved at deliver/phase7/derivations.pdf, bundle
+pages 212 to 213. The energy and exchange reports are historical supporting evidence, not fresh
+verification runs. The local companion contains no proof placeholders and no imports of the
+compact project.
+

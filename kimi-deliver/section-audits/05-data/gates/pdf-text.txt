@@ -1,0 +1,344 @@
+                              SECTION 5: ADMISSIBLE DATA
+            CONSTRUCTION AT SUFFICIENTLY LARGE SCALES
+
+                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+       Abstract. We review the admissible-data constructor at compact commit 72fead1. The two-
+       dimensional rank choices, the separated prime windows, the class-group selection, the Behrend-
+       based place set, the scale inequalities and the density calculation are derived from their named
+       inputs. The analytic prime-window theorem, elementary combinatorial bounds and their coercions
+       are kept separate from the eventual existence statement. No external theorem is upgraded to an
+       independent kernel replay or an ordinary proof it does not supply.
+
+
+
+
+                        1. The record and its numerical hypotheses
+
+Definition 1.1 (Admissible data and places). A term D : Data(P ) has fields logX, logB, logX1 ,
+s, m and r, a finite set thick, two primes g0 , g1 and πG ∈ O(P.K), as stated in src/New/Data/
+AdmissibleData.lean:22. Its scales are x = elogX , x1 = elogX1 and b = elogB . The field norm_piG
+requires πG πG
+             ∗ = g g , with a complex-multiplication conjugation, rather than identifying π with
+                    0 1                                                                    G
+an ideal equivalence class. Here O(P.K) denotes the integers of the chosen quadratic field. The
+bounds gi ∈ [b10 , b11 ] are part of the record.
+   A thick place is a member of thick. The place class is Parameters.placeClass, whose ap-
+plication to finite-place constructions is used at src/New/Data/DataExist.lean:86. The row
+dimension√ is finrankC√rows, defined at src/New/Trace/GoodIdempotent.lean:121; it is not im-
+plied by x ≤ m ≤ 2 x.
+Definition 1.2 (Fixed data and the logarithmic choice). Fix the parameter record P and 0 < ε <
+1/100. For real X tending to infinity, put
+                             y = log X,          a = ε/6,     W = eay = X a .
+Here a > 0 and a < 1/600. The character and level moduli are Q = N0 pd and Mω (s) = Qs+6 ,
+following src/New/Data/Different.lean:39. Also put
+                            As = 3blog3 sc+5 ,       L = 324s,       Zs = As 2s .
+The source identifies Zs with towerDeg and has N1 (s) = N0 Zs at those definitions. We write
+h for classNumber(P.K) in the ideal-class-group application; the notation h here is not the real
+main-height-minus-error expression defined in other sections.
+Lemma 1.3 (Numerical conditions available at all sufficiently large y). For some fixed positive
+integer n, independent of X, all of the following hold with 99Q < na:
+                   1012 y 2 ≤ W,             (8019N0 + 2)10368n y n+1 ≤ W,
+                   y ≥ 2,      W ≥ 2h + 10 , 1012 P.c ≤ ay,
+                                          6                   8019 2n ny ≤ W.
+These inequalities imply W > 1, W i ≤ W j when i ≤ j, and 1012 P.c ≤ log log b.
+
+Proof. Choose n > max(99Q/a, 6), exactly as at src/New/Data/DataExist.lean:52. Exponential
+growth eay /y k → ∞ supplies each polynomial bound with k ∈ {0, 1, 2, n + 1} in the eventual
+registration at lines 53 to 60. The latter’s exponent k = n + 1 supplies the long line on the right
+side of the first display. The other entries are the respective constant multiples of powers of y;
+in particular, k = 1 gives the last line on the right side. Because W > 1, powers preserve order.
+The last scale assertion follows from the definition b = eW and log W = ay. The source’s fixed
+                                                             6
+
+
+constants, including P.c, do not vary with X.                                                    
+  Date: 16 December 2026.
+                                                       1
+2                        LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+Remark (Faithfulness of the numerical window). The equivalence between 0 < ε < 1/100 and
+0 < ε/6 with ε < 1/100 is immediate from positivity. The chosen n remains fixed before the
+eventual X quantifier; there is no asserted explicit numerical value of the threshold inherited from
+the analytic prime-window input. A real-analytic prime-window statement supplies the eventual
+upper bound used below, and the class-number constant supplies an upper bound to first index
+i ≤ h.
+
+                          2. The rank and modulus constructions
+
+Lemma 2.1 (Rank intervals and the tower exponent). Choose integers o, r0 with
+                              2o ≤ ey/2 < 2o+1 ,     3r0 ≤ e5y < 3r0 +1 .
+Set m = 2o+1 , r = 3r0 +1 and s = 22(o + 1). Then
+                 √            √
+                   x ≤ m ≤ 2 x,        x5 ≤ r ≤ 3x5 ,       2s = m22 ,      s ≤ 32y.
+The rank brackets are the fields m_mem and r_mem in src/New/Data/AdmissibleData.lean:27.
+
+Proof. The bracketing lemma used at src/New/Data/DataExist.lean:61 is not a claim that a
+power is unique or the nearest exponential. It provides exactly the two stated inequalities, proving
+the intervals and the definition of the exponents. The identity 2s = m22 follows by substitution
+and repeated squaring: 222(o+1) = (2o+1 )22 . For the final inequality, take logarithms in 2o ≤ ey/2
+to obtain o log 2 ≤ y/2. Using the numerical inequality established by the source for log 2 gives
+o ≤ 3y/4. If y ≥ 2, then
+                               s = 22(o + 1) ≤ 22(3y/4 + 1) ≤ 32y.
+The resulting estimates do not invoke arbitrary real rank brackets; they are consequences of the
+explicitly chosen integer powers.                                                             
+Lemma 2.2 (The two modulus comparisons). In the notation fixed above,
+                                  Q2(s+6) ≤ W n    and 2s ≤ W n .
+Consequently Mω (s)2 = (Q2 )s+6 ≤ W n .
+
+Proof. Using s ≤ 32y, y ≥ 2 and 99Q < na,
+                                 2(s + 6) ≤ 64y + 12 ≤ 70y < 99y.
+Since log Q ≤ Q for Q > 0,
+               log(Q2(s+6) ) = 2(s + 6) log Q ≤ 2(s + 6)Q < 99Qy < nay = n log W.
+This proves the first comparison by taking exponentials. In particular, Mω (s)2 ≤ W n . The
+parameter-specific fact Q > 2 then supplies 2s ≤ Q2(s+6) , because Q2 ≥ 2 and powers are nonde-
+creasing for this base. Combining the two gives 2s ≤ W n . The source’s instantiation is at src/
+New/Data/DataExist.lean:70, and it does not replace the prime-window hypothesis; it makes
+the required modulus exponent admissible there.                                                
+Lemma 2.3 (The intermediate power bracket). Set H = 2k for a suitable natural k. Then
+H n W ≤ 2s < W 2n H n , and H < W .
+
+Proof. The source applies the power-bracketing lemma to 2s /W ≥ 1 and base 2n > 1, at src/New/
+Data/DataExist.lean:66. This supplies the displayed pair. Also H n ≤ 2s /W < 2s ≤ W n , where
+the last inequality is from the modulus comparisons and W > 1. Taking nonnegative n-th roots
+of positive quantities gives H < W .                                                         
+Remark (Faithfulness of the exponent types). The weight W is not b. Putting D.logB = W 6
+gives b = eW and log b = W 6 ; putting D.logX1 = W gives log D.x1 = W . The localization and
+            6
+
+
+normalization proofs need these distinct definitions rather than silently identifying the literal scale
+W with the scale b or with the logarithm log b.
+                                    SECTION 5: ADMISSIBLE DATA                                        3
+
+
+                         3. Two uses of the prime-window theorem
+
+Proposition 3.1 (The analytic prime-window input). For every positive M divisible by 4, even-
+tually in W at infinity, for every k > 1 with M k ≤ W A , and every U ∈ [W, W A ], there
+is a prime p ≡ 1 (mod M k ) such that log p ∈ [U, U + W ]. This is the exact interface of
+exists_prime_modEq_one_log_mem in src/Lib/Analytic/Primes/AuxiliaryPrimes.lean:69.
+Lemma 3.2 (Separated principal-level primes). For each i ≤ h, take Ui = 10W 6 + 2iW . For
+every such i, there is a prime pi satisfying
+                        pi ≡ 1   (mod Mω (s)2 ),      10W 6 ≤ log pi ≤ 11W 6 .
+If i < j, then pi < pj . Hence these primes furnish distinct prime selections for the final data. This
+is the use at src/New/Data/DataExist.lean:75.
+
+Proof. The parameter-range comparison is
+                                 2(i + 1) ≤ 2h + 2 ≤ 2h + 106 ≤ W.
+Multiplying by W > 0 gives 2(i + 1)W ≤ W 2 . Thus
+                        Ui + W ≤ 10W 6 + 2(i + 1)W ≤ 11W 6 ≤ W 7 ≤ W n ,
+where n ≥ 7, W ≥ 11 and W 2 ≤ W 6 are all used. Also Ui ≥ W , so the analytic input applies.
+The congruence is inherited directly. Since 2iW ≥ 0, its logarithm satisfies the displayed bounds.
+  For i < j, the interval endpoints give
+            log pi ≤ Ui + W = 10W 6 + (2i + 1)W < 10W 6 + 2(i + 1)W ≤ Uj ≤ log pj .
+This stronger strict separation shows that pi < pj . No identity is inferred between the primes from
+two distinct window intervals, either on the available class of the interval or on the selected index
+i.                                                                                                 
+Lemma 3.3 (The general prime-window condition). For every U ∈ [100W 6 , 2s ], there is a prime
+p with                                                        √
+                       p ≡ 1 (mod Mω (s)2 ),   log p ∈ [U, U + W 6 ].
+This supplies Data.exists_prime_window, as used at src/New/Data/DataExist.lean:102.
+
+Proof. Because 100W 6 ≥ W , and the modulus comparison gives 2s ≤ W n , each such U belongs
+to [W, W n ]. The analytic input produces a prime in [U, U + W ] with the required congruence.
+                                                                                       √
+It remains to enlarge the interval endpoint. The monotonicity W 2 ≤ W 6 implies W ≤ W 6 by
+applying square roots to both sides, not by√asserting an unsupported equality stronger than the
+source monotonicity. Hence U + W ≤ U + W 6 .                                                 
+Remark (Faithfulness of level primality). The general window condition is needed to select the
+level prime. N_prime proves that N is prime at src/New/Seesaw/IndexTypes.lean:149; this is
+not an independently added numerical premise. Nor should the separated principal-level choices
+be identified automatically with the level chosen by the general window condition.
+
+                           4. Ideal classes and principal products
+
+Lemma 4.1 (A cross-product free of assumptions beyond classes). Let (Ii , Ji ) be ordered pairs in
+a commutative group, with Ii Ji = 1 for every i. If Ii = Ij , then Ii Jj = 1.
+
+Proof. Substitution of the equality of the first members gives Ii Jj = Ij Jj , which is the prescribed
+identity from the pair j.                                                                            
+Remark (Faithfulness of the ideal interpretation). At the ideal level, h + 1 pairs (Ii , Ji ) have each
+Ii Ji principal. Because there are more pairs than ideal classes, two have the same class of first
+ideals. The generator class of the other ideal in each pair has the inverse class to that of the first
+ideal. Consequently, the two classes of second ideals also coincide, and the product of Ii with
+Jj is principal for some i 6= j. The exact Lean statement is exists_mul_principal at src/New/
+4                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+Data/DataExist.lean:41. The companion proves the identical commutative-group implication as
+Section05.cross_principal_of_same_class. In the constructor, the primes are distinct before
+this argument is specialized, and the norm of the principal product produces πG with πG πG
+                                                                                         ∗ =g g .
+                                                                                             0 1
+
+Open dependency 4.2 (Norm of the principal product). To obtain πG from the ideal-group
+argument, one must carry ideals to their norms, with multiplicativity of absolute ideal norm
+and appropriate relation to the CM-conjugate. Those calculations are used in the data
+proof at src/New/Data/DataExist.lean:79 and in the record norm_piG at src/New/Data/
+AdmissibleData.lean:43. The elementary class-group identity alone does not prove that
+functional decomposition of absolute ideal norm.
+Definition 4.3 (Behrend’s non-three-term statement). For a homomorphism ϕ : G → H of
+commutative groups, and c > 0, g ∈ G, and natural numbers n, M, L with L > 0 and (LM )n ≤
+ord(ϕg), exists_three_term_free returns a finite T satisfying:
+     • every σ ∈ T is some cg e ;
+     • M n /(nM 2 ) ≤ #T , as a real inequality;
+     • if 0 < i < j ≤ L, σ, τ, ρ ∈ T and ϕ(τ /σ)j = ϕ(ρ/σ)i , then ϕ(τ /σ) = 1.
+The exact declaration is at src/New/Data/DataExist.lean:20. The T is not characterized merely
+by the cardinality bound. In the constructor, ϕ is determined by place classes, and c corresponds
+to the place of −1, as explicitly applied at src/New/Data/DataExist.lean:86.
+Remark (The finite construction). The proof injects a Behrend sphere with side LM into the
+indicated cyclic coset. The order hypothesis on ϕg prevents wraparound on the mixed-radix
+exponents, so injectivity follows on the indicated image. A two-power relation is converted to
+a sphere relation. The squared-distance identity given by the lattice’s quadratic norm forbids a
+non-inner pair when 0 < i < j. These steps are present in the source proof, with the outer finite
+set taken from exists_large_sphere. We do not identify this explicitly quantified statement
+with a different asymptotic Behrend formulation from a paper with a different sphere-density
+normalization.
+Lemma 4.4 (The Behrend order condition). With M = N0 As and L = 324s, we have
+(LH)n ≤ ord(ϕg) for the place g attached to M + 1. This supplies the hypothesis required by
+exists_three_term_free, not merely a bound on the size of H.
+
+Proof. The source’s place/order construction converts the equality (M + 1)o = 1 modulo 2s+1 to
+2s ≤ (M + 2)o, at src/Lib/General/NumberTheory/QuadFieldSplitting.lean:86. It therefore
+suffices to prove (M + 2)(LH)n ≤ 2s .
+   We have M + 2 ≤ 8019N0 y + 2 ≤ (8019N0 + 2)y, and 324s ≤ 10368y. The supplied exponential
+inequality gives
+                                   (M + 2)Ln H n ≤ W H n ≤ 2s ,
+where the first inequality uses the line with (8019N0 + 2)10368n y n+1 ≤ W and the second uses
+W H n ≤ 2s . Cancelling the positive M + 2 gives the order bound. Also s = 22(o + 1) > 0, which
+ensures L > 0, as required by the Behrend statement.                                         
+Proposition 4.5 (The finite thick-place construction). The Behrend statement supplies T with
+                                               Hn
+                                                    ≤ #T
+                                              nH 2
+as real numbers, together with its specified three-term condition. Each element belongs to the stated
+cyclic coset, so its place class reduces to −1 under the corresponding divisor condition. This is the
+explicit input packaged at src/New/Data/DataExist.lean:92; it is not an assertion that every
+possible subset has the required class condition.
+Remark (Faithfulness). The thick-place order and strict condition are local to the resulting T . The
+cardinality lower bound does not by itself imply that ϕ(τ /σ) = 1 for arbitrary places. The non-
+three-term assertion is separately part of the returned structure. Norms, multipliers and exponents
+are all instantiated with the modulus given above, not guessed from an earlier asymptotic Behrend-
+style argument.
+                                    SECTION 5: ADMISSIBLE DATA                                      5
+
+
+                  5. The five scale fields and the density calculation
+
+Lemma 5.1 (Scale separation). The assignments D.logX = y, D.logB = W 6 , and D.logX1 = W
+give:
+   (1) 1012 P.c ≤ log log b;
+   (2) 100 log log b ≤ log x;
+   (3) 106 log x ≤ log x1 ;
+   (4) 106 log x1 ≤ log b;
+   (5) 6 log log x1 ≤ log log b.
+
+Proof. These are read from the source record at src/New/Data/AdmissibleData.lean:29. They
+imply:
+   (1) From log log b = 6ay, 6ay ≥ 1012 P.c.
+   (2) Since 6a = ε, 100 log log b = 100εy ≤ y = log x.
+   (3) From y ≥ 2 and 1012 y 2 ≤ W , 106 y ≤ W , so 106 log x ≤ log x1 .
+   (4) Since W ≥ 106 , 106 W ≤ W 6 , proving 106 log x1 ≤ log b.
+   (5) Since log D.x1 = W and log W = ay, 6 log log D.x1 = 6ay = log log b, which establishes
+       equality and hence the required inequality.
+No inequality is obtained by selecting the data abstractly; the named numerical assignments make
+each of them explicit.                                                                        
+
+Proposition 5.2 (The density chain). With Zs = towerDeg(s), the construction yields
+                                             Zs
+                                                  ≤ #T.
+                                            log b
+In particular, its denominator is positive and the constructed T is not empty.
+
+Proof. First, the tower-degree definition and power bracket imply
+
+                                      Zs = As 2s ≤ As W 2n H n .                                (D0)
+
+Using As ≤ 8019y and the numerical input with 8019 2n ny ≤ W ,
+
+                                            As n2n ≤ W.                                         (D1)
+
+Also H 2 ≤ W 2 . Define q = H n /(nH 2 ). Because n, H > 0,
+
+                                   As W 2n H n = q(As n2n W H 2 ).                              (D2)
+
+Now the Behrend bound q ≤ #T , together with the nonnegativity of all ordinary factors, gives
+
+                            Zs ≤ q(As n2n W H 2 ) ≤ (#T )W 4 ≤ (#T )W 6 .                       (D3)
+
+The middle step simultaneously uses (D1), H 2 ≤ W 2 , and the finite-set bound. It is not an equality
+between Zs and (#T )W 4 . Finally log b = W 6 > 0, so division by that positive number gives the
+stated density, and positive tower degree excludes an empty finite set.                            
+
+Remark (A model case for the cardinality normalization). For an isolated arithmetic check, take
+As = 1, n = 2, W = 100, H = 2, Z = 20, #T = 1. Then
+                      Hn    1                           1
+                 q=        = ,        qAs n2n W H 2 =     · 1 · 2 · 22 · 100 · 22 = 1600.
+                      nH 2  2                           2
+The comparison is As Z = 20 ≤ 1600 ≤ #T W 4 = 108 ≤ #T W 6 = 1012 . The first relation is an
+inequality, not an asserted equality of 20 and #T W 4 . The companion verifies both this arithmetic
+and its inequality chain; it does not construct an admissible datum by assigning these model values.
+6                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+Proposition 5.3 (Eventual existence of admissible data). Given all the fields verified above, a
+term D : Data(P ) exists with
+                                  D.x = X,         log D.x1 = X ε/6 ,
+                       (106 log X)2 ≤ log D.x1 ,       log(log D.b) = ε log X,
+                                  towerDeg(D.s)
+                                                  ≤ #D.thick.
+                                      log D.b
+This is the formal conclusion exists_data at src/New/Data/DataExist.lean:49. The numerical
+substitution D.logB = W 6 makes log log D.b = ε log X, while D.logX1 = W yields log D.x1 = X ε/6
+by the real-power law.
+Remark (Faithfulness and what is not proved by scale algebra). This theorem supplies an
+eventuality of existence, not a closed-form numerical threshold for the construction. Nor does
+it prove a nonzero row dimension: that separate input is supplied by src/New/Endgame/
+ShortAndEnough.lean:173. Partial monotonicities and logarithmic normalizations do not replace
+positivity of denominator arguments, prime-window witnesses or norm computations.
+
+                                     6. Open dependencies
+
+Open dependency 6.1 (The analytic proof of the prime-window theorem). The ana-
+lytic proof of exists_prime_modEq_one_log_mem is not reconstructed here; it is used only
+through the exact interface quoted above. Its implementation at src/Lib/Analytic/Primes/
+AuxiliaryPrimes.lean:72 remains a required input for the eventual ranges and congruences
+used in the construction.
+Open dependency 6.2 (Primary textbook attribution for the prime windows). Montgomery and
+Vaughan’s Corollary 11.19 has not been compared against that implementation in the primary book
+here. In particular, eventual uniformity with respect to k > 1, modulus powers M k ≤ W A , 4 | M ,
+U ∈ [W, W A ] and log p ∈ [U, U + W ] is not claimed to have been verified by the previewed contents
+page alone.
+Open dependency 6.3 (The elementary sphere and factorization inputs). The proof of
+exists_large_sphere, the quadratic-norm computation, and the absolute ideal-norm factoriza-
+tion are not reconstructed as self-contained proofs here. The local construction and class-group
+identity are checked separately. The remaining non-three-term and norm embodiments of
+the Behrend application must be supplied by exists_three_term_free at src/New/Data/
+DataExist.lean:20 and the subsequent norm calculation at lines 79 to 83.
+Open dependency 6.4 (Filling and row-space nonvanishing). The current statement supplies ad-
+missible data eventually, not a construction of a nonzero row space. The row-dimension condition
+comes from the filling theorem as used at src/New/Endgame/ShortAndEnough.lean:173. Remov-
+ing the analytic prime-window order or coercive density assumptions affects both the cardinalities
+and the ordinary scale inequalities.
+Open dependency 6.5 (Independent replay and library verification). No global Lean 4.35.0
+replay, full lake build, or global axiom printout was performed. This review inspected the
+compact declarations at commit 72fead1 and compiled only its elementary companion under Lean
+4.33.1. The local companion is not a verification of the complete constructor or its formal analytic
+and algebraic dependencies.
+Remark (Companion checks and document map). The expanded constructor analysis occurs at
+deliver/phase7/derivations.pdf, bundle pages 321 to 326. The guided presentation occurs at
+deliver/phase7/paper.pdf, pp. 29 to 34, and deep inputs are listed at bundle page 473. The
+compact source itself is at src/New/Data/DataExist.lean:49; references to other documents are
+documentary, not additional proof authority.
+   The companion checks six declarations: the class-group cross-product, level-modulus divisibil-
+ity, the tower-power identity, logarithm comparison, the density model equality and its ordered
+                                  SECTION 5: ADMISSIBLE DATA                                    7
+
+
+inequalities. Formal source inspection and these checks do not assign an axiom to any unspecified
+geometric object or treat interval endpoints as proof of existence. Every printed axiom report
+contains no more than propext, Classical.choice and Quot.sound.
+

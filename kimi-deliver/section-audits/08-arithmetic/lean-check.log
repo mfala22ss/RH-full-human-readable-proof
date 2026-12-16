@@ -1,0 +1,8 @@
+'Section08.exchange_index' depends on axioms: [propext, Quot.sound]
+'Section08.exchange_nonzero_before_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section08.ribet_normalizer_evaluation' depends on axioms: [propext, Quot.sound]
+'Section08.zero_smul_of_unit_eq_zero' depends on axioms: [propext, Classical.choice]
+'Section08.unit_factor_of_mul' depends on axioms: [propext]
+'Section08.square_law_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section08.exchange_unit_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section08.exchange_weight_identity' depends on axioms: [propext, Quot.sound]

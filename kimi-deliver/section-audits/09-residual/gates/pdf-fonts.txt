@@ -1,0 +1,25 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+XIFZXE+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     43  0
+TRSIER+LMRoman12-Bold                CID Type 0C       Identity-H       yes yes yes     44  0
+ONHTUR+LMRoman9-Regular              CID Type 0C       Identity-H       yes yes yes     45  0
+TEKPKX+LMRomanCaps10-Regular         CID Type 0C       Identity-H       yes yes yes     46  0
+HWYICO+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     47  0
+VFIZPM+CMMI10                        Type 1            Builtin          yes yes no      49  0
+PGYFMK+CMR10                         Type 1            Builtin          yes yes no      50  0
+CVZUXY+CMR8                          Type 1            Builtin          yes yes no      51  0
+YPSQTS+CMR6                          Type 1            Builtin          yes yes no      52  0
+JLMGHG+LMMono10-Regular              CID Type 0C       Identity-H       yes yes yes     53  0
+XHNBOW+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes     54  0
+XMDRZY+MSBM10                        Type 1            Builtin          yes yes no      55  0
+VNJAOS+CMSY10                        Type 1            Builtin          yes yes no      56  0
+NSFXHB+CMMI8                         Type 1            Builtin          yes yes no      57  0
+QDGXYZ+CMMI6                         Type 1            Builtin          yes yes no      58  0
+ZTJOXE+CMEX10                        Type 1            Builtin          yes yes no      59  0
+LSLUGH+LMMono10-Italic               CID Type 0C       Identity-H       yes yes yes     62  0
+ZLMUJM+CMSY8                         Type 1            Builtin          yes yes no      63  0
+EQNKTX+LMRoman9-Italic               CID Type 0C       Identity-H       yes yes yes     64  0
+IJJMGE+LMRoman8-Regular              CID Type 0C       Identity-H       yes yes yes     65  0
+TMHVPV+MSAM10                        Type 1            Builtin          yes yes no      79  0
+BRQPRI+EUFM10                        Type 1            Builtin          yes yes no     103  0
+BOPXHV+CMSS10                        Type 1            Builtin          yes yes no     131  0

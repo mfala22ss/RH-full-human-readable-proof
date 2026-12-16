@@ -1,0 +1,334 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,fvextra}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{opendep}[theorem]{Open dependency}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rowDim}{rowDim}
+\DeclareMathOperator{\finrank}{finrank}
+\DeclareMathOperator{\HeightLe}{HeightLe}
+\DeclareMathOperator{\relLength}{relLength}
+\DeclareMathOperator{\rowBudget}{rowBudget}
+\DeclareMathOperator{\crudeUnit}{crudeUnit}
+\DeclareMathOperator{\SelmerLengthLe}{SelmerLengthLe}
+\DeclareMathOperator{\ScaledCupBounds}{ScaledCupBounds}
+\DeclareMathOperator{\weight}{weight}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{.35em}
+\title[Section 9: Seven residual local expansions]{Section 9: Seven residual local expansions\\
+\large Normalization and named input boundaries}
+\author{Local mathematical review with AI assistance}
+\date{16 December 2026}
+\begin{document}
+\begin{abstract}
+We review the seven subsequent local expansions in their source order: an anticyclotomic twist, sparse thick letters, the Stepanov root argument, compressed Gram determinants, crude auxiliary forms, low jumps and a global fit family. Exact constants, signs and witness quantifiers are compared. Independent companion checks establish finite arithmetic, logarithmic sums, zero-safe cancellation and a one-dimensional determinant model. No behind-the-scenes Galois, automorphic, crystalline or analytic input is thereby proved. One rejected helper propagation attempt is excluded explicitly rather than listed as a successful check.
+\end{abstract}
+\maketitle
+
+\section{A common anticyclotomic twist}
+\begin{definition}[Admissible data, powers and height]
+A term $D:\operatorname{Data}(P)$ has scales $x=e^{\mathrm{logX}}$, $x_1=e^{\mathrm{logX}_1}$ and $b=e^{\mathrm{logB}}$, defined at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L22}{\texttt{src/New/Data/AdmissibleData.lean:22}}. An \emph{admissible data} record supplies those scales and the associated fields. The \emph{row dimension} is $d=\finrank_{\mathbb C}D.\texttt{rows}$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean#L121}{\texttt{src/New/Trace/GoodIdempotent.lean:121}}. The \emph{budget} is $\mathcal B=fa(\log b)^3$, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L143}{\texttt{src/New/Data/AdmissibleData.lean:143}}.
+
+The permitted powers are the members of $D.\texttt{LiftIndex}$, namely $1\le j\le D.m$, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean#L228}{\texttt{src/New/Seesaw/IndexTypes.lean:228}}. A \emph{fit family} is a family of m-fold twists satisfying the coprimality, denominator and ramified-ratio bounds laid out in \texttt{IsFitFamily} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean#L256}{\texttt{src/New/Selmer/FitTwists.lean:256}}. A \emph{height bound} $\HeightLe(c,y)$ means there is a nonzero $H$, a real $\alpha$, and local exponents $e_\ell$ such that
+\[
+\|\sigma H\|\le e^\alpha\quad(\sigma\in\operatorname{Aut}\mathbb C),\qquad
+\|\iota(Hy_\iota)\|\le e^{e_\ell},
+\]
+with $\alpha+\sum_{\ell<M}e_\ell\le c$ for all sufficiently large $M$.\par\smallskip\noindent The interface is at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L21}{\texttt{src/New/Heights/Heights.lean:21}}.
+\end{definition}
+
+\begin{definition}[The twist and Selmer lengths]
+For a prime $\ell$ and a fixed $\ell$-adic isomorphism $\iota$, put
+\[
+c_\ell=\crudeUnit(\ell,D)
+ =v_\ell(D.\texttt{chosenGroupOrder})+(1/2)^\ell
+\]
+as a nonnegative real quantity. The theorem input is a finite collection of Galois representations $R_i$ with row witnesses $\exists tJ,\operatorname{IsRow}(D,t,J,R_i)$. The definition $\SelmerLengthLe$ contains an eventual coefficient-ring quantifier, a scalar inertia witness $\gamma_i$, a unit $y_i-1$, and normalized length at most $(10D.f\,\operatorname{card}(r_i)+1)c_\ell$. The underlying selected rank is coded by the row family, not supplied later by the height comparison.
+\end{definition}
+
+\begin{proposition}[One twist for all rows and permitted powers]\label{prop:twist}
+There is an m-fold twist $\tau$ such that, for every allowed $j$, $\vartheta_j=\tau.\texttt{powTwist}(j)$ has auxiliary valuation sum at most $c_\ell$, and every row has the required $\SelmerLengthLe$ at its chosen exponent $M$. For each ramified Hecke pair $p$ and sign $s$,
+\[
+\left\|\iota\bigl(p.\texttt{ratio}(\vartheta_j,s)^{-1}\bigr)\right\|
+ \le\exp(9c_\ell\log\ell).
+\]
+The same $\tau$ witnesses all $j$, all rows and all signs. This is \texttt{exists\_mFoldTwist\_selmerLengthLe} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TwistForRows.lean#L14}{\texttt{src/New/Selmer/TwistForRows.lean:14}}.
+\end{proposition}
+\begin{remark}[Faithfulness and the loss calculation]
+Write $B_i=10D.f\,\operatorname{card}(r_i)c_\ell$. The input balanced estimate is followed by the separate $+c_\ell$ term, yielding
+\[
+B_i+c_\ell=(10D.f\,\operatorname{card}(r_i)+1)c_\ell.
+\]
+The Hecke estimate instead comes from $8c_\ell+c_\ell=9c_\ell$. With model values $\ell=2,f=3,\operatorname{card}(r_i)=2,c_\ell=5/4$, \texttt{Section09.twist\_loss\_model} verifies $B_i=75$, $B_i+c_\ell=305/4$ and $8c_\ell+c_\ell=45/4$. These are arithmetic illustrations only, not a construction of $D$ or of a twist.
+\end{remark}
+
+\begin{opendep}[The anticyclotomic selection and balanced rows]\label{dep:twist}
+The input used through that adapter is \texttt{exists\_\allowbreak{}anticyclotomic\_\allowbreak{}twist} .\par\noindent Its implementation is at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TwistTheorem.lean#L103}{\texttt{src/New/Selmer/TwistTheorem.lean:103}}. Its balanced-representation, pencil, tied-local-prime and finite-family interpolation arguments have not been independently reconstructed in this review. The wrapper does use one common coefficient ring before applying that input, and it converts avatar powers without assuming nonzero ratios or unit moduli. Those local normalizations are checked, but the deep selection itself remains an input.
+\end{opendep}
+
+\section{Sparse thick letters and the nearest cut}
+\begin{definition}[A thin following block]
+Fix a prime $p$, Kummer chart $k$ and a subset $T$ of its letters. The \emph{thick-letter set} is this arbitrary chosen $T$; the term \emph{thick place} belongs to the admissible data at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L26}{\texttt{src/New/Data/AdmissibleData.lean:26}} and is not identified automatically with $T$. Let
+\[
+C_T(i):=\forall r\in[1,J],\qquad \neg T(F^r i).
+\]
+This is the local cut used by the proof. It concerns the $J$ letters strictly after or before the selected index according to the source's step-back convention, not the current letter alone. The far-window regime supplies the target $\ScaledCupBounds(10000X(J+1))$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Lift/SparseThickLetters.lean#L253}{\texttt{src/New/Lift/SparseThickLetters.lean:253}}.
+\end{definition}
+
+\begin{lemma}[The exponent has enough budget]
+Set $A=(J+1)X>0$. Then
+\[
+51(12A+1)\le10^4A.
+\]
+\end{lemma}
+\begin{proof}
+Indeed $612A+51\le10^4A$, and $51<10^4$, so this is immediate in natural numbers. It is verified directly by \texttt{Section09.sparse\_exponent\_bound}. The covering overhead is therefore smaller than $E=10000A$, which is the output exponent. No extra factor depending on the rank of the coefficient module is introduced.
+\end{proof}
+
+\begin{remark}[The geometric tail and interval floor]
+After writing the sum through $a=J$ separately, $p\ge2$ gives
+\[
+\sum_{a<J}p^a<p^J,\qquad p^J+\sum_{a<J}p^a<2p^J.
+\]
+The companion verifies this as \texttt{Section09.sparse\_geometric\_tail}, using \texttt{Nat.geomSum\_lt}. A separate estimate concerns $\lfloor3b/5\rfloor$ and does not justify approximate denominator arithmetic by cancelling an ordinary integer divisor.
+\end{remark}
+
+\begin{opendep}[Construction of cuts and the cut-window walk]\label{dep:sparse}
+The existence of a nearby thin block and the sign dichotomy use propagation through the no-three-thick-letters hypothesis and \texttt{SidePairing.scaledCupBounds\_of\_cut\_windows} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Lift/SparseThickLetters.lean#L198}{\texttt{src/New/Lift/SparseThickLetters.lean:198}}. The latter entails the no-small-scalar cup walk to which \texttt{scaledCupBounds\_of\_points\_at\_cuts} is used. The exact propagation in the pinned file is at lines 257 to 270. That is not reconstructed here. A separate local helper in \texttt{work/phase7/checks/provenance/sparse-cups/} has two retained failing attempts in this VM record, \texttt{SparseCupsIndexChecks-attempt1.log} and \texttt{SparseCupsIndexChecks-attempt2.log}. We inspected those failures, did not treat them as verification, and do not include that rejected fragment in the companion.
+\end{opendep}
+
+\section{The Stepanov count and the root conclusion}
+\begin{definition}[Weights and roots]
+Assume that $a\ne a'$, $\tau(a)=\tau(a')$, the selected coefficient is not divisible by $w^{l+1}$, every Levi translate has the specified Gauss-filtration bound, and the pairwise root-weight differences lie in $[2/5,8/5]$. With the source's two substitution exponents $e,m$, define
+\[
+E=\weight(e,\alpha),\qquad M=\weight(m,\alpha),\qquad
+q=\#\operatorname{ResidueField}(W).
+\]
+The theorem \texttt{TwistingData.root\_lemma}, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/TwistedHecke/RootLemma.lean#L88}{\texttt{src/New/TwistedHecke/RootLemma.lean:88}}, concludes $\weight(T.\texttt{excessWeight}(i,a,a'),\alpha)\le0$.
+\end{definition}
+
+\begin{remark}[What prevents the zero polynomial]
+The selected nondivisible coefficient is used to prevent $\Phi=0$ in the quotient $R/(w^{l+1})$: if $\Phi$ vanished, the top coefficient of the main substitution would also vanish, contradicting the original hypothesis. Division uses real $q$ or $q^2$, not a ring inverse in $W$ or $R$. The output is obtained after constructing an auxiliary polynomial with enough roots rather than from degree comparison alone.
+\end{remark}
+
+\begin{lemma}[Root-count normalization]
+The natural-number inequality furnished by the count is
+\[
+Eq\le M,
+\qquad\text{and hence}\qquad
+\frac Eq-\frac M{q^2}=\frac{Eq-M}{q^2}\le0.
+\]
+\end{lemma}
+\begin{proof}
+The equality is simple rational-field algebra for $q\ne0$, as checked by \texttt{Section09.root\_\allowbreak{}output\_\allowbreak{}normalization}. The division inequality from $Eq\le M$ then follows by moving $Eq-M$ to the nonpositive numerator. This is checked by \texttt{Section09.root\_\allowbreak{}output\_\allowbreak{}nonpos}. There is no extra $q-1$ denominator.
+\end{proof}
+
+\begin{proposition}[Source status of the counting result]
+For $P_s$ with $5P_s\le q$ and $\Delta_i,\Delta_s\in[2/5,8/5]$,
+\[
+P_s\Delta_i/q\le0.32.
+\]
+This supplies the interval margin $\Delta_s-P_s\Delta_i/q\ge0.08$ in the cross-substitution. The source constructs the polynomial, its finite roots and summability of the mutating Gauss filtrations before counting, and the two projections in the source are not just normalized inequalities independent of that construction.
+\end{proposition}
+\begin{proof}
+Since $P_s\ge5$, the upper weight bound gives $P_s\Delta_i\le(q/5)\cdot1.6=0.32q$. Dividing by positive $q$ proves the displayed rational bound. The related Cauchy estimates and full source statements are implemented in \texttt{Section09.root\_cross\_inequalities}.
+\end{proof}
+
+\begin{opendep}[The substitution, residue-field and minimality inputs]\label{dep:root}
+The remaining proof constructs the two substitutions, updates Gauss filtrations, uses the Frobenius residue map for roots and proves nonvanishing and degree bounds of the auxiliary polynomial. Its essential prior declarations are \texttt{aeval\_sub\_mem\_of\_gaussFiltration} and \texttt{stepanov\_count}, at lines 70 to 81 and 24 to 34 of \texttt{RootLemma.lean}. The relevant \texttt{TwistingData} instances and consumer-specific minimality and filtration premises are not supplied by this numerical check.
+\end{opendep}
+
+\section{Compressed determinants and a lift-volume height}
+\begin{definition}[Lift volumes and their witnesses]
+For a twist $\xi$ and $j$, the single-lift determinant squared is
+\[
+\lambda_j(\xi)=\bigl(\operatorname{normDet}(\operatorname{goodLift}(\xi.pow(j),j))\bigr)^2
+\]
+at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L23}{\texttt{src/New/Rows/RowVolume.lean:23}}. The compressed operator is $C=kP_Lgl\,gl^*|_L$, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean#L26}{\texttt{src/New/Rows/LiftVolumeHeight.lean:26}}, and $\Delta_\vartheta$ denotes its determinant on a lift range. Write $\nu_\vartheta$ for the corresponding full lift volume. The scalar $\gamma_\vartheta$ compares the two descriptions; hook and determinant nonvanishing are separately established, not assumed from signs of $\gamma_\vartheta$.
+\end{definition}
+
+\begin{proposition}[The determinant identity]
+If $L=\operatorname{range}u$ and $B=gl^*|_L$, then, without dividing by any determinant,
+\[
+\operatorname{normDet}(u)^2\det(kB^*B)
+=k^{\dim L}\operatorname{normDet}(gl^*u)^2.
+\]
+This is \texttt{det\_compressedGramOp} at line 35 of \texttt{LiftVolumeHeight.lean}. Consequently the compressed determinant and its lift volume share a scalar comparison rather than an unrelated normalization.
+\end{proposition}
+
+\begin{proposition}[The local norm estimates]
+Separability and the testing predicate for $gl(gl^*z)$ support Auerbach selection and the $p$-adic estimate
+\[
+\|\iota_\ell\det C_\iota\|
+\le\exp\left((\dim L)\,D.r\,\beta_\ell\right).
+\]
+At every automorphism $\sigma$, an eigenvalue argument and tested projection give
+\[
+\|\sigma\det C_1\|\le\exp((2\dim L)D.rD.B_0).
+\]
+The first estimate is used at the twisted lift, the second only at the trivial twist. Those assignments occur at lines 47 to 101 of \texttt{LiftVolumeHeight.lean}. Neither is replaced by the other in the common height witness.
+\end{proposition}
+
+\begin{remark}[Computed Gram model]
+In dimension one, choose $\mathfrak h=2$, $A=A^*=1$, $\gamma_1=2$ and $\gamma_\vartheta=4$. On $\mathbb C$ put $\mathcal U_1(x)=4x$, $\mathcal U_\vartheta(x)=4\sqrt2x$, $gl_1(x)=x/2$, $gl_\vartheta(x)=x/\sqrt2$. Then
+\[
+16\Delta_1=8=2\cdot2^2,\qquad
+32\Delta_\vartheta=32=2\cdot4^2,
+\]
+and
+\[
+\frac{\Delta_\vartheta}{\Delta_1}\left|\frac{\gamma_\vartheta}{\gamma_1}\right|^{-2}
+ =2\Gamma^{-1}=\frac12=\frac{16}{32},
+\]
+where $\Gamma=|\gamma_\vartheta/\gamma_1|^2=4$. The companion checks these concrete equations. No unit-modulus condition is assigned to $\gamma_\vartheta$.
+\end{remark}
+
+\begin{proposition}[Height of the ratio]\label{prop:ratio}
+For a fit family $\theta$ and lift index $j$,
+\[
+\HeightLe\left(D.rowDim\cdot D.k
+ (D.\log B\cdot D.B_0-D.\texttt{dirCost})\right)
+ \left(\iota\mapsto\frac{\lambda_j(1)}{\lambda_j(\theta\iota)}\right).
+\]
+This is \texttt{Data.heightLe\_liftVolume\_ratio} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean#L103}{\texttt{src/New/Rows/LiftVolumeHeight.lean:103}}. Its numerator is critical-row index $1$, not a second twist.
+\end{proposition}
+\begin{remark}[Faithfulness]
+The common nonzero witness $H$ is $\Delta_1$. The $p$-adic product $\Delta_1(\Delta_\vartheta/\Delta_1)$ is $\Delta_\vartheta$, and its prior determinant bound gives the desired local exponents. The inverse Hecke ratio is raised to the common dimension $d$ before being combined with that determinant ratio. Only in a branch where the target lift-volume ratio is nonzero does the final determinant division occur; the zero branch requires no such division.
+\end{remark}
+
+\begin{opendep}[Comparison forms, tested projection and the preceding Hecke height]\label{dep:ratio}
+The remaining inputs are \texttt{exists\_comparison\_forms}, \texttt{heightLe\_inv\_heckeValueProd\_div}, the fit-family denominator hypothesis, Auerbach selection, tested projection and the last scale inequality. Their exact role is recorded in \texttt{LiftVolumeHeight.lean:104-127} and the preceding \texttt{HeckeValueHeight.lean:154-237}. In particular, the determinant estimates alone do not supply these comparison forms or the required inverse-Hecke height. The companion's numerical Gram model establishes no such global inputs.
+\end{opendep}
+
+\section{Crude auxiliary forms and rescaled periods}
+\begin{proposition}[Crude rows span]
+There is a family $c$ of nonzero complex scalars with $\operatorname{CostsSquares}(2m^2)c$ such that the principal-level forms span in the following sense: after scaling by $c_\vartheta/c_1$, the appropriate twisted lifts are integral away from the twist conductors, and the untwisted lifts have pointwise squared norm at most $\exp(x_1^2b^2)$ under every automorphism. This is \texttt{Data.crude\_rows} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean#L191}{\texttt{src/New/Exchange/CrudeRows.lean:191}}.
+\end{proposition}
+\begin{remark}[Faithfulness]
+The spanning statement is for the full principal-level space, not just the later good-row subtype. It uses one common family of nonzero scalars for all twists and a natural denominator $N$ to normalize periods, rather than a sequence of independently normalized scalars. A reciprocal family enters its height calculation, but no assertion of unit modulus follows.
+\end{remark}
+
+\begin{lemma}[Zero-safe square-root cancellation]
+Let $K\ge0$ and $w\le K\sqrt w$. Then $w\le K^2$, including $w=0$.
+\end{lemma}
+\begin{proof}
+The source uses $w/\sqrt w=\sqrt w$ under Lean's real-division convention. This covers $w=0$ without requiring $\sqrt w\ne0$. With $w\ge0$, the given inequality implies $\sqrt w\le K$, and squaring gives $w\le K^2$. This is compiled as \texttt{Section09.crude\_sqrt\_cancellation}.
+\end{proof}
+
+\begin{opendep}[Grid periods, dual pairings and height normalization]\label{dep:crude}
+The initial tidy grid identity, common unit family, endpoint periods, integral dual matrix and short integral basis are used at \texttt{CrudeRows.lean:23-184}. The sharp dual-pairing identities, the route-period comparisons and the final size normalization have not been replayed here. The square-root calculation addresses one ready cancellation inside that construction, not its analytic period bounds or valuation-ring integrality.
+\end{opendep}
+
+\section{Low jumps and a common orthogonal submodule}
+\begin{definition}[Jumps and relative length]
+A jump is a Hodge-Tate weight in the source's filtration. Write $Z_f(L)$ for the crystalline classes of $L$, and $Q_\perp$ for their common \texttt{cupOrthogonal} submodule. The relevant \emph{relative length} is the length of $Z_f(L)/(Z_f(L)\cap Q_\perp)$, not the length of all crystalline cohomology. The formal statement includes $5\le p$, the relevant window-count and no-multiple conditions, and $1\le\eta$ at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Lift/ExponentTheorems.lean#L69}{\texttt{src/New/Lift/ExponentTheorems.lean:69}}.
+\end{definition}
+
+\begin{proposition}[The orthogonal and counting conclusions]
+Under one of the class alternatives that every relevant jump avoids $[-a,0)$, or that every jump in the second jump set belongs to $[-\eta,0]$, all crystalline classes have zero-exponent cup bounds and belong to the orthogonal submodule. Independently, if each embedding has at most $m$ jumps in $[-\eta,\eta]$, then
+\[
+\relLength(Z_f(L),Q_\perp)\le
+  11k.f\left(m(a+1)+(\finrank_O L)(W+1)\right)\ell_O(O/pO).
+\]
+These are the conclusions of \texttt{KummerChart.few\_low\_jumps}. The two estimates use different assumptions: the zero-defect alternative does not absorb the separate low-count claim, and the orthogonal input is present additionally in the latter.
+\end{proposition}
+\begin{remark}[Coefficient normalization]
+At one letter, $(8a+1)n_i+3(W+1)r_i$ is bounded by $11((a+1)n_i+(W+1)r_i)$. Hence predecessor reindexing and the two budgets combine directly into the displayed factor $11k.f$. The companion checks that general natural-number inequality. The $\mathbb Z_p$ to $O$ conversion divides by positive finite residue-field length, with $\rho=\finrank_{\mathbb Z_p}O=d\,\ell_O(O/pO)$, not by a possibly infinite multiplier.
+\end{remark}
+
+\begin{opendep}[The safe-pairing walk and depth operators]\label{dep:low}
+The cokernel-killing lemmas, points obtained from them, Galois depth operators, the relation produced by jump multiplicity and the safe-pairing walk remain deep interfaces. The finite budgets must count every low jump and every total jump separately, and final cancellation requires positive, finite residue length. These sources are \texttt{FewLowJumps.lean}, \texttt{LongGap.lean:161-404} and \texttt{ExponentLattices.lean}; no small numerical example proves the existence of their search points or crystalline cocycles.
+\end{opendep}
+
+\section{Global fit families and two finite-prime totals}
+\begin{definition}[The separated exponent schedules]
+For each prime $\ell$, the good-lift and rank-one denominator arguments share
+\[
+\gamma(\ell)=\rowBudget(D,\ell)\log\ell.
+\]
+The ratio channel instead uses
+\[
+e(\ell)=9\crudeUnit(\ell,D)\log\ell.
+\]
+The good-lift rank is $D.r$, whereas the rank-one channel uses $1$. The common local Selmer exponent is $\lfloor D.r\,\rowBudget(D,\ell)\rfloor_{+}+1$, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean#L37}{\texttt{src/New/Selmer/FitTwistsExist.lean:37}}. Its explicit successor is required by the denominator interface.
+\end{definition}
+
+\begin{proposition}[The fit existence theorem]\label{prop:fit}
+For every $D$ one may choose $\theta:\operatorname{PrimePadicIso}\to D.\texttt{MFoldTwist}$ for which
+\[
+\sum_{\ell\in T}\gamma(\ell)\le D.B_0,\qquad
+\sum_{\ell\in T}e(\ell)\le D.x^{999}\qquad(T\text{ finite}).
+\]
+The same $\theta$ supplies coprimality, both denominator bounds and the ramified-ratio height. This is \texttt{exists\_isFitFamily} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean#L24}{\texttt{src/New/Selmer/FitTwistsExist.lean:24}}.
+\end{proposition}
+
+\begin{lemma}[The valuation and geometric inputs]\label{lem:fit-sums}
+For any finite prime set $T$ and natural $a$,
+\[
+\sum_{\ell\in T}v_\ell(a)\log\ell\le\log^+a,
+\qquad
+\sum_{\ell\in T}2^{-\ell}\log\ell\le2.
+\]
+The first estimate also covers each selected odd-class integer and group order; the second needs no further size condition on $T$.
+\end{lemma}
+\begin{proof}
+The factorization expansion of $\log a$, after enlarging $T$ to include the support of $a$ and omitting no required prime summand, proves the first inequality. It is proved by \texttt{Section09.fit\_valuation\_log\_bound}. For the second, $\log\ell\le\ell$ and enlargement to the nonnegative summable series $\sum_{\ell\ge0}\ell 2^{-\ell}=2$ suffice, checked by \texttt{Section09.fit\_geometric\_log\_bound}.
+\end{proof}
+
+\begin{definition}[Remaining integers in the denominator expansion]
+Let $\mathsf M_D$ denote \texttt{chosenGroupOrder}. Let $X_D$ be the integer chosen by \texttt{exists\_length\_shaOdd\_le}, which is nonzero. Define $\Pi_D$ by the product of integers in the natural-number interval $\operatorname{Ioc}(b_1-30h_2^3,b_1+30h_2^3)$, and
+\[
+\Lambda_D=(2b_1)!\,\Pi_D^{h_2^3}.
+\]
+The interval uses truncated subtraction in $\mathbb N$, not integer subtraction; a smaller starting point therefore does not introduce a spurious zero factor. It is bounded by at most $60h_2^3$ terms.
+\end{definition}
+
+\begin{proposition}[The exact denominator and ratio expansions]
+The finite row-budget sum is
+\[
+\begin{aligned}
+\mathcal R_T={}&h_2^{27}\left(
+ \sum_{\ell\in T}v_\ell(\mathsf M_D)\log\ell
+ +\sum_{\ell\in T}2^{-\ell}\log\ell
+ +\sum_{\ell\in T}v_\ell(X_D)\log\ell\right)\\
+ &+4\cdot10^6\,D.f\,\frac{D.m}{D.k}
+ \left(D.b_1\sum_{\ell\in T}v_\ell(D.\texttt{gProd})\log\ell
+ +\sum_{\ell\in T}v_\ell(\Lambda_D)\log\ell\right).
+\end{aligned}
+\]
+The algebra distributing the two internal valuation sums is checked by \texttt{Section09.rowBudget\_\allowbreak{}sum\_\allowbreak{}expansion}. The ratio estimate is instead
+\[
+\sum_{\ell\in T}9\crudeUnit(\ell,D)\log\ell
+=9\left(\sum_{\ell\in T}v_\ell(\mathsf M_D)\log\ell
+ +\sum_{\ell\in T}2^{-\ell}\log\ell\right)
+\le9(\log^+\mathsf M_D+2).
+\]
+These formulas are distinct from any approximation of $D.B_0$ by the ratio exponent.
+\end{proposition}
+\begin{remark}[Faithfulness]
+The class-number step uses $[D.E:\mathbb Q]=2D.f$ and $|\operatorname{disc}D.E|=D.\texttt{rootDisc}^{2D.f}$. The common odd-class integer is used both in its class-number estimate and in the odd-class denominator analysis. The last inequalities are two scale-monomial comparisons by $D.B_0/2$ and by $D.x^{999}$, rather than removing them by ordinary positivity arguments.
+\end{remark}
+
+\begin{opendep}[Rows, odd classes and the final denominator arguments]\label{dep:fit}
+The input rows come from \texttt{exists\_row\_for\_all\_twists} and \texttt{exists\_hasRow\_auxPair}; the common twist is Proposition \ref{prop:twist}; the odd-class nonzero integer comes from \texttt{exists\_length\_shaOdd\_le}. The selected product labels, finite occurring eigensystem, rank-one weight windows, label rigidity and common modulation by $M_\ell$ are needed. Finally \texttt{denominatorLe\_rowBudget} is a deep Selmer and valuation argument, not a consequence of the budget sums. Exactly which rank is in which channel must be preserved: $D.r$ for good lifts and $1$ for rank one.
+\end{opendep}
+
+\begin{opendep}[Independent replay and the two scale comparisons]\label{dep:replay}
+The instanced logarithmic bounds packets in \texttt{Magnitudes.lean:63-193}, the final odd/loss half-budget comparisons, and a full compact Lean 4.35.0 replay are not replayed here. In particular, the companion's proofs of Lemma \ref{lem:fit-sums} and the row-budget expansion do not establish the two final scale inequalities or the existence of $D$. Every newly presented axiom report uses only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\end{opendep}
+
+\begin{remark}[Companion coverage and documentary map]
+The companion has twelve proof declarations. They cover the twist normalization, sparse exponent, geometric tail, root output and cross inequalities, low-jump coefficient, zero-safe cancellation, two finite-prime inputs, the row-budget expansion and the one-dimensional Gram model. Its theorem list is deliberately limited to what compiled.
+
+The relevant source sections in \texttt{deliver/phase7/paper.pdf} begin at pages 67, 77, 85, 94, 105, 114 and 127. Those primary guide pages and the supporting expanded reports were read against the fixed compact sources. They remain self-review, not independent referee approval. No global task invocation was made, and no tools required for the compact Lean 4.35 build were installed.
+\end{remark}
+\end{document}

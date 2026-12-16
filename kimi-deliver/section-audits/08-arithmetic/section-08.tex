@@ -1,0 +1,227 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,fvextra}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{opendep}[theorem]{Open dependency}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\addVal}{addVal}
+\DeclareMathOperator{\fittingIdeal}{fittingIdeal}
+\DeclareMathOperator{\constantCoeff}{constantCoeff}
+\DeclareMathOperator{\length}{length}
+\DeclareMathOperator{\IsRibetElement}{IsRibetElement}
+\DeclareMathOperator{\Card}{card}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{.35em}
+\title[Section 8: Arithmetic and automorphic components]{Section 8: Arithmetic and automorphic components\\
+\large Ribet normalizers, packet normalization and one square}
+\author{Local mathematical review with AI assistance}
+\date{16 December 2026}
+\begin{document}
+\begin{abstract}
+This review isolates three precise mechanisms: the scalar normalizer and nonunit argument in the first-order Ribet construction, the packet and correlation normalizations feeding Theorem B, and the exchange and sequential constants in one square. We expand the scalar identity, cancellation and index arithmetic checked by the companion. The Fitting-ideal, analytic-exchange, Poincar\'e-energy and Galois-module inputs remain explicit dependencies rather than being subsumed by those local checks. In particular, the sequential square scalar is not asserted nonzero.
+\end{abstract}
+\maketitle
+
+\section{The first-order Ribet construction}
+\begin{definition}[The normalizer and its scalar relation]
+Let $O$ be a discrete valuation ring, $G$ a finite group and $\xi:G\to O^\times$ a character. Fix $\gamma_\pi,a\in G$, a scalar $y=y_\pi$, $p_0,C\in O$ and a finitely supported coefficient family $n:G\to\mathbb N$. The normalizer is
+\[
+\omega=[\gamma_\pi a]-y[a]+p_0C\sum_g n_g[g],
+\]
+at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetCramer.lean#L79}{\texttt{src/\allowbreak{}New/\allowbreak{}Selmer/\allowbreak{}RibetCramer.lean:79}}.
+Assume $\xi(\gamma_\pi a)=\xi(a)$, and set
+\[
+r=\sum_g n_g(\xi(g)-1).
+\]
+The coboundary relation is recorded by a linear form $\Psi$ with $\Psi(z(g))=(\xi(g)-1)m$. Under the full module construction, an application of this $\Psi$ to $\omega$ therefore gives
+\[
+\Psi(\omega)=\bigl((\xi(a)-1)(1-y)+p_0Cr\bigr)m.\tag{N}
+\]
+The two summands combine as $(1-y)(\xi(a)-1)m$, so there is no sign change on that term. This evaluation occurs at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetFirstOrder.lean#L178}{\texttt{src/\allowbreak{}New/\allowbreak{}Selmer/\allowbreak{}RibetFirstOrder.lean:178}}. Here $C=(\xi(a)-1)w$ is obtained from the character-difference divisibility relation in the source, rather than freely chosen.
+\end{definition}
+
+\begin{lemma}[The scalar contradiction behind nonvanishing of a torsion term]\label{lem:ribet-contradiction}
+With the above notation, $(y-1-p_0wr)$ cannot be a unit. The subsequent local-ring argument also forces $p_0wr$ to be a nonunit, so $y-1$ must be a nonunit.
+\end{lemma}
+\begin{proof}
+The module relation $(\xi(g)-1)\Psi(\omega)=0$ gives, after substituting (N),
+\[
+(\xi(a)-1)(1-y)(\xi(g)-1)m
++p_0Cr(\xi(g)-1)m=0.
+\]
+By commutativity and $C=(\xi(a)-1)w$, this is equivalent to
+\[
+(y-1-p_0wr)(\xi(a)-1)(\xi(g)-1)m=0.\tag{T}
+\]
+Indeed, this signed equality is exactly \texttt{Section08.ribet\_normalizer\_evaluation} in the companion. If $y-1-p_0wr$ were a unit, cancellation in (T) would yield $(\xi(a)-1)(\xi(g)-1)m=0$, contrary to the required nonzero torsion input. The companion uses the same module cancellation as the compact source, rather than an inverse on the whole coefficient ring.
+
+Moreover, if $p_0wr$ were a unit, then factoring the product would make $p_0$ a unit. But $b_0<\addVal(p_0)$ implies that $p_0$ is a nonunit. Thus $p_0wr$ is a nonunit. In the local ring, nonunits are closed under addition, so
+\[
+y-1=(y-1-p_0wr)+p_0wr
+\]
+is a nonunit. The companion verifies cancellation and unit-product factoring separately as \texttt{Section08.zero\_smul\_of\_unit\_eq\_zero} and \texttt{Section08.unit\_factor\_of\_mul}. The conclusion contradicts the source premise $\operatorname{IsUnit}(y_\pi-1)$ exactly where the channel hypothesis requires that contradiction.
+\end{proof}
+
+\begin{remark}[The role of the calculation]
+The condition $(\xi(a)-1)(\xi(g)-1)m\ne0$ is an explicit channel hypothesis in the construction. It is not inferred from block nondegeneracy, from $\xi$ being nontrivial or from a determinant being nonzero. Likewise, the term $p_0$ is not cancelled silently in the module relation.
+\end{remark}
+
+\begin{proposition}[The global first-order output]\label{prop:ribet-output}
+Use the exact block, trace-ideal, polynomial, character-tie, cocycle-length and channel hypotheses at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetFirstOrder.lean#L91}{\texttt{src/\allowbreak{}New/\allowbreak{}Selmer/\allowbreak{}RibetFirstOrder.lean:91}}. Under them, there is $c$ satisfying the source's $\IsRibetElement$ output and the quantitative bound
+\[
+\addVal(c)\le b_0+
+  \sum_e\left(b_e+t\left(\sum_v\addVal(o_v(1))
+    +2\#s\,\addVal(C)\right)\right)
+  +(\Card J+1)\addVal(C).
+\]
+This is \texttt{ribet\_first\_order}. Here $t$ is the positive number of character channels including the trivial one, $J$ is the polynomial variable set and $o_v$ is each tied auxiliary polynomial. The other terms retain their meanings in the displayed hypotheses rather than being replaced with an undefined universal constant.
+\end{proposition}
+\begin{remark}[Faithfulness]
+The conclusion is an existence of a coefficient with the exact top-monomial and vanishing conditions packaged by $\IsRibetElement$. No assertion is made here that the Ribet construction supplies the global Selmer theory. The normalizer calculation closes a specific scalar-torsion step under all the preceding hypotheses.
+\end{remark}
+
+\begin{opendep}[Fitting ideals and the determinant construction]\label{dep:fitting}
+The conclusion requires \texttt{exists\_mem\_fittingIdeal\_block}, which exhibits some $G$ with
+\[
+G\prod_{j\in I}X_j\in\fittingIdeal(N),\qquad
+\addVal(\constantCoeff G)\le b+(\#I+\#s)\addVal(C),
+\]
+under the source's $\operatorname{HasTriangleCost}$ premise at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetFirstOrder.lean#L30}{\texttt{src/\allowbreak{}New/\allowbreak{}Selmer/\allowbreak{}RibetFirstOrder.lean:30}}. It also requires the characteristic-polynomial and Cramer determinant expansions at lines 114 to 245. The coefficient collection, block-triangular determinant and fitting-ideal arguments are used through these exact declarations. They are not all reconstructed as ordinary proofs in this section or verified by the scalar companion.
+\end{opendep}
+
+\begin{opendep}[Character ties and channel-length inputs]\label{dep:channels}
+The theorem assumes full row generation, $\operatorname{IsUnit}(y_\pi-1)$, fixed-character conditions at the tied auxiliary primes, trace ideals, character-difference divisibility, cocycle-length bounds and the channelwise triangular-length bounds. Their module-theoretic and Galois-theoretic constructions are not supplied here. In particular, $\xi(\gamma_\pi a)=\xi(a)$ and the nonzero torsion input in Lemma \ref{lem:ribet-contradiction} are permissions under those hypotheses, not general identities for arbitrary characters.
+\end{opendep}
+
+\section{Packet and correlation normalization behind Theorem B}
+\begin{definition}[Energy and the filling spread parameter]
+A spread family of maps is one for which some translate has preimage dimension at most $((1+\phi)/2+\eta)$ times the domain dimension for each target subspace, as at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L90}{\texttt{src/\allowbreak{}New/\allowbreak{}Heights/\allowbreak{}OneDeterminant.lean:90}}. For the Poincare filling maps, $\eta=b^{-2}$ and the domain is the full column space, not its ramified subtype. This is used at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean#L22}{\texttt{src/\allowbreak{}New/\allowbreak{}Filling/\allowbreak{}FillingTheorem.lean:22}}. The second-moment constant is therefore part of the almost-spanning conclusion, not a decorative normalization.
+\end{definition}
+
+\begin{proposition}[The folded main-term estimate]
+With $\texttt{mainEnergy}$ written as $d_E$, the source has
+\[
+\operatorname{energy}(\operatorname{fixingSet}SgD)
+\le(1-b^{-4})(1+9b^{-4})d_E\,b^{-6k\#Sg}.
+\]
+This is \texttt{Filling.energy\_fixingSet\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L105}{\texttt{src/\allowbreak{}New/\allowbreak{}Filling/\allowbreak{}Moments.lean:105}}. Its link and off-diagonal contributions feed the positive-type estimate before the mass-dimension statistic used to obtain spread. This is a bound for a particular filling model, not a general claim that any second moment gives a spread.
+\end{proposition}
+
+\begin{lemma}[The numerical normalization for the folded comparison]\label{lem:energy-arithmetic}
+Let $u=b^{-1}$, $d\in\mathbb N$ and $m\le f$. Set $y=u^{6km}$. For $0<u\le10^{-3}$,
+\[
+(1+u^6)^2(1+u^9)^2+u^{10}(1+u^6)(1+u^9)\le1+u^4,
+\qquad u^{6kf+10}\le u^{10}y.
+\]
+\end{lemma}
+\begin{proof}
+Expanding the first inequality and factoring $u^4$ leaves a coefficient sum of $19$ and exponents at least $2$. It is bounded by $19u^2<1$ at the stated range. For the second assertion,
+\[
+6kf+10=6km+(6k(f-m)+10),
+\]
+so $0<u\le1$ reduces the additional factor to $u^{10}$ or a smaller power. The exact polynomial and exponent checks were compiled independently in the Section 6 companion as \texttt{Section06.small\_sieve\_polynomial} and \texttt{Section06.tail\_power\_absorption}; no replay of an analytic proof is inferred from them.
+\end{proof}
+
+\begin{definition}[Packet and correlation expressions]
+Write $r$ for the archimedean normalization, $V$ for the volume factor, $\nu$ for $\texttt{unipCovolume}$ and $q_{\deg}$ for $\texttt{besselDegree}$ in the energy calculation. Then the source has
+\[
+\frac{\texttt{packetConst}\,V}{r^2}
+\le(1+u^9)d_Eq_{\deg}\nu^2.
+\]
+This follows from the packet mass estimate and the frame-scale equality, not from declaring $\nu^{-2}$ to be nonnegative and dropping it. The local correlation and head-density equalities package the Gram matrix and density at the indicated blocks. These are the substitutions at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L156}{\texttt{src/\allowbreak{}New/\allowbreak{}Filling/\allowbreak{}Moments.lean:156}}.
+\end{definition}
+
+\begin{opendep}[Packet, local correlation and passage to a positive-type estimate]\label{dep:energy}
+The construction uses injectivity of big-cell labels in each packet, the product-of-local-correlations identity, head density, the positive-kernel sieve and two limit passages, at \texttt{Moments.lean:131-182} and \texttt{GlobalSieve.lean:172}. The source also uses \texttt{Fits.exists\_translate\_finrank\_comap\_le} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L301}{Moments.lean:301} and its mass-dimension hypothesis. Those inputs are not replaced by Lemma \ref{lem:energy-arithmetic}. A finer ordinary reconstruction of the amplitude decompositions and their convergence proofs remains open here.
+\end{opendep}
+
+\section{Exchange normalization and nonvanishing}
+\begin{definition}[Equal-rank exchange and its intermediate constants]
+The intermediate \texttt{exchange\_of\_partners}, at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/EqualRankValue.lean#L97}{\texttt{src/\allowbreak{}New/\allowbreak{}Exchange/\allowbreak{}EqualRankValue.lean:97}}, chooses a constant $C_{\mathrm{ex}}$ and a rapid datum uniformly in a tame character $\mathfrak c$. It then chooses $c_{\mathfrak c}$ satisfying
+\[
+C_{\mathrm{ex}}\|c_{\mathfrak c}\|^2
+=\Lambda_{\mathfrak c}(R-N/2)\,\operatorname{equalRankThetaRatio}(Y,\mathfrak c,z)
+\]
+and the theta-integral equality for locally constant partners. This declaration does not assert that $c_{\mathfrak c}$ or $C_{\mathrm{ex}}$ is nonzero. Its theta measures are the development's fixed quotient measures, not a new Tamagawa-measure convention. The public \texttt{exchange\_theorem} adds matching signature, rank and weight hypotheses at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ExchangeTheorem.lean#L16}{\texttt{src/\allowbreak{}New/\allowbreak{}Exchange/\allowbreak{}ExchangeTheorem.lean:16}}.
+\end{definition}
+
+\begin{proposition}[Index arithmetic and the final exchange constant]
+If $N$ and the ranks of the complementary spaces are $A+B$ and $A,B$, and $A=B+2e$, then $A-N/2=e$. After the public nonvanishing construction, the normalized scalar satisfies $c\ne0$ and
+\[
+\|c\|^2=C\,\operatorname{lValueProd}(\mathfrak m.\operatorname{places},\nu,e)
+\]
+for a uniform real $C$. The leading exponent is $e$, not a separate integer $R-N/2$. This is \texttt{exchange\_theorem} at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ExchangeTheorem.lean#L18}{\texttt{src/\allowbreak{}New/\allowbreak{}Exchange/\allowbreak{}ExchangeTheorem.lean:18}}.
+\end{proposition}
+\begin{proof}
+The index statement is checked by \texttt{Section08.exchange\_index}. In the source, positivity of the $L$-value product and the nonvanishing equal-rank constant imply that $\|c\|^2$ is nonzero under its defining normalization. This proves the exchange denominator $C_{\mathrm{ex}}$ and $c$ nonzero before dividing. The companion abstraction is \texttt{Section08.exchange\_nonzero\_before\_division}: from $C_{\mathrm{ex}}X=C_0L$, $L>0$ and $C_0\ne0$, it obtains $C_{\mathrm{ex}}\ne0$, $X\ne0$ and $X=(C_0/C_{\mathrm{ex}})L$. Cancellation is not used to create that nonvanishing.
+
+The final modification of the scalar uses two independently established units of modulus one, one coming from the tame-character evaluation and one from the flip phase. They multiply squared norms by one, which \texttt{Section08.exchange\_unit\_phases} checks. No assertion that an arbitrary complex unit has modulus one is involved.
+\end{proof}
+
+\begin{remark}[Weight and signature arithmetic]
+For $k=N/2-q$, the public source uses $N=2q+2\mu_v$ and computes $k=\mu_v$, verified as an ordinary natural-number identity by \texttt{Section08.exchange\_weight\_identity}. Negative-signature counts and the hyperbolic descent's even-rank condition are separate side conditions; they do not follow from the scalar proof.
+\end{remark}
+
+\begin{opendep}[Equal-rank, top-exchange and plane-descent analysis]\label{dep:exchange}
+The preceding argument depends on \texttt{exists\_stdExchange\_top}, \texttt{exists\_stdExchange\_removing\_planes} and \texttt{exists\_equalRankThetaRatio\_value}, at \\
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/RealPair.lean#L56}{\texttt{src/New/Exchange/RealPair.lean:56}},
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/EqualRankValue.lean#L44}{\texttt{src/New/Exchange/EqualRankValue.lean:44}} and
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/EqualRankValue.lean#L160}{\texttt{src/New/Exchange/EqualRankValue.lean:160}}. Their period identities, one-plane constant terms, local partner extension and nonzero ratio proofs remain analytical inputs outside this local normalization review. We do not identify those with a literature theorem having different measures or partner hypotheses.
+\end{opendep}
+
+\section{One square of lift and descent}
+\begin{definition}[The partner sums]\label{def:square-law}
+At each index $i$, let $R_i$ be the residue ring of $\mathfrak m_i$. Given the two paths from the source, define
+\[
+L_i(x)=\ell(u_i(x)f),\qquad L'_i(y)=\ell(v_i(y)f),
+\]
+where $\ell$ is an arbitrary linear functional and $f$ an arbitrary input form. A \emph{square law} consists of left and right determinant equivariance and, whenever $\Phi,\Psi$ are partners,
+\[
+\sum_y\Psi(y)L'_i(y)
+ =c\,\sum_x\Phi(x)L_i(x).\tag{SL}
+\]
+The source's structure also includes the exact left and right domain types and determinant characters at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/SquareLawFourier.lean#L69}{\texttt{src/\allowbreak{}New/\allowbreak{}Exchange/\allowbreak{}SquareLawFourier.lean:69}}, not just scalar multiplication of individual forms.
+\end{definition}
+
+\begin{proposition}[The common scalar and the per-index exchange scalar]\label{prop:one-square}
+Under the four edge-family, signature, rank, weight, tameness and character-product hypotheses at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/OneSquare.lean#L59}{\texttt{src/\allowbreak{}New/\allowbreak{}Exchange/\allowbreak{}OneSquare.lean:59}}, the declaration $\texttt{one\_square}$ chooses $C$ and $\kappa$ before $i$, then a scalar $c_i\ne0$ for each $i$, with
+\[
+\|c_i\|^2=C\,\operatorname{lValueProd}(\mathfrak m_i.\operatorname{places},\nu_i,e),
+\]
+such that Definition \ref{def:square-law} holds at $c=\kappa/c_i$ for every input $f$ and linear functional $\ell$. The $c_i$ do not depend on $f$ or $\ell$. Both $\kappa$ and $C$ are uniform in $I$.
+\end{proposition}
+\begin{remark}[Faithfulness and the cancellation rule]
+Only $c_i$ is asserted nonzero. No nonvanishing of $\kappa$ follows, and $\kappa/c_i$ can be zero when $\kappa=0$. If $h$ is the square-law partner identity at that scalar, then
+\[
+\frac{\kappa}{c_i}\,c_i=\kappa
+\]
+by \texttt{Section08.square\_law\_cancellation}, but this cancels only the already-established $c_i\ne0$. It does not normalize $\kappa$ away or show $\kappa\ne0$. Nonzero chain volume is supplied separately by injectivity declarations, not by this sequential scalar.
+\end{remark}
+
+\begin{definition}[The sequential test periods]
+After invoking the exchange, the proof chooses a common moment order $N$, a norm coefficient $D_j$, and approximate the reference rapid datum in the designated weighted norm. For each polynomial vector $P_\ell$ and for every pair of forms under study, exact integrability statements and a finite quotient-measure bound are selected at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/OneSquare.lean#L33}{\texttt{src/\allowbreak{}New/\allowbreak{}Exchange/\allowbreak{}OneSquare.lean:33}}. This constructs $\kappa$ by picking a limit of matching scalar multiples of a reference period, not an indexwise independent phase. The two sides of (SL) arise after integrating out the two quotient variables, using rapidity and support conditions for each summand.
+\end{definition}
+
+\begin{opendep}[Sequential limits, rapidity and simultaneous equivariance]\label{dep:sequential}
+The proof requires the estimation of weighted Fock norms, approximation by polynomial data, convergence of reference periods and the closed finite-dimensional span of scalar multiples at \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/OneSquare.lean#L79}{\texttt{src/\allowbreak{}New/\allowbreak{}Exchange/\allowbreak{}OneSquare.lean:79}}. The final partner identification must check all edge-family assumptions and both determinant equivariance conditions, and then use \texttt{exchange\_theorem} through matched locally constant partner data. These analytic steps are not supplied by the scalar cancellation. They remain separate from the equal-rank analysis in \ref{dep:exchange}.
+\end{opendep}
+
+\begin{opendep}[Independent replay and the other components]\label{dep:replay}
+No compact Lean 4.35.0 replay or own-declaration axiom printout was performed for Ribet, energy, exchange or one square. The eight elementary companion declarations were checked using installed Lean 4.33.1. This review addresses the three subsections of Chapter 8, not the seven residual expansions covered by the next section, and does not subsume those later arithmetic and automorphic constructions.
+\end{opendep}
+
+\begin{remark}[Companion checks and references]
+The companion records eight proof declarations: exchange integer rank, nonzero exchange division, Ribet normalizer identity, unit cancellation on modules, unit-product factorization, square-ratio cancellation, unit-phase norm preservation and weight arithmetic. Each report uses only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The relevant guide text is at \texttt{deliver/phase7/paper.pdf}, pp. 50 to 63. The normalizer evaluation and nonunit calculation is preserved at \texttt{deliver/phase7/derivations.pdf}, bundle pages 212 to 213. The energy and exchange reports are historical supporting evidence, not fresh verification runs. The local companion contains no proof placeholders and no imports of the compact project.
+\end{remark}
+\end{document}

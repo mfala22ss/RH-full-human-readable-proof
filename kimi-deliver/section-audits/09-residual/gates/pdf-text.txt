@@ -1,0 +1,352 @@
+               SECTION 9: SEVEN RESIDUAL LOCAL EXPANSIONS
+           NORMALIZATION AND NAMED INPUT BOUNDARIES
+
+                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+       Abstract. We review the seven subsequent local expansions in their source order: an anticy-
+       clotomic twist, sparse thick letters, the Stepanov root argument, compressed Gram determinants,
+       crude auxiliary forms, low jumps and a global fit family. Exact constants, signs and witness quan-
+       tifiers are compared. Independent companion checks establish finite arithmetic, logarithmic sums,
+       zero-safe cancellation and a one-dimensional determinant model. No behind-the-scenes Galois,
+       automorphic, crystalline or analytic input is thereby proved. One rejected helper propagation
+       attempt is excluded explicitly rather than listed as a successful check.
+
+
+
+
+                               1. A common anticyclotomic twist
+
+Definition 1.1 (Admissible data, powers and height). A term D : Data(P ) has scales x = elogX ,
+x1 = elogX1 and b = elogB , defined at src/New/Data/AdmissibleData.lean:22. An admis-
+sible data record supplies those scales and the associated fields. The row dimension is d =
+finrankC D.rows at src/New/Trace/GoodIdempotent.lean:121. The budget is B = f a(log b)3 ,
+at src/New/Data/AdmissibleData.lean:143.
+   The permitted powers are the members of D.LiftIndex, namely 1 ≤ j ≤ D.m, at
+src/New/Seesaw/IndexTypes.lean:228.          A fit family is a family of m-fold twists satis-
+fying the coprimality, denominator and ramified-ratio bounds laid out in IsFitFamily at
+src/New/Selmer/FitTwists.lean:256. A height bound HeightLe(c, y) means there is a nonzero
+H, a real α, and local exponents e` such that
+                            kσHk ≤ eα       (σ ∈ Aut C),         kι(Hyι )k ≤ ee` ,
+with α +    `<M e` ≤ c for all sufficiently large M .
+           P
+
+The interface is at src/New/Heights/Heights.lean:21.
+Definition 1.2 (The twist and Selmer lengths). For a prime ` and a fixed `-adic isomorphism ι,
+put
+                     c` = crudeUnit(`, D) = v` (D.chosenGroupOrder) + (1/2)`
+as a nonnegative real quantity. The theorem input is a finite collection of Galois representations
+Ri with row witnesses ∃tJ, IsRow(D, t, J, Ri ). The definition SelmerLengthLe contains an eventual
+coefficient-ring quantifier, a scalar inertia witness γi , a unit yi − 1, and normalized length at most
+(10D.f card(ri ) + 1)c` . The underlying selected rank is coded by the row family, not supplied later
+by the height comparison.
+Proposition 1.3 (One twist for all rows and permitted powers). There is an m-fold twist τ such
+that, for every allowed j, ϑj = τ.powTwist(j) has auxiliary valuation sum at most c` , and every
+row has the required SelmerLengthLe at its chosen exponent M . For each ramified Hecke pair p
+and sign s,
+                               ι p.ratio(ϑj , s)−1 ≤ exp(9c` log `).
+                                                  
+
+The same τ witnesses all j, all rows and all signs. This is exists_mFoldTwist_selmerLengthLe
+at src/New/Selmer/TwistForRows.lean:14.
+Remark (Faithfulness and the loss calculation). Write Bi = 10D.f card(ri )c` . The input balanced
+estimate is followed by the separate +c` term, yielding
+                                    Bi + c` = (10D.f card(ri ) + 1)c` .
+  Date: 16 December 2026.
+                                                       1
+2                        LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+The Hecke estimate instead comes from 8c` + c` = 9c` . With model values ` = 2, f = 3, card(ri ) =
+2, c` = 5/4, Section09.twist_loss_model verifies Bi = 75, Bi + c` = 305/4 and 8c` + c` = 45/4.
+These are arithmetic illustrations only, not a construction of D or of a twist.
+Open dependency 1.4 (The anticyclotomic selection and balanced rows). The input used
+through that adapter is exists_anticyclotomic_twist .
+Its implementation is at src/New/Selmer/TwistTheorem.lean:103. Its balanced-representation,
+pencil, tied-local-prime and finite-family interpolation arguments have not been independently
+reconstructed in this review. The wrapper does use one common coefficient ring before applying
+that input, and it converts avatar powers without assuming nonzero ratios or unit moduli. Those
+local normalizations are checked, but the deep selection itself remains an input.
+
+                        2. Sparse thick letters and the nearest cut
+
+Definition 2.1 (A thin following block). Fix a prime p, Kummer chart k and a subset T of its
+letters. The thick-letter set is this arbitrary chosen T ; the term thick place belongs to the admissible
+data at src/New/Data/AdmissibleData.lean:26 and is not identified automatically with T . Let
+                                  CT (i) := ∀r ∈ [1, J],         ¬T (F r i).
+This is the local cut used by the proof. It concerns the J letters strictly after or before
+the selected index according to the source’s step-back convention, not the current letter
+alone.   The far-window regime supplies the target ScaledCupBounds(10000X(J + 1)) at
+src/New/Lift/SparseThickLetters.lean:253.
+Lemma 2.2 (The exponent has enough budget). Set A = (J + 1)X > 0. Then
+                                         51(12A + 1) ≤ 104 A.
+
+Proof. Indeed 612A + 51 ≤ 104 A, and 51 < 104 , so this is immediate in natural numbers. It
+is verified directly by Section09.sparse_exponent_bound. The covering overhead is therefore
+smaller than E = 10000A, which is the output exponent. No extra factor depending on the rank
+of the coefficient module is introduced.                                                   
+Remark (The geometric tail and interval floor). After writing the sum through a = J separately,
+p ≥ 2 gives
+                             X                      X
+                                 pa < pJ ,     pJ +     pa < 2pJ .
+                                 a<J                       a<J
+The companion verifies this as Section09.sparse_geometric_tail, using Nat.geomSum_lt. A
+separate estimate concerns b3b/5c and does not justify approximate denominator arithmetic by
+cancelling an ordinary integer divisor.
+Open dependency 2.3 (Construction of cuts and the cut-window walk). The exis-
+tence of a nearby thin block and the sign dichotomy use propagation through the
+no-three-thick-letters hypothesis and SidePairing.scaledCupBounds_of_cut_windows at
+src/New/Lift/SparseThickLetters.lean:198.          The latter entails the no-small-scalar cup
+walk to which scaledCupBounds_of_points_at_cuts is used. The exact propagation in the
+pinned file is at lines 257 to 270. That is not reconstructed here. A separate local helper in
+work/phase7/checks/provenance/sparse-cups/ has two retained failing attempts in this VM
+record, SparseCupsIndexChecks-attempt1.log and SparseCupsIndexChecks-attempt2.log.
+We inspected those failures, did not treat them as verification, and do not include that rejected
+fragment in the companion.
+
+                     3. The Stepanov count and the root conclusion
+
+Definition 3.1 (Weights and roots). Assume that a 6= a0 , τ (a) = τ (a0 ), the selected coefficient
+is not divisible by wl+1 , every Levi translate has the specified Gauss-filtration bound, and the
+                          SECTION 9: SEVEN RESIDUAL LOCAL EXPANSIONS                               3
+
+
+pairwise root-weight differences lie in [2/5, 8/5]. With the source’s two substitution exponents
+e, m, define
+             E = weight(e, α),      M = weight(m, α),        q = # ResidueField(W ).
+The theorem TwistingData.root_lemma, at src/New/TwistedHecke/RootLemma.lean:88, con-
+cludes weight(T.excessWeight(i, a, a0 ), α) ≤ 0.
+Remark (What prevents the zero polynomial). The selected nondivisible coefficient is used to
+prevent Φ = 0 in the quotient R/(wl+1 ): if Φ vanished, the top coefficient of the main substitution
+would also vanish, contradicting the original hypothesis. Division uses real q or q 2 , not a ring
+inverse in W or R. The output is obtained after constructing an auxiliary polynomial with enough
+roots rather than from degree comparison alone.
+Lemma 3.2 (Root-count normalization). The natural-number inequality furnished by the count is
+                                             E M        Eq − M
+                  Eq ≤ M,      and hence        − 2 =             ≤ 0.
+                                              q    q       q2
+Proof. The equality is simple rational-field algebra for q 6= 0, as checked by Section09.root_
+output_normalization. The division inequality from Eq ≤ M then follows by moving Eq − M
+to the nonpositive numerator. This is checked by Section09.root_output_nonpos. There is no
+extra q − 1 denominator.                                                                     
+Proposition 3.3 (Source status of the counting result). For Ps with 5Ps ≤ q and ∆i , ∆s ∈
+[2/5, 8/5],
+                                            Ps ∆i /q ≤ 0.32.
+This supplies the interval margin ∆s − Ps ∆i /q ≥ 0.08 in the cross-substitution. The source
+constructs the polynomial, its finite roots and summability of the mutating Gauss filtrations before
+counting, and the two projections in the source are not just normalized inequalities independent of
+that construction.
+
+Proof. Since Ps ≥ 5, the upper weight bound gives Ps ∆i ≤ (q/5) · 1.6 = 0.32q. Dividing by positive
+q proves the displayed rational bound. The related Cauchy estimates and full source statements
+are implemented in Section09.root_cross_inequalities.                                            
+Open dependency 3.4 (The substitution, residue-field and minimality inputs). The remaining
+proof constructs the two substitutions, updates Gauss filtrations, uses the Frobenius residue map
+for roots and proves nonvanishing and degree bounds of the auxiliary polynomial. Its essential
+prior declarations are aeval_sub_mem_of_gaussFiltration and stepanov_count, at lines 70 to
+81 and 24 to 34 of RootLemma.lean. The relevant TwistingData instances and consumer-specific
+minimality and filtration premises are not supplied by this numerical check.
+
+                 4. Compressed determinants and a lift-volume height
+
+Definition 4.1 (Lift volumes and their witnesses). For a twist ξ and j, the single-lift determinant
+squared is
+                                                                    2
+                          λj (ξ) = normDet(goodLift(ξ.pow(j), j))
+at src/New/Rows/RowVolume.lean:23. The compressed operator is C = kPL gl gl∗ |L , at
+src/New/Rows/LiftVolumeHeight.lean:26, and ∆ϑ denotes its determinant on a lift range.
+Write νϑ for the corresponding full lift volume. The scalar γϑ compares the two descriptions;
+hook and determinant nonvanishing are separately established, not assumed from signs of γϑ .
+Proposition 4.2 (The determinant identity). If L = range u and B = gl∗ |L , then, without dividing
+by any determinant,
+                        normDet(u)2 det(kB ∗ B) = k dim L normDet(gl∗ u)2 .
+This is det_compressedGramOp at line 35 of LiftVolumeHeight.lean. Consequently the com-
+pressed determinant and its lift volume share a scalar comparison rather than an unrelated nor-
+malization.
+4                        LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+Proposition 4.3 (The local norm estimates). Separability and the testing predicate for gl(gl∗ z)
+support Auerbach selection and the p-adic estimate
+                                 kι` det Cι k ≤ exp ((dim L) D.r β` ) .
+At every automorphism σ, an eigenvalue argument and tested projection give
+                               kσ det C1 k ≤ exp((2 dim L)D.rD.B0 ).
+The first estimate is used at the twisted lift, the second only at the trivial twist. Those assignments
+occur at lines 47 to 101 of LiftVolumeHeight.lean. Neither is replaced by the other in the
+common height witness.
+Remark (Computed Gram model). In dimension
+                                        √         one, choose h = 2, A√= A∗ = 1, γ1 = 2 and
+γϑ = 4. On C put U1 (x) = 4x, Uϑ (x) = 4 2x, gl1 (x) = x/2, glϑ (x) = x/ 2. Then
+                             16∆1 = 8 = 2 · 22 ,      32∆ϑ = 32 = 2 · 42 ,
+and
+                                   ∆ϑ γϑ −2         1 16
+                                            = 2Γ−1 = = ,
+                                   ∆1 γ1            2 32
+where Γ = |γϑ /γ1 |2 = 4. The companion checks these concrete equations. No unit-modulus
+condition is assigned to γϑ .
+Proposition 4.4 (Height of the ratio). For a fit family θ and lift index j,
+                                                                                   
+                                                                            λj (1)
+          HeightLe (D.rowDim · D.k(D. log B · D.B0 − D.dirCost)) ι 7→                 .
+                                                                            λj (θι)
+This is Data.heightLe_liftVolume_ratio at src/New/Rows/LiftVolumeHeight.lean:103. Its
+numerator is critical-row index 1, not a second twist.
+Remark (Faithfulness). The common nonzero witness H is ∆1 . The p-adic product ∆1 (∆ϑ /∆1 ) is
+∆ϑ , and its prior determinant bound gives the desired local exponents. The inverse Hecke ratio is
+raised to the common dimension d before being combined with that determinant ratio. Only in a
+branch where the target lift-volume ratio is nonzero does the final determinant division occur; the
+zero branch requires no such division.
+Open dependency 4.5 (Comparison forms, tested projection and the preceding Hecke height).
+The remaining inputs are exists_comparison_forms, heightLe_inv_heckeValueProd_div, the
+fit-family denominator hypothesis, Auerbach selection, tested projection and the last scale in-
+equality. Their exact role is recorded in LiftVolumeHeight.lean:104-127 and the preceding
+HeckeValueHeight.lean:154-237. In particular, the determinant estimates alone do not supply
+these comparison forms or the required inverse-Hecke height. The companion’s numerical Gram
+model establishes no such global inputs.
+
+                      5. Crude auxiliary forms and rescaled periods
+
+Proposition 5.1 (Crude rows span). There is a family c of nonzero complex scalars with
+CostsSquares(2m2 )c such that the principal-level forms span in the following sense: after scaling
+by cϑ /c1 , the appropriate twisted lifts are integral away from the twist conductors, and the
+untwisted lifts have pointwise squared norm at most exp(x21 b2 ) under every automorphism. This
+is Data.crude_rows at src/New/Exchange/CrudeRows.lean:191.
+Remark (Faithfulness). The spanning statement is for the full principal-level space, not just the
+later good-row subtype. It uses one common family of nonzero scalars for all twists and a natural
+denominator N to normalize periods, rather than a sequence of independently normalized scalars.
+A reciprocal family enters its height calculation, but no assertion of unit modulus follows.
+                                                                              √
+Lemma 5.2 (Zero-safe square-root cancellation). Let K ≥ 0 and w ≤ K w. Then w ≤ K 2 ,
+including w = 0.
+                             SECTION 9: SEVEN RESIDUAL LOCAL EXPANSIONS                              5
+
+                           √      √
+Proof. The source√uses w/ w = w under Lean’s real-division convention.
+                                                                  √      This covers w = 0
+without requiring w 6= 0. With w ≥ 0, the given inequality implies w ≤ K, and squaring gives
+w ≤ K 2 . This is compiled as Section09.crude_sqrt_cancellation.                          
+Open dependency 5.3 (Grid periods, dual pairings and height normalization). The initial tidy
+grid identity, common unit family, endpoint periods, integral dual matrix and short integral basis
+are used at CrudeRows.lean:23-184. The sharp dual-pairing identities, the route-period com-
+parisons and the final size normalization have not been replayed here. The square-root calcula-
+tion addresses one ready cancellation inside that construction, not its analytic period bounds or
+valuation-ring integrality.
+
+                   6. Low jumps and a common orthogonal submodule
+
+Definition 6.1 (Jumps and relative length). A jump is a Hodge-Tate weight in the source’s
+filtration. Write Zf (L) for the crystalline classes of L, and Q⊥ for their common cupOrthogonal
+submodule. The relevant relative length is the length of Zf (L)/(Zf (L) ∩ Q⊥ ), not the length of
+all crystalline cohomology. The formal statement includes 5 ≤ p, the relevant window-count and
+no-multiple conditions, and 1 ≤ η at src/New/Lift/ExponentTheorems.lean:69.
+Proposition 6.2 (The orthogonal and counting conclusions). Under one of the class alternatives
+that every relevant jump avoids [−a, 0), or that every jump in the second jump set belongs to [−η, 0],
+all crystalline classes have zero-exponent cup bounds and belong to the orthogonal submodule.
+Independently, if each embedding has at most m jumps in [−η, η], then
+           relLength(Zf (L), Q⊥ ) ≤ 11k.f (m(a + 1) + (finrankO L)(W + 1)) `O (O/pO).
+These are the conclusions of KummerChart.few_low_jumps. The two estimates use different as-
+sumptions: the zero-defect alternative does not absorb the separate low-count claim, and the or-
+thogonal input is present additionally in the latter.
+Remark (Coefficient normalization). At one letter, (8a + 1)ni + 3(W + 1)ri is bounded by 11((a +
+1)ni + (W + 1)ri ). Hence predecessor reindexing and the two budgets combine directly into the
+displayed factor 11k.f . The companion checks that general natural-number inequality. The Zp to
+O conversion divides by positive finite residue-field length, with ρ = finrankZp O = d `O (O/pO),
+not by a possibly infinite multiplier.
+Open dependency 6.3 (The safe-pairing walk and depth operators). The cokernel-killing lem-
+mas, points obtained from them, Galois depth operators, the relation produced by jump multi-
+plicity and the safe-pairing walk remain deep interfaces. The finite budgets must count every low
+jump and every total jump separately, and final cancellation requires positive, finite residue length.
+These sources are FewLowJumps.lean, LongGap.lean:161-404 and ExponentLattices.lean; no
+small numerical example proves the existence of their search points or crystalline cocycles.
+
+                    7. Global fit families and two finite-prime totals
+
+Definition 7.1 (The separated exponent schedules). For each prime `, the good-lift and rank-one
+denominator arguments share
+                                    γ(`) = rowBudget(D, `) log `.
+The ratio channel instead uses
+                                    e(`) = 9 crudeUnit(`, D) log `.
+The good-lift rank is D.r, whereas the rank-one channel uses 1. The common local Selmer expo-
+nent is bD.r rowBudget(D, `)c+ + 1, at src/New/Selmer/FitTwistsExist.lean:37. Its explicit
+successor is required by the denominator interface.
+Proposition 7.2 (The fit existence theorem). For every D one may choose θ : PrimePadicIso →
+D.MFoldTwist for which
+                                                             (T finite).
+                   X                     X
+                       γ(`) ≤ D.B0 ,         e(`) ≤ D.x999
+                       `∈T                    `∈T
+6                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+The same θ supplies coprimality, both denominator bounds and the ramified-ratio height. This is
+exists_isFitFamily at src/New/Selmer/FitTwistsExist.lean:24.
+Lemma 7.3 (The valuation and geometric inputs). For any finite prime set T and natural a,
+                      X                          X
+                          v` (a) log ` ≤ log+ a,     2−` log ` ≤ 2.
+                          `∈T                              `∈T
+The first estimate also covers each selected odd-class integer and group order; the second needs no
+further size condition on T .
+
+Proof. The factorization expansion of log a, after enlarging T to include the support
+of a and omitting no required prime summand, proves the first inequality.       It is
+proved by Section09.fit_valuation_log_bound. PFor the second, log ` ≤ ` and en-
+largement to the nonnegative summable series        `≥0 `2
+                                                          −` = 2 suffice, checked by
+Section09.fit_geometric_log_bound.                                                 
+Definition 7.4 (Remaining integers in the denominator expansion). Let MD denote
+chosenGroupOrder.             Let XD be the integer chosen by exists_length_shaOdd_le,
+which is nonzero. Define ΠD by the product of integers in the natural-number interval
+Ioc(b1 − 30h32 , b1 + 30h32 ), and
+                                                          h3
+                                         ΛD = (2b1 )! ΠD2 .
+The interval uses truncated subtraction in N, not integer subtraction; a smaller starting point
+therefore does not introduce a spurious zero factor. It is bounded by at most 60h32 terms.
+Proposition 7.5 (The exact denominator and ratio expansions). The finite row-budget sum is
+                                                                     !
+                    X                    X           X
+                 27                         −`
+          RT = h2       v` (MD ) log ` +   2 log ` +   v` (XD ) log `
+                        `∈T               `∈T                  `∈T
+                                                                                             !
+                                 D.m          X                            X
+                   + 4 · 106 D.f       D.b1         v` (D.gProd) log ` +         v` (ΛD ) log ` .
+                                 D.k
+                                              `∈T                          `∈T
+The algebra distributing the two internal valuation sums is checked by Section09.rowBudget_
+sum_expansion. The ratio estimate is instead
+                                                                    !
+       X                              X                    X
+                                                              −`
+          9 crudeUnit(`, D) log ` = 9     v` (MD ) log ` +   2 log ` ≤ 9(log+ MD + 2).
+       `∈T                             `∈T                       `∈T
+These formulas are distinct from any approximation of D.B0 by the ratio exponent.
+Remark (Faithfulness). The class-number step uses [D.E : Q] = 2D.f and | disc D.E| =
+D.rootDisc2D.f . The common odd-class integer is used both in its class-number estimate and in
+the odd-class denominator analysis. The last inequalities are two scale-monomial comparisons by
+D.B0 /2 and by D.x999 , rather than removing them by ordinary positivity arguments.
+Open dependency 7.6 (Rows, odd classes and the final denominator arguments). The input
+rows come from exists_row_for_all_twists and exists_hasRow_auxPair; the common twist
+is Proposition 1.3; the odd-class nonzero integer comes from exists_length_shaOdd_le. The
+selected product labels, finite occurring eigensystem, rank-one weight windows, label rigidity and
+common modulation by M` are needed. Finally denominatorLe_rowBudget is a deep Selmer and
+valuation argument, not a consequence of the budget sums. Exactly which rank is in which channel
+must be preserved: D.r for good lifts and 1 for rank one.
+Open dependency 7.7 (Independent replay and the two scale comparisons). The instanced loga-
+rithmic bounds packets in Magnitudes.lean:63-193, the final odd/loss half-budget comparisons,
+and a full compact Lean 4.35.0 replay are not replayed here. In particular, the companion’s proofs
+of Lemma 7.3 and the row-budget expansion do not establish the two final scale inequalities or the
+existence of D. Every newly presented axiom report uses only propext, Classical.choice and
+Quot.sound.
+                         SECTION 9: SEVEN RESIDUAL LOCAL EXPANSIONS                               7
+
+
+Remark (Companion coverage and documentary map). The companion has twelve proof declara-
+tions. They cover the twist normalization, sparse exponent, geometric tail, root output and cross
+inequalities, low-jump coefficient, zero-safe cancellation, two finite-prime inputs, the row-budget
+expansion and the one-dimensional Gram model. Its theorem list is deliberately limited to what
+compiled.
+   The relevant source sections in deliver/phase7/paper.pdf begin at pages 67, 77, 85, 94, 105,
+114 and 127. Those primary guide pages and the supporting expanded reports were read against
+the fixed compact sources. They remain self-review, not independent referee approval. No global
+task invocation was made, and no tools required for the compact Lean 4.35 build were installed.
+

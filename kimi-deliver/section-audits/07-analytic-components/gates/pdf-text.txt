@@ -1,0 +1,436 @@
+                     SECTION 7: TWO ANALYTIC COMPONENTS
+           ONE-SIDED TRANSFORMS AND QUADRATIC TWISTS
+
+                        LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+       Abstract. We expand the corrected-measure argument in ‘IsPolar.landau‘ and the Gaussian-
+       smoothed selection of a quadratic twist. The initial interval is treated separately in the positivity
+       proof, and the endpoint residue argument includes the real and imaginary parts explicitly. The
+       smoothed Jacobi mean-square is separated into square and nonsquare pairs. Finally, the bad-prime
+       count is obtained from a positive lower bound rather than from an informal appeal to zero density.
+       The primary comparison with Montgomery and Vaughan’s Lemma 15.1 remains open, as does an
+       independent replay of the compact project.
+
+
+
+
+         1. Polar data, the corrected measure and the positive transform
+
+Definition 1.1 (Polar data). Let E : R → R and r : C → C. Say that E is polar with residue
+function r when it satisfies IsPolar(E, r) at src/Lib/Analytic/Landau/PolarLandau.lean:34.
+This requires measurability of E and a meromorphic Φ with a real C such that
+                                                   Z ∞
+               |E(v)| ≤ Cev (v ≥ 0),        Φ(s) =     E(v)e(1−s)v dv (Re s > 2).
+                                                              0
+Also (s − 1)Φ(s) is analytic on {Re s ≥ 1} and, whenever Re ρ > 0,
+                                           lim (z − ρ)Φ(z) = r(ρ).
+                                           z→ρ
+                                           z6=ρ
+The last condition is a punctured limit. In particular, the source does not merely assume slow
+growth of E, and the possible residues are not required to be real at nonreal arguments.
+Definition 1.2 (The entire L-function). For a Dirichlet character χ of modulus M , the entire
+           e χ) is L(s, χ) if χ 6= 1, and the analytic continuation of (s − 1)L(s, χ) if χ = 1. This
+L-function L(s,
+is entireL at src/Lib/General/NumberTheory/QuadField.lean:31. It is not identified with the
+ordinary principal function at its pole.
+Definition 1.3 (Corrected density). Let β > 0, and suppose E(v) ≤ e(β−1)v eventually, say for
+v ≥ Y . Define
+                                                                       K
+           K = max(1, |C|e2Y ),   Q(v) = Keβv − E(v)ev ,       Ψ(s) =      − Φ(s).
+                                                                      s−β
+The measure µ on (0, ∞) has nonnegative density Q(v)+ , so its moment-generating transform is
+                                          Z ∞
+                                   G(s) =      e−sv dµ(v).
+                                                      0
+Let S = {t ∈ R : e−t• ∈ L1 (µ)} be the real integrability set, and put N = S c ∪ {β}. These
+are the source’s µ, S, Ψ and its lower-bounded exceptional set at src/Lib/Analytic/Landau/
+PolarLandau.lean:91.
+Lemma 1.4 (Global nonnegativity of the correction). For every v > 0, Q(v) ≥ 0. The nonnegative
+coercion in the measure is therefore equal to Q(v).
+
+Proof. If v ≥ Y , the assumed bound and K ≥ 1 give
+                                    E(v)ev ≤ e(β−1)v ev = eβv ≤ Keβv .
+The companion calls this elementary comparison Section07.corrected_density_large.
+  Date: 16 December 2026.
+                                                          1
+2                        LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+    If instead 0 ≤ v ≤ Y , then the growth assumption on E supplies
+                           E(v)ev ≤ |E(v)ev | ≤ |C|(ev )2 ≤ |C|(eY )2 ≤ K.
+Since βv ≥ 0 and K ≥ 1, we have K ≤ Keβv . The relevant input is |C|(eY )2 ≤ K, which the
+companion verifies in Section07.corrected_density_initial. Combining the two cases proves
+the assertion. The endpoint residue-sign hypothesis is not used in either interval.    
+Lemma 1.5 (Positive transform on the far right). If Re s > 2 and Re s > β, then Re s ∈ S and
+                                                      K
+                                     G(s) = Ψ(s) =       − Φ(s).
+                                                     s−β
+Moreover, whenever Re ρ > β,
+                                       lim (z − ρ)Ψ(z) = −r(ρ).
+                                      z→ρ
+                                      z6=ρ
+
+Proof. On the support of µ, Lemma 1.4 removes the positive-part coercion and gives
+                                e−sv Q(v) = Ke(β−s)v − E(v)e(1−s)v .
+Both terms are integrable: the first decreases with rate β − Re s < 0; the second can be bounded
+by Ce(2−Re s)v . Subtracting them and integrating gives
+                                Z ∞
+                                                          K
+                             K      e(β−s)v dv − Φ(s) =       − Φ(s).
+                                 0                      s−β
+The sign and integrability argument occurs at src/Lib/Analytic/Landau/PolarLandau.lean:94.
+It is not an extrapolation from the convergence of a Dirichlet series.
+    For the last assertion, expand
+                                                 z−ρ
+                               (z − ρ)Ψ(z) = K       − (z − ρ)Φ(z).
+                                                 z−β
+Since ρ 6= β and Re ρ > 0, the first term tends to 0 and the second to r(ρ). The punctured-limit
+implementation is at lines 105 to 106 of that file.                                           
+
+                      2. The endpoint and the Taylor contradiction
+
+Proposition 2.1 (Endpoint analyticity of the corrected transform). Define a = sup N . Then
+β ≤ a ≤ β + 2, and Ψ agrees with G locally on {Re s > a}, with agreement at every point where
+both are analytic. If a = β and Re ρ > β, then r(ρ) = 0.
+
+Proof. If t > β + 2, then t 6= β and Lemma 1.5 gives t ∈ S. Hence β + 2 bounds N above. Because
+β ∈ N , the least upper bound exists and lies in the stated interval. Also every t > a belongs to S,
+so (a, ∞) is in its interior.
+   Analyticity of the moment-generating transform on that half-plane, the meromorphic identity
+theorem and the equality of Lemma 1.5 on Re s > β + 2 propagate the local identity Ψ = G
+to Re s > a. This is the connected-half-plane argument at src/Lib/Analytic/Landau/
+PolarLandau.lean:107. At an analytic point, agreement on a punctured neighborhood upgrades
+to agreement on a full analytic neighborhood.
+   If a = β, analyticity of G at ρ gives (z − ρ)G(z) → 0. Comparing this with the residue formula
+of Lemma 1.5 through the local identity gives −r(ρ) = 0.                                       
+Lemma 2.2 (Removing a real endpoint pole). Suppose a > β, and assume Re r(x) ≥ 0 for every
+real x > β. Then r(a) = 0, and there is ε > 0 for which (z − a)Ψ(z) is analytic in the disk B(a, ε).
+
+Proof. Approach a from the right through real x > a. Proposition 2.1 eventually gives a neigh-
+borhood on which Ψ agrees with the moment-generating transform. For real x values, Ψ(x) ≥ 0
+by the nonnegativity of µ, so (x − a)Ψ(x) ≥ 0. The residue-limit formula at a therefore gives
+Re(−r(a)) ≥ 0, while the explicit reality of that limit gives Im r(a) = 0. The standing residue
+condition supplies Re r(a) ≥ 0. Combining the two real-part inequalities with the imaginary-part
+                             SECTION 7: TWO ANALYTIC COMPONENTS                                   3
+
+
+condition yields r(a) = 0; Section07.real_residue_zero_of_both_signs checks this logical re-
+duction.
+  Consequently (z − a)Ψ(z) has zero punctured limit. Meromorphicity, together with its defining
+value zero at a, turns that limit into analytic continuation on a disk. This is the precise role of
+the residue-sign hypothesis at lines 118 to 123 of the source. It does not establish Lemma 1.4. 
+Proposition 2.3 (Elimination of the endpoint case a > β). Under the conditions of Lemma 2.2,
+choose z ∈ (a, a + ε/2) where Ψ = G locally. Then one can choose σ ∈/ S with β < σ ≤ a and
+0 < z − σ < ε/2. The Taylor series of Ψ at z summates at σ, which contradicts nonintegrability
+of e−σv against µ. Hence a > β is impossible.
+
+Proof. Put b = max(β, z − ε/2) < a. The least-upper-bound property gives σ ∈ N with b < σ ≤ a.
+Since σ > β, it belongs to N \ {β}, hence σ ∈/ S. The disk geometry follows from |z − a| < ε/2
+and b < σ.
+   Lemma 2.2 shows that (w − a)Ψ(w) is analytic in B(z, ε/2) and a 6= z. The Taylor helper
+at src/Lib/Analytic/Landau/PolarLandau.lean:78 therefore gives summability at σ, which is
+also in that disk.
+  Differentiation under the integral is valid at z, because z > a lies in the interior of S. Its
+moments give                                Z     ∞
+                                 Ψ(k) (z) =           (−v)k e−zv dµ(v).
+                                              0
+With δ = z − σ > 0, the signs multiply as
+                                     (σ − z)k (−v)k = (δv)k ,
+checked in Section07.taylor_coefficient_signs. Hence the k-th Taylor term is the nonnega-
+tive integral                          Z ∞
+                                            (δv)k −zv
+                                                 e     dµ(v).
+                                        0     k!
+Tonelli’s theorem for these nonnegative terms gives
+                 X Z ∞ (δv)k                  Z ∞                  Z ∞
+                                 −zv
+                               e     dµ(v) =      e (δ−z)v
+                                                           dµ(v) =     e−σv dµ(v).
+                       0    k!                 0                    0
+                 k≥0
+
+Taylor summability makes the left side finite, while σ ∈/ S makes the right side infinite. In the
+formal source the comparison is carried out with extended nonnegative integrals, so the convention
+assigning zero to a nonintegrable Bochner integral cannot weaken the contradiction. This is the
+calculation at lines 124 to 136.                                                                 
+Theorem 2.4 (One-sided Landau criterion for residues). If E is polar with residue r, β > 0,
+Re r(x) ≥ 0 for all real x > β, and eventually E(v) ≤ e(β−1)v , then r(ρ) = 0 whenever Re ρ > β.
+This is IsPolar.landau at src/Lib/Analytic/Landau/PolarLandau.lean:88.
+
+Proof. Proposition 2.3 forces a = β. Proposition 2.1 then gives the desired conclusion at every
+Re ρ > β. The sign used in the proof is an upper bound on E, not nonnegativity of E itself.  
+Open dependency 2.5 (Primary comparison with Lemma 15.1). The source comment attributes
+this form of the criterion to Montgomery and Vaughan’s Multiplicative Number Theory I, 2007,
+Lemma 15.1, and also names Widder, The Laplace Transform, 1941, II Theorem 5b. The retained
+publisher preview supplies contents and metadata, not the primary statement. Thus this review
+verifies the source reduction internally but does not claim a hypothesis-for-hypothesis match with
+either literature reference. An exact statement, sign convention and endpoint comparison is still
+required for that bibliographic assertion.
+Open dependency 2.6 (General analytic theorem library). Inside the source reduction, we have
+not independently reconstructed the general theorems on analyticity of moment-generating trans-
+forms, differentiation under the integral, the meromorphic identity theorem, removable singulari-
+ties, Taylor summability and Tonelli integration. Their applications in PolarLandau.lean:107-
+136 are explicitly identified above. A separate ordinary proof of those deeper analytic hypotheses
+4                        LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+is outside this review. Nor does the local real-algebra companion establish the IsPolar package
+of the prime error, whose direct source is PrimeError.lean:69-111.
+
+                       3. The residue associated with a prime error
+
+Definition 3.1 (Prime error and its orders). For a prime parameter d and positive modulus M ,
+write Rd,M (t) for the source’s primeError(d, M, t) at src/New/Endgame/PrimeError.lean:38. We
+use the exponential change of variables E(v) = Rd,M (ev ). If d ≡ 7 (mod 8) and gcd(M, d) = 1, its
+polar residue is verified in Lean as
+                                    X                                 
+                                               e ξ) − ords L(s,
+                                          ords L(s,          e ξ(·/d))
+                                   ξ mod M
+                          r(s) =                                             ,
+                                                  ϕ(M ) s(1 − s)
+at src/New/Endgame/PrimeError.lean:69. The order difference is taken after coercion to C,
+not by truncated natural subtraction. The twist is the quadratic twist ξ(·/d), a product with the
+Legendre symbol, at src/Lib/General/NumberTheory/QuadField.lean:24.
+Proposition 3.2 (One-sided prime bounds imply nonvanishing). Let β > 1/2 and let a ∈
+(Z/M Z)× be a unit class. Suppose every prime d ≡ a (mod M ) satisfies
+               d≡7     (mod 8),        gcd(d, M ) = 1,     Rd,M (x) ≤ xβ−1       eventually.
+Then L(ρ,
+     e χ) 6= 0 for every χ modulo M with Re ρ > β. The declaration is entireL_ne_zero_of_
+primeError_le, at src/New/Endgame/OneSidedCriterion.lean:28.
+
+Proof. Assume first Re ρ ≥ 1.          Then entireL_ne_zero at src/Lib/Analytic/Landau/
+PolarLandau.lean:55 proves the conclusion. Otherwise choose the twist described in Proposition
+5.2 below at height | Im ρ|. This does not change the supplied prime-error bound.
+    Substituting x = ev after that choice gives
+                                  E(v) = Rd,M (ev ) ≤ (ev )β−1 = e(β−1)v
+eventually. For real x > β with x ≥ 1, every relevant order vanishes, hence r(x) = 0. For β < x ≤ 1,
+the good twist makes every twisted order zero, while all untwisted orders are nonnegative. Moreover
+0 ≤ Re((x(1 − x))−1 ) for 0 < x ≤ 1, and ϕ(M ) > 0. Thus Theorem 2.4 applies and gives r(ρ) = 0.
+   Suppose now Re ρ < 1 and L(ρ,
+                               e χ) = 0. Every twisted order is zero by the twist choice, but the
+untwisted order at χ is at least one, so the order numerator is positive. The exact denominator
+calculation is
+                                            x(1 − x) + y 2
+                              
+                         1
+                 Re              =                                    ,  ρ = x + iy.
+                      ρ(1 − ρ)     (x(1 − x) + y 2 )2 + y 2 (1 − 2x)2
+It is checked by Section07.reciprocal_re_formula using z(1 − z) in the denominator’s squared
+norm. With 1/2 < x < 1, x(1 − x) + y 2 > 0 and the denominator is positive, so Re r(ρ) > 0,
+contradicting r(ρ) = 0.                                                                    
+Remark (Faithfulness). The two nonvanishing branches remain distinct: Re ρ ≥ 1 uses the ordinary
+half-plane result directly, whereas 1/2 < Re ρ < 1 extracts a strictly positive order from the
+character whose zero was assumed. The good twist has the opposite sign in the residue numerator,
+so it cancels the twisted channel rather than providing a positivity assertion for every untwisted
+value. The denominator formula remains meaningful under Lean’s inverse-zero convention, but
+the strict contradiction uses the fact that ρ, ρ − 1 and ρ(1 − ρ) are nonzero.
+Open dependency 3.3 (The prime-error polar construction). The residue formula used above
+is supplied by isPolar_primeError at src/New/Endgame/PrimeError.lean:69. Its derivation
+involves logarithmic-derivative mean values at 1, the two power-integral identities and analytic
+continuation past the removable s = 1 denominator. We use that exact interface but do not
+independently reconstruct those calculations here. It is separate from Theorem 2.4, which operates
+on an arbitrary polar pair (E, r).
+                              SECTION 7: TWO ANALYTIC COMPONENTS                                  5
+
+
+                     4. Gaussian three-lines and Jacobi mean-square
+
+Definition 4.1 (Gaussian and bad primes). Fix a positive modulus N and a character ξ modulo
+N . For j ∈ {0, 1} write
+                                         2
+                                                       X
+                         gj (x) = xj e−πx , θj,c (t) =   c(n)gj (nt),
+                                                                  n≥1
+                                   Z ∞                     Z ∞
+                                            dt
+                      Ij,c (r) = |θj,c (t)| √ ,  Γj (s) =       gj (t)ts−1 dt.
+                               r             t               0
+These are respectively gaussianMonomial, gaussianTheta, thetaTailIntegral and
+gaussianMellin, at src/Lib/Analytic/DirichletTheta/MellinTheta.lean:16.               For the
+fixed base character ξ, η > 0 and height y, Bξ (x; η, y) is the set of primes d ≤ x, congruent
+to 7 mod 8 and coprime to N , for which some s with Re s ≥ 1/2 + 9η, | Im s| ≤ y satisfies
+L(s,
+e ξ(·/d)) = 0.
+
+Proposition 4.2 (Three-lines estimate). There is K = K(j) such that if χ is primitive, nonprin-
+cipal, modulo q and of parity j, q ≤ T 2 , L(s, χ) = 0, 1/2 + 9η ≤ Re s ≤ 1, and
+                                    J := Ij,χ (T −1 ) + Ij,χµ (T −1 ) ≤ T 2η ,
+then |Γj (s)|2 ≤ KT −2η . This is three_lines_bound_of_LFunction_eq_zero at src/Lib/
+Analytic/QuadraticTwist/ZeroFreeTwist.lean:25.
+
+Proof. Let f denote Θµχ cut off at t > T −1 . The interpolated function is
+                                   F (z) = Γj (z)2 − Γj (z)L(z, χ)Mf (z).
+It is holomorphic for Re z > 0 and bounded on Re z ∈ [1/2, 2], and F (s) = Γj (s)2 because
+L(s, χ) = 0.
+   On Re z = 1/2, the theta functional equation and endpoint comparison Ij,χ (0) ≤ 2Ij,χ (T −1 )
+give
+                               |F (z)| ≤ G2 + A2 + B 2 ≤ G2 + T 4η ,
+where A, B are the two tail integrals, J = A + B, and G bounds |Γj | on the strip. On Re z = 2,
+inverse Dirichlet series and Mellin calculus give
+                                                  Z 1/T
+                                F (z) = MΘχ (z)         Θµχ (t)tz−1 dt.
+                                                         0
+The elementary Gaussian bounds yield |MΘχ (z)| ≤ 3 and an integral at most 3(1 − e−1/T ) ≤ 3/T .
+Thus |F (z)| ≤ 9/T .
+  Set a∗ = (9 + G2 )T 4η and b∗ = a∗ /T . Then 9/T ≤ b∗ , so b∗ is an admissible upper bound on
+the line Re z = 2. Hadamard three lines at r = Re s gives
+                                                              2r − 1
+                           |F (s)| ≤ a1−λ
+                                      ∗   bλ∗ = a∗ T −λ , λ=         .
+                                                                 3
+The assumption r ≥ 1/2 + 9η implies λ ≥ 6η. Therefore
+                                                4η − λ ≤ −2η,
+and since T ≥ 1 from q ≤ T 2 , a∗ T −λ ≤ (9 + G2 )T −2η . The companion verifies the last exponent
+comparison as Section07.three_lines_exponent. The source calculation at lines 49 to 69 also
+uses Mellin holomorphy, absolute convergence and the theta functional equation; these remain
+numbered inputs below rather than consequences of this real exponent algebra.                   
+Open dependency 4.3 (Gaussian theta and interpolation inputs). The absolute-convergence and
+Mellin identities, theta functional equation, endpoint comparison, and nonvanishing Γj (s) = ΓR (s+
+j)/2 for Re s > 0 are used as source inputs. Their exact location starts at src/Lib/Analytic/
+DirichletTheta/MellinTheta.lean:62. Hadamard’s three-lines bound is used through the wrap-
+per at src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:25. None follows merely from
+Section07.three_lines_exponent, and none is supplied by an unexamined citation to a paper
+with a different character family.
+6                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+Lemma 4.4 (The Jacobi mean-square). For every η > 0 there is C0 (j, η) for which, whenever
+T > 0, t ≥ 1/T , X ≤ T 2 and |c(n)| ≤ 1,
+                    X
+                         |θj,cv (t)|2 ≤ C0 T 2 t−1−2η , cv (n) = c(n)J(−v | n).
+                    v≤X
+
+This is sum_sq_gaussianTheta_jacobiSym_le              at   src/Lib/Analytic/QuadraticTwist/
+ZeroFreeTwist.lean:91.
+
+Proof. Expanding the square and using J(−v
+                                        P | n)J(−v | m) = J(−v | nm) reduces the estimate to
+Gaussian weights times the character sum v≤X J(−v | nm). Separation occurs into two groups.
+  If nm or 2nm is square, we use the trivial character-sum bound. Choosing k ∈ {1, 2} for which
+knm is square, one can write kn = ab2 and m = au2 . Hence
+                            (nm)−1/2−η = k 1/2+η a−1−2η b−1−2η u−1−2η .
+Overcounting by the three variables and k makes the double sum finite via ζ(1 + 2η)3 .
+  If neither product is square, the character-sum             estimate    at   src/Lib/Analytic/
+QuadraticTwist/ZeroFreeTwist.lean:73 gives
+                             X                   √
+                                   J(−v | nm) ≤ 2 nm (1 + log(nm)),
+                             v≤X
+
+a Pólya-Vinogradov bound. Using log(e nm) ≤ Ceη/2 (nm)η/2 and Gaussian decay of order 3/2 + η
+produces the pair exponent
+                                −( 32 + η) + 12 + η2 = −1 − η2 ,
+which Section07.nonsquare_pair_exponent verifies. A double convergent sum with exponent
+1 + η/2 results, and t ≥ T −1 converts t−3−2η to T 2 t−1−2η ; the companion checks this as
+Section07.nonsquare_time_absorption. Adding the two finite majorants proves the displayed
+mean-square.                                                                            
+Open dependency 4.5 (Pólya-Vinogradov and the summable reductions). The nontrivial char-
+acter sum uses Pólya-Vinogradov, not just multiplicativity of the Jacobi symbol. The general
+proof of norm_sum_jacobiSym_le constructs a character whose nonprincipality follows from the
+nonsquare hypotheses at lines 73 to 87. The absolute convergence of the Gaussian double sums,
+the parameterization used for square pairs and interchange of summation and integration remain
+deeper source inputs to this report. The square-pair and nonsquare-pair exponent calculations
+have been checked, but the analytic constants and measure-theoretic reductions have not all been
+replayed.
+Proposition 4.6 (Integrated tail estimate). There is C = C(j, η) with
+                                    X
+                                       Ij,cv (T −1 ) ≤ CT 2+η
+                                      v≤X
+
+under the same hypotheses as Lemma 4.4. In particular, summing the Gaussian tails for two
+coefficient systems bounded by 1 contributes at most 2CT 2+η . This is sum_thetaTailIntegral_le
+at src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:129.
+
+Proof. Cauchy-Schwarz and X ≤ T 2 give
+                                              2
+                               X
+                                   |θj,cv (t)| ≤ C0 T 4 t−1−2η .
+                                    v≤X
+                                      √
+After taking square roots, dividing by t and integrating t ≥ 1/T , the integrand is bounded by a
+constant times t−1−η . Since          Z ∞
+                                                      Tη
+                                           t−1−η dt =    ,
+                                       1/T             η
+                              SECTION 7: TWO ANALYTIC COMPONENTS                                      7
+
+
+the resulting bound is CT 2+η . This does not introduce a logarithmic factor. The source uses
+squared-cardinality summation and the explicit improper-integral formula, with the compact size
+conditions supplied at each application.                                                     
+
+                          5. Selection of a good quadratic twist
+
+Proposition 5.1 (Bad-prime density). For each fixed ξ, η > 0, y,
+                                      #Bξ (x; η, y) = O(x1−η/2 )
+as natural x → ∞. This is zero_density_quadTwist at src/Lib/Analytic/QuadraticTwist/
+ZeroFreeTwist.lean:147.
+
+Proof. After inducing ξ from a primitive ψ of conductor M , choose the parity j, let K be the
+three-lines constant, C the integrated-tail constant, and let c > 0√be a positive lower bound for
+|Γj (s)| on the compact strip 1/2 ≤ Re s ≤ 1, | Im s| ≤ y. Take T = M x.
+  For each bad prime d, the twisted character is primitive at modulus M d, because conductor
+divisibility both ways implies equality to M d. Its parity is fixed by ψ, and reciprocity applied to
+d ≡ 7 mod 8 gives
+                                          (n/d) = J(−d | n).
+Thus its two Gaussian tails in Jd are covered by Proposition 4.6. For Re s ≥ 1, nonvanishing
+excludes a bad prime, so 1/2 + 9η ≤ Re s < 1. A zero at an imprimitive level descends because
+nonzero finite Euler factors preserve it.
+  Set Jd = Ij,χd (T −1 ) + Ij,χd µ (T −1 ). If Jd < T 2η and xη > K/c2 , Proposition 4.2 would give
+                                       c2 ≤ |Γj (s)|2 ≤ KT −2η .
+But x ≤ M x = T 2 gives xη ≤ T 2η , a contradiction with the strong threshold. Hence T 2η ≤ Jd for
+each bad d. Summing the nonnegative tails over all integers v ≤ x gives
+                                                  X
+                             T 2η #Bξ (x; η, y) ≤    Jv ≤ 2CT 2+η .
+                                                    v≤x
+
+Division by the positive T 2η leaves 2CT 2−η .   This division step is checked by Section07.bad_
+prime_count_division. Since
+                                         T 2−η = (M x)1−η/2 ,
+we obtain the asymptotic bound after absorbing the fixed constant M 1−η/2 into C. The source’s
+explicit eventual threshold and constants are therefore more precise than the final big-O notation.
+                                                                                                 
+Proposition 5.2 (A good quadratic twist). Let β > 1/2, y ∈ R, and let a be a unit modulo N
+whose prime representatives satisfy d ≡ 7 mod 8 and gcd(d, N ) = 1. Then there is a prime d ≡ a
+(mod N ) such that for every ξ modulo N and every s with Re s ≥ β and | Im s| ≤ y,
+                                           e ξ(·/d)) 6= 0.
+                                           L(s,
+This is exists_entireL_quadTwist_ne_zero                  at    src/Lib/Analytic/QuadraticTwist/
+ZeroFreeTwist.lean:193.
+
+Proof. Choose 0 < η < min(1, β − 1/2)/9. Then β > 1/2 + 9η. If there were no prime in the
+unit class whose twists are nonzero for all ξ on the rectangle, every prime there would be certified
+bad for one of the finitely many ξ. This would turn the source’s progressions in (N, a) into sets
+with zero-density exponent at most 1 − η/2 < 1. Such a set cannot contain the positive-density
+Dirichlet prime progression.
+   The source implements this comparison with absolute convergence of d≡a d−1 against an L-
+                                                                           P
+series abscissa-of-convergence bound and the explicit zero-density estimate for each ξ, then takes
+a finite union over ξ. At Proposition 3.2 we use the existence at y = | Im ρ|, so it is a choice
+made after specifying the target point, not a claim that all quadratic twists are zero-free in a
+half-plane.                                                                                        
+8                       LOCAL MATHEMATICAL REVIEW WITH AI ASSISTANCE
+
+
+Remark (Faithfulness and scope). Bad primes are counted once per prime, not zeros with multi-
+plicity, and the big-O exponent is 1 − η/2, not 1 − η. The character coefficients in the mean-square
+may be ψ(n) or ψ(n)µ(n), each bounded by 1. The final existence assertion quantifies simulta-
+neously over every ξ and every point of the rectangle for one selected d. It does not identify the
+principal and nonprincipal definitions of L
+                                          e where that identity is unavailable.
+
+Open dependency 5.3 (Primitive reduction, primitive twists, reciprocity and progressions).
+The good-twist application requires the exact primitive-character reduction, the primitive and
+nonprincipal properties after twisting, finite Euler factors, the Jacobi reciprocity signs, and diver-
+gence of the sum over an arithmetic progression. These deeper applications at src/Lib/Analytic/
+QuadraticTwist/ZeroFreeTwist.lean:140 and lines 165 to 206 thereof have not all been recon-
+structed as ordinary proofs here. They are distinct from the numerical selection inequalities.
+Open dependency 5.4 (Independent replay and documentary coverage). No full compact Lean
+4.35.0 build or main-theorem axiom check was run. The companion has nine separate real and
+complex algebra checks under Lean 4.33.1, each using only propext, Classical.choice and
+Quot.sound. The previous guided account occupies deliver/phase7/paper.pdf, pp. 39 to 44.
+The expanded Landau report is at deliver/phase7/derivations.pdf, bundle pages 224 to 228,
+and numerical twist calculations start at bundle page 142. Those reports remain self-review and
+are not independent kernel verification.
+

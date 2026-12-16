@@ -1,0 +1,134 @@
+{
+  "title": "Admissible data exist at every sufficiently large scale",
+  "section": 5,
+  "house_style": "STYLE.md at project root",
+  "status": "complete_local_review_with_open_dependencies",
+  "verdict": "Conditional on the six numbered open dependencies; no global compact replay or independent referee approval is claimed",
+  "pdf": "section-05.pdf",
+  "tex": "section-05.tex",
+  "lean": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "exit_code": 0,
+    "axiom_reports": 6,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "signed_placeholder_found": false,
+    "custom_axioms": false,
+    "imports_compact_project": false,
+    "scope": "Six elementary companion checks, not global proof verification."
+  },
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "pages": 7,
+  "open_dependencies": [
+    {
+      "number": "3.1",
+      "title": "Norm of the principal product",
+      "need": "Carry the ideal-group cross product to its generator with multiplicativity of absolute ideal norm and the CM-conjugate relation; the group identity does not prove norm factorization.",
+      "location": "DataExist.lean:79 to 83; AdmissibleData.lean:43"
+    },
+    {
+      "number": "6.1",
+      "title": "The analytic proof of the prime-window theorem",
+      "need": "Supply the analytic proof of the eventual prime-window interface used for both prime selections.",
+      "location": "AuxiliaryPrimes.lean:69 to 72"
+    },
+    {
+      "number": "6.2",
+      "title": "Primary textbook attribution of prime windows",
+      "need": "Compare the complete uniform eventual hypotheses and interval normalization against Montgomery and Vaughan Corollary 11.19 in the primary book.",
+      "location": "AuxiliaryPrimes.lean:69"
+    },
+    {
+      "number": "6.3",
+      "title": "Sphere and absolute ideal norm factorization",
+      "need": "Reconstruct the elementary sphere construction, quadratic-norm calculation and absolute ideal norm factorization as self-contained ordinary proofs.",
+      "location": "DataExist.lean:20 and 79 to 83"
+    },
+    {
+      "number": "6.4",
+      "title": "Filling and nonzero row-space construction",
+      "need": "Supply the filling theorem and its nonzero row-space construction; rank intervals and admissible data do not give positive row dimension.",
+      "location": "ShortAndEnough.lean:173"
+    },
+    {
+      "number": "6.5",
+      "title": "Independent replay and library verification",
+      "need": "Run a separate full compact Lean 4.35.0 build and main-theorem axiom checks.",
+      "location": "The present companion uses installed Lean 4.33.1 only."
+    }
+  ],
+  "previewed_pages": [
+    5,
+    6,
+    7
+  ],
+  "rendered_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "selected_checks": [
+    "Commutative cross-product identity",
+    "Window modulus divisibility by four",
+    "Tower exponent identity",
+    "Strict scalar logarithm comparison",
+    "Density model equality",
+    "Density model ordered inequalities"
+  ],
+  "limitations": [
+    "No global compact replay or main-theorem axiom printout",
+    "No independent referee review",
+    "The prime-window proof, elementary sphere construction and norm factorization are not independently reconstructed as ordinary proofs",
+    "The eventual existence result does not construct a nonzero row space"
+  ],
+  "source_references": {
+    "guided_paper": "deliver/phase7/paper.pdf, pages 29 to 34",
+    "derivations": "deliver/phase7/derivations.pdf, bundle pages 321 to 326; remaining inputs at page 473"
+  },
+  "log_metrics": {
+    "overfull_hbox": 0,
+    "underfull_hbox": 1,
+    "overfull_vbox": 0,
+    "underfull_vbox": 0,
+    "fatal_errors": 0,
+    "missing_characters": 0,
+    "unresolved_references": 0,
+    "rerun_required": 0,
+    "duplicate_destinations": 0
+  },
+  "embedded_font_rows": 19,
+  "format_checks": {
+    "environment_counts_match": true,
+    "no_xml_end_tags": true,
+    "forbidden_words": [],
+    "quot_sound_exception": "mandatory literal Lean axiom identifier",
+    "em_or_en_dashes": 0,
+    "duplicate_destinations": 0,
+    "pinned_source_links_checked": 27
+  },
+  "bundle": {
+    "file": "section-05.zip",
+    "includes": [
+      "PDF",
+      "TeX",
+      "Lean",
+      "README.md",
+      "VALIDATION.json",
+      "lean logs",
+      "PDF logs and font report",
+      "extracted text",
+      "seven rendered page images",
+      "SHA256SUMS",
+      "sha256-verify.txt"
+    ],
+    "self_included": false,
+    "member_count": 19
+  }
+}

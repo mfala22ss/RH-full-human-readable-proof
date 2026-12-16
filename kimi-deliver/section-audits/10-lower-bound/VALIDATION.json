@@ -1,0 +1,112 @@
+{
+  "title": "Lower bound from reciprocal volume heights",
+  "section": 10,
+  "house_style": "STYLE.md at project root",
+  "status": "complete_local_review_with_open_dependencies",
+  "verdict": "Conditional on the three numbered open dependencies; no global compact replay or independent referee approval is claimed",
+  "pdf": "section-10.pdf",
+  "tex": "section-10.tex",
+  "lean": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "exit_code": 0,
+    "axiom_reports": 9,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "signed_placeholder_found": false,
+    "custom_axioms": false,
+    "imports_compact_project": false,
+    "scope": "Nine elementary determinant, reciprocal ratio, scale and signed-rational checks, not global proof verification."
+  },
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "pages": 4,
+  "open_dependencies": [
+    {
+      "number": "1.5",
+      "title": "Triangle and Hecke-pairing inputs",
+      "need": "Supply the weighted-chain induction, first-arrow and zero-scalar arguments, Rallis/Hecke identities and chain injectivity proof.",
+      "location": "TriangleNorms.lean:36-66; RowVolume.lean:37-58"
+    },
+    {
+      "number": "2.5",
+      "title": "Comparison forms and fit-family construction",
+      "need": "Supply comparison forms, Auerbach bases, split-place denominator bounds, the odd-class integer and common fit family construction.",
+      "location": "FitTwists.lean; FitTwistsExist.lean; LiftVolumeHeight.lean:104-127"
+    },
+    {
+      "number": "4.2",
+      "title": "Common family and final scale calculations",
+      "need": "Supply span/basis data, positivity of the budget, fit orthogonality and both final scale-monomial comparisons.",
+      "location": "LongForms.lean:68-92; Magnitudes.lean:63-193"
+    }
+  ],
+  "previewed_pages": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "rendered_pages": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "selected_checks": [
+    "Scalar Gram determinant",
+    "Reciprocal ratio product and affine comparison",
+    "Nonzero factor and crude sign bound",
+    "Two-scale and missing-dimension cancellation",
+    "Signed rational product formula"
+  ],
+  "limitations": [
+    "No full compact replay or main-theorem axiom printout",
+    "No independent referee review",
+    "Triangle, comparison, fit-family and final scale constructions remain named inputs"
+  ],
+  "source_references": {
+    "guided_paper": "deliver/phase7/paper.pdf, pages 137 to 154",
+    "derivations": "Supplementary reports on weighted-chain, comparison, height and family constructions remain self-review"
+  },
+  "log_metrics": {
+    "overfull_hbox": 0,
+    "underfull_hbox": 4,
+    "overfull_vbox": 0,
+    "underfull_vbox": 0,
+    "fatal_errors": 0,
+    "missing_characters": 0,
+    "unresolved_references": 0,
+    "rerun_required": 0,
+    "duplicate_destinations": 0
+  },
+  "embedded_font_rows": 27,
+  "format_checks": {
+    "environment_counts_match": true,
+    "no_xml_end_tags": true,
+    "forbidden_words": [],
+    "quot_sound_exception": "mandatory literal Lean axiom identifier",
+    "em_or_en_dashes": 0,
+    "duplicate_destinations": 0,
+    "pinned_source_links_checked": 13,
+    "source_links_checked": 13
+  },
+  "bundle": {
+    "file": "section-10.zip",
+    "includes": [
+      "PDF",
+      "TeX",
+      "Lean",
+      "README.md",
+      "VALIDATION.json",
+      "lean logs",
+      "PDF logs and font report",
+      "four rendered page images",
+      "SHA256SUMS",
+      "sha256-verify.txt"
+    ],
+    "self_included": false,
+    "member_count": 16
+  }
+}

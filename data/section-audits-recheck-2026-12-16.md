@@ -1,4 +1,4 @@
-# Section reviews 1 to 4, 11 and 12: independent recheck, 16 December 2026
+# Section reviews 1 to 12: independent recheck, 16 and 17 December 2026
 
 This is Claude Code's recheck of Kimi's journal-style section reviews in
 [`kimi-deliver/section-audits/`](../kimi-deliver/section-audits/README.md). They were downloaded from
@@ -7,8 +7,9 @@ Kimi's Open Math workspace (`deliver/section-audits/`). The per-section zips are
 the combined archive `journal-sections-01-04.zip`. Its copies of sections 1 to 3 are identical to the ones
 already here, so that archive replaces `journal-sections-01-03.zip`. Sections 11 and 12 came later
 still, as `section-11.zip` and `section-12.zip`. Each zip's contents are identical to the unpacked folder
-supplied with it, and it is committed unchanged inside its section folder. Sections 5 to 10 have not been
-supplied. These versions replace the pre-journal section 1 review
+supplied with it, and it is committed unchanged inside its section folder. Sections 5 to 10 followed on
+17 December, as six zips, together with Kimi's 12-section index. They were checked and committed the same
+way. These versions replace the pre-journal section 1 review
 committed in `12a794a`. That review is still in git history, and its Lean companion is byte-identical
 to the new one.
 
@@ -25,6 +26,26 @@ to the new one.
 | Cited source files and line ranges exist at `72fead1` | 33 refs, 15 files | 27 refs, 15 files | 14 refs, 8 files | 18 refs, 7 files | 30 refs, 8 files | 30 refs, 7 files |
 | Named declaration within 3 lines of the cited line | 18 yes, 2 no | 15 yes, 2 no | 9 yes, 0 no | 13 yes, 1 no (correct: see below) | all checked by hand: correct | all checked by hand: correct |
 
+| Check | Section 5 | Section 6 | Section 7 | Section 8 | Section 9 | Section 10 |
+|---|---|---|---|---|---|---|
+| Kimi's `SHA256SUMS`, checked in place in this repo | 17 / 17 OK | 18 / 18 OK | 18 / 18 OK | 15 / 15 OK | 17 / 17 OK | 14 / 14 OK |
+| Companion compiles under the pinned Lean 4.35.0 and Mathlib, no errors or warnings | yes | yes | yes | yes | yes | yes |
+| `#print axioms`: only the standard three | yes (6 reports) | yes (9) | yes (9) | yes (8) | yes (12) | yes (9) |
+| `sorry`, `admit`, `axiom`, `native_decide` in the companion | none | none | none | none | none | none |
+| Hidden Unicode (bidi, zero-width) or embedded instructions in the text | none found | none found | none found* | none found | none found | none found* |
+| Em or en dash in the PDF text | none | none | none | none | none | none |
+| Cited source files and line ranges exist at `72fead1` | 27 refs, 8 files | 36 refs, 15 files | 23 refs, 6 files | 22 refs, 10 files | 38 refs, 14 files | 26 refs, 6 files |
+| Cited line says what the sentence claims | correct | 1 slip (below) | 1 slip (below) | correct | correct | correct |
+
+\* The text extracts for sections 7 and 10 contain the private-use characters U+F8EB, U+F8ED, U+F8F6 and
+U+F8F8. They sit around displayed formulas such as `|θj,cv(t)|`, and they are the top and bottom pieces of
+tall parentheses as the PDF text extractor renders them. They are not hidden text.
+
+The reviews in sections 5 to 10 describe each declaration in mathematical words rather than by its Lean
+name. So the citation check read each sentence beside its cited line, by hand where a name match could
+not decide. Sections 5 and 7 also cite single lines inside proofs, such as the choice of `n` in
+`exists_data` at `DataExist.lean:52`; those were read the same way.
+
 Kimi compiled the companions under Lean 4.33.1 with an unpinned Mathlib. This recheck uses the compact
 edition's own toolchain:
 
@@ -33,7 +54,7 @@ edition's own toolchain:
 | Toolchain | Lean 4.35.0 (commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`), arm64 macOS |
 | Mathlib | `56a005855ea17e0b0958f73ec801ae140b0a1679`, the revision pinned by [grh-compact at `72fead1`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact) |
 | Command | `lake env lean -DautoImplicit=false section-0N.lean`, run inside the grh-compact checkout |
-| Exit code | 0 for all six |
+| Exit code | 0 for all twelve |
 
 The output, copied exactly:
 
@@ -53,6 +74,59 @@ The output, copied exactly:
 'Section04.polar_difference_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Section04.imag_at_one_of_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Section04.critical_line_of_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section05.cross_principal_of_same_class' depends on axioms: [propext]
+'Section05.window_modulus_multiple_of_four' depends on axioms: [propext]
+'Section05.tower_power_identity' depends on axioms: [propext]
+'Section05.scalar_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section05.density_model_first_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section05.density_model_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section06.jet_size_of_log_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section06.finite_zpow_prod_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section06.finite_zpow_prod_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section06.heightPerRow_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section06.positivePart_class_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section06.potential_strict_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section06.enough_forms_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section06.small_sieve_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section06.tail_power_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section07.corrected_density_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section07.corrected_density_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section07.reciprocal_re_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section07.taylor_coefficient_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section07.three_lines_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section07.nonsquare_pair_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section07.nonsquare_time_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section07.real_residue_zero_of_both_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section07.bad_prime_count_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section08.exchange_index' depends on axioms: [propext, Quot.sound]
+'Section08.exchange_nonzero_before_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section08.ribet_normalizer_evaluation' depends on axioms: [propext, Quot.sound]
+'Section08.zero_smul_of_unit_eq_zero' depends on axioms: [propext, Classical.choice]
+'Section08.unit_factor_of_mul' depends on axioms: [propext]
+'Section08.square_law_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section08.exchange_unit_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section08.exchange_weight_identity' depends on axioms: [propext, Quot.sound]
+'Section09.twist_loss_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section09.sparse_exponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section09.sparse_geometric_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section09.root_output_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section09.root_output_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section09.root_cross_inequalities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section09.low_jump_coefficient_bound' depends on axioms: [propext, Quot.sound]
+'Section09.crude_sqrt_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section09.fit_valuation_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section09.fit_geometric_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section09.rowBudget_sum_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section09.comparison_volume_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section10.gram_determinant_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section10.reciprocal_ratio_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section10.reciprocal_volume_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section10.formal_volume_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section10.comparison_nonzero_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section10.crude_sign_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section10.two_scale_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section10.crude_dimension_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section10.neg_six_fifth_product_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Section11.missing_dimension_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Section11.star_bound_from_family' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Section11.unit_class_squared' depends on axioms: [propext, Quot.sound]
@@ -102,13 +176,33 @@ automatic name match missed some, and each miss was read by hand. In every case 
 named declaration's documentation, or the text names a range ("line 32 and lines 36 to 42") that contains
 it. No slips were found.
 
-## Kimi's new index, held back
+## Slips in sections 5 to 10
 
-The section 11 and 12 delivery came with a new index (`README-2 copy.md`, not committed). It corrects
-slip 1 (it gives `72fead102f663d5c…`). But it says "all 12 sections" are complete. It also links to
-folders for sections 5 to 10 and to `journal-sections-01-12.zip`, and none of these were supplied. The
-committed index is therefore still the section 4 version. It will be replaced once sections 5 to 10 and
-the combined archive arrive. Until then, sections 11 and 12 are reached from the repository README.
+| # | Where | What it says | What is true at `72fead1` | Effect |
+|---|---|---|---|---|
+| 4 | [Section 6 PDF](../kimi-deliver/section-audits/06-upper-bound/section-06.pdf), the height-per-row definition | "as at `src/New/Columns/SizeEstimates.lean:16`" | [line 16 is a `variable` declaration; `heightPerRow` has its docstring at line 18 and is defined at line 20](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/SizeEstimates.lean#L16-L21) | The link lands two lines early. The definition says what the section claims. |
+| 5 | [Section 7 PDF](../kimi-deliver/section-audits/07-analytic-components/section-07.pdf), the open dependency on deeper twist applications | "`ZeroFreeTwist.lean:140` and lines 165 to 206" | [line 140 is `intros; positivity`, the end of the preceding proof; `zero_density_quadTwist` begins at line 142](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L140-L149) | The link lands two lines early. |
+
+## Kimi's 12-section index
+
+The index committed now is Kimi's 12-section version, unchanged. It corrects slip 1 (it gives
+`72fead102f663d5c…`). Its section titles, folder names and open-dependency counts (3, 3, 4, 6, 6, 6, 7,
+6, 8, 3, 4 and 3) match the section folders and the `opendep` environments in each review. 36 of its 37
+links resolve. The 37th is the combined archive `journal-sections-01-12.zip`, which was not delivered.
+The combined archive for sections 1 to 4 is kept.
+
+## Duplicates
+
+The copies of sections 1 to 4, 11 and 12 in the 17 December delivery folder, and its
+`journal-sections-01-04.zip` and `README-2.md`, are byte-identical to the files already committed, so
+they were not added again. The delivery's `journal-sections-01-04/` folder holds the same four sections,
+each with its zip. Across all twelve sections, the only identical content between files is
+`lean-version.txt` (the same 106-byte Lean version line in each).
+
+A hash scan of the whole repository finds 121 groups of identical files elsewhere. All are in Kimi's
+phase 5 to 7 deliveries and working folders (for example a legacy copy of a phase 5 report kept under
+phase 6 and phase 7, and 38 empty files, 36 of them logs). They were left in place, because the phase deliveries are kept
+as delivered and phase 7's `SHA256SUMS` lists its copies.
 
 ## Does the section 12 companion match the source?
 
