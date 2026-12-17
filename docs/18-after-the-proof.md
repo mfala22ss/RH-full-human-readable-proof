@@ -10,7 +10,7 @@ The Lean proof settles one statement: every nontrivial zero of $\zeta$, and of e
 $L$-function, has real part $1/2$. A great deal is still open:
 
 - **why** the statement is true, in a form a mathematician can follow;
-- the same statement for every other kind of $L$-function;
+- the same statement for the wider families of $L$-functions (an OpenAI preprint of 11 December 2026 claims the Dedekind, finite-order Hecke and Artin cases; see section 1.2);
 - the finer behaviour of the zeros (simplicity, spacing, independence);
 - most famous questions about primes (twin primes, Cramér's gap conjecture).
 
@@ -69,18 +69,30 @@ kernel-checked theorem ([docs/01](01-why-the-lean-proof-is-not-readable.md)).
 
 ### 1.2 Other $L$-functions
 
-ESTABLISHED. The proof covers $\zeta$ and Dirichlet $L$-functions only ([docs/12](12-verification.md)).
-The Riemann hypothesis is still open for:
+ESTABLISHED. The Alpöge-Claude proof covers $\zeta$ and Dirichlet $L$-functions only
+([docs/12](12-verification.md)). A Dedekind zeta function of an abelian field is a product of Dirichlet
+$L$-functions (for a quadratic field, $\zeta_K(s)=\zeta(s)L(s,\chi_D)$), so its Riemann hypothesis
+follows from that proof.
 
-- Dedekind zeta functions of non-abelian number fields;
-- Hecke $L$-functions;
+**Correction, found 17 December 2026 after the first version of this note.** On 11 December 2026 OpenAI
+released a preprint claiming the Riemann hypothesis for the Dedekind zeta function of *every* number
+field, with corollaries for finite-order Hecke and Artin $L$-functions
+([OpenAI, The extended Riemann hypothesis for Dedekind zeta functions](https://github.com/openai/math/tree/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026)).
+ESTABLISHED by reading Prove2Me's records this session: the Lean statements of the main theorem
+([`OAI.NumberTheory.ERH.extended_riemann_hypothesis`](https://prove2.me/theorems/5e799c0e-cb20-5a73-bd25-1e80135bfb84)) and of
+both corollaries ([Hecke](https://prove2.me/theorems/333940b4-ff31-582b-969f-774076bc0cd8),
+[Artin](https://prove2.me/theorems/8099aa91-3af9-5a90-85c0-2e323045f01f)) are marked **Proved**. Claude Code did not rebuild
+that proof. The paper has not been refereed, and the Prove2Me mission's own text says so.
+
+So, if that claim holds, the boundary moves. What would still be open:
+
+- Hecke $L$-functions of characters of infinite order (Prove2Me's mission
+  [`MusicOfPrimes.hecke_grh`](https://prove2.me/theorems/73e25778-eb2d-4f91-bc7a-7938f23bcb24), for unitary Hecke characters,
+  is still Open);
 - $L$-functions of elliptic curves and modular forms;
-- automorphic $L$-functions of degree two and more (the "grand" Riemann hypothesis).
-
-A Dedekind zeta function of an abelian field is a product of Dirichlet $L$-functions
-(for a quadratic field, $\zeta_K(s)=\zeta(s)L(s,\chi_D)$). Its Riemann hypothesis therefore follows from
-the proof. ANALYSIS: this factorization is standard, and it marks the exact boundary of what the proof
-reaches.
+- automorphic $L$-functions of degree two and more (the "grand" Riemann hypothesis);
+- Artin's holomorphy conjecture itself, which is a different statement from the Riemann hypothesis for
+  Artin $L$-functions (Prove2Me: [Artin holomorphy](https://prove2.me/theorems/c0656ae0-807b-54fa-a465-503c67a4b134), Open).
 
 ### 1.3 The finer structure of the zeros
 
@@ -106,6 +118,44 @@ It does not decide any of these:
   result is for $[x^\alpha,(x+1)^\alpha]$ with $\alpha\ge2.2158$
   ([Varadarajan, arXiv:2612.04283](https://arxiv.org/abs/2612.04283), preprint, 2 Dec 2026).
 
+### 1.5 Which of these already have a Lean statement
+
+ESTABLISHED by reading Prove2Me's mission records through its API and the
+[formal-conjectures](https://github.com/google-deepmind/formal-conjectures) repository (Google DeepMind,
+commit `b8206805`, 17 December 2026) this session. Prove2Me's "Proved" means a Lean proof of that exact
+statement was accepted by its checker. Claude Code rebuilt none of them.
+
+| Question | Prove2Me | formal-conjectures |
+|---|---|---|
+| RH for $\zeta$ | Proved ([Mathlib form](https://prove2.me/theorems/f1eccbd4-3af0-46da-b120-55b13cc8d8db)); a duplicate mission statement [`riemann_hypothesis`](https://prove2.me/theorems/126a7fca-f65c-4a98-8783-2f7061db0298) still shows Open | [`riemannHypothesis`](https://github.com/google-deepmind/formal-conjectures/blob/b82068059201485513dab40429d151705e3ba299/FormalConjectures/Millennium/RiemannHypothesis.lean), solved, linking the Lean proof |
+| GRH for Dirichlet $L$-functions | Proved ([OAI form](https://prove2.me/theorems/e376f509-c7ae-58c8-b9b5-88aa9e03b53d)) | `generalized_riemann_hypothesis`, solved |
+| RH for all Dedekind zeta functions | Proved ([OAI form](https://prove2.me/theorems/5e799c0e-cb20-5a73-bd25-1e80135bfb84); [mission form](https://prove2.me/theorems/595e7cad-f513-5baf-bada-3e5398110bd3)) | `extended_riemann_hypothesis`, still tagged **open** |
+| RH for Hecke $L$-functions | Finite order: Proved ([OAI](https://prove2.me/theorems/333940b4-ff31-582b-969f-774076bc0cd8)). Unitary: [Open](https://prove2.me/theorems/73e25778-eb2d-4f91-bc7a-7938f23bcb24) | none found by file name |
+| Simplicity of zeros | Only numerical cases: low zeros mod 13 and 17 ([Open](https://prove2.me/theorems/1bbebe55-a926-4cf2-80f6-e100053a4033)) | [`RiemannZetaZeros.lean`](https://github.com/google-deepmind/formal-conjectures/blob/b82068059201485513dab40429d151705e3ba299/FormalConjectures/Paper/RiemannZetaZeros.lean): at least $2/3$ simple, solved, with a Lean proof linked; 100% simple, open |
+| Montgomery pair correlation | Only a partial version: [QED-E105](https://prove2.me/theorems/9edfbcd8-f90e-4db4-b99f-fbce19b55ed7), Open | [`montgomery_pair_correlation_conjecture`](https://github.com/google-deepmind/formal-conjectures/blob/b82068059201485513dab40429d151705e3ba299/FormalConjectures/Wikipedia/MontgomeryPairCorrelationConjecture.lean), open, stated with RH as a hypothesis |
+| Linear independence of zeros (LI) | none found | none found by file name |
+| Lindelöf hypothesis | [Proved](https://prove2.me/theorems/1d89e3d2-b52d-401b-9df4-fd79c039b35f) | none found by file name |
+| Hilbert-Pólya | [Proved](https://prove2.me/theorems/ba6a9aef-abe0-4fe6-88db-a2f92c788d63), see the caveat below | none found by file name |
+| Twin primes | [Open](https://prove2.me/theorems/a3b92c39-d1c4-4e69-9aca-81bf1d0ce94f); bounded gaps [$H_1\le246$](https://prove2.me/theorems/1bcc1874-b732-5605-9a5c-880ec557a94a), Open | [`twin_primes`](https://github.com/google-deepmind/formal-conjectures/blob/b82068059201485513dab40429d151705e3ba299/FormalConjectures/Wikipedia/TwinPrimes.lean), open |
+| Goldbach | [Open](https://prove2.me/theorems/2d470459-e616-47e2-a491-343c6d3aaafd); weak Goldbach [Open](https://prove2.me/theorems/bd7591ca-487c-46f4-83ff-9374082d13b0) | [`goldbach`](https://github.com/google-deepmind/formal-conjectures/blob/b82068059201485513dab40429d151705e3ba299/FormalConjectures/Wikipedia/GoldbachConjecture.lean), open; ternary Goldbach, solved |
+| Cramér | none found | [`cramer_conjecture`](https://github.com/google-deepmind/formal-conjectures/blob/b82068059201485513dab40429d151705e3ba299/FormalConjectures/Wikipedia/CramerConjecture.lean), open; the RH-conditional $O(\sqrt{p}\log p)$ bound, solved |
+| Legendre | none found; Brocard [Open](https://prove2.me/theorems/d18dc170-ed22-41d9-934b-d199f8ebaa03) | [`legendre_conjecture`](https://github.com/google-deepmind/formal-conjectures/blob/b82068059201485513dab40429d151705e3ba299/FormalConjectures/Wikipedia/LegendreConjecture.lean), open |
+| Hardy-Littlewood prime $k$-tuples | [Open](https://prove2.me/theorems/207bff75-ab7c-4d48-b7da-b72e45ce4724) | not checked |
+| Artin primitive roots | none found | [`artin_primitive_roots`](https://github.com/google-deepmind/formal-conjectures/blob/b82068059201485513dab40429d151705e3ba299/FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean), open; the version assuming Hooley's hypothesis, solved |
+
+"None found" means none of the keyword searches matched. It does not mean no such statement exists.
+
+ANALYSIS, two cautions:
+
+- **The Hilbert-Pólya entry is weaker than its name.** The Lean statement asks only for some
+  self-adjoint operator whose eigenvalues are the ordinates of the zeros. Once RH is known, the operator
+  that multiplies the $n$th coordinate of a sequence by the $n$th ordinate does that. So "Proved" here
+  adds nothing beyond RH. It is not the spectral explanation the conjecture is really after.
+- **Mathlib's `NumberField.dedekindZeta` is only the series.** For $\Re s\le1$ it returns the value $0$,
+  so a careless statement of the extended Riemann hypothesis would be vacuous. Both formal-conjectures and
+  the Prove2Me mission avoid this by quantifying over every analytic continuation (`IsDedekindZeta`).
+  Any new statement should be checked the same way.
+
 ## 2. What the proof gives for primes
 
 ### 2.1 Theorems that were conditional on RH or on GRH for Dirichlet $L$-functions
@@ -128,19 +178,24 @@ ANALYSIS: the non-residue bound has a direct algorithmic use. Taking square root
 Tonelli-Shanks needs one quadratic non-residue, and the bound means a deterministic search finds one
 quickly. The same holds for the other algorithms in number theory that need a non-residue.
 
-### 2.2 Results that still need more than the proof gives
+### 2.2 Results that need more than the Dirichlet case
 
 These rely on RH for Dedekind zeta functions of non-abelian fields, or for Hecke or automorphic
-$L$-functions, so they stay conditional:
+$L$-functions. They were conditional before. ANALYSIS: if the OpenAI preprint of section 1.2 is right,
+the first two become unconditional too, because they need RH only for Dedekind zeta functions; the third
+needs Hecke $L$-functions of finite order, which that preprint's corollary also claims. None of this has
+been refereed.
 
 - **Artin's primitive-root conjecture.** Hooley's proof needs RH for the Dedekind zeta functions of the
   Kummer fields $\mathbb Q(\zeta_k,a^{1/k})$, which are not abelian
   ([Hooley, J. Reine Angew. Math. 225 (1967)](https://www.math.tau.ac.il/~rudnick/courses/sieves2015/artin.pdf);
-  [MathWorld](https://mathworld.wolfram.com/ArtinsConjecture.html)).
+  [MathWorld](https://mathworld.wolfram.com/ArtinsConjecture.html)). The Lean statement, with Hooley's
+  hypothesis as an explicit assumption, is in
+  [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/b82068059201485513dab40429d151705e3ba299/FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean).
 - **The effective Chebotarev theorem** of Lagarias and Odlyzko for general extensions
   ([Pierce-Turnage-Butterbaugh-Wood, arXiv:1709.09637](https://arxiv.org/abs/1709.09637)).
 - **Bach's bounds for class-group generators.** ANALYSIS: these use $L$-functions of class-group
-  characters, which are Hecke $L$-functions, not Dirichlet ones.
+  characters, which are Hecke $L$-functions of finite order, not Dirichlet ones.
 
 An unrefereed survey sorts the conditional literature this way too
 ([Zenodo 24660098](https://zenodo.org/records/24660098)).
@@ -329,6 +384,8 @@ All retrieved 17 December 2026 unless marked.
 - G. Robin, Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann,
   *J. Math. Pures Appl.* 63 (1984), 187-213.
 - B. Rodgers, T. Tao, The De Bruijn-Newman constant is non-negative, *Forum Math. Pi* 8 (2020), e6.
+- OpenAI, The extended Riemann hypothesis for Dedekind zeta functions, OpenAI Math Release preprint,
+  11 December 2026, not refereed.
 - M. O. Rubinstein, guides and zeta paper v2, University of Waterloo (2026).
 - L. Schoenfeld, Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II, *Math. Comp.* 30 (1976),
   337-360.
