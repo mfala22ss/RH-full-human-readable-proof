@@ -584,6 +584,8 @@ Grades: **INFERRED** means a summary only; **CHECKED** means the prose matches t
 | 15 | [Related work](docs/15-related-work.md) ([PDF](docs/15-related-work.pdf)) | Alpöge's original, the compact rewrite, the other readable reconstructions, verification repos, and the papers since 20 Nov 2026, each compared with this repository |
 | 16 | [The proof chain](docs/16-proof-chain.md) ([PDF](docs/16-proof-chain.pdf)) | The route through the twelve section reviews, what each Lean companion checks with its equations, what it leaves open, and Kimi's verdict beside the independent machine checks |
 | 17 | [Certification run](docs/17-certification.md) ([PDF](docs/17-certification.pdf)) | Kimi's full Lean 4.35 build and global axiom report, what is in the archive, Claude Code's recheck, and what "verified" covers |
+| 18 | [After the proof](docs/18-after-the-proof.md) ([PDF](docs/18-after-the-proof.pdf)) | What is still not understood about RH, what the proof gives for primes, and Kimi's 59 open dependencies classified, with how to close each ([CSV](docs/18-open-dependencies.csv)) |
+| 19 | [Phase 9 prompt](docs/19-kimi-phase9-prompt.md) ([PDF](docs/19-kimi-phase9-prompt.pdf)) | Kimi prompt to turn every open dependency into a written lemma in the paper |
 | A | [Node ids](docs/APPENDIX-node-ids.md) | All 170 Prove2Me node ids and 4 mission links |
 
 ## Scripts
