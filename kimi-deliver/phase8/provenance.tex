@@ -1,0 +1,308 @@
+% Shared mathematical settings. Process terminology is confined to provenance.tex.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=24mm,includefoot]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage{unicode-math}
+\usepackage{fancyhdr}
+\usepackage{fvextra}
+\usepackage{seqsplit}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}[SmallCapsFont={lmromancaps10-regular.otf}]
+\setmathfont{Latin Modern Math}
+\setmonofont{lmmono10-regular.otf}[BoldFont={lmmonolt10-bold.otf},ItalicFont={lmmonoslant10-regular.otf}]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{theorem*}{Theorem}
+\numberwithin{equation}{section}
+\setlist{nosep,leftmargin=2.0em}
+\setlength{\emergencystretch}{7em}
+\setlength{\parskip}{.45em}
+\setlength{\parindent}{1.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[RE]{\small MESHAAL ALENEZI WITH AI ASSISTANCE}
+\fancyhead[LO]{\small\runtitle}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}{\textit{The hypotheses and statement are those of the corresponding formal lemma cited in the declaration concordance in the verification report.}}
+\newcommand{\formalparagraph}{\noindent\textit{The formal argument gives precisely this conclusion. We use it as an explicitly identified mathematical input.}}
+\newcommand{\calchead}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\smallskip}
+
+\DeclareMathOperator{\ISPolar}{IsPolar}
+\DeclareMathOperator{\ExpBudget}{\mathcal B}
+\DeclareMathOperator{\MainRemainder}{\operatorname{rem}}
+
+
+\DeclareMathOperator{\rowdimension}{r_{D}}
+\DeclareMathOperator{\IntegralBudget}{\mathcal I}
+\DeclareMathOperator{\ErrorTerm}{R}
+\DeclareMathOperator{\entirePrincipalL}{\widetilde{\mathcal L}}
+\DeclareMathOperator{\Riemann}{\Re}
+\DeclareMathOperator{\imaginary}{\Im}
+
+\DeclareMathOperator{\lclass}{\lambda}
+
+\setlength{\headheight}{12pt}
+\renewcommand{\qedsymbol}{\ensuremath{\mdlgwhtsquare}}
+
+\providecommand{\runtitle}{VERIFICATION AND PROVENANCE FOR THE COVOLUME PROOF}
+
+\title[Verification and provenance]{Verification and provenance for the covolume proof}
+
+\author{Meshaal Alenezi with AI assistance}
+\date{17 December 2026}
+
+\pdfvariable trailerid {[<9d40c92dcc2183f2666ffadfef0ab0d9> <9d40c92dcc2183f2666ffadfef0ab0d9>]}
+
+\begin{document}
+
+\begin{abstract}
+This report records the full Lean 4.35.0 replay, the exact declaration correspondence for the 45 mathematical components, the course of the disk-quota repair, and the publication and statement audits. It also separates local mathematical self-review from formal kernel checks. No independent referee approval is claimed.
+\end{abstract}
+\maketitle
+\keywords{formal verification, declaration concordance, statement fidelity, proof provenance.}
+\enlargethispage{4pt}
+\section{Certification performed}
+
+\subsection{Pinned inputs and build}
+
+The source is the compact project at commit \texttt{72fead102f663d5c7a407964a13dc0cf9d977207}. The exact instruction is \texttt{lake build}. The configured toolchain is Lean 4.35.0 with the requested compiler commit \texttt{eb6cafb7290e8bd5f2937522d8d804f58f02bafc}. Its Lake version is 5.0.0-src+eb6cafb. The source MathLib revision is \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+
+The complete build succeeded with exit status 0: \emph{Build completed successfully (9843 jobs)}. It included \texttt{Statements}, \texttt{New.Main} and \texttt{Main}. The output declarations import the built development, not unverified source stubs. The deliberate placeholder in \texttt{Challenge.lean} is not one of the configured default targets and is not imported by \texttt{Main}. It is not counted as a missing proof in the build.
+
+All nine dependency checkouts were read at their actual revisions and compared with the manifest before compilation. The committed manifest did not change. The manifest SHA-256 is \texttt{1390a02c1729c30db51ee0b19ea7199a129ed899ac571a48956da719573590ae}. Mathlib was obtained with \texttt{lake exe cache get}, which downloaded and decompressed 9,031 cached files. No claim is made that all of Mathlib was separately rebuilt from source.
+
+\subsection{Global axiom reports}
+
+The following declarations were checked by importing the compiled target. Every report contains precisely \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorryAx} or any extra axiom.
+
+\begin{enumerate}
+ \item \texttt{riemannHypothesis}
+ \item \texttt{riemannZeta\_eq\_zero\_re}
+ \item \texttt{LFunction\_ne\_zero\_of\_half\_lt\_re}
+ \item \texttt{LFunction\_eq\_zero\_re}
+ \item \texttt{LFunction\_eq\_zero\_re\_of\_isPrimitive}
+ \item \texttt{New.grh}
+ \item \texttt{New.zeros\_on\_line}
+ \item \texttt{New.zeta\_zeros\_on\_line}
+\end{enumerate}
+
+This is machine verification of the exact formal proof covered by the replay. It is not a claim that this report is independent mathematical referee approval, or that this prose reproduces all the formal mathematics independently.
+
+\subsection{Execution record and resource correction}
+
+The full successful run took 58 minutes 13.48 seconds. The GNU time entry records user CPU time 12,114.60 seconds, system CPU time 797.86 seconds, and maximum resident set size 9,197,728 KiB. That is approximately 8.8 GiB, or 9.2 GB in decimal storage units. It is not a total obtained by summing distinct memory across separate jobs, and it is not evidence of a 24 GB memory requirement.
+
+Earlier compilation attempts failed while writing compiled modules with \texttt{EDQUOT}. The measured storage limit was 16 GiB, not a RAM shortage. The downloaded \texttt{.ltar} cache archives, which had already been decompressed, were removed to recover about 934 MB. This did not affect sources, proofs, toolchain or built libraries. After the storage limit was increased to 32 GiB, compilation resumed from existing artifacts and completed. No general claim is retained that the compact project was not replayed or not run.
+
+\section{Declaration concordance}
+The table lists all 45 mathematical components in the order used in this report. File links point to exact declaration lines in the pinned source revision. Grades are retained local self-review grades for the exposition, not proof status and not independent referee evaluation. The complete formal development was checked by the replay described in Section 1.
+\scriptsize\raggedright\setlength{\tabcolsep}{4pt}
+\begin{longtable}{c>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}}
+\toprule
+No. & Result & Source & Exact formal declaration and location & Grade \\
+\midrule\endfirsthead
+\toprule
+No. & Result & Source & Exact formal declaration and location & Grade \\
+\midrule\endhead
+1 & Construction avoiding three-term progressions & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean\#L20}{\texttt{\seqsplit{src/New/Data/DataExist.lean:20}}} & \texttt{exists\_\allowbreak{}three\_\allowbreak{}term\_\allowbreak{}free} & CHECKED\\
+2 & Class-group cross product & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean\#L41}{\texttt{\seqsplit{src/New/Data/DataExist.lean:41}}} & \texttt{exists\_\allowbreak{}mul\_\allowbreak{}principal} & CHECKED\\
+3 & Residue class of a thick place & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Magnitudes.lean\#L34}{\texttt{\seqsplit{src/New/Data/Magnitudes.lean:34}}} & \texttt{Data.\allowbreak{}placeClass\_\allowbreak{}of\_\allowbreak{}thick} & CHECKED\\
+4 & Height bound per row & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L48}{\texttt{\seqsplit{src/New/Endgame/ShortAndEnough.lean:48}}} & \texttt{Data.\allowbreak{}heightPerRow\_\allowbreak{}le} & CHECKED\\
+5 & Moments of a polar error & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean\#L41}{\texttt{\seqsplit{src/New/Endgame/OneSidedCriterion.lean:41}}} & \texttt{IsPolar.\allowbreak{}eventually\_\allowbreak{}moment\_\allowbreak{}le} & CHECKED\\
+6 & Selection of a nonvanishing quadratic twist & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L193}{\texttt{\seqsplit{src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193}}} & \texttt{exists\_\allowbreak{}entireL\_\allowbreak{}quadTwist\_\allowbreak{}ne\_\allowbreak{}zero} & CHECKED\\
+7 & Polar form of the prime-error transform & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean\#L69}{\texttt{\seqsplit{src/New/Endgame/PrimeError.lean:69}}} & \texttt{isPolar\_\allowbreak{}primeError} & EXPLAINED\\
+8 & Seesaw periods and their proportionality & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/CompactLift/RallisFormula.lean\#L148}{\texttt{\seqsplit{src/Lib/Weil/CompactLift/RallisFormula.lean:148}}} & \texttt{seesaw\_\allowbreak{}periods} & CHECKED\\
+9 & The root and Stepanov estimates & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/TwistedHecke/RootLemma.lean\#L88}{\texttt{\seqsplit{src/New/TwistedHecke/RootLemma.lean:88}}} & \texttt{TwistingData.\allowbreak{}root\_\allowbreak{}lemma} & EXPLAINED\\
+10 & Stirling comparison for the jet size & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/SizeEstimates.lean\#L55}{\texttt{\seqsplit{src/New/Columns/SizeEstimates.lean:55}}} & \texttt{Data.\allowbreak{}jetSize\_\allowbreak{}le\_\allowbreak{}add} & EXPLAINED\\
+11 & One-sided Poisson induction & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/GlobalSieve.lean\#L92}{\texttt{\seqsplit{src/New/Filling/GlobalSieve.lean:92}}} & \texttt{Filling.\allowbreak{}one\_\allowbreak{}sided\_\allowbreak{}poisson} & CHECKED\\
+12 & A crude scale bound & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L74}{\texttt{\seqsplit{src/New/Endgame/ShortAndEnough.lean:74}}} & \texttt{Data.\allowbreak{}abs\_\allowbreak{}mainHeight\_\allowbreak{}add\_\allowbreak{}remainder\_\allowbreak{}le} & EXPLAINED\\
+13 & Exchange of theta integrals & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ExchangeTheorem.lean\#L16}{\texttt{\seqsplit{src/New/Exchange/ExchangeTheorem.lean:16}}} & \texttt{exchange\_\allowbreak{}theorem} & CHECKED\\
+14 & First-order Ribet construction & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetFirstOrder.lean\#L91}{\texttt{\seqsplit{src/New/Selmer/RibetFirstOrder.lean:91}}} & \texttt{ribet\_\allowbreak{}first\_\allowbreak{}order} & CHECKED\\
+15 & Length estimate for few low jumps & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Lift/ExponentTheorems.lean\#L69}{\texttt{\seqsplit{src/New/Lift/ExponentTheorems.lean:69}}} & \texttt{Lift.\allowbreak{}KummerChart.\allowbreak{}few\_\allowbreak{}low\_\allowbreak{}jumps} & EXPLAINED\\
+16 & A determinant inequality & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean\#L129}{\texttt{\seqsplit{src/New/Heights/OneDeterminant.lean:129}}} & \texttt{one\_\allowbreak{}determinant} & CHECKED\\
+17 & The rational product formula in logarithms & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean\#L28}{\texttt{\seqsplit{src/New/Heights/Heights.lean:28}}} & \texttt{log\_\allowbreak{}product\_\allowbreak{}formula} & EXPLAINED\\
+18 & Admissible data exist at large scales & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean\#L49}{\texttt{\seqsplit{src/New/Data/DataExist.lean:49}}} & \texttt{exists\_\allowbreak{}data} & EXPLAINED\\
+19 & Local lower bound for the jet exponent & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/JetExponentBound.lean\#L168}{\texttt{\seqsplit{src/New/Columns/JetExponentBound.lean:168}}} & \texttt{Data.\allowbreak{}le\_\allowbreak{}jetExponent} & CHECKED\\
+20 & Existence of a good second scale & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean\#L73}{\texttt{\seqsplit{src/New/Endgame/OneSidedCriterion.lean:73}}} & \texttt{IsPolar.\allowbreak{}exists\_\allowbreak{}window\_\allowbreak{}sub\_\allowbreak{}mul\_\allowbreak{}le} & EXPLAINED\\
+21 & One-sided criterion for nonvanishing & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean\#L28}{\texttt{\seqsplit{src/New/Endgame/OneSidedCriterion.lean:28}}} & \texttt{entireL\_\allowbreak{}ne\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}primeError\_\allowbreak{}le} & CHECKED\\
+22 & Short ramified forms span & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L251}{\texttt{\seqsplit{src/New/Columns/ChainValuation.lean:251}}} & \texttt{Data.\allowbreak{}span\_\allowbreak{}short\_\allowbreak{}ramifiedColumns} & CHECKED\\
+23 & A positive-kernel sieve & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/GlobalSieve.lean\#L172}{\texttt{\seqsplit{src/New/Filling/GlobalSieve.lean:172}}} & \texttt{Filling.\allowbreak{}sieve} & CHECKED\\
+24 & Lift-descent square relation & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/OneSquare.lean\#L59}{\texttt{\seqsplit{src/New/Exchange/OneSquare.lean:59}}} & \texttt{one\_\allowbreak{}square} & CHECKED\\
+25 & Cup-product bounds with sparse thick letters & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Lift/SparseThickLetters.lean\#L253}{\texttt{\seqsplit{src/New/Lift/SparseThickLetters.lean:253}}} & \texttt{Lift.\allowbreak{}KummerChart.\allowbreak{}PairingSide.\allowbreak{}SidePairing.\allowbreak{}scaledCupBounds\_\allowbreak{}sparse\_\allowbreak{}thick} & EXPLAINED\\
+26 & Nonnegativity from the product formula & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean\#L65}{\texttt{\seqsplit{src/New/Heights/Heights.lean:65}}} & \texttt{HeightLe.\allowbreak{}nonneg} & EXPLAINED\\
+27 & Integral forms of bounded length and index & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L138}{\texttt{\seqsplit{src/New/Endgame/ShortAndEnough.lean:138}}} & \texttt{Data.\allowbreak{}short\_\allowbreak{}forms} & EXPLAINED\\
+28 & Second moment of the main term & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean\#L105}{\texttt{\seqsplit{src/New/Filling/Moments.lean:105}}} & \texttt{Filling.\allowbreak{}energy\_\allowbreak{}fixingSet\_\allowbreak{}le} & CHECKED\\
+29 & Factorization of the chain covolume & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean\#L37}{\texttt{\seqsplit{src/New/Rows/RowVolume.lean:37}}} & \texttt{Data.\allowbreak{}volume\_\allowbreak{}iota\_\allowbreak{}eq\_\allowbreak{}prod\_\allowbreak{}liftVolume} & EXPLAINED\\
+30 & Crude auxiliary forms span the rows & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L191}{\texttt{\seqsplit{src/New/Exchange/CrudeRows.lean:191}}} & \texttt{Data.\allowbreak{}crude\_\allowbreak{}rows} & EXPLAINED\\
+31 & A common twist for all Selmer groups & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TwistForRows.lean\#L14}{\texttt{\seqsplit{src/New/Selmer/TwistForRows.lean:14}}} & \texttt{exists\_\allowbreak{}mFoldTwist\_\allowbreak{}selmerLengthLe} & EXPLAINED\\
+32 & Almost spanning forms & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L173}{\texttt{\seqsplit{src/New/Endgame/ShortAndEnough.lean:173}}} & \texttt{Data.\allowbreak{}enough\_\allowbreak{}forms} & EXPLAINED\\
+33 & Height of the completed determinant & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L39}{\texttt{\seqsplit{src/New/Endgame/LongForms.lean:39}}} & \texttt{Data.\allowbreak{}heightLe\_\allowbreak{}volume\_\allowbreak{}rows} & CHECKED\\
+34 & Choice of fit families of twists & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean\#L24}{\texttt{\seqsplit{src/New/Selmer/FitTwistsExist.lean:24}}} & \texttt{exists\_\allowbreak{}isFitFamily} & EXPLAINED\\
+35 & Independent families and the covolume bound & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L78}{\texttt{\seqsplit{src/New/Endgame/LongForms.lean:78}}} & \texttt{Data.\allowbreak{}exists\_\allowbreak{}family\_\allowbreak{}covolumeSq\_\allowbreak{}le} & EXPLAINED\\
+36 & Height of a single-lift volume ratio & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean\#L103}{\texttt{\seqsplit{src/New/Rows/LiftVolumeHeight.lean:103}}} & \texttt{Data.\allowbreak{}heightLe\_\allowbreak{}liftVolume\_\allowbreak{}ratio} & EXPLAINED\\
+37 & Height of the squared volume ratio & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L19}{\texttt{\seqsplit{src/New/Endgame/LongForms.lean:19}}} & \texttt{Data.\allowbreak{}heightLe\_\allowbreak{}volume\_\allowbreak{}ratio\_\allowbreak{}sq} & EXPLAINED\\
+38 & Lower bound for integral forms & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L63}{\texttt{\seqsplit{src/New/Endgame/LongForms.lean:63}}} & \texttt{Data.\allowbreak{}integral\_\allowbreak{}forms\_\allowbreak{}long} & EXPLAINED\\
+39 & The covolume comparison for the prime remainder & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L121}{\texttt{\seqsplit{src/New/Main.lean:121}}} & \texttt{star\_\allowbreak{}inequality} & EXPLAINED\\
+40 & Eventual upper bound for the prime error & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L149}{\texttt{\seqsplit{src/New/Main.lean:149}}} & \texttt{eventually\_\allowbreak{}primeError\_\allowbreak{}le\_\allowbreak{}rpow} & EXPLAINED\\
+41 & Nonvanishing in the right half-plane & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L174}{\texttt{\seqsplit{src/New/Main.lean:174}}} & \texttt{New.\allowbreak{}grh} & EXPLAINED\\
+42 & Dirichlet zeros on the critical line & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L194}{\texttt{\seqsplit{src/New/Main.lean:194}}} & \texttt{New.\allowbreak{}zeros\_\allowbreak{}on\_\allowbreak{}line} & CHECKED\\
+43 & Dirichlet nonvanishing implies RH & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L200}{\texttt{\seqsplit{src/New/Main.lean:200}}} & \texttt{New.\allowbreak{}zeta\_\allowbreak{}zeros\_\allowbreak{}on\_\allowbreak{}line} & CHECKED\\
+44 & The Riemann hypothesis & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean\#L4}{\texttt{\seqsplit{src/Main.lean:4}}} & \texttt{riemannHypothesis} & CHECKED\\
+45 & Zeta zeros off the negative even integers & \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean\#L6}{\texttt{\seqsplit{src/Main.lean:6}}} & \texttt{riemannZeta\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}re} & EXPLAINED\\
+\bottomrule
+\end{longtable}\normalsize
+\subsection{Terminal statements in the mathematical exposition}
+The mathematical paper states the full zeta-zero predicate and the all-character half-plane and critical-strip predicate. Their direct formal correspondences are:
+\begin{enumerate}\item \texttt{riemannHypothesis} and \texttt{riemannZeta\_eq\_zero\_re} at \nolinkurl{src/Main.lean:4,6};\item \texttt{New.grh} and \texttt{New.zeros\_on\_line} at \nolinkurl{src/New/Main.lean:174,194}; and \item \texttt{New.zeta\_zeros\_on\_line} at the following declaration line.\end{enumerate}
+The half-plane and zeta-wrapper definitions are fixed at \nolinkurl{src/Statements.lean:3,9,15}. Outside the strip, no implicit restriction on the real part is added for zeta. The same pole exclusions, strict inequalities, every modulus, and every Dirichlet character are retained. These five source exports and the three principal declarations have the axiom reports reproduced below.
+\subsection{Definition locations}
+Admissible scales are abbreviated at \nolinkurl{src/New/Data/AdmissibleData.lean:23-55}, with the budget at line 143. Main height and remainder are at \nolinkurl{src/New/Endgame/ShortAndEnough.lean:32,42}. Row dimension is at \nolinkurl{src/New/Trace/GoodIdempotent.lean:121}. The polar predicate is at \nolinkurl{src/Lib/Analytic/Landau/PolarLandau.lean:34}; the prime error is at \nolinkurl{src/New/Endgame/PrimeError.lean:38}. Principal regularization is at \nolinkurl{src/Lib/General/NumberTheory/QuadField.lean:31}. Lift volumes and row covolumes are at \nolinkurl{src/New/Rows/RowVolume.lean:23,30}, and the height predicate is at \nolinkurl{src/New/Heights/Heights.lean:21}. The Kummer chart is at \nolinkurl{src/Lib/PadicHodge/WachKisin/KummerChartExists.lean:149}; its letterwise jumps are at \nolinkurl{src/New/Lift/ExponentTheorems.lean:44}, with the underlying jump lattice at \nolinkurl{src/Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:184}. These notions are not silently identified with one another or with arbitrary unions of thick letters.
+\subsection*{Formal statement import checks}
+All 45 declaration names and source starting lines were checked against the pinned checkout on which the replay was performed. The check record is supplied as \texttt{declaration-locations.json}. The statements in the exposition are ordinary-mathematical renderings of those interfaces. Deeper constructions are cited at their interfaces rather than claimed as independently reconstructed in prose. The historical proof compilation does not by itself establish complete theorem-by-theorem fidelity of every local definition to a separate manuscript.
+
+\section{Open dependencies and grade history}
+
+\subsection{Replay dependency closed}
+
+The old open dependency on full replay of the compact project is closed. The completed \texttt{lake build} and the eight global axiom reports establish it. The earlier claim of non-replay is superseded by the successful run retained in this report. The same correction applies to the former open replay entries in sections 1, 4, 5, 9 and 12.
+
+This closure is limited to the formal project and its dependencies. It does not promote an exposition grade by itself, replace a textbook attribution, or certify an unexamined source comparison.
+
+\subsection{Grades retained from the recorded self-review}
+
+The previous ledger has 45 entries: 24 EXPLAINED and 21 CHECKED, with zero INFERRED. These grades are self-review, not independent referee approval. They apply to completeness of the exposition, not to kernel acceptance of the source. EXPLAINED means that the eight explanatory components are evaluated as substantive: statement, identified objects, purpose, motivating idea, complete proof at the chosen dependency level, numerical example, failure analysis, and remaining dependencies. CHECKED means that a statement and its proof interface have been examined, but that the eight-part expository account is not currently complete at the chosen dependency level.
+
+No entry is promoted by the new build. No entry has been demoted for cosmetic reasons. The grade changes are therefore \emph{none}: 24 EXPLAINED and 21 CHECKED remain, because compilation of a complete formal proof is a different task from satisfying the eight-part standard of the readable account. Statements whose exact text is corrected are identified separately from grading below.
+
+The grade is never assigned by a word count. A short statement does not establish its hypotheses in ordinary mathematical prose. A complete Lean proof does not imply that the corresponding explanatory section already has every required illustration, failure case and explicit deduction.
+
+\subsection{Dependencies in the ordinary account}
+
+The ordinary account does not reproduce every detail of the covolume normalization, the objects occurring in admissible data, or several underlying analytic, automorphic and Galois constructions. The verification report instead names their actual formal interfaces. They remain explicit references here, not an assertion of independently reproved ordinary-mathematical coverage.
+
+Two exact primary textbook comparisons remain unverified:
+\begin{enumerate}
+ \item Montgomery and Vaughan Corollary 11.19, especially its uniformity, leading term, modulus conditions and interval shape, compared with the inert-prime window parameters actually selected here.
+ \item Montgomery and Vaughan Lemma 15.1, especially its residue, growth, meromorphic and endpoint conventions, compared with the one-sided polar transform criterion.
+\end{enumerate}
+
+Metadata for the book was checked from Crossref, confirming publication in 2006. That does not verify either theorem's full wording in a copy of the book. The statements are marked UNVERIFIED in this report wherever direct primary comparison has not been obtained. The proofs do not make an unverified theorem-level correspondence inferentially necessary merely by resemblance.
+
+Other source-fidelity limitations are distinct from build scope. A good fit can use weights with the same name as an arbitrary union of thick letters only if they are really the same set. Zero sequential exchange scalars are allowed and do not become nonzero from the fact that a determinant is nonzero. A unit value need not have modulus one. A principal regularization is different from gamma completion. A squash factor in finite computation is not automatically a nonzero denominator if it is permitted to vanish. No assertion contradicting those distinctions is used as a replacement hypothesis.
+
+\section{Mathematical changelog}
+
+\subsection*{Changes in mathematical content}
+
+\begin{enumerate}[label=(MC\arabic*)]
+\item \textbf{Zeta-zero predicate.} The final zeta statement now matches the actual declaration in both directions: $\zeta(s)=0$ implies $\Re s=1/2$ whenever $s\ne1$ and $s\ne-2(n+1)$ for every natural $n$. The extra hypothesis $0<\Re s<1$ is not imposed. The critical-strip statement is explicitly a specialization obtained by excluding the pole and the negative even integers by real part. This replaces the narrower prose statement and addresses the step formerly labelled spine-rh in the review data. The declaration\footnote{Formal declaration targeted by this change: \texttt{riemannZeta\_eq\_zero\_re}, {\tt src/Main.lean:6}.} is itself unchanged.
+\item \textbf{Prime-error normalization.} The bound now explicitly divides the normalized numerator by the complete positive product $maT$, and includes the signed residual window term. No cancellation by $m$ alone is substituted for that exact identity.
+\item \textbf{Build scope.} The former statement that the compact Lean 4.35.0 project was not replayed has been replaced by the measured successful replay. Its dependency is closed in the new record, without thereby assigning new grades to the local prose exposition. The former 24 GB RAM explanation is replaced by the actual storage-quota failure and measured resource information.
+\item \textbf{Arithmetic conventions.} The identification of principal functions is explicit in both principal and nonprincipal branches. The final ordinary Dirichlet theorem preserves all moduli, all characters and the principal pole exception. The broad strip conclusion is separated explicitly from the full zeta-zero predicate. These are precision changes to prose; they do not modify the formal statements.
+\item \textbf{Bibliographic metadata.} Cambridge's \emph{Multiplicative Number Theory I} is dated 2006, and Davenport's \emph{Multiplicative Number Theory} is dated 1980, as confirmed by the DOI metadata. Assertions requiring full primary statements are not supplied from those metadata alone; they remain marked UNVERIFIED in the verification report.
+\end{enumerate}
+
+\subsection*{Reading and presentation changes}
+
+The mathematical text is reorganized according to definitions, analytic inputs, arithmetic covolumes, the covolume comparison, one-sided analysis and functional equations. It no longer uses phase numbers, project log structures or folds older documents into the paper. All source concordance, tooling, grade and execution material is isolated in this report. Specific proofs that had incomplete output fields or historical version explanations are not silently accepted as self-contained ordinary proofs merely because the real development compiles.
+
+Historical packages on disk are not overwritten or edited by this delivery. They were archival inputs. Their now-obsolete replay limitation is corrected here and only current phase 8 material is described as a complete full replay.
+
+No declaration name in the source tree was changed, and no formal statement was weakened or strengthened to preserve readability. In places where the usual rank or normalization would be ambiguous, the supplement names the intended record and points to the corresponding formal statement at the exact line.
+
+\section{Classification and bibliographic metadata}
+
+\subsection{MSC 2020}
+
+The selected classes are listed below. They were read from the official MSC 2020 CSV enumeration at \url{https://msc2020.org/MSC\_2020.csv}, rather than recalled without checking.
+
+\begin{center}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.83\linewidth}@{}}
+\toprule
+Code & Subject \\
+\midrule
+11M26 & Nonreal zeros of $\zeta(s)$ and $L(s,\chi)$; Riemann and other hypotheses. \\
+11N13 & Primes in congruence classes. \\
+11F27 & Theta series; Weil representation; theta correspondences. \\
+11G15 & Complex multiplication and moduli of abelian varieties (see also 14K22). \\
+68V20 & Formalization of mathematics in connection with theorem provers. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The official enumeration jointly maintained by Mathematical Reviews and zbMATH supplies these names. The presentation source, download name and source hash are recorded in the JSON companion. The classification is declared only here and in the relevant document metadata, not in the mathematical abstract of the main paper.
+
+\subsection{Reference audit}
+
+The following bibliographic records have precise identifiers and checked metadata. DOI, arXiv, repository URL and version identifiers are distinguished rather than treated as being the same kind of publication. Every entry that lacks a specific required theorem comparison is marked UNVERIFIED for that comparison rather than deleted.
+
+\begin{description}[leftmargin=5em]
+ \item[Alpöge] Levent Alpöge, \emph{Remark on a proof of RH and of GRH for Dirichlet $L$-functions}, 20 November 2026. The formal source named here is the original announcement's shorter public note and its associated development. The document does not assign a DOI or represent itself as a full final exposition. The separate compact rewriting is by Luke Sernau, with colleagues at Anthropic and Claude. No DOI is inferred.
+ \item[Banks] William D. Banks, \emph{The Alpöge-Claude proof of the Riemann hypothesis}, arXiv:2612.09198v1, 5 December 2026. The arXiv page lists 39 pages, nine figures and two tables. Its status is an arXiv preprint, not an asserted peer-reviewed journal publication.
+ \item[Rubinstein] Michael O. Rubinstein, \emph{An outline of the shortened proof of the Riemann Hypothesis}, version 1.5.15, revised 11 December 2026. The author labels it a work in progress. The public guide identifier is its full Waterloo URL. No ordinary peer-review status, arXiv number or DOI is invented.
+ \item[Davenport] Harold Davenport, \emph{Multiplicative Number Theory}, Springer New York, 1980, DOI 10.1007/978-1-4757-5927-3. Primary DOI metadata confirmed author, title, publisher and year. The statement-level attribution of the compact prime-sum normalization is distinct from the bibliographic record.
+ \item[Montgomery--Vaughan] Hugh L. Montgomery and Robert C. Vaughan, \emph{Multiplicative Number Theory I: Classical Theory}, Cambridge University Press, 2006, DOI 10.1017/CBO9780511618314. DOI metadata were checked from Crossref. Corollary 11.19 and Lemma 15.1 in their book remain UNVERIFIED as exact theorem comparisons here.
+ \item[Landau] Edmund Landau, \"Uber einen Satz von Tschebyschef, Mathematische Annalen \textbf{61} (1906), 527--550, DOI 10.1007/BF01449495. Author, year, volume, page range and venue were checked from Crossref. Similar positivity technology does not itself establish an exact normalization match.
+ \item[Gan--Qiu--Takeda] Wee Teck Gan, Yannan Qiu and Shuichiro Takeda, \emph{The regularized Siegel-Weil formula (the second term identity) and the Rallis inner product formula}, Inventiones mathematicae \textbf{198} (2014), 739--831, DOI 10.1007/s00222-014-0509-0. Publisher metadata were checked from Crossref.
+ \item[Behrend] F. A. Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proceedings of the National Academy of Sciences \textbf{32} (1946), 331--332, DOI 10.1073/pnas.32.12.331. Publisher metadata were checked from Crossref. Its result is a background construction rather than an exact replacement for the chosen cyclic-coset statement.
+\end{description}
+
+The source repository uses a commit identifier instead of a DOI. The formal declarations used by this delivery are therefore identified by exact file and line at that commit, not by a mutable repository reference without a revision. In the paper, raw file paths and formal names are confined to footnotes; they are collected here in full.
+
+\section{Verification of the MSC 2020 codes}
+The source file \url{https://msc2020.org/MSC\_2020.csv} was fetched from the official MSC 2020 site and read for exact entries. The submitted classification is 11M26, 11N13, 11F27, 11G15 and 68V20. Each entry in the reproduction report comes from this enumeration, rather than memory. The AMS-hosted copy was challenged by a Cloudflare human check; no workaround was attempted. The independent official msc2020.org CSV download was used successfully.
+
+\section{Quality measurements}
+
+The final documents were compiled independently with LuaLaTeX. Cross-references and citations resolve within each document. No document has a fatal error, duplicate destination, missing glyph, font-shape substitution, unresolved rerun warning, or overfull box greater than $1$ point in either direction. Every PDF font is embedded and belongs to Latin Modern Roman, Latin Modern Math or Latin Modern Mono. Word counts below treat each inline or displayed mathematical span as one word.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Document & Pages & Abstract words & Overfull $>1$ pt & Missing glyphs & Undefined refs.\ and cites. \\
+\midrule
+paper & 8 & 129 & 0 & 0 & 0 \\
+derivations & 48 & 63 & 0 & 0 & 0 \\
+provenance & 8 & 43 & 0 & 0 & 0 \\
+referees & 2 & 48 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The referee note occupies exactly two pages. The paper's abstract is within 150 words; each supplementary abstract is within 100 words. The complete text of all four PDFs was extracted successfully. Central statements and representative pages were inspected after rendering, not merely inferred from a compiler exit status. The extraction files and font reports are retained with the build logs.
+
+All 45 declaration names and source starting lines were checked against the pinned source revision. Source paths and exact line identifiers in their links use that same revision. All twelve mathematical companion files were also recompiled with Lean 4.35.0 and the pinned Mathlib environment. They produced 92 axiom reports, with no unexpected axiom and no \texttt{sorryAx}. This is separate from the successful complete build of the pinned compact project.
+
+Chk\TeX{} version 1.7.10 was run with its explicit local resource file. All findings are retained in unfiltered logs. Optional typographic preferences are suppressed only for the documented categories in \texttt{LINT-REVIEW.json}; every remaining diagnostic after that scoped review is a build failure. This is a scoped TeX lint check, not an independent mathematical proof review.
+
+
+\section*{Primary verification output}
+The literal five-export output is:
+\begin{Verbatim}[breaklines,breakanywhere]
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{Verbatim}
+
+The three principal declarations have the following reports:
+\begin{Verbatim}[breaklines,breakanywhere]
+'New.grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.zeros_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.zeta_zeros_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{Verbatim}
+All eight reports use only the three expected foundational axioms. There is no additional project axiom and no \texttt{sorryAx}.
+\end{document}

@@ -423,7 +423,7 @@ The same text, typeset: [docs/16](docs/16-proof-chain.md) ([PDF](docs/16-proof-c
 
 #### The glue on eight pages
 
-Kimi's phase 8 summary paper (17 December 2026) sets out, in eight pages, the part of the argument that
+Kimi's phase 8 summary paper ([PDF](kimi-deliver/phase8/paper.pdf), [check](kimi-deliver/phase8/CHECK-REPORT.md), 17 December 2026) sets out, in eight pages, the part of the argument that
 this translation writes in ordinary notation: the definitions, the algebra and the inequalities that
 join the deep theorems into one chain (Claude Code's reading of the paper, checked page by page). The
 deep theorems themselves are stated there, not derived. Page 5 lists Theorems A, B
@@ -593,6 +593,7 @@ Grades: **INFERRED** means a summary only; **CHECKED** means the prose matches t
 | 5 | 15 / 21 / 9 | Closed `ch3-ribet`, `ch2-energy`, `ch3-exchange` | [`phase5/SUMMARY.md`](phase5/SUMMARY.md), [delivery](kimi-deliver/phase5/REPORT.md) |
 | 6 | 11 / 27 / 7 | Re-audit demoted 6; compared other write-ups | [`phase6/SUMMARY.md`](phase6/SUMMARY.md), [delivery](kimi-deliver/phase6/README.md) |
 | 7 | **24 / 21 / 0** | Repaired the 6 demotions, closed the last 7, compared with Rubinstein v2, referee packet | [delivery](kimi-deliver/phase7/README.md), [`RESIDUAL-WORK.md`](kimi-deliver/phase7/reports/RESIDUAL-WORK.md) |
+| 8 | 24 / 21 / 0 (unchanged) | 8-page summary paper, 48-page derivations, provenance report, referee note; typeset to journal style | [delivery](kimi-deliver/phase8/README.md), [Claude Code's check](kimi-deliver/phase8/CHECK-REPORT.md) |
 
 ## Repository map
 

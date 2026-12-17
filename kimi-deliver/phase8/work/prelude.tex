@@ -1,0 +1,57 @@
+% Shared mathematical settings. Process terminology is confined to provenance.tex.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=24mm,includefoot]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage{unicode-math}
+\usepackage{fancyhdr}
+\usepackage{fvextra}
+\usepackage{seqsplit}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}[SmallCapsFont={lmromancaps10-regular.otf}]
+\setmathfont{Latin Modern Math}
+\setmonofont{lmmono10-regular.otf}[BoldFont={lmmonolt10-bold.otf},ItalicFont={lmmonoslant10-regular.otf}]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{theorem*}{Theorem}
+\numberwithin{equation}{section}
+\setlist{nosep,leftmargin=2.0em}
+\setlength{\emergencystretch}{7em}
+\setlength{\parskip}{.45em}
+\setlength{\parindent}{1.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[RE]{\small MESHAAL ALENEZI WITH AI ASSISTANCE}
+\fancyhead[LO]{\small\runtitle}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}{\textit{The hypotheses and statement are those of the corresponding formal lemma cited in the declaration concordance in the verification report.}}
+\newcommand{\formalparagraph}{\noindent\textit{The formal argument gives precisely this conclusion. We use it as an explicitly identified mathematical input.}}
+\newcommand{\calchead}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\smallskip}
+
+\DeclareMathOperator{\ISPolar}{IsPolar}
+\DeclareMathOperator{\ExpBudget}{\mathcal B}
+\DeclareMathOperator{\MainRemainder}{\operatorname{rem}}
+
+
+\DeclareMathOperator{\rowdimension}{r_{D}}
+\DeclareMathOperator{\IntegralBudget}{\mathcal I}
+\DeclareMathOperator{\ErrorTerm}{R}
+\DeclareMathOperator{\entirePrincipalL}{\widetilde{\mathcal L}}
+\DeclareMathOperator{\Riemann}{\Re}
+\DeclareMathOperator{\imaginary}{\Im}
+
+\DeclareMathOperator{\lclass}{\lambda}
+
+\setlength{\headheight}{12pt}
+\renewcommand{\qedsymbol}{\ensuremath{\mdlgwhtsquare}}

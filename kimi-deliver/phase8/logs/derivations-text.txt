@@ -1,0 +1,2539 @@
+   SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS
+                    AND DIRICHLET GRH
+
+                              MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+       Abstract. These derivations provide the local arithmetic, analytic and covolume arguments
+       cited in the mathematical exposition. We state the relevant objects in one consistent notation,
+       separate the principal analytic inputs from the scalar comparisons, and present the calculations
+       of the 45 mathematical components without grading or process commentary. Every deep input
+       used in a deduction is identified explicitly, together with its statement and exact role.
+
+
+
+Keywords: prime-power estimates, covolume, determinant heights, Dirichlet 𝐿-functions, theta
+lifts.
+
+                                1. Reading the local arguments
+
+    The main text has continuous theorem numbering. The present document has continuous
+lemma numbering. The 45 components follow the order of the covolume argument. Their names
+are descriptive mathematical labels. Exact declaration names and code paths are collected in
+the separate verification report; only those needed to explain a deduction appear in the text.
+A labelled proposition is either proved explicitly below or is stated as an input at the recorded
+interface. The formal development is complete. When a chapter only summarizes a deeper
+argument, that limitation of this presentation is a limitation of local exposition, not a claim that
+there is a defect in the result imported.
+
+                               2. Arithmetic and analytic inputs
+
+Lemma 2.1 (Construction avoiding three-term progressions). Let 𝐺, 𝐻 be commutative groups,
+𝜑 ∶ 𝐺 → 𝐻 a homomorphism, 𝑐, 𝑔 ∈ 𝐺, and natural numbers 𝑛, 𝑀 , 𝐿 with 𝐿 > 0 and (𝐿𝑀 )𝑛 ≤
+ord(𝜑𝑔). There is a finite set 𝑇 ⊆ {𝑐𝑔𝑒 ∶ 𝑒 ∈ ℤ} of size at least 𝑀 𝑛 /(𝑛𝑀 2 ) such that, whenever
+𝜎, 𝜏 , 𝜌 ∈ 𝑇, 0 < 𝑖 < 𝑗 ≤ 𝐿, and 𝜑(𝜏 /𝜎)𝑗 = 𝜑(𝜌/𝜎)𝑖 , one has 𝜑(𝜏 /𝜎) = 1.
+
+Calculation. Start with a large Behrend sphere in ℤ𝑛 and map its points by 𝑣 ↦ 𝑐𝑔∑𝑖 (𝐿𝑀) 𝑣𝑖 . The
+                                                                                                      𝑖
+
+
+order hypothesis makes this map injective. If the displayed relation held, comparing base-(𝐿𝑀 )
+expansions would give a nontrivial relation among three sphere points. Expand the squared-
+distance identity: convexity forces the two outer points to coincide, contrary to 𝑖 < 𝑗. This is the
+argument of DataExist.lean:20--36, specialized only in notation.                                  □
+Lemma 2.2 (Class-group cross product). Let 𝐾 have class number ℎ. Given ℎ + 1 pairs (𝐼𝑖 , 𝐽𝑖 )
+of finite places (read as their associated prime ideals) with 𝐼𝑖 𝐽𝑖 principal for every 𝑖, there are
+distinct 𝑖, 𝑗 for which 𝐼𝑖 𝐽𝑗 is principal.
+
+Calculation. The ideals 𝐼𝑖 take at most ℎ classes, so two have the same class. Since [𝐽𝑖 ] = [𝐼𝑖 ]−1
+and [𝐽𝑗 ] = [𝐼𝑗 ]−1 , the corresponding 𝐽-ideals also have the same class; hence 𝐼𝑖 𝐽𝑗 is principal.
+This is exactly the pigeonhole step at DataExist.lean:41--45.                                     □
+Lemma 2.3 (Residue class of a thick place). Every thick infinite place 𝜎 of the admissible data
+has residue class −1 modulo 𝑁0 : P.placeClass 𝜎 = -1. The thick set is therefore a subset of
+the places congruent to −1, not an arbitrary set of infinite places.
+  Date: 17 December 2026.
+
+                                                      1
+2                                                          MESHAAL ALENEZI WITH AI ASSISTANCE
+
+Calculation. Unfold Data.thick and the two possible residue classes 1 and −1. Membership in
+thick excludes the class 1 by its defining residue condition, leaving −1. The source proof is the
+short simplification at Magnitudes.lean:34--38; the entry does not infer any additional density
+statement. The separate density bound is supplied by exists_data.                              □
+Lemma 2.4 (Admissible data exist at large scales). Fix a parameter record 𝑃 and 0 < 𝜀 < 1/100.
+For all sufficiently large 𝑥, there is admissible data 𝐷 with 𝐷.𝑥 = 𝑥, log 𝑥1 = 𝑥𝜀/6 , (106 log 𝑥)2 ≤
+log 𝑥1 , log log 𝑏 = 𝜀 log 𝑥, and at least towerDeg(𝑠)/ log 𝑏 thick places.
+
+Calculation. 3.1 Fix 𝑛 and list the eventual numerical hypotheses
+    At DataExist.lean:52, choose a natural 𝑛 with
+                                          𝑛 > max{99𝑄/𝑎, 6}.
+Hence
+                                    𝑛 ≥ 7,        99𝑄 < 𝑛𝑎.       (N)
+This is fixed independently of 𝑋.
+   For a natural 𝑘, tendsto_exp_mul_div_rpow_atTopkae0 says 𝑒𝑎𝑦 /𝑦𝑘 → ∞. Therefore, for
+every fixed 𝐶, eventually 𝐶𝑦𝑘 ≤ 𝑒𝑎𝑦 = 𝑊 (lines 53–60). The rewrite through map_exp_atTop
+replaces 𝑋 by 𝑒𝑦 . After the indicated simplifications, the hypotheses used at the constructor are
+exactly:
+                                      1012 𝑦2 ≤ 𝑊 (ℎ3),
+                   (8019𝑁0 + 2)10368𝑛 𝑦𝑛+1 ≤ 𝑊 (ℎ𝐿),
+                                              𝑦≥2      (also 𝑦 ≥ 1, 𝑦 > 0),
+                                              6
+                                                                               (E)
+                                     2ℎ + 10 ≤ 𝑊 (ℎ5),
+                                       1012 𝑃 .𝑐 ≤ 𝑎𝑦 (ℎ𝑓),
+                                8019 2𝑛 𝑛 𝑦 ≤ 𝑊 (ℎ𝐶).
+For example, ℎ𝐶 comes from exponent 𝑘 = 1, while ℎ3 comes from 𝑘 = 2. The bound ℎ𝑓 is
+obtained by taking logarithms of 𝑒10 𝑃 .𝑐 ≤ 𝑊 = 𝑒𝑎𝑦 . Since 𝑊 ≥ 106 by ℎ5,
+                                    12
+
+
+
+                              𝑊 > 1,         𝑊𝑖 ≤ 𝑊𝑗       (𝑖 ≤ 𝑗).     (W)
+The source names this monotonicity fact Y at line 69. Also 𝑎 > 0 and 𝑎 < 1/600.
+   Composing the prime-window statement with its window exponent parameter 𝐵 set to 𝑛 and
+with 𝑊 = 𝑒𝑎𝑦 gives, eventually, a theorem hg for this same 𝑊 (lines 56 and 73–74). Its two uses
+are expanded below.
+
+3.2 The ranks 𝑚, 𝑟, their intervals, and the bound on 𝑠
+    At lines 61–62, apply exists_nat_pow_near twice. It returns 𝑜, 𝑒 such that
+                               2𝑜 ≤ 𝑒𝑦/2 < 2𝑜+1 ,         3𝑒 ≤ 𝑒5𝑦 < 3𝑒+1 .
+Define
+                             𝑚 = 2𝑜+1 ,      𝑟 = 3𝑒+1 ,       𝑠 = 22(𝑜 + 1).
+Then immediately
+                              𝑒𝑦/2 ≤ 𝑚 ≤ 2𝑒𝑦/2 ,    𝑒5𝑦 ≤ 𝑟 ≤ 3𝑒5𝑦 .
+For instance, 𝑚 = 2 ⋅ 2 ≤ 2𝑒
+                         𝑜       𝑦/2
+                                     proves the upper 𝑚 bound. These are exactly m_mem and
+r_mem, discharged at line 101. The power fields m_pow and r_pow are the definitions of 𝑚, 𝑟, 𝑠; in
+particular 2𝑠 = 𝑚22 .
+    To derive s_le, take logarithms in 2𝑜 ≤ 𝑒𝑦/2 :
+                                             𝑜 log 2 ≤ 𝑦/2.
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 3
+
+The source uses log_two_gt_d9; the weaker explicit consequence log 2 > 2/3 suffices. Hence
+𝑜 ≤ 3𝑦/4. Since 𝑦 ≥ 2 gives 22 ≤ 11𝑦,
+                                          3       33        55
+                     𝑠 = 22(𝑜 + 1) ≤ 22 ( 𝑦 + 1) ≤ 𝑦 + 11𝑦 = 𝑦 ≤ 32𝑦,
+                                          4       2          2
+which is the assertion s8 at lines 63–64.
+   I also need 𝑊 ≤ 2𝑠 . Since 𝑎 < 1/600 < 1/2 and 𝑦 > 0,
+                                𝑊 = 𝑒𝑎𝑦 < 𝑒𝑦/2 < 𝑚 ≤ 𝑚22 = 2𝑠 ;
+the middle inequality 𝑚 ≤ 𝑚22 uses 𝑚 ≥ 2. This is precisely the side condition needed to apply
+the next power-near construction.
+
+3.3 The Behrend side length, modulus bound, and 𝐻 < 𝑊
+    At lines 65–68, apply exists_nat_pow_near to 2𝑠 /𝑊 ≥ 1 with base 2𝑛 > 1. After the
+source’s field simplification, the resulting 𝑘 and 𝐻 = 2𝑘 satisfy
+                                             2𝑠     2𝑠
+                                      𝐻𝑛 ≤ ,           < 2𝑛 𝐻 𝑛 ,
+                                             𝑊      𝑊
+or, equivalently,
+                                   𝐻 𝑛 𝑊 ≤ 2𝑠 < 𝑊 2𝑛 𝐻 𝑛 .    (K)
+These are k1 and k2 (lines 66–67,74).
+   Next, s6 (lines 70–71) is the real inequality
+                                     𝑄2(𝑠+6) ≤ 𝑊 𝑛 .        (M)
+To see it without tactic notation, take logarithms. Using log 𝑄 ≤ 𝑄 (for 𝑄 > 0), 𝑠 ≤ 32𝑦, and
+𝑦 ≥ 2, we get
+                                2(𝑠 + 6) ≤ 64𝑦 + 12 ≤ 70𝑦 < 99𝑦,
+and therefore
+              log(𝑄2(𝑠+6) ) = 2(𝑠 + 6) log 𝑄 ≤ 2(𝑠 + 6)𝑄 < 99𝑄𝑦 < 𝑛𝑎𝑦 = 𝑛 log 𝑊 ,
+where (N) supplied 99𝑄 < 𝑛𝑎. Applying Real.pow_le_of_le_log proves (M). The parameters
+satisfy 𝑄 > 2, so also 2𝑠 ≤ 𝑄2(𝑠+6) ; together with (M), this yields s5:
+                                        2𝑠 ≤ 𝑊 𝑛 .        (S)
+Finally, (K), 𝑊 > 1, and (S) give
+                                         2𝑠
+                                      𝐻𝑛 ≤  < 2𝑠 ≤ 𝑊 𝑛 .
+                                         𝑊
+Taking nonnegative 𝑛-th roots yields 𝐻 < 𝑊. Only 𝐻 ≤ 𝑊 is needed later, but the strict form
+at line 107 is justified as well.
+
+3.4 Instantiate the prime-window theorem: the two principal-level primes
+   Since 𝑀𝜔 (𝑠)2 = 𝑄2(𝑠+6) , (M) is exactly the modulus hypothesis for the prime-window input
+with modulus exponent 2(𝑠 + 6) > 1. Thus, for every 𝑈 ∈ [𝑊 , 𝑊 𝑛 ], there is a prime 𝑝 with
+                   𝑝≡1     (mod 𝑀𝜔 (𝑠)2 ),         log 𝑝 ∈ [𝑈 , 𝑈 + 𝑊 ].   (PW)
+This is the normalized content of hg; the other saved hypothesis is
+                                       𝑊 2 ≤ 𝑊 6.        (w2)
+
+   For 𝑖 ∈ Fin(ℎ + 1), choose the disjoint starts
+                                       𝑈𝑖 = 10𝑊 6 + 2𝑖𝑊 .
+The source’s preliminary inequality at lines 75–77 is
+                                        2(𝑖 + 1)𝑊 ≤ 𝑊 2 .
+4                                                              MESHAAL ALENEZI WITH AI ASSISTANCE
+
+Indeed 𝑖 ≤ ℎ, and ℎ5 gives
+                                       2(𝑖 + 1) ≤ 2ℎ + 2 ≤ 2ℎ + 106 ≤ 𝑊 .
+Consequently
+                      𝑈𝑖 + 𝑊 ≤ 10𝑊 6 + 2(𝑖 + 1)𝑊 ≤ 11𝑊 6 ≤ 𝑊 7 ≤ 𝑊 𝑛 ,
+using (w2), 𝑊 ≥ 11, and 𝑛 ≥ 7. Also 𝑈𝑖 ≥ 𝑊. Hence (PW) applies to every 𝑈𝑖 and yields 𝑝𝑖 .
+The congruence modulus immediately gives dvd_g_sub_one; it also gives 𝑝𝑖 ≡ 1 (mod 𝑁1 (𝑠)𝑑),
+because 𝑁1 (𝑠)𝑑 ∣ 𝑀𝜔 (𝑠) ∣ 𝑀𝜔 (𝑠)2 .
+  The logarithm bounds imply the required size interval. Since 0 ≤ 2𝑖𝑊 and 2(𝑖 + 1)𝑊 ≤ 𝑊 2 ≤
+𝑊 , 6
+
+                     10𝑊 6 ≤ 𝑈𝑖 ≤ log 𝑝𝑖 ≤ 𝑈𝑖 + 𝑊 ≤ 11𝑊 6 .        (G)
+Exponentiating proves 𝑒10𝑊 ≤ 𝑝𝑖 ≤ 𝑒11𝑊 , exactly g_mem with log 𝐷.𝑏 = 𝑊 6 .
+                                  6                6
+
+
+
+        If 𝑖 < 𝑗, then 𝑗 ≥ 𝑖 + 1, so
+                      log 𝑝𝑖 ≤ 10𝑊 6 + (2𝑖 + 1)𝑊 < 10𝑊 6 + 2(𝑖 + 1)𝑊 ≤ 𝑈𝑗 ≤ log 𝑝𝑗 .
+Thus 𝑝𝑖 < 𝑝𝑗 ; in particular all the 𝑝𝑖 are distinct. This proves g_injective for the two primes
+ultimately selected.
+     For each 𝑖, the congruence modulo 𝑁1 (𝑠)𝑑 makes the quadratic character 𝜒𝐾 (𝑝𝑖 ) equal to 1.
+The local splitting alternative therefore cannot be inert: it supplies finite places 𝐼𝑖 , 𝐽𝑖 of norms
+𝑝𝑖 with (𝑝𝑖 ) = 𝐼𝑖 𝐽𝑖 (lines 79–82). Among these ℎ + 1 pairs, exists_mul_principal selects 𝑖 ≠ 𝑗
+such that 𝐼𝑖 𝐽𝑗 is principal (lines 41–45 and 83). A generator 𝛼 satisfies, by multiplicativity of
+absolute ideal norm,
+                                         𝛼𝛼̄ = 𝑁 (𝐼𝑖 𝐽𝑗 ) = 𝑝𝑖 𝑝𝑗 ,
+which is the norm_piG field. The distinctness argument above supplies the two distinct primes
+𝑝𝑖 , 𝑝𝑗 . This is the arithmetic content behind the concise constructor simplification at lines 92–99;
+the separate class-group entry already gives the pigeonhole proof itself.
+
+3.5 The second prime-window use (exists_prime_window)
+        The Data field asks: for every
+                                       𝑈 ∈ [100 log 𝐷.𝑏, 2𝑠 ] = [100𝑊 6 , 2𝑠 ],
+                                                                           √
+find a prime congruent to 1 modulo 𝑀𝜔 (𝑠)2 whose logarithm lies in [𝑈 , 𝑈 + 𝑊 6 ]. Since 𝑊 6 ≥ 𝑊
+and 2𝑠 ≤ 𝑊 𝑛 by (S), such a 𝑈 belongs to [𝑊 , 𝑊 𝑛 ]. Apply (PW). It only remains to enlarge the
+upper window endpoint:
+                                                              √
+                            𝑊 2 ≤ 𝑊 6, 𝑊 ≥ 0 ⟹ 𝑊 ≤ 𝑊 6.
+                        √
+Hence 𝑈 + 𝑊 ≤ 𝑈 + 𝑊 6 . This is precisely the argument at lines 102–103; no square-root
+identity stronger than this monotonicity statement is needed.
+
+3.6 The order condition and the Behrend set
+        Let
+                                   ℳ = 𝑁0 𝐴,        𝐿 = 324𝑠.
+The generator used at lines 84–91 is the place attached to ℳ + 1, and the Behrend side length is
+𝐻 = 2𝑘 . First note the elementary estimate
+                                          𝐴 = 35 3⌊log3 𝑠⌋ ≤ 243(𝑠 + 1).
+Combining this with 𝑠 ≤ 32𝑦 and 𝑦 ≥ 1 gives the source’s constant:
+                             𝐴 ≤ 243(32𝑦 + 1) = 7776𝑦 + 243 ≤ 8019𝑦.              (A)
+Similarly,
+                                        𝐿 = 324𝑠 ≤ 324 ⋅ 32𝑦 = 10368𝑦.
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 5
+
+    The order input is two_pow_le_of_pow_eq_one (QuadFieldSplitting.lean:86--88): if 𝑞 ∈
+ℤ, |𝑞| > 1, and 𝑞 𝑜 = 1 in ℤ/2𝑠+1 ℤ, then 2𝑠 ≤ (|𝑞| + 1)𝑜. Here 𝑞 = ℳ + 1, so |𝑞| + 1 = ℳ + 2.
+The defining property of orderOf and Parameters.placeClass_placeOfInt supply the modular
+power equality. Thus it is enough to prove
+                                   (ℳ + 2)(𝐿𝐻)𝑛 ≤ 2𝑠 .        (B)
+From (A) and 𝑦 ≥ 1,
+                          ℳ + 2 ≤ 8019𝑁0 𝑦 + 2 ≤ (8019𝑁0 + 2)𝑦.
+Multiplying by 𝐿𝑛 and using the second part of (E) gives
+                           (ℳ + 2)𝐿𝑛 ≤ (8019𝑁0 + 2)10368𝑛 𝑦𝑛+1 ≤ 𝑊 .
+Multiplication by 𝐻 𝑛 and the first half of (K) now prove (B):
+                         (ℳ + 2)(𝐿𝐻)𝑛 = (ℳ + 2)𝐿𝑛 𝐻 𝑛 ≤ 𝑊 𝐻 𝑛 ≤ 2𝑠 .
+After cancelling the positive factor ℳ + 2, the order lemma gives (𝐿𝐻)𝑛 ≤ ord(𝜑𝑔), exactly the
+hypothesis of exists_three_term_free at lines 86–91. Also 𝐿 > 0, since 𝑠 = 22(𝑜 + 1) > 0.
+    That lemma returns a finite 𝑇 with the required three-term relation and
+                                         𝐻𝑛
+                                              ≤ #𝑇      (T)
+                                         𝑛𝐻 2
+as real numbers. Its elements have the form (−1)(ℳ + 1)𝑒 after being read through placeOfInt.
+Reducing modulo a divisor of ℳ therefore gives class −1, proving thick_eq_neg_one_mod; this
+is the witness-level content at lines 93–94, not a vacuous quantification over an unspecified set.
+
+3.7 The five Data.scale inequalities and the four outer identities
+   Substitute 𝐷.𝑙𝑜𝑔𝑋 = 𝑦, 𝐷.𝑙𝑜𝑔𝑋1 = 𝑊, 𝐷.𝑙𝑜𝑔𝐵 = 𝑊 6 . The scale fields at AdmissibleData.
+lean:29--30 follow one by one:
+1. The fixed parameter constant. Since log 𝑊 = 𝑎𝑦 and 𝑎𝑦 ≥ 0, (E) gives
+                           1012 𝑃 .𝑐 ≤ 𝑎𝑦 ≤ 6𝑎𝑦 = log(𝑊 6 ) = log log 𝐷.𝑏.
+
+2. The comparison with log 𝑋. Since 6𝑎 = 𝜀, 100𝜀 < 1, and 𝑦 ≥ 0,
+                         100 log log 𝐷.𝑏 = 100(6𝑎𝑦) = 100𝜀𝑦 ≤ 𝑦 = log 𝑋.
+
+3. From 𝑦 to 𝑊. From ℎ3 and 𝑦 ≥ 2,
+                                 106 𝑦 ≤ 1012 𝑦2 ≤ 𝑊 = 𝐷.𝑙𝑜𝑔𝑋1 .
+
+4. From 𝑊 to 𝑊 6 . Since 𝑊 ≥ 106 and 𝑊 ≥ 1,
+                                 106 𝑊 ≤ 𝑊 ⋅ 𝑊 ≤ 𝑊 6 = 𝐷.𝑙𝑜𝑔𝐵
+(indeed 106 ≤ 𝑊 ≤ 𝑊 5 ).
+5. The iterated logarithm. Because log 𝐷.𝑥1 = 𝑊,
+                     6 log log 𝐷.𝑥1 = 6 log 𝑊 = 6𝑎𝑦 = log(𝑊 6 ) = log log 𝐷.𝑏,
+so the required inequality is actually an equality.
+   The outer requested identities/inequalities are equally direct:
+  • 𝐷.𝑥 = 𝑒𝑦 = 𝑋;
+  • log 𝐷.𝑥1 = 𝑊 = 𝑋 𝜀/6 by 𝑋 = 𝑒𝑦 and the rpow law;
+  • (106 log 𝑋)2 = 1012 𝑦2 ≤ 𝑊 = log 𝐷.𝑥1 , exactly ℎ3;
+  • log log 𝐷.𝑏 = 6𝑎𝑦 = 𝜀𝑦 = 𝜀 log 𝑋.
+   The rank bounds and all the prime fields were proved above. Lines 92–104 are therefore an
+explicit witness, not an assertion that grind has chosen data abstractly.
+6                                                       MESHAAL ALENEZI WITH AI ASSISTANCE
+
+3.8 The final thick-place density estimate
+    All terms below are read in ℝ. From (K),
+                            towerDeg(𝑠) = 𝐴2𝑠 ≤ 𝐴𝑊 2𝑛 𝐻 𝑛 .        (D0)
+By (A) and ℎ𝐶,
+                             𝐴𝑛2𝑛 ≤ 8019𝑦 𝑛2𝑛 ≤ 𝑊 .   (D1)
+Also 𝐻 ≤ 𝑊 and, by (W), 𝑊 ≤ 𝑊 (the source’s Y 3 5, multiplied by 𝑊). Define
+      2     2                4       6
+
+                                               𝐻𝑛
+                                          𝑞=        .
+                                               𝑛𝐻 2
+We have 𝑛 > 0 and 𝐻 > 0, so the field identity
+                               𝐴𝑊 2𝑛 𝐻 𝑛 = 𝑞 (𝐴𝑛2𝑛 𝑊 𝐻 2 )       (D2)
+is justified by explicitly cancelling the nonzero 𝑛𝐻 2 . Now use (T), (D1), and 𝐻 2 ≤ 𝑊 2 , with
+every factor nonnegative:
+                           towerDeg(𝑠) ≤ 𝑞 (𝐴𝑛2𝑛 𝑊 𝐻 2 )
+                                         ≤ (#𝑇 )(𝑊 ⋅ 𝑊 ⋅ 𝑊 2 )
+                                                                    (D3)
+                                         = (#𝑇 )𝑊 4
+                                         ≤ (#𝑇 )𝑊 6 .
+The first inequality is (D0) followed by (D2). The second simultaneously uses 𝑞 ≤ #𝑇, 𝐴𝑛2𝑛 ≤ 𝑊,
+and 𝐻 2 ≤ 𝑊 2 . Since log 𝐷.𝑏 = 𝑊 6 > 0, dividing (D3) by 𝑊 6 gives
+                                        towerDeg(𝑠)
+                                                    ≤ #𝑇 ,
+                                          log 𝐷.𝑏
+which is the final conclusion at lines 105–108. Since towerDeg and 𝑊 6 are positive, (D3) also
+forces this particular 𝑇 to be nonempty.
+                                                                                                   □
+Lemma 2.5 (The root and Stepanov estimates). In the twisting data, let 𝑎 ≠ 𝑎′ have the same
+image under 𝜏, and let the two root-variable weights differ by a number in [2/5, 8/5] at every
+letter. If every 𝜏-Levi translate of 𝑓 lies in the prescribed Gauss filtration at level 𝑙 + weight(𝛼)
+but 𝑤𝑙+1 ∤ 𝑓𝛼 , then 𝛼 has nonpositive excess at the chosen letter 𝑖.
+
+Calculation. Set 𝑦 = 𝑇 .𝑟𝑜𝑜𝑡𝑉 𝑎𝑟(𝑎, 𝑎′), 𝑥 = 𝑇 .𝑟𝑜𝑜𝑡𝑉 𝑎𝑟(𝑎′, 𝑎), and let 𝜋 replace 𝑦𝑖 by 𝑥𝑖
+(RootLemma.lean:92--93). Use the swapped transvection 𝑔𝑟 (RootLemma.lean:95) and the sub-
+stitution error bound from aeval_sub_mem_of_gaussFiltration (RootLemma.lean:70--78).
+Frobenius congruences supply the filtration bounds A and D (RootLemma.lean:113--119).
+The function V then shows that all required linear factors divide the specialized polynomial
+(RootLemma.lean:121--133). Applying stepanov_count (RootLemma.lean:22--28) gives
+𝐸 #𝜅(𝑊 ) ≤ deg Φ with 𝐸 = weight(𝑒, 𝛼); comparing with D gives the additional roots needed to
+conclude that the excess is nonpositive (RootLemma.lean:135--154). The interval [2/5, 8/5]
+supplies the numerical sign in this comparison.
+    The missing human calculation is the chain establishing the hypothesis hj in V and the final use
+of D at RootLemma.lean:121--143. That calculation requires explicit MvPolynomial coefficient,
+mapDomain and weight_single identities, not merely the names of Stepanov and Frobenius. It
+remains                                                                                           □
+Lemma 2.6 (Moments of a polar error). Let 𝐸 be polar in the sense of the proof. For every
+𝑅 > 3 sufficiently close to 3 and every sufficiently large 𝑡 (both quantifiers in the source’s filter
+sense), |𝐸(𝑣)| ≤ 𝑡𝑒𝑣 for 𝑣 ≥ 0, and for every 𝑘 ≥ 0 the function 𝑣𝑘 𝑒−3𝑣 𝐸(𝑣) is integrable on
+(0, ∞) and satisfies
+                                      ∞
+                                                            𝑘! 𝑡
+                                   ∣∫ 𝑣𝑘 𝑒−3𝑣 𝐸(𝑣) 𝑑𝑣∣ ≤ 𝑘 .
+                                    0
+                                                            𝑅
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 7
+
+Calculation. Choose a compact neighbourhood on which the Laplace transform is analytic and
+a slightly larger radius 𝑅. Differentiate the transform 𝑘 times under the integral sign; the 𝑘-th
+derivative has numerator (−𝑣)𝑘 𝐸(𝑣). Estimate it on the compact circle and let the exponential
+decay absorb the polynomial factor. The initial 𝑂(𝑒𝑣 ) bound is enlarged uniformly to 𝑡𝑒𝑣 . This
+is the proof architecture at OneSidedCriterion.lean:41--71.                                    □
+Lemma 2.7 (Existence of a good second scale). If 𝐸, 𝐸′ are polar, then for all large 𝑡 and every
+0 ≤ 𝑋 ≤ 𝑒𝑡 there is 𝑢 ∈ [𝑡, 𝑡2 ] with 𝐸(𝑢) − 𝑋𝐸′(𝑢) ≤ 𝑒−𝑡 . This pointwise assertion is stronger
+than an assertion only about mean-square averages.
+
+Calculation. Apply eventually_moment_le to both polar functions and fix 𝑅 > 3. Put 𝑘 =
+⌈𝑡2 /9⌉ and use 0 ≤ 𝑋 ≤ 𝑒𝑡 to obtain 𝑡 + 𝑡𝑋 + 1 ≤ 𝑒2𝑡 (OneSidedCriterion.lean:73--79).
+Suppose no such 𝑢 existed. Then 𝐸(𝑣) − 𝑋𝐸 ′ (𝑣) > 𝑒−𝑡 throughout the window, and adding two
+auxiliary exponentials makes the integrand nonnegative on all of (0, ∞); setIntegral_nonneg
+therefore gives a nonnegative integral (OneSidedCriterion.lean:80--85).
+   Now split that integral into the two auxiliary terms and the signed term (OneSidedCriterion.
+lean:86--90). The moment lemma estimates each k-th moment by a constant times 𝑘!/𝑅𝑘 .
+Their real parts combine to exactly 𝑘!(𝑡 + 𝑡𝑋)/𝑅𝑘 , while the signed term is negative by the
+contradiction hypothesis. Since 𝑅 > 3 and 𝑘 ≍ 𝑡2 /9, 𝑘!/𝑅𝑘 dominates every polynomial factor
+𝑡𝑘 with room to spare; add_le_add_three and log_three_lt_d9 make the signed term larger in
+magnitude than the sum of the two auxiliary terms (OneSidedCriterion.lean:88--95). That
+contradicts nonnegativity.
+   Outside the window the factors (−𝑅𝑣)𝑒7𝑡 and (−𝑣)𝑒2𝑡−𝑡 ensure the sign of the integrand,
+                                                             2
+
+
+using the exponential growth bound and 𝑅 > 3 (OneSidedCriterion.lean:91--96). Hence the
+pointwise upper bound must hold at some 𝑢 ∈ [𝑡, 𝑡2 ]. The extra generality 0 ≤ 𝑋 ≤ 𝑒𝑡 is exactly
+what allows the later change of second scale.                                                 □
+Lemma 2.8 (Polar form of the prime-error transform). For a prime 𝑑 ≡ 7 (mod 8) coprime to
+                                                                       ̃ 𝜉) − ord𝑠 𝐿(⋅,
+𝑀, 𝑣 ↦ 𝑅𝑀 (𝑒𝑣 ) is polar. Its residue numerator at 𝑠 is ∑𝜉 mod 𝑀 (ord𝑠 𝐿(⋅,        ̃ 𝜉(⋅/𝑑))),
+divided by 𝜑(𝑀 )𝑠(1 − 𝑠). Here 𝑅𝑀 is primeError and 𝐿   ̃ is entireL.
+
+Calculation. The proof constructs the ingredients of IsPolar in five checks. First, IsPolar re-
+quires measurability, exponential growth, a Laplace representation for Re 𝑠 > 2, analyticity of
+(𝑠 − 1)Φ(𝑠) for Re 𝑠 ≥ 1, and a residue limit at each 𝜌 with Re 𝜌 > 0 (PolarLandau.lean:
+22--27). Set 𝜅 = Re(logDerivMean(𝑑, 𝑀 , 1)) and Φ(𝑠) = (logDerivMean(𝑑, 𝑀 , 𝑠)/𝑠 − 𝜅)/(𝑠 −
+1) (PrimeError.lean:75--76). The lambda sum is measurable because it is a finite sum,
+and the estimate | lambdaSum(𝑟, 𝑒𝑣 )| ≤ 2𝑒𝑣 (PrimeError.lean:45) plus | log 𝑥/𝜑(𝑀 )| and |𝜅|
+yields exponential growth with constant |𝜅| + 5 (PrimeError.lean:76,96--98). Analyticity of
+entireL and nonvanishing in the relevant half-plane establish the analyticity required on Re 𝑠 ≥ 1
+(PrimeError.lean:73--74).
+    Second, laplace_pow gives ∫ 𝑡𝑘 𝑒−𝑠𝑡 𝑑𝑡 = 𝑘!/𝑠𝑘+1 (PolarLandau.lean:43--45). Identity
+                                  ∞
+                                  0
+e r at PrimeError.lean:100--109 uses that formula and a change of variables. On the other
+hand, LSeriesHasSum_mul_vonMangoldt identifies the same 𝐿-series with the logarithmic de-
+rivative of entireL (PolarLandau.lean:51--53). Applying it to 𝜉 and to 𝜉(⋅/𝑑) turns e 0
+and e 1 into statements about logDerivMean. Subtracting these identities and using the final
+linear_combination...e1/s-e0/(s-1) at PrimeError.lean:111 gives the advertised Laplace
+representation for primeError (PrimeError.lean:105--109). The constant 𝜅 is identified by
+reality of the continuation on (2, ∞) and ext, applying uniqueness of meromorphic extension on
+the connected right half-plane (PrimeError.lean:81--85).
+    Third, take 𝜌 with Re 𝜌 > 0. The proof evaluates (𝑧 − 𝜌)Φ(𝑧) term by term using tendsto_
+sub_mul_logDeriv_entireL (PolarLandau.lean:64 and PrimeError.lean:86--94). Each log-
+arithmic derivative contributes its analytic order at 𝜌, and the finite character sum, division by
+8                                                    MESHAAL ALENEZI WITH AI ASSISTANCE
+
+𝜑(𝑀 ), and factor 𝑧(1 − 𝑧) become the displayed residue formula. Thus all five defining require-
+ments of IsPolar hold. The argument is the finite-prime-sum and Laplace calculation above. □
+Lemma 2.9 (One-sided criterion for nonvanishing). Let 𝛽 > 1/2 and 𝑎 be a unit modulo 𝑀.
+Suppose every prime 𝑑 ≡ 𝑎 (mod 𝑀 ) has 𝑑 ≡ 7 (mod 8), is coprime to 𝑀, and satisfies 𝑅𝑀 (𝑥) ≤
+𝑥𝛽−1 for all large 𝑥. Then for every 𝜒 mod 𝑀, 𝐿(𝜌,
+                                              ̃ 𝜒) ≠ 0 whenever ℜ𝜌 > 𝛽.
+
+Calculation. 3. Step-by-step derivation of IsPolar.landau
+
+Step 1: Unpack the eventual bound and define the corrected measure
+    Choose 𝑌 such that
+                                     𝑣 ≥ 𝑌 ⟹ 𝐸(𝑣) ≤ 𝑒(𝛽−1)𝑣 .
+Define, exactly as at lines 91–93,
+                                       𝐾 = max(1, |𝐶|𝑒2𝑌 ),
+                                   𝑞(𝑣) = 𝐾𝑒𝛽𝑣 − 𝐸(𝑣)𝑒𝑣 ,
+                                𝑑𝜇(𝑣) = 𝑞(𝑣)+ 𝑑𝑣 on (0, ∞),
+where the source writes Real.toNNReal q(v) and uses volume.restrict (Ioi 0). Also define
+                           𝑋(𝑣) = −|𝑣|,      𝑆 = {𝑡 ∈ ℝ ∶ 𝑒𝑡𝑋 ∈ 𝐿1 (𝜇)},
+                                                𝐾
+                                       Ψ(𝑠) =       − Φ(𝑠).
+                                              𝑠−𝛽
+   On (0, ∞), 𝑋(𝑣) = −𝑣. The notation 𝑞+ is only the nonnegative coercion used to define the
+density; the next step proves 𝑞 ≥ 0, so its coercion back to ℝ is 𝑞 itself.
+    For 𝑣 > 0 with 𝑣 ≥ 𝑌, the eventual bound gives
+                                𝐸(𝑣)𝑒𝑣 ≤ 𝑒(𝛽−1)𝑣 𝑒𝑣 = 𝑒𝛽𝑣 ≤ 𝐾𝑒𝛽𝑣 ,
+because 𝐾 ≥ 1. Hence 𝑞(𝑣) ≥ 0.
+    For the previously missing initial-interval estimate, suppose 0 ≤ 𝑣 < 𝑌. Then
+                             𝐸(𝑣)𝑒𝑣 ≤ |𝐸(𝑣)|𝑒𝑣
+                                     ≤ 𝐶𝑒2𝑣       by |𝐸(𝑣)| ≤ 𝐶𝑒𝑣 ,
+                                     ≤ |𝐶|𝑒2𝑣
+                                     ≤ |𝐶|𝑒2𝑌     since 𝑣 < 𝑌 ,
+                                     ≤𝐾
+                                     ≤ 𝐾𝑒𝛽𝑣 ,
+where the last step uses 𝐾 ≥ 1, 𝛽 > 0, and 𝑣 ≥ 0. Thus 𝑞(𝑣) ≥ 0 on the initial interval as well.
+Combining the two cases proves 𝑞 ≥ 0 on all of (0, ∞). This is the content of the case split and
+bounds at lines 100–104, not an extra positivity assumption.
+
+Step 2: Identify Ψ with a positive Laplace transform on the far right
+    Write
+                         𝒢(𝑠) = complexMGF(𝑋, 𝜇)(𝑠) = ∫ 𝑒𝑠𝑋(𝑣) 𝑑𝜇(𝑣).
+                                                            ℝ
+For 𝑠 with
+                                   Re 𝑠 > 2,        Re 𝑠 > 𝛽,
+lines 94–104 prove both Re 𝑠 ∈ 𝑆 and
+                                           𝒢(𝑠) = Ψ(𝑠).
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 9
+
+   Indeed, on the support of 𝜇,
+                              𝑒𝑠𝑋(𝑣) 𝑞(𝑣) = 𝐾𝑒(𝛽−𝑠)𝑣 − 𝐸(𝑣)𝑒(1−𝑠)𝑣 .
+The first term is absolutely integrable because Re(𝛽 − 𝑠) < 0. The second is absolutely integrable
+by
+                            |𝐸(𝑣)𝑒(1−𝑠)𝑣 | ≤ 𝐶𝑒𝑣 𝑒(1−Re 𝑠)𝑣 = 𝐶𝑒(2−Re 𝑠)𝑣 ,
+and Re 𝑠 > 2. Consequently their difference is integrable, which also gives the real membership
+Re 𝑠 ∈ 𝑆.
+   Using the standard exponentially weighted integral at integral_exp_mul_complex_Ioi and
+the defining formula for Φ, linearity of the integral gives
+                                         ∞                    ∞
+                          𝒢(𝑠) = 𝐾 ∫         𝑒(𝛽−𝑠)𝑣 𝑑𝑣 − ∫       𝐸(𝑣)𝑒(1−𝑠)𝑣 𝑑𝑣
+                                     0                   0
+                                   𝐾
+                              =         − Φ(𝑠) = Ψ(𝑠).
+                                  𝑠−𝛽
+The sign in the first denominator is correct:
+                                  ∞
+                                                   1      1
+                               ∫ 𝑒(𝛽−𝑠)𝑣 𝑑𝑣 = −        =     .
+                                0
+                                                  𝛽−𝑠    𝑠−𝛽
+
+   No circular appeal to Landau’s theorem has occurred.
+
+Step 3: Compute the residue limit of Ψ
+   For any 𝜌 with Re 𝜌 > 𝛽, line 105–106 (H) gives
+                                    lim       (𝑧 − 𝜌)Ψ(𝑧) = −𝑟(𝜌).
+                                  𝑧→𝜌, 𝑧≠𝜌
+To see this, split
+                                             𝑧−𝜌
+                              (𝑧 − 𝜌)Ψ(𝑧) = 𝐾      − (𝑧 − 𝜌)Φ(𝑧).
+                                             𝑧−𝛽
+Since Re 𝜌 > 𝛽, 𝜌 ≠ 𝛽, so the first term tends to 0. Since Re 𝜌 > 𝛽 > 0, the last IsPolar
+hypothesis applies and the second term tends to 𝑟(𝜌).
+
+Step 4: Locate the convergence endpoint 𝑎
+   Let
+                                        𝐵 = 𝑆 𝑐 ∪ {𝛽}.
+Every real 𝑡 > 𝛽 + 2 belongs to 𝑆 by Step 2 and is distinct from 𝛽, so 𝛽 + 2 is an upper bound
+for 𝐵. Since 𝛽 ∈ 𝐵, a least upper bound 𝑎 exists (line 107). LUB properties give
+                                             𝛽 ≤ 𝑎 ≤ 𝛽 + 2,
+and
+                                       𝑥 > 𝑎 ⟹ 𝑥 ∈ 𝑆.
+Because (𝑎, ∞) is open and contained in 𝑆, it is also contained in the interior of 𝑆.
+   The general MGF analyticity theorem analyticOnNhd_complexMGF, invoked at line 110, now
+shows that 𝒢 is analytic on the half-plane
+                                         𝐻𝑎 = {𝑠 ∶ Re 𝑠 > 𝑎}.
+Meanwhile Ψ is meromorphic, since it is a rational function minus Φ.
+    On the smaller half-plane Re 𝑠 > 𝛽 + 2, Step 2 gives Ψ = 𝒢. This half-plane lies in 𝐻𝑎 because
+𝑎 ≤ 𝛽 + 2. The meromorphic identity theorem on the connected half-plane 𝐻𝑎 , implemented at
+lines 111–114 by meromorphicOrderAt_ne_top_of_isPreconnected and meromorphicOrderAt_
+eq_top_iff, propagates the equality. At every 𝜌 ∈ 𝐻𝑎 , Ψ and 𝒢 agree on a punctured neigh-
+borhood; at a point where both are analytic, this upgrades to agreement on a full neighborhood.
+Call this assertion (𝐼).
+10                                                           MESHAAL ALENEZI WITH AI ASSISTANCE
+
+Step 5: The easy endpoint case 𝑎 = 𝛽
+     Assume 𝑎 = 𝛽 and let Re 𝜌 > 𝛽 = 𝑎. Since 𝒢 is analytic at 𝜌,
+                                           (𝑧 − 𝜌)𝒢(𝑧) ⟶ 0.
+Assertion (𝐼) allows this to be compared with Step 3 on a punctured neighborhood. Uniqueness
+of limits yields
+                                            −𝑟(𝜌) = 0,
+which is the desired conclusion. This is lines 115–117.
+     It remains to rule out 𝑎 > 𝛽.
+
+Step 6: Use the residue sign to remove the endpoint pole
+     Assume for contradiction that 𝑎 > 𝛽.
+   Approach 𝑎 through real 𝑥 ↓ 𝑎. Lines 118–119 (J) arrange that, eventually, Ψ is analytic at 𝑥
+and agrees with 𝒢 on a neighborhood of 𝑥. For such 𝑥 > 𝑎,
+                                                        ∞
+                                Ψ(𝑥) = 𝒢(𝑥) = ∫             𝑒−𝑥𝑣 𝑑𝜇(𝑣) ≥ 0,
+                                                    0
+and the value is real. Since 𝑥 − 𝑎 > 0,
+                                           (𝑥 − 𝑎)Ψ(𝑥) ≥ 0.
+Taking 𝑥 ↓ 𝑎 in Step 3 with 𝜌 = 𝑎 therefore identifies −𝑟(𝑎) as a nonnegative real limit. On the
+other hand, 𝑎 > 𝛽 and the standing residue hypothesis give Re 𝑟(𝑎) ≥ 0. Hence
+                         Re(−𝑟(𝑎)) ≥ 0,         Re(−𝑟(𝑎)) ≤ 0,         Im 𝑟(𝑎) = 0,
+so
+                                                 𝑟(𝑎) = 0.
+     The limit in Step 3 is consequently
+                                          lim    (𝑧 − 𝑎)Ψ(𝑧) = 0.
+                                      𝑧→𝑎, 𝑧≠𝑎
+
+The function 𝐹 (𝑧) = (𝑧 − 𝑎)Ψ(𝑧) is meromorphic at 𝑎, and 𝐹 (𝑎) = 0 by its defining multi-
+plication. The zero punctured limit therefore says precisely that its singularity is removable.
+MeromorphicAt.analyticAt at lines 120–123 turns this into analyticity at 𝑎. Thus there is 𝜀 > 0
+such that
+                         𝐹 (𝑧) = (𝑧 − 𝑎)Ψ(𝑧) is analytic on 𝐵(𝑎, 𝜀).
+     This is exactly where Re 𝑟(𝑥) ≥ 0 is used. It is not used to make 𝜇 positive.
+
+Step 7: Place 𝑧 and a nonintegrability point 𝜎 in one Taylor disk
+     Choose a real 𝑧, using lines 124–125, such that
+                                                    𝜀
+                                        𝑎<𝑧 <𝑎+ ,
+                                                    2
+Ψ is analytic at 𝑧, and Ψ = 𝒢 on a neighborhood of 𝑧. Then
+                               𝐵(𝑧, 𝜀/2) ⊂ 𝐵(𝑎, 𝜀),           𝑎 ∈ 𝐵(𝑧, 𝜀/2),
+because |𝑧 − 𝑎| < 𝜀/2.
+     Set
+                                    𝑏 = max(𝛽, 𝑧 − 𝜀/2).
+Both 𝛽 < 𝑎 and 𝑧 − 𝜀/2 < 𝑎, so 𝑏 < 𝑎. By the defining LUB property of 𝑎, there is 𝜎 ∈ 𝐵 with
+                                                𝑏 < 𝜎 ≤ 𝑎.
+Since 𝜎 > 𝛽, it cannot be the inserted point 𝛽; hence
+                                                  𝜎 ∉ 𝑆.
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 11
+
+Moreover,
+                                                        𝜀
+                                            0<𝑧−𝜎 < ,
+                                                        2
+using 𝑧 > 𝑎 ≥ 𝜎 for the first inequality and 𝜎 > 𝑧 − 𝜀/2 for the second. Thus 𝜎 ∈ 𝐵(𝑧, 𝜀/2). This
+explicitly justifies all the geometric constants hidden in lines 124–126.
+   The auxiliary lemma summable_taylor_of_removable at PolarLandau.lean:78--82 now
+applies. Its content is elementary: if (𝑤 − 𝑎)Ψ(𝑤) is analytic on a disk, its divided difference at
+𝑎 agrees with Ψ away from 𝑎 and supplies the analytic quotient; Taylor convergence on the disk
+then applies to Ψ. Since 𝑧 ≠ 𝑎 and 𝑎, 𝜎 ∈ 𝐵(𝑧, 𝜀/2), the Taylor series of Ψ about 𝑧 is summable
+at 𝜎:                            ∞
+                                    (𝜎 − 𝑧)𝑘 (𝑘)
+                               ∑            Ψ (𝑧) is summable.
+                                𝑘=0
+                                        𝑘!
+
+Step 8: Compute every Taylor term, including its sign
+    Differentiation under the integral, iteratedDeriv_complexMGF, is valid at 𝑧 because 𝑧 > 𝑎
+lies in the interior of 𝑆. The source also invokes integrable_pow_mul_exp_of_mem_interior_
+integrableExpSet at line 126, supplying all required moment integrability. Using 𝑋(𝑣) = −𝑣
+almost everywhere for 𝜇,
+                                                        ∞
+                              Ψ(𝑘) (𝑧) = 𝒢(𝑘) (𝑧) = ∫ (−𝑣)𝑘 𝑒−𝑧𝑣 𝑑𝜇(𝑣).
+                                                    0
+Put 𝛿 = 𝑧 − 𝜎 > 0. Then 𝜎 − 𝑧 = −𝛿, and the two sign factors cancel:
+                                 (𝜎 − 𝑧)𝑘 (−𝑣)𝑘 = ((−𝛿)(−𝑣))𝑘 = (𝛿𝑣)𝑘 .
+Therefore
+                                               ∞
+                             (𝜎 − 𝑧)𝑘 (𝑘)        (𝛿𝑣)𝑘 −𝑧𝑣
+                                     Ψ (𝑧) = ∫        𝑒    𝑑𝜇(𝑣) ≥ 0.
+                                𝑘!           0
+                                                   𝑘!
+There is no missing factor (−1)𝑘 and no hidden absolute value: after multiplication by (𝜎 − 𝑧)𝑘 ,
+every coefficient is nonnegative real. Summability of the complex Taylor series, followed by taking
+real parts as at lines 127–135, gives summability of these nonnegative real terms.
+
+Step 9: Tonelli gives an integral that must diverge
+   Tonelli’s theorem for the nonnegative summands yields the extended-nonnegative-real identity
+                     ∞       ∞                       ∞  ∞
+                                 (𝛿𝑣)𝑘 −𝑧𝑣                 (𝛿𝑣)𝑘
+                    ∑∫                𝑒    𝑑𝜇(𝑣) = ∫ (∑          ) 𝑒−𝑧𝑣 𝑑𝜇(𝑣)
+                     𝑘=0 0
+                                   𝑘!              0   𝑘=0
+                                                             𝑘!
+                                                        ∞
+                                                =∫          𝑒𝛿𝑣 𝑒−𝑧𝑣 𝑑𝜇(𝑣)
+                                                    0
+                                                        ∞
+                                                =∫          𝑒(𝑧−𝜎)𝑣 𝑒−𝑧𝑣 𝑑𝜇(𝑣)
+                                                    0
+                                                        ∞
+                                                =∫          𝑒−𝜎𝑣 𝑑𝜇(𝑣).
+                                                    0
+The last integral is exactly the integral defining membership of 𝜎 in 𝑆, because 𝑋(𝑣) = −𝑣 on the
+support. Since 𝜎 ∉ 𝑆, the nonnegative measurable function 𝑒𝜎𝑋 is not integrable and its lower
+Lebesgue integral is +∞.
+   On the other hand, the Taylor-series summability from Step 7 makes the left-hand sum finite.
+This is the contradiction at lines 127–136. Hence 𝑎 > 𝛽 is impossible, so 𝑎 = 𝛽 and Step 5 proves
+𝑟(𝜌) = 0.
+12                                                          MESHAAL ALENEZI WITH AI ASSISTANCE
+
+   Technical point: the source uses lintegral for this contradiction. That matters in Lean,
+because a nonintegrable Bochner integral is assigned value zero by convention and could not itself
+witness divergence.
+     —
+
+4. Application to the prime-error criterion
+    This section expands the compressed call at OneSidedCriterion.lean:31--36; it does not
+attempt to resolve the independent zero-density proof used to select the twist.
+
+4.1 Select the good quadratic twist
+   For the fixed target 𝜌, exists_entireL_quadTwist_ne_zero at ZeroFreeTwist.lean:
+193--206, instantiated with height | Im 𝜌|, supplies a prime 𝑑 in the required unit class such
+that for every character 𝜉 modulo 𝑀 and every 𝑠,
+                 Re 𝑠 ≥ 𝛽,    | Im 𝑠| ≤ | Im 𝜌| ⟹ 𝐿(𝑠,̃ 𝜉(⋅/𝑑)) ≠ 0.      (Z)
+The prime also satisfies the mod-8 and coprimality hypotheses needed by isPolar_primeError.
+
+4.2 Normalize the prime-error residue function
+   For 𝐸(𝑣) = 𝑅𝑑,𝑀 (𝑒𝑣 ), isPolar_primeError at PrimeError.lean:69--111 gives the IsPolar
+package with residue function
+                                              𝐴𝑑 (𝑠)
+                                    𝑟(𝑠) =                ,
+                                           𝜑(𝑀 ) 𝑠(1 − 𝑠)
+where, writing ord𝑠 for analyticOrderNatAt,
+                           𝐴𝑑 (𝑠) =       ∑               ̃ − ord𝑠 𝐿(𝜉(⋅/𝑑))).
+                                                    (ord𝑠 𝐿(𝜉)     ̃
+                                      𝜉   (mod 𝑀)
+The subtraction is in ℂ, after coercion of the natural orders; it is not truncated natural subtraction.
+    The eventual prime-error bound substitutes correctly into IsPolar.landau. Since 𝑒𝑣 → ∞,
+for all sufficiently large 𝑣,
+                               𝐸(𝑣) = 𝑅𝑑,𝑀 (𝑒𝑣 ) ≤ (𝑒𝑣 )𝛽−1 = 𝑒(𝛽−1)𝑣 .
+Also 𝛽 > 1/2 supplies the lemma’s 𝛽 > 0 hypothesis.
+
+4.3 Verify the real-residue sign
+   The order/nonvanishing equivalence is the first component of tendsto_sub_mul_logDeriv_
+entireL at PolarLandau.lean:64--73:
+                                   ord𝑠 𝐿(𝜉)
+                                        ̃          ̃ 𝜉) ≠ 0.
+                                             = 0 ⟺ 𝐿(𝑠,
+
+     Fix real 𝑥 > 𝛽.
+  • If 𝑥 ≥ 1, all ordinary and twisted completed 𝐿-functions are nonzero by entireL_ne_zero,
+so every order in 𝐴𝑑 (𝑥) is zero and 𝑟(𝑥) = 0.
+  • If 𝛽 < 𝑥 ≤ 1, condition (𝑍) applies because Im 𝑥 = 0 and 0 ≤ | Im 𝜌|. Thus every twisted or-
+der is zero. The remaining untwisted natural orders are nonnegative, hence 𝐴𝑑 (𝑥) is a nonnegative
+real sum.
+     For the denominator, a direct complex calculation gives, for any 𝑧 = 𝑥 + 𝑖𝑦,
+                      1               𝑥(1 − 𝑥) + 𝑦2              𝑥(1 − 𝑥) + 𝑦2
+            Re(            )=                                  =               .       (D)
+                  𝑧(1 − 𝑧)    (𝑥(1 − 𝑥) + 𝑦2 )2 + 𝑦2 (1 − 2𝑥)2    |𝑧(1 − 𝑧)|2
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 13
+
+The formula also respects Lean’s zero-division convention at a zero denominator. On a real
+0 < 𝑥 ≤ 1, the numerator 𝑥(1−𝑥) is nonnegative, so (𝐷) is nonnegative. Together with 𝜑(𝑀 ) > 0
+(because 𝑀 ≠ 0), the two cases prove
+                                          𝑥 > 𝛽 ⟹ Re 𝑟(𝑥) ≥ 0,
+which is exactly the le_total ⋅ 1 argument compressed into OneSidedCriterion.lean:32--36.
+   IsPolar.landau therefore yields 𝑟(𝜌) = 0 at the target 𝜌.
+
+4.4 Turn 𝑟(𝜌) = 0 into nonvanishing
+   If Re 𝜌 ≥ 1, entireL_ne_zero proves the conclusion directly. Otherwise assume Re 𝜌 ≤ 1 and
+suppose, for contradiction, that 𝐿(𝜌,
+                                 ̃ 𝜒) = 0.
+   Condition (𝑍) applies at 𝜌 itself, so every twisted order in 𝐴𝑑 (𝜌) is zero. Every untwisted
+order is nonnegative and the order at 𝜒 is at least one. Therefore 𝐴𝑑 (𝜌) is a strictly positive real
+number.
+   Write 𝜌 = 𝑥 + 𝑖𝑦. Here 1/2 < 𝑥 ≤ 1. If 𝑥 < 1, then
+                                            𝑥(1 − 𝑥) + 𝑦2 > 0.
+If 𝑥 = 1, the assumed zero is already impossible by entireL_ne_zero; equivalently 𝜌 ≠ 1 gives
+𝑦 ≠ 0 in this case. Consequently the numerator and denominator in (𝐷) are positive, and
+                                                       1
+                                            Re(             ) > 0.
+                                                   𝜌(1 − 𝜌)
+Multiplying by 𝐴𝑑 (𝜌)/𝜑(𝑀 ) > 0 gives Re 𝑟(𝜌) > 0, contradicting 𝑟(𝜌) = 0. This explains the
+source’s div_re, normSq, ne_of_apply_ne re, ne_of_gt, and final arithmetic bounds.
+    Thus ̃𝐿(𝜌, 𝜒) ≠ 0. Once the order formula is in hand, no additional “logarithmic derivative
+blows up along a real approach” step is needed: the contradiction is the explicit positive-real-part
+calculation above.
+   —
+                                                                                                   □
+Lemma 2.10 (Selection of a nonvanishing quadratic twist). Fix 𝛽 > 1/2, 𝑦 ∈ ℝ, and a unit
+𝑎 (mod 𝑁 ) whose prime representatives are 7 (mod 8) and coprime to 𝑁. Some prime 𝑑 ≡ 𝑎
+(mod 𝑁 ) has the following property: for every character 𝜉 (mod 𝑁 ), the regularized ordinary
+twisted 𝐿-function 𝐿(𝑠,
+                   ̃ 𝜉(⋅/𝑑)) is nonzero whenever ℜ𝑠 ≥ 𝛽 and |ℑ𝑠| ≤ 𝑦.
+
+Calculation. 3.1 The three-lines estimate
+   The source lemma has the following content. There is 𝐾 = 𝐾(𝑗) such that, whenever:
+  • 𝜂 > 0, 𝑇 > 0;
+  • 𝜒 is primitive, nonprincipal, modulo 𝑞, with 𝜒(−1) = (−1)𝑗 ;
+  • 𝑞 ≤ 𝑇 2;
+  • 𝐿(𝑠, 𝜒) = 0 and 12 + 9𝜂 ≤ Re 𝑠 ≤ 1; and
+  • 𝐽 ∶= 𝐼𝑗,𝜒 (𝑇 −1 ) + 𝐼𝑗,𝜒𝜇 (𝑇 −1 ) ≤ 𝑇 2𝜂 ,
+   we have
+                                                  𝐾
+                                                 |Γ𝑗 (𝑠)|2 ≤
+                                                      .
+                                                 𝑇 2𝜂
+The proof in lines 25–69 gives 𝐾 = 9 + 𝐺2 , where 𝐺 = 𝐺(𝑗) is an upper bound for |Γ𝑗 (𝑧)| on
+2 ≤ Re 𝑧 ≤ 2.
+1
+14                                                          MESHAAL ALENEZI WITH AI ASSISTANCE
+
+(a) The interpolated function
+     Let
+                                       𝑓(𝑡) = 1(1/𝑇 ,∞) (𝑡)Θ𝜇𝜒 (𝑡)
+and
+                             𝐹 (𝑧) = Γ𝑗 (𝑧)2 − Γ𝑗 (𝑧)𝐿(𝑧, 𝜒) ℳ𝑓(𝑧),
+where ℳ is the Mellin transform. mellin_differentiableOn_and_bounded (MellinTheta.
+lean:31--43) and norm_gaussianTheta_char_le (lines 145–154) show that 𝐹 is holomorphic
+in Re 𝑧 > 0 and bounded on 12 ≤ Re 𝑧 ≤ 2. Since
+                               ℳΘ𝜒 (𝑧) = Γ𝑗 (𝑧)𝐿(𝑧, 𝜒)              (Re 𝑧 > 0)
+(mellin_gaussianTheta_char, lines 156–164), the zero hypothesis gives
+                                             𝐹 (𝑠) = Γ𝑗 (𝑠)2 .
+
+   The last identity is first obtained for Re 𝑧 > 1 by termwise integration of an absolutely
+convergent Dirichlet series and then extended to Re 𝑧 > 0 by analytic continuation; this explains
+both the equality and why no Euler-product convergence in the critical strip is being assumed.
+     Set
+                                                                       𝑎
+                                     𝑎 = (9 + 𝐺2 )𝑇 4𝜂 ,          𝑏=     .
+                                                                       𝑇
+Since 𝑞 ≥ 1 and 𝑞 ≤ 𝑇 2 , we have 𝑇 ≥ 1, hence 𝑇 4𝜂 ≥ 1.
+
+(b) Boundary Re 𝑧 = 12
+     On this line, |𝑡𝑧−1 | = 𝑡−1/2 for 𝑡 > 0. Consequently,
+                  |ℳ𝑓(𝑧)| ≤ 𝐼𝑗,𝜒𝜇 (𝑇 −1 ),      |Γ𝑗 (𝑧)𝐿(𝑧, 𝜒)| = |ℳΘ𝜒 (𝑧)| ≤ 𝐼𝑗,𝜒 (0).
+I need the comparison 𝐼𝑗,𝜒 (0) ≤ 2𝐼𝑗,𝜒 (𝑇 −1 ). To see it, write
+                                                           1/𝑇
+                             𝐼𝑗,𝜒 (0) = 𝐼𝑗,𝜒 (𝑇 −1 ) + ∫         |Θ𝜒 (𝑡)|𝑡−1/2 𝑑𝑡.
+                                                       0
+In the short integral put 𝑢 = (𝑞𝑡)−1 . The functional equation gives
+                                                √
+                                      |Θ𝜒 (𝑡)| = 𝑞 𝑢 |Θ𝜒 (𝑢)|.
+With 𝑡 = (𝑞𝑢)−1 and |𝑑𝑡| = (𝑞𝑢2 )−1 𝑑𝑢, all factors of 𝑞 cancel:
+                                  |Θ𝜒 (𝑡)|𝑡−1/2 |𝑑𝑡| = |Θ𝜒 (𝑢)|𝑢−1/2 𝑑𝑢.
+The endpoint 𝑡 = 1/𝑇 becomes 𝑢 = 𝑇 /𝑞 ≥ 1/𝑇, because 𝑞 ≤ 𝑇 2 . Thus the short integral is at
+most 𝐼𝑗,𝜒 (𝑇 −1 ), proving the comparison. This is exactly thetaTailIntegral_zero_le_two_mul
+(MellinTheta.lean:166--178), rather than a separate Jensen estimate.
+     Now put 𝐴 = 𝐼𝑗,𝜒 (𝑇 −1 ) and 𝐵 = 𝐼𝑗,𝜒𝜇 (𝑇 −1 ). Then
+                                       |𝐹 (𝑧)| ≤ 𝐺2 + 2𝐴𝐵
+                                               ≤ 𝐺 2 + 𝐴2 + 𝐵 2
+                                               ≤ 𝐺2 + (𝐴 + 𝐵)2
+                                               ≤ 𝐺2 + 𝑇 4𝜂 ≤ 𝑎,
+where the second inequality is 2𝐴𝐵 ≤ 𝐴2 + 𝐵2 , and the last uses 𝐽 = 𝐴 + 𝐵 ≤ 𝑇 2𝜂 and 𝑇 4𝜂 ≥ 1.
+This accounts for the chain at ZeroFreeTwist.lean:49--55.
+
+(c) Boundary Re 𝑧 = 2
+     For Re 𝑧 > 1, the Dirichlet series inverse of 𝐿(𝑧, 𝜒) has coefficients 𝜒(𝑛)𝜇(𝑛). Hence
+                                         𝐿(𝑧, 𝜒)𝐿(𝑧, 𝜒𝜇) = 1,
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 15
+
+and termwise Mellin integration (mellin_gaussianTheta, lines 67–78) yields
+                                       Γ𝑗 (𝑧)2 = (ℳΘ𝜒 )(𝑧)(ℳΘ𝜇𝜒 )(𝑧).
+Subtracting the tail Mellin transform therefore gives the exact identity
+                                                                   1/𝑇
+                                   𝐹 (𝑧) = (ℳΘ𝜒 )(𝑧) ∫                   Θ𝜇𝜒 (𝑡)𝑡𝑧−1 𝑑𝑡.
+                                                               0
+This is the content of the rewriting at lines 56–66; it is not an approximation with an omitted
+error term.
+   For coefficients bounded by 1 and Re 𝑧 = 2,
+                                                           3𝑒−𝑡
+                                       |𝜃𝑗,𝑐 (𝑡)𝑡𝑧−1 | ≤        ⋅ 𝑡 = 3𝑒−𝑡 .
+                                                             𝑡
+Therefore                                                          ∞
+                                        |ℳΘ𝜒 (𝑧)| ≤ 3 ∫                𝑒−𝑡 𝑑𝑡 = 3,
+                                                            0
+and
+                           1/𝑇                           1/𝑇
+                                                                                             3
+                      ∣∫         Θ𝜇𝜒 (𝑡)𝑡𝑧−1 𝑑𝑡∣ ≤ 3 ∫         𝑒−𝑡 𝑑𝑡 = 3(1 − 𝑒−1/𝑇 ) ≤        ,
+                       0                             0
+                                                                                             𝑇
+using 1 − 𝑒−𝑢 ≤ 𝑢 for 𝑢 ≥ 0. Hence
+                                                               9
+                                                |𝐹 (𝑧)| ≤        ≤ 𝑏,
+                                                               𝑇
+because 𝑏 = (9 + 𝐺2 )𝑇 4𝜂−1 and 𝑇 4𝜂 ≥ 1.
+
+(d) Interpolation and the reason for 9𝜂
+   Hadamard’s three-lines theorem, applied on [ 12 , 2], gives at 𝑟 = Re 𝑠
+                                                                                  𝑟 − 1/2   2𝑟 − 1
+                |Γ𝑗 (𝑠)|2 = |𝐹 (𝑠)| ≤ 𝑎1−𝜆 𝑏𝜆 = 𝑎𝑇 −𝜆 ,                     𝜆=            =        .
+                                                                                  2 − 1/2      3
+(The    library  statement  is   norm_le_interp_of_mem_verticalClosedStrip'                            in
+Mathlib/Analysis/Complex/Hadamard.lean:608--612.) Since 𝑟 ≥ 12 + 9𝜂,
+                                                2(1/2 + 9𝜂) − 1
+                                           𝜆≥                   = 6𝜂.
+                                                       3
+Thus
+                                                 4𝜂 − 𝜆 ≤ −2𝜂,
+and, because 𝑇 ≥ 1,
+                            𝑎𝑇 −𝜆 = (9 + 𝐺2 )𝑇 4𝜂−𝜆 ≤ (9 + 𝐺2 )𝑇 −2𝜂 .
+This completes the three-lines estimate and explains the otherwise opaque 9𝜂: it is exactly what
+makes 𝜆 ≥ 6𝜂.
+
+3.2 Jacobi character sums
+   The next input is
+                                      𝑋
+                                                       √
+                                     ∣∑ 𝐽 (−𝑣 ∣ 𝑚)∣ ≤ 2 𝑚 (1 + log 𝑚)
+                                     𝑣=1
+whenever 𝑚 ≥ 1 and neither 𝑚 nor 2𝑚 is a square (norm_sum_jacobiSym_le, lines 71–87).
+    The proof constructs a Dirichlet character 𝜓𝑚 modulo 𝑚 with 𝜓𝑚 (𝑣) = 𝐽 (𝑣 ∣ 𝑚). Multiplica-
+tivity in the denominator permits this construction prime by prime. Since 𝜓𝑚 (−𝑣) differs from
+𝜓𝑚 (𝑣) by the fixed sign 𝜓𝑚 (−1), the two initial sums have the same modulus.
+   The character is nonprincipal under precisely the stated nonsquare hypotheses. Indeed, write
+𝑚 = 𝑎𝑐2 with 𝑎 squarefree. If 𝑎 = 1, then 𝑚 = 𝑐2 ; if 𝑎 = 2, then 2𝑚 = (2𝑐)2 . Higher
+powers of 2 cannot occur in squarefree 𝑎. Otherwise an odd prime 𝑝 divides 𝑎; writing 𝑎 = 𝑝𝑏
+16                                                        MESHAAL ALENEZI WITH AI ASSISTANCE
+
+with gcd(𝑝, 𝑏) = 1, the quadratic character coming from 𝑝 is nonprincipal, and a change-of-level
+argument shows that 𝜓𝑎 , and hence 𝜓𝑚 , is nonprincipal. This is the case split at lines 80–87.
+Pólya-Vinogradov now gives the displayed bound. The exact inequality and its nonprincipal
+hypothesis are in PolyaVinogradov.lean:26--30; its proof is at lines 31–63.
+     If 𝑚 or 2𝑚 is a square, no such cancellation is asserted; the proof uses only the trivial bound
+                                           𝑋
+                                          ∣∑ 𝐽 (−𝑣 ∣ 𝑚)∣ ≤ 𝑋.
+                                           𝑣=1
+This split is essential to the next subsection.
+
+3.3 The smoothed Jacobi mean-square
+    Fix 𝜂 > 0. There is 𝐶0 = 𝐶0 (𝑗, 𝜂), independent of 𝑇 , 𝑡, 𝑋, and the coefficients 𝑐, with the
+following property. Whenever 𝑇 > 0, 𝑡 ≥ 1/𝑇, 𝑋 ∈ ℕ satisfies 𝑋 ≤ 𝑇 2 , and |𝑐(𝑛)| ≤ 1 for all 𝑛,
+define for 1 ≤ 𝑣 ≤ 𝑋
+                         Θ𝑣 (𝑡) = 𝜃𝑗,𝑐𝑣 (𝑡),  𝑐𝑣 (𝑛) = 𝑐(𝑛)𝐽 (−𝑣 ∣ 𝑛).
+Then
+                                      𝑋
+                                     ∑ |Θ𝑣 (𝑡)|2 ≤ 𝐶0 𝑇 2 𝑡−1−2𝜂 .
+                                     𝑣=1
+This is lines 89–127. Here is the double-sum computation, including the exceptional terms.
+
+(a) Gaussian polynomial majorants
+     For every ℓ > 0 there is 𝐶ℓ > 0 such that
+                                    |𝑔𝑗 (𝑥)| ≤ 𝐶ℓ 𝑥−ℓ          (𝑥 > 0).
+The source takes 𝐶ℓ = 3ℓℓ (R at lines 95–98). This follows, for example, from |𝑔𝑗 (𝑥)| ≤ 3𝑒−2𝑥 and
+the elementary maximum 𝑥ℓ 𝑒−2𝑥 ≤ (ℓ/(2𝑒))ℓ ≤ ℓℓ .
+   Choose the two exponents and constants
+                                       1
+                                   𝛼 = + 𝜂,       𝐴 = 𝐶𝛼 ,
+                                       2
+                                       3
+                                   𝛽 = + 𝜂,       𝐵 = 𝐶𝛽 .
+                                       2
+The two choices are not interchangeable: 𝛼 is used in the square case, and 𝛽 supplies enough
+decay after applying Pólya-Vinogradov in the nonsquare case.
+   Expand the square as an absolutely convergent double sum. Using multiplicativity of the
+Jacobi symbol in its denominator,
+                                𝐽 (−𝑣 ∣ 𝑛)𝐽 (−𝑣 ∣ 𝑚) = 𝐽 (−𝑣 ∣ 𝑛𝑚),
+so
+                                                 ∑ |Θ𝑣 (𝑡)|2
+                                                 𝑣≤𝑋
+is controlled by the sum over 𝑛, 𝑚 ≥ 1 of
+
+                             |𝑐(𝑛)𝑐(𝑚)𝑔𝑗 (𝑛𝑡)𝑔𝑗 (𝑚𝑡)| ∣∑ 𝐽 (−𝑣 ∣ 𝑛𝑚)∣ .
+                                                         𝑣≤𝑋
+The absolute convergence needed to exchange the sums is supplied by the Gaussian majorant.
+Let 𝐸 be the set of pairs (𝑛, 𝑚) for which 𝑛𝑚 or 2𝑛𝑚 is a square.
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 17
+
+(b) Exceptional square pairs
+  On 𝐸, use the trivial character-sum bound 𝑋 ≤ 𝑇 2 and the 𝛼 Gaussian bound. The resulting
+majorant is
+                                𝐴2 𝑇 2 𝑡−1−2𝜂 ∑ (𝑛𝑚)−1/2−𝜂 .
+                                                      (𝑛,𝑚)∈𝐸
+It remains to prove that the last double sum is finite, uniformly in 𝑇 , 𝑡, 𝑋.
+   For each (𝑛, 𝑚) ∈ 𝐸, choose 𝑘 ∈ {1, 2} with 𝑘𝑛𝑚 square. There are positive integers 𝑎, 𝑏, 𝑢
+such that
+                                     𝑘𝑛 = 𝑎𝑏2 ,    𝑚 = 𝑎𝑢2 .
+One way to see this is to write 𝑚 = 𝑎𝑢2 with 𝑎 squarefree. If 𝑘𝑛𝑚 = 𝑟2 , then 𝑢 ∣ 𝑟 and
+𝑘𝑛𝑎 = (𝑟/𝑢)2 ; squarefreeness of 𝑎 now gives 𝑘𝑛 = 𝑎𝑏2 . Since 𝑛 is an integer, 𝑘 ∣ 𝑎𝑏2 . Hence
+                                        𝑎𝑏2               𝑎 2 𝑏 2 𝑢2
+                                    𝑛=      ,      𝑛𝑚 =              .
+                                         𝑘                    𝑘
+Overcounting pairs by all such triples (𝑘, 𝑎, 𝑏, 𝑢) is acceptable for an upper bound. It gives
+                                               2
+                 ∑ (𝑛𝑚)−1/2−𝜂 ≤ 𝑊𝜂 ∑ 𝑘1/2+𝜂 ,
+               (𝑛,𝑚)∈𝐸                    𝑘=1
+
+                              𝑊𝜂 ∶= ∑ 𝑎−1−2𝜂 𝑏−1−2𝜂 𝑢−1−2𝜂 = 𝜁(1 + 2𝜂)3 < ∞.
+                                      𝑎,𝑏,𝑢≥1
+This is precisely the fiberwise triple majorant described at lines 102–106 and constructed at lines
+116–123. Thus the exceptional contribution is at most
+                                                                       2
+                           𝐾𝑗,𝜂 𝑇 2 𝑡−1−2𝜂 ,          𝐾𝑗,𝜂 = 𝐴2 𝑊𝜂 ∑ 𝑘1/2+𝜂 .
+                                                                      𝑘=1
+
+
+(c) Nonsquare pairs
+     For (𝑛, 𝑚) ∉ 𝐸, Pólya-Vinogradov gives
+
+                ∣∑ 𝐽 (−𝑣 ∣ 𝑛𝑚)∣ ≤ 2(𝑛𝑚)1/2 (1 + log(𝑛𝑚)) = 2(𝑛𝑚)1/2 log(𝑒 𝑛𝑚).
+                 𝑣≤𝑋
+
+The identity is just 1 + log(𝑛𝑚) = log(𝑒 𝑛𝑚). For every 𝑥 > 0,
+                                                             𝑥𝜂/2
+                                                   log 𝑥 ≤        ,
+                                                             𝜂/2
+so
+                                             2
+                                 log(𝑒 𝑛𝑚) ≤ 𝑒𝜂/2 (𝑛𝑚)𝜂/2 .
+                                             𝜂
+Combining this with the 𝛽 Gaussian bound yields the pair majorant
+                                     4𝐵2 𝑒𝜂/2 −3−2𝜂
+                                             𝑡      (𝑛𝑚)−1−𝜂/2 ,
+                                       𝜂
+because the exponent arithmetic is
+                                   3        1 𝜂           𝜂
+                               − ( + 𝜂) + + = −1 − .
+                                   2        2 2           2
+Summing over all 𝑛, 𝑚 only enlarges the majorant and produces
+                                                         2
+
+                            𝑍𝜂2 = (∑ 𝑛−1−𝜂/2 )               = 𝜁(1 + 𝜂/2)2 < ∞.
+                                   𝑛≥1
+
+Finally, from 𝑡 ≥ 1/𝑇,
+                                  𝑡−3−2𝜂 = 𝑡−1−2𝜂 𝑡−2 ≤ 𝑇 2 𝑡−1−2𝜂 .
+18                                                           MESHAAL ALENEZI WITH AI ASSISTANCE
+
+Since 𝑒𝜂/2 ≤ 𝑒𝜂 , the nonsquare contribution is bounded by
+                                                       4𝐵2 𝑒𝜂 2
+                                 𝐿𝑗,𝜂 𝑇 2 𝑡−1−2𝜂 ,       𝐿𝑗,𝜂 =
+                                                             𝑍𝜂 .
+                                                         𝜂
+Adding the exceptional and nonsquare bounds proves the claim with 𝐶0 = 𝐾𝑗,𝜂 + 𝐿𝑗,𝜂 . The
+constants here are explicit admissible majorants; I do not claim definitional equality with the
+existential constants chosen by Lean.
+
+3.4 Integrating the mean-square
+     Now let 𝐶0 be the constant just obtained. Cauchy-Schwarz and 𝑋 ≤ 𝑇 2 give
+                                           2
+
+                        (∑ |Θ𝑣 (𝑡)|) ≤ 𝑋 ∑ |Θ𝑣 (𝑡)|2
+                           𝑣≤𝑋                     𝑣≤𝑋
+                                               ≤ 𝑇 ⋅ 𝐶0 𝑇 2 𝑡−1−2𝜂 = 𝐶0 𝑇 4 𝑡−1−2𝜂 .
+                                                  2
+
+Therefore
+                                    ∑ |Θ𝑣 (𝑡)| ≤ √𝐶0 𝑇 2 𝑡−1/2−𝜂 .
+                                   𝑣≤𝑋
+              √
+Dividing by    𝑡 and integrating from 1/𝑇 to ∞ gives
+                                                        ∞
+                     ∑ 𝐼𝑗,𝑐𝑣 (𝑇 −1 ) ≤ √𝐶0 𝑇 2 ∫            𝑡−1−𝜂 𝑑𝑡
+                     𝑣≤𝑋                              1/𝑇
+
+                                      √𝐶0 2 𝜂                         √𝐶0
+                                       =   𝑇 𝑇 = 𝐶𝑇 2+𝜂 ,       𝐶 ∶=        .
+                                       𝜂                                 𝜂
+The integral is finite because 𝜂 > 0, and its value is exactly (1/𝑇 )−𝜂 /𝜂 = 𝑇 𝜂 /𝜂. This is lines
+129–140. No logarithmic factor has been lost or added.
+
+3.5 From tail sums to the zero-density count
+
+(a) Primitive reduction and constants
+     Choose 𝑀 ∣ 𝑁 and a primitive character 𝜓 modulo 𝑀 inducing 𝜉:
+                                                   𝜉 = 𝜓(𝑁) .
+This is exists_isPrimitive_changeLevel_eq (ZeroSymmetry.lean:19--23).                   Choose
+𝑗 ∈ {0, 1} with
+                                        𝜓(−1) = −(−1)𝑗 .
+Let 𝐾 be the three-lines constant, 𝐶 the integrated mean-square constant, and choose 𝑐 > 0 such
+that
+                                            𝑐 ≤ |Γ𝑗 (𝑠)|
+on the compact rectangle
+                                1
+                                  ≤ Re 𝑠 ≤ 1,       −𝑦 ≤ Im 𝑠 ≤ 𝑦.
+                                2
+Such a 𝑐 exists because Γ𝑗 is continuous and zero-free in Re 𝑠 > 0 (exists_pos_le_norm_
+gaussianMellin, MellinTheta.lean:103--108). If the imaginary interval is empty, the bad
+set is empty and the lower-bound statement is vacuous.
+     For 𝑥 > 0 set                   √
+                                 𝑇 = 𝑀 𝑥,      so 𝑇 2 = 𝑀 𝑥.
+Since 𝑀 ≥ 1, 𝑥 ≤ 𝑇 2 , allowing the mean-square theorem to be applied with 𝑋 = 𝑥. For each
+prime 𝑑 in the bad set, write
+                                    𝜒𝑑 = quadTwist(𝜓, 𝑑),
+a character modulo 𝑀 𝑑, and
+                                    𝐽𝑑 = 𝐼𝑗,𝜒𝑑 (𝑇 −1 ) + 𝐼𝑗,𝜒𝑑 𝜇 (𝑇 −1 ).
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 19
+
+(b) The twist is primitive and nonprincipal
+   The source proves primitive at lines 181–187; the following is the mathematical content.
+Since 𝑑 ≡ 7 (mod 8), 𝑑 is odd. Since 𝑑 is coprime to 𝑁 and 𝑀 ∣ 𝑁, it is coprime to 𝑀.
+quadTwist_ne_one (PolarLandau.lean:24--29) shows that 𝜒𝑑 and the pure Legendre twist ℓ𝑑
+are nonprincipal.
+   Let 𝑄 be the conductor of 𝜒𝑑 , and let 𝜓 ̄ be 𝜓 viewed at level 𝑀 𝑑. Thus 𝜒𝑑 = 𝜓ℓ̄ 𝑑 . The
+general conductor estimate for a product, applied to the two identities
+                                  𝜒𝑑 ℓ−1 = 𝜓,̄
+                                           𝑑      𝜒𝑑 𝜓 ̄−1 = ℓ𝑑 ,
+gives respectively
+                                     𝑀 ∣ 𝑄𝑑,       𝑑 ∣ 𝑄𝑀 .
+Here ℓ𝑑 has conductor 𝑑: its conductor divides the prime 𝑑, and it is not 1 because ℓ𝑑 is nonprin-
+cipal. Coprimality of 𝑀 and 𝑑 turns the two divisibilities into 𝑀 ∣ 𝑄 and 𝑑 ∣ 𝑄, hence 𝑀 𝑑 ∣ 𝑄.
+But 𝑄 ∣ 𝑀 𝑑 because 𝜒𝑑 has level 𝑀 𝑑. Therefore 𝑄 = 𝑀 𝑑, that is, 𝜒𝑑 is primitive. In particular
+𝑄 ≤ 𝑀 𝑥 = 𝑇 2 whenever 𝑑 ≤ 𝑥, exactly the hypothesis needed by the three-lines lemma.
+   For 𝑛 ≥ 1, quadTwist_apply gives
+                                           𝜒𝑑 (𝑛) = 𝜓(𝑛)(𝑛/𝑑),
+where (𝑛/𝑑) is the Legendre symbol. At −1, the congruence 𝑑 ≡ 7 (mod 8) gives (−1/𝑑) = −1,
+hence
+                                   𝜒𝑑 (−1) = −𝜓(−1) = (−1)𝑗 ,
+which is the parity required by three lines.
+
+(c) Quadratic reciprocity identifies the two tail sums
+   For every 𝑛 ≥ 1,
+                                               (𝑛/𝑑) = 𝐽 (−𝑑 ∣ 𝑛).
+To verify the signs, write 𝑛 = 2 𝑚 with 𝑚 odd. Since 𝑑 ≡ 7 (mod 8),
+                                   𝑘
+
+                                       (2/𝑑) = 1,       𝐽 (−𝑑 ∣ 2) = 1.
+For the odd part, quadratic reciprocity and 𝑑 ≡ 3 (mod 4) give
+                                       (𝑚/𝑑)(𝑑/𝑚) = (−1)(𝑚−1)/2 .
+Also 𝐽 (−1 ∣ 𝑚) = (−1)(𝑚−1)/2 . Multiplying these signs yields
+                                𝐽 (−𝑑 ∣ 𝑚) = 𝐽 (−1 ∣ 𝑚)(𝑑/𝑚) = (𝑚/𝑑),
+which proves the boxed identity. This is the computation at lines 174–180.
+   Consequently,
+                     𝜒𝑑 (𝑛) = 𝜓(𝑛)𝐽 (−𝑑 ∣ 𝑛),         𝜒𝑑 (𝑛)𝜇(𝑛) = 𝜓(𝑛)𝜇(𝑛)𝐽 (−𝑑 ∣ 𝑛).
+Thus 𝐽𝑑 is the sum of the two tail integrals at 𝑣 = 𝑑 obtained by applying the integrated mean-
+square first with coefficients 𝜓(𝑛) and then with 𝜓(𝑛)𝜇(𝑛). Both coefficient systems are bounded
+by 1 (norm_mul_moebius_le_one, lines 18–19). Summing over all integers 1 ≤ 𝑣 ≤ 𝑥, not just
+primes, and discarding no nonnegative terms therefore gives
+                                               ∑ 𝐽𝑑 ≤ 2𝐶𝑇 2+𝜂 .
+                                           1≤𝑑≤𝑥
+
+
+(d) Every bad prime contributes at least 𝑇 2𝜂
+   Assume henceforth that
+                                                           𝐾
+                                                    𝑥𝜂 >      .
+                                                           𝑐2
+20                                                          MESHAAL ALENEZI WITH AI ASSISTANCE
+
+For a bad prime 𝑑, a zero at level 𝑁 first descends to a zero of 𝐿(𝑠, 𝜒𝑑 ). Indeed, the twist of
+the induced character is the change of level of 𝜒𝑑 , and LFunction_changeLevel multiplies the
+primitive-level 𝐿-function by finitely many Euler factors. Each factor 1−𝜒𝑑 (𝑝)𝑝−𝑠 is nonzero when
+Re 𝑠 > 0: it is 1 if 𝜒𝑑 (𝑝) = 0, and otherwise |𝜒𝑑 (𝑝)𝑝−𝑠 | = 𝑝− Re 𝑠 < 1. This is the simplification at
+lines 168–170. Nonprincipality also identifies entireL with LFunction.
+   Since Re 𝑠 ≥ 12 + 9𝜂 > 0, these factors are nonzero. Also Re 𝑠 < 1, for otherwise
+entireL_ne_zero (PolarLandau.lean:55--56) would contradict the zero. Hence 𝑠 belongs to
+the rectangle on which 𝑐 ≤ |Γ𝑗 (𝑠)|.
+   If 𝐽𝑑 < 𝑇 2𝜂 , then all hypotheses of the three-lines estimate hold. It would imply
+                                                          𝐾
+                                        𝑐2 ≤ |Γ𝑗 (𝑠)|2 ≤ 2𝜂 ,
+                                                         𝑇
+so 𝑇 2𝜂 ≤ 𝐾/𝑐2 . But 𝑇 2 = 𝑀 𝑥 ≥ 𝑥 and 𝜂 > 0 imply 𝑥𝜂 ≤ 𝑇 2𝜂 ; together these contradict
+𝑥𝜂 > 𝐾/𝑐2 . Therefore
+                                    𝐽𝑑 ≥ 𝑇 2𝜂 for every bad 𝑑.
+For 𝑑 not in the bad set, the corresponding indicator contribution is zero while 𝐽𝑑 is nonnegative.
+Summing gives
+                               𝑇 2𝜂 #ℬ𝜉 (𝑥; 𝜂, 𝑦) ≤ ∑ 𝐽𝑑 ≤ 2𝐶𝑇 2+𝜂 .
+                                                      𝑑≤𝑥
+
+(e) Final scale simplification
+     Divide by 𝑇 2𝜂 > 0:
+                                        #ℬ𝜉 (𝑥; 𝜂, 𝑦) ≤ 2𝐶𝑇 2−𝜂 .
+Finally, since 𝑇 2 = 𝑀 𝑥 and all bases are positive,
+                           𝑇 2−𝜂 = (𝑇 2 )(2−𝜂)/2 = (𝑀 𝑥)1−𝜂/2 = 𝑀 1−𝜂/2 𝑥1−𝜂/2 .
+This proves the explicit eventual bound advertised in Section 2.1 and hence the big-O statement.
+Lines 159–163 perform exactly this sum, division, and real-power simplification.
+                                                                                                      □
+
+                                  3. Height and covolume inputs
+
+Lemma 3.1 (Seesaw periods and their proportionality). For two dual-pair edges, suppose a
+spanning family of matched kernels makes the 𝑀-periods against lifts proportional to a fixed
+scalar family 𝑐𝑜 . Then the corresponding 𝑁-periods against descents are also proportional to 𝑐𝑜 ,
+with one scalar 𝛽 independent of the place 𝑜. The precise kernel, weight, level, and rapid-form
+hypotheses are those of RallisFormula.lean:148--156.
+
+Calculation. Write ℐ(𝑓, 𝑦) for the product-quotient period. The proof first establishes that all
+interchanges are legitimate. Rapidity of 𝑓 and 𝑦 makes the lift and descent integrands integrable
+on the product (RallisFormula.lean:157--158). The continuous linear map L packages this
+integral in precisely the scalar form used by periodPairing (RallisFormula.lean:159--163).
+   The scalar line ℂ𝑐𝑜 is closed because it is finite dimensional. Hence denseRange_polyVector.
+induction_on reduces the required proportionality to polynomial vectors (RallisFormula.lean:
+159--161). For each matched kernel, choose 𝛼 and 𝛽 using h.exists_lift_eq_realConvQ
+(RallisFormula.lean:164). The matching-period hypothesis H then rewrites the integral as
+∫ 𝛼(𝑟)𝛽(𝑟) 𝑑𝑟; pulling out the finite sums and using the definition of realConv gives this constant
+before any integral interchange (RallisFormula.lean:165--167).
+   Now use integral_integral_swap in both orders (RallisFormula.lean:170). The accom-
+panying argument supplies the integrability required by Fubini, while pairWeil_integrated
+identifies the resulting lift and descent kernels. The matched-kernel equation hM is then applied
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 21
+
+to the inner integral, giving the same family 𝑐𝑜 on both sides (RallisFormula.lean:171--172).
+Consequently the whole functional is 𝛽𝑐𝑜 with 𝛽 = ∫ 𝛼𝛽. This proves proportionality by an actual
+integral interchange and a density argument; it does not assert nonvanishing of the chain or of
+𝛽.                                                                                            □
+Lemma 3.2 (Exchange of theta integrals). Let hermitian spaces 𝑊, 𝑉 and 𝑉 ′ over a CM field
+have ranks 𝑁, 𝐴 and 𝐵, and let 𝑉 = 𝑉 ′ ⊕ 𝑊 through the prescribed splitting. Write 𝑞, 𝑞𝑉 , 𝑞𝑉 ′ for
+their negative-sign counts and 𝜇𝑣 for the given weights. Assume
+               𝐴 = 𝐵 + 2𝑒,       𝑞 = 𝑞𝑉 + 𝑞𝑉 ′ ,           2𝑞 + 2 ≤ 𝑁 ,            𝑁 ≤ 2𝜇𝑣 + 2𝑞
+at every infinite place, where 𝑒 ∈ ℕ. With the tame, partner, rapid-datum and quotient-measure
+hypotheses given in the formal declaration, there are a uniform constant 𝐶, a rapid datum 𝑥 and,
+for every tame character, a nonzero 𝑐 such that the two complementary theta integrals agree up
+to 𝑐:
+                   Θ𝑊 ,𝑉 (Φ, 𝑥) = 𝑐 Θ𝑉 ′ ,𝑊 (Ψ, 𝑣) for every partner pair (Φ, Ψ).
+With Π𝔐,𝜈 (𝑒) the product of the conductor factor and squared natural 𝐿-values defined in the
+calculation below, its normalization is ‖𝑐‖2 = 𝐶 Π𝔐,𝜈 (𝑒).
+
+Calculation. We use the theta exchange theorem as an analytic input, and verify here the scalar
+normalization at its interface. Let 𝑊, 𝑉 and 𝑉 ′ be hermitian spaces over a CM field, of ranks
+𝑁, 𝐴 and 𝐵, with negative-sign counts 𝑞, 𝑞𝑉 and 𝑞𝑉 ′ . Put 𝑉 = 𝑉 ′ ⊕ 𝑊 through the prescribed
+splitting, and assume
+               𝐴 = 𝐵 + 2𝑒,       𝑞 = 𝑞𝑉 + 𝑞𝑉 ′ ,           2𝑞 + 2 ≤ 𝑁 ,            𝑁 ≤ 2𝜇𝑣 + 2𝑞
+at every infinite place 𝑣, with 𝑒 a nonnegative integer. For a tame datum (𝔐, 𝜈, 𝜇, 𝜒), set 𝛾 =
+rankTwist(𝜈 −1 , 𝑁 ) and
+                                                            𝑒2     𝑒
+                                                                                        2
+                        Π𝔐,𝜈 (𝑒) = (      ∏         N 𝑤) ∏∣𝐿𝔐.places (𝑗, 𝜈)∣ .
+                                       𝑤∈𝔐.places                𝑗=1
+The finite product is taken over the recorded places, the second product is empty when 𝑒 = 0,
+and this is a nonnegative product of natural 𝐿-values, not a gamma completion.
+   After a suitable rapid datum 𝑣 and a further rapid datum 𝑥 have been chosen, every partner
+pair (Φ, Ψ) gives the theta-integral identity
+
+                      Θ𝑊 ,𝑉 ,𝛾 (𝑥, Φ; 𝑔) = 𝑐𝔐,𝜈 ∫               Θ𝑉 ′ ,𝑊 ,𝛾,𝛾 (𝑣, Ψ; ℎ, 𝑔) 𝑑ℎ,
+                                                    [𝑈(𝑉 ′ )]
+
+where 𝑐𝔐,𝜈 ≠ 0 and, for a uniform 𝐶,
+                                        ‖𝑐𝔐,𝜈 ‖2 = 𝐶 Π𝔐,𝜈 (𝑒).                                    (3.1)
+The constant and rapid datum precede the choice of tame character; the scalar then depends on
+that character, and the partner data are quantified afterward. The integral measures and partner
+relation are those in the declaration cited in the concordance.
+
+Rank and weight arithmetic.
+   The splitting gives 𝑁 = 𝐴 + 𝐵. Thus 𝑁 = 2(𝐵 + 𝑒) and, after integer division by 2,
+                                 𝑁 /2 = 𝐵 + 𝑒,              𝐴 − 𝑁 /2 = 𝑒.                         (3.2)
+In particular 𝑁 is even. If 𝑘 = 𝑁 /2 − 𝑞, then 2𝑞 + 2 ≤ 𝑁 yields 𝑘 ≥ 1 and 𝑁 = 2𝑘 + 2𝑞, while
+the weight hypothesis becomes 𝑘 ≤ 𝜇𝑣 . All minima and subtractions here are taken in the same
+natural-number or integer ring as in the formal statement; no further analytic rank restriction is
+inserted.
+22                                                                MESHAAL ALENEZI WITH AI ASSISTANCE
+
+Normalization and nonvanishing.
+    The complementary-rank descent produces a scalar 𝑐0 and a uniform real normalization 𝐶ex
+satisfying
+                      𝐶ex ‖𝑐0 ‖2 = Λ(𝑒) equalRankThetaRatio(ℍ ⊕ 𝑊 , 𝔠, 𝑧).
+Dual-pair flip multiplies 𝑐0 by a unit-modulus character value and a unit-modulus phase. It
+therefore preserves this equation. The equal-rank input supplies the same rapid 𝑧 for all tame
+characters and a nonzero uniform 𝐶0 such that the displayed ratio equals 𝐶0 . Finally (3.2) and
+𝑒 ≥ 0 identify Λ(𝑒) with Π𝔐,𝜈 (𝑒). Hence
+                                           𝐶ex ‖𝑐‖2 = 𝐶0 Π𝔐,𝜈 (𝑒).
+The right side is nonzero: the 𝐿-value product is positive and 𝐶0 ≠ 0. Consequently 𝐶ex ≠ 0 and
+𝑐 ≠ 0 before any division is performed. Only now may we write 𝐶 = 𝐶0 /𝐶ex to obtain (3.1).
+   Passing from the split local data to the modulus data uses one section of the surjective residue
+evaluation. It lifts both the Schwartz–Bruhat functions and their partner relation through the
+same residue map, so no separate normalization appears at this step.
+   This derivation does not assert that the intermediate descent scalar is nonzero before the
+equal-rank and positivity inputs are used. It also says nothing about nonvanishing of the different
+sequential square-law scalar 𝜅 appearing in the lift–descent relation. In particular, (3.1) cannot
+be used to repair a missing nonzero denominator there.
+                                                                                                     □
+Lemma 3.3 (Lift-descent square relation). Around a square of theta edges, let 𝑢 be “lift then
+descent” and 𝑣 “descent then lift”. Under the edge, signature, rank, weight, and tame-character
+hypotheses of OneSquare.lean:59--70, there are 𝐶, 𝜅 and a nonzero 𝑐𝑖 with |𝑐𝑖 |2 = 𝐶 lValueProd𝑖
+such that 𝑢 and 𝑣 satisfy SquareLaw with scalar 𝜅/𝑐𝑖 for every functional. The declaration
+does not prove 𝜅 ≠ 0.
+
+Calculation. 3.1 Fix the exchange data and define the family of test periods
+   Apply exchange_theorem to 𝑊 , 𝐴, 𝐴′ (OneSquare.lean:71--72, using ExchangeTheorem.
+lean:16--21). This fixes, before 𝑖,
+     • the real datum 𝑤 on (𝑊 , 𝐴) returned by exchange, with every moment finite;
+   • the polynomial real datum 𝑣∗ on (𝐴′ , 𝑊 ) used in the invocation, whose moments are also
+finite; and
+     • 𝐶 and the family of exchange constants 𝑐𝑖 and partner identities.
+   For 𝑗, take a pair (𝑦1 , 𝑦2 ) of forms of the types used at line 73, an index 𝑖, and a matrix 𝑥 ∈ 𝑋𝑖
+with 𝐻𝑎𝑠𝐿𝑒𝑓𝑡𝐼𝑛𝑣𝑥T . Let 𝐽 be the type of all such tuples. It is crucial that 𝐽 is not a single fixed
+choice of forms: the scalar-line relation will be proved simultaneously for every 𝑗 ∈ 𝐽, which is
+what makes 𝜅 independent of 𝑖 and the forms.
+   For 𝑟 a real datum on (𝑊 , 𝐴), let 𝐹𝑗,𝑟 be the exact integrand selected at lines 73–78: at
+𝑞 = ((𝑔1 , 𝑔2 ), ℎ) it is
+                     𝑦1 (𝑔1 )𝑦2 (𝑔2 ) (𝛽𝑗,1 (det 𝑔1 )𝛽𝑗,2 (det 𝑔2 ))−1 𝐾𝑗,𝑥 (𝑟)(𝑔1 ⊕ 𝑔2 , ℎ),
+where 𝐾𝑗,𝑥 is the doubled pairTheta for the point datum 𝛿𝑥 , and 𝛽𝑗,1 , 𝛽𝑗,2 are the two edge
+characters supplied to exists_integrable_kernel_bound at lines 37–38. Naming these two
+characters does not alter them or identify them with a literature convention. Define
+
+                               Λ𝑗 (𝑟) = ∫                  𝐹𝑗,𝑟 𝑑((𝜇1 × 𝜇2 ) × 𝜇𝐴 ).
+                                           ((𝑔1 ,𝑔2 ),ℎ)
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 23
+
+Also define the fixed reference period
+
+                                𝐴𝑗 = ∫           𝑦2 (𝑔) (𝑢𝑖 (𝑥)𝑦1 )(𝑔) 𝑑𝜇2 (𝑔).
+                                       𝑔∈[𝑈2 ]
+This is exactly the vector appearing in LinearMap.toSpanSingleton at lines 81–82.
+
+3.2 The kernel estimate, including all constants and the measure mass
+    First expand exists_integrable_kernel_bound (lines 33–44). Rapid decay of 𝑦1 , 𝑦2 gives,
+after choosing a sufficiently large common moment order, nonnegative constants 𝑎1 , 𝑎2 with
+                        ‖𝑦1 (𝑔1 )‖𝐻1 (𝑔1 )𝐵 ≤ |𝑎1 |,        ‖𝑦2 (𝑔2 )‖𝐻2 (𝑔2 )𝐵 ≤ 𝑎2 .
+The chosen kernel-decay theorem supplies 𝐵, 𝑁 , 𝐶0 such that, whenever mom𝑁 (𝑟) is finite,
+                      ‖𝐾(𝑟)(𝑔1 ⊕ 𝑔2 , ℎ)‖ ≤ 𝐶0 mom𝑁 (𝑟)toReal 𝐻𝑊 (𝑔1 ⊕ 𝑔2 )𝐵 .
+Here the factor 𝐻𝐴 (ℎ)0 in the source is 1; no estimate in ℎ has been discarded. Use
+Space.height_sum_le (ModularDataDecay.lean:49--50) and the fact that the character
+factors have modulus one. Consequently, pointwise,
+            ‖𝐹𝑗,𝑟 (𝑞)‖ ≤ |𝐶0 | mom𝑁 (𝑟)toReal (𝐻1 (𝑔1 )𝐻2 (𝑔2 ))𝐵 ‖𝑦1 (𝑔1 )‖‖𝑦2 (𝑔2 )‖
+                                                                                            (B)
+                      ≤ 𝐷𝑗 mom𝑁 (𝑟)toReal ,            𝐷𝑗 = |𝐶0 | |𝑎1 | 𝑎2 .
+Continuity of the forms and kernel, this constant bound, and finiteness of the quotient measure
+prove integrability by Integrable.of_bound. This is why lines 40–44 return both integrability
+and the pointwise estimate, not merely a formal norm inequality.
+   Write 𝜆𝐴 = (𝜇1 × 𝜇2 ) × 𝜇𝐴 and 𝒱 = 𝜆𝐴 .real(univ). The source has a finite-measure instance
+(Reduction/Defs.lean:129--131), not a blanket probability-measure assumption. If 𝑟, 𝑟′ , 𝑟′ − 𝑟
+have finite 𝑁𝑗 -moments, linearity in 𝑟 and (B) give
+
+                      ‖Λ𝑗 (𝑟′ ) − Λ𝑗 (𝑟)‖ = ∥∫(𝐹𝑗,𝑟′ − 𝐹𝑗,𝑟 ) 𝑑𝜆𝐴 ∥
+                                                                                      (L)
+                                          ≤ 𝐷𝑗 mom𝑁𝑗 (𝑟′ − 𝑟)toReal 𝒱.
+The two integrals in the subtraction are integrable by the preceding paragraph. The total mass
+𝒱 is exactly the final constant in the chained zero_smul_const at line 86. It is not silently set
+to 1 and is not absorbed into 𝑐𝑖 .
+
+3.3 Approximate 𝑤 by polynomial vectors
+    By exists_tendsto_weightedNorm (MixedFockModel.lean:87--113), there are polynomi-
+als 𝑃𝑚 such that, for every 𝑁,
+                          mom𝑁 (𝑤 − polyVector(𝑃𝑚 )) ⟶ 0                 in [0, ∞].
+Every polynomial vector has finite moments. Along a cofinal set of 𝑚, the moment of the difference
+is finite, and (L) yields
+        ‖Λ𝑗 (polyVector(𝑃𝑚 )) − Λ𝑗 (𝑤)‖ ≤ 𝐷𝑗 mom𝑁𝑗 (𝑤 − polyVector(𝑃𝑚 ))toReal 𝒱 ⟶ 0.
+ENNReal.tendsto_toReal is applied at 0, where finiteness is valid. Hence, for each fixed 𝑗,
+                              Λ𝑗 (polyVector(𝑃𝑚 )) ⟶ Λ𝑗 (𝑤).                (T)
+This is a norm estimate for Bochner integrals, not an assertion of pointwise dominated convergence
+for the entire triple integral.
+
+3.4 Why every polynomial approximation lies on one complex line
+   The variables coming from the two column blocks cover all variables of a polynomial on the
+doubled space. Thus mem_rename_range_mul (SmoothMatrices.lean:86--93) expresses every
+polynomial as a finite sum of products 𝑃 𝑄, with 𝑃 depending only on the first block and 𝑄 only
+on the second. Submodule.mul_induction_on at lines 87–100 reduces the required claim to one
+24                                                       MESHAAL ALENEZI WITH AI ASSISTANCE
+
+such product; additivity of polyVector, of the integrand, and of the integral handles the finite
+sum. The zero polynomial gives the zero multiple, so there is no unhandled base case.
+     For a product 𝑃 𝑄, the calculation is as follows.
+1. Separate the doubled kernel. integral_prod_symm is justified by the integrability
+obtained in Section 3.2. The identity 𝛿𝑥 (𝑧) = 𝛿𝑥1 (𝑧1 )𝛿𝑥2 (𝑧2 ) follows by extensionality and
+fromCols_toCols. modKernel_sum_left (TwoLineTerms.lean:91--97) then factors the dou-
+bled kernel into the (𝑈1 , 𝐴) and (𝑈2 , 𝐴) kernels. The character rewrites use hE; character values
+are units, so the field simplifications cancel only nonzero character scalars. No quotient-measure
+factor appears in this seesaw identity.
+2. Identify the two lifts. After lift and integral_prod_mul are expanded, Fubini turns
+the triple integral into the 𝐴-period of the lift with real polynomial 𝑃 times the lift with real
+polynomial 𝑄. The additive branch uses integral_add with both summands known integrable;
+this is why no polynomial summand disappears.
+3. Reduce variable polynomials to the fixed edge polynomials. The two applications of
+IsEdgeFamily.exists_lift_eq_realConv (SharpData.lean:423--428) choose compactly sup-
+ported smooth 𝛼𝑃 , 𝛽𝑄 , independent of 𝑖, 𝑥, 𝑦1 , 𝑦2 , such that the variable-polynomial lifts are real
+convolutions of the lifts for the fixed Φ1 , Φ2 .
+4. Extract one scalar. For a cusp kernel 𝑒, petersson_realConv_realConv (Petersson.lean:
+184--191) states
+                            ⟨𝑅(𝛼)𝐹 , 𝑅(𝛽)𝐹 ′ ⟩ = ℐ𝑒 (𝛼, 𝛽)⟨𝐹 , 𝐹 ′ ⟩,
+where
+                                                     𝑒(𝑥−1 𝑦)
+                          ℐ𝑒 (𝛼, 𝛽) = ∫ ∫ 𝛼(𝑥) 𝛽(𝑦)            𝑑𝑦 𝑑𝑥.
+                                      𝑥 𝑦
+                                                       𝑒(1)
+Lines 91–95 apply this with the displayed star/conjugate-form modifications; call the resulting
+scalar 𝜌𝑃 ,𝑄 . It depends on 𝑃 , 𝑄 and the fixed kernels, but not on 𝑖, 𝑥, 𝑦1 , 𝑦2 .
+5. Use adjointness. IsArrow.integral_mul_formLift_swap (Arrow.lean:78--82) converts
+the resulting fixed-data period on 𝐴 to 𝐴𝑗 . Therefore
+                        Λ𝑗 (polyVector(𝑃 𝑄)) = 𝜌𝑃 ,𝑄 𝐴𝑗        for every 𝑗 ∈ 𝐽 .
+
+     Summing the products proves that for every 𝑚 there is one 𝑟𝑚 ∈ ℂ such that
+                               Λ𝑗 (polyVector(𝑃𝑚 )) = 𝑟𝑚 𝐴𝑗          (∀𝑗).
+In geometric terms, the vector Λ(polyVector(𝑃𝑚 )) ∶ 𝐽 → ℂ lies in ℂ𝐴. This is the precise content
+of the membership proof at lines 87–100.
+
+3.5 Closedness gives 𝜅, but gives no nonvanishing
+     The range of
+                                      𝑧 ∈ ℂ ⟼ 𝑧𝐴 ∈ ℂ𝐽
+is LinearMap.toSpanSingleton....range at lines 81–82. It is one-dimensional (or zero), hence
+closed in the product topology; completeness of the source space is not needed. The source uses
+closed_of_finiteDimensional.isSeqClosed. By (T), the vectors converge componentwise to
+Λ(𝑤). Closedness therefore gives some 𝜅 ∈ ℂ with
+                             Λ𝑗 (𝑤) = 𝜅𝐴𝑗        for every 𝑗 ∈ 𝐽 .      (K)
+This is the relation h𝜅 used at lines 119–120.
+   If 𝐴 = 0, the line is {0}, the conclusion is 0 = 0, and any 𝜅 is a possible witness. If 𝐴 ≠ 0,
+a nonzero coordinate would determine 𝜅, but the theorem proves no such coordinate. Thus (K)
+provides no argument for 𝜅 ≠ 0. This is not a gap in the limit proof; it is a genuine limitation of
+the statement.
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 25
+
+3.6 The nonzero exchange constant and the two transformation laws
+    For each 𝑖, specialize the exchange output using ht i (lines 101–103). It gives 𝑐 = 𝑐𝑖 ≠ 0, the
+stated squared-norm formula, and, for every partner pair and every group point, the identity H
+displayed in ExchangeTheorem.lean:20--21. There is no division by 𝜅.
+    For equivariance, lines 104–111 use the elementary helper at lines 29–31. In expanded lan-
+guage, if a form is 𝑎 times a lift of the translate of 𝑓, and the translated second form is 𝑏 times
+a descent/lift of that form, then the final functional value is 𝑎𝑏 times the value on the composite
+lift/descent. The scalar 𝑎𝑏 is computed as follows:
+  • pairWeil_modDatum_single (SharpData.lean:375--381) transforms each point datum un-
+der the chosen finite integral lift of 𝑔 and produces the determinant/character factor;
+   • IsArrow.formRep_formLift_of_eq_smul (Arrow.lean:66--74) pulls that factor through
+a lift or descent;
+  • hE, its commuted version e, the rank equality o from card_congr 𝜎, and t.apply_det
+identify the product with 𝜒𝑖 (det 𝑔).
+   The first path uses ℎ1 , ℎ2 and the second uses ℎ4 , ℎ3 , in exactly the order at lines 104–111.
+Applying ℓ and using linearity proves the first two fields of SquareLaw. The matrix block identities
+(𝑔𝑥)𝑗 = 𝑔(𝑥𝑗 ) and (𝑦𝑔)𝑗 = (𝑦𝑗 )𝑔 are the same block calculations used here; no extra normalizing
+determinant is introduced.
+
+3.7 Expand the exchange identity into finite point-data sums
+    It remains to prove (SL). Fix 𝑖, 𝑓, ℓ and a partner pair (Φ, Ψ). To prove an equality of forms,
+it suffices to pair with an arbitrary 𝑧 (ext_inner_left). Set
+
+                      𝑓 ′ = conjForm 𝑧,       ⟨𝑧, 𝐹 ⟩ = ∫ 𝑓 ′ (𝑔)𝐹 (𝑔) 𝑑𝜇2 (𝑔),
+                                                          [𝑈2 ]
+
+where the last equality is the source’s Petersson/inner-product convention. The conjugate form
+has the required rapid decay by ℎ2 , using IsConjKernelPair.form_mem_rapidFunctions
+(SharpData.lean:409--411).
+   For 𝑥 ∈ 𝑋𝑖 , put 𝒰𝑥 = Λ(𝑓,𝑓 ′ ,𝑖,𝑥) (𝑤) whenever 𝑥 has the required support property. By (K),
+                            𝒰𝑥 = 𝜅 𝐵 𝑥 ,      𝐵𝑥 = ⟨𝑧, 𝑢𝑖 (𝑥)𝑓⟩.     (U)
+For 𝑦 ∈ 𝑌𝑖 , let 𝒟𝑦 be the analogous triple integral over 𝑈1 × 𝑈2 × 𝐴′ for the point datum 𝛿𝑦 and
+fixed polynomial datum 𝑣∗ , and let
+                                         𝐷𝑦 = ⟨𝑧, 𝑣𝑖 (𝑦)𝑓⟩.
+The descent analogue of steps 1–5 of Section 3.4 gives
+                                           𝒟𝑦 = 𝐷 𝑦       (D)
+whenever Ψ(𝑦) ≠ 0.          More explicitly, integral_prod_symm and modKernel_sum_right
+(TwoLineTerms.lean:82--89) separate the two row blocks; fromRows_toRows proves
+the point-indicator factorization; hE in its commuted form handles the character
+twist; and lines 127–130 use h_3.coe_formLift, h_4.coe_formLift, rapid decay, and
+ThetaKernel.integral_lift_eq_integral_descent (DualPair/Lift.lean:114--120) to
+convert the 𝐴′ -period into 𝐷𝑦 .
+   Write 𝐾𝑥𝑈 and 𝐾𝑦𝐷 for the point-data integrands whose triple integrals are 𝒰𝑥 and 𝒟𝑦 ; in
+particular, 𝐾𝑥𝑈 is the integrand 𝐹(𝑓,𝑓 ′ ,𝑖,𝑥),𝑤 from Section 3.1, and 𝐾𝑦𝐷 is its 𝐴′ -side analogue.
+   The exchange identity H, expanded by modDatum_eq_sum (ModularDataDecay.lean:52--54)
+on both data, gives at every fixed (𝑔1 , 𝑔2 )
+
+      ∫ ∑ Φ(𝑥)𝐾𝑥𝑈 ((𝑔1 , 𝑔2 ), ℎ) 𝑑𝜇𝐴 (ℎ) = 𝑐𝑖 ∫ ∑ Ψ(𝑦)𝐾𝑦𝐷 ((𝑔1 , 𝑔2 ), ℎ′ ) 𝑑𝜇𝐴′ (ℎ′ ).   (E)
+       ℎ   𝑥                                    ℎ′    𝑦
+26                                                             MESHAAL ALENEZI WITH AI ASSISTANCE
+
+Here thetaIntegral, pairTheta, map_sum, and map_smul are unfolded exactly as at lines
+121–122. Both sums are finite. The coefficients and characters are left in the same order as in H;
+this is the equation called K in the compact proof.
+
+3.8 Integrate the finite sums: every nonzero-coefficient term is covered
+   The helper at OneSquare.lean:22--27 has hypothesis that 𝐹𝑡 is integrable **only when its
+coefficient is nonzero**. A zero-coefficient term is identically zero after scalar multiplication and
+needs no regularity. Integrability of the finite sum follows from integrability of the remaining
+terms, and two applications of product integration give
+
+                                ∫∫ ∑ 𝑎𝑡 𝐹𝑡 (𝑔, ℎ) = ∑ 𝑎𝑡 ∫              𝐹𝑡 .   (FI)
+                                𝑔 ℎ    𝑡               𝑡        (𝑔,ℎ)
+This is ordinary finite additivity plus Fubini, not an interchange of an infinite sum and an integral.
+    For the 𝐴-side, if Φ(𝑥) ≠ 0, partner support gives 𝑥 = invLastRows(𝜎, 𝑘). Then hasLeftInv_
+invLastRows_transpose (PartnerAlgebra.lean:44--45) supplies exactly the hypothesis in the
+test set 𝐽. When the bound was selected at lines 73–78, isPrimitiveMatrix_of_liftFn_ne_zero
+(ModularDataDecay.lean:36--47) converted this residue-ring left inverse into local primitivity
+on the support of the adelic lift; the same lines supply the Schwartz–Bruhat lift, the nonempty
+modulus places, and the disjointness of the star places. Thus the previously selected kernel bound
+applies and gives integrability, and (U) evaluates its integral. Applying (FI) yields
+
+                    ∫     ∫ ∑ Φ(𝑥)𝐾𝑥𝑈 = ∑ Φ(𝑥)𝒰𝑥 = 𝜅 ∑ Φ(𝑥)𝐵𝑥 .                        (I-U)
+                     𝑔1 ,𝑔2 ℎ   𝑥               𝑥                   𝑥
+
+   For the 𝐴′ -side, if Ψ(𝑦) ≠ 0, partner support gives 𝑦 = firstCols(𝜎, 𝑘). The identity
+invFirstRows_mul_firstCols (PartnerAlgebra.lean:38--41) supplies a left inverse. Now
+pairTheta_modDatum_decay (ModularDataDecay.lean:56--67), with nonempty modulus
+places from ht, plus the same rapid-decay argument as Section 3.2, proves integrability. The
+hypothesis weightedNorm_polyVector_ne_top handles 𝑣∗ . integral_prod_symm and (D)
+evaluate every such term, so
+
+                                ∫     ∫ ∑ Ψ(𝑦)𝐾𝑦𝐷 = ∑ Ψ(𝑦)𝐷𝑦 .                 (I-D)
+                                𝑔1 ,𝑔2 ℎ′   𝑦              𝑦
+
+   Integrate (E) in (𝑔1 , 𝑔2 ), use (I-U) and (I-D), and pull the constant 𝑐𝑖 out of the integral. The
+result is
+                     𝜅 ∑ Φ(𝑥)⟨𝑧, 𝑢𝑖 (𝑥)𝑓⟩ = 𝑐𝑖 ∑ Ψ(𝑦)⟨𝑧, 𝑣𝑖 (𝑦)𝑓⟩.           (S)
+                         𝑥∈𝑋𝑖                          𝑦∈𝑌𝑖
+These are lines 123–126: the rewrites mul_smul_comm, Finset.mul_sum, integral_const_mul,
+and mul_left_comm _ c only rearrange finite scalar products. No term of the exchange product
+has been dropped: off-support terms contribute zero, and every on-support term receives exactly
+the integrability and evaluation argument above.
+     Since 𝑐𝑖 ≠ 0, (S) is equivalent to
+                                                       𝜅
+                                ∑ Ψ(𝑦)⟨𝑧, 𝑣𝑖 (𝑦)𝑓⟩ =     ∑ Φ(𝑥)⟨𝑧, 𝑢𝑖 (𝑥)𝑓⟩.
+                                 𝑦
+                                                       𝑐𝑖 𝑥
+The only division here is by 𝑐𝑖 . As 𝑧 is arbitrary, ext_inner_left proves
+                                                   𝜅
+                              ∑ Ψ(𝑦) 𝑣𝑖 (𝑦)𝑓 = ∑ Φ(𝑥) 𝑢𝑖 (𝑥)𝑓.
+                                 𝑦
+                                                   𝑐 𝑖 𝑥
+
+The final lines 127–134 are the descent/inner-product expansion described after (D), together
+with the row-block and character simplifications. Applying ℓ and map_sum/map_smul gives (SL),
+completing SquareLaw.
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 27
+
+    If 𝜅 = 0, (S) says only that the right-hand partner period vanishes (using 𝑐𝑖 ≠ 0), and (SL)
+has zero on its right. It yields no nonzero comparison of the two paths and no statement that 𝑢𝑖
+or 𝑣𝑖 is injective or nonzero.
+                                                                                                   □
+Lemma 3.4 (Factorization of the chain covolume). There is a constant function 𝑐,
+costing squares 𝑚2 , such that for every twist 𝜗, the chain covolume 𝔷(𝜗) is nonzero and
+𝔷(𝜗) = ‖𝑐(𝜗)‖𝑟𝐷 ∏𝑗=1 𝜆𝑗 (𝜗), where 𝜆𝑗 is liftVolume.
+                 𝑚
+
+
+
+Calculation. 3.1 The abstract triangle, with types and quantifiers
+   Following TriangleNorms.lean:11--33, let 𝐹𝑖,𝑛 be complex inner-product spaces, and let
+
+                           𝑎𝑡𝑖,𝑛 ∶ 𝐹𝑖,𝑛 → 𝐹𝑖,𝑛+1 ,          𝑡
+                                                           𝑑𝑖,𝑛 ∶ 𝐹𝑖,𝑛+1 → 𝐹𝑖+1,𝑛 .
+   Here 𝑡 ∶ 𝐼 is the twist parameter. There are linear isometries 𝑗𝑖 ∶ 𝑉 → 𝐹𝑖,0 , positive natural
+weights 𝑤(𝑡, 𝑛), and a cost predicate 𝑀 (𝑛, 𝑐). Suppressing 𝑡 when it is fixed, the weighted length-𝑛
+chain is
+
+                         𝑊𝑖,𝑛 = (𝑤𝑛−1 𝑎𝑖,𝑛−1 ) ∘ ⋯ ∘ (𝑤0 𝑎𝑖,0 ),           𝑊𝑖,0 = id.
+   IsTriangle (TriangleNorms.lean:20--27) supplies the following.
+  • Cost axioms. 𝑀 (0, 1), and 𝑀 (𝑛, 𝑐), 𝑀 (𝑛′ , 𝑐′ ), 𝑛 + 𝑛′ ≤ 𝑁 imply 𝑀 (𝑁 , 𝑐𝑐′ ).
+   • Square law. Whenever 𝑖 + 𝑛 + 1 < 𝑚, there are functions 𝛽 and (under 𝐺) 𝜏 such that, for
+all 𝑡, 𝑧, 𝑦 of the indicated spaces,
+                                                 −1
+                      𝑤𝑛 ⟨𝑧, 𝑎𝑖+1,𝑛 𝑑𝑖,𝑛 𝑦⟩ = 𝛽 𝑤𝑛+2 ⟨𝑧, 𝑑𝑖,𝑛+1 𝑎𝑖,𝑛+1 𝑦⟩.             (SQ)
+Under 𝐺, 𝑀 (1, 𝛽) and 𝑀 (0, 𝜏 ). Also, for every 𝑡, 𝑧, there is an 𝑥 satisfying the two adjoint
+identities in TriangleNorms.lean:25: the first identifies 𝑥 as the adjoint image of 𝑧 under 𝑎𝑖,𝑛+1 ,
+and the second is
+                           ⟨𝑑𝑖,𝑛 𝑥, 𝑦⟩ = 𝜏 ⟨𝑑𝑖,𝑛+1 𝑧, 𝑎𝑖+1,𝑛 𝑦⟩. (AD)
+  • First-arrow laws. For 𝑖 < 𝑚, for every 𝑡, 𝑦, 𝑧,
+                                  ⟨𝑧, 𝑎𝑖,0 𝑗𝑖 𝑦⟩ = ⟨𝑑𝑖,0 𝑧, 𝑗𝑖+1 𝑦⟩,      (FA)
+and for every 𝑡, 𝑦 there is 𝑣 such that
+                          𝑗𝑖+1 𝑣 = 𝑑𝑖,0 𝑎𝑖,0 𝑗𝑖 𝑦,     𝑣 = 0 ⟹ 𝑦 = 0.            (NZ)
+
+   The order “for every 𝑡, 𝑦, there is 𝑣” is used below: 𝑣 may depend on both 𝑡 and 𝑦.
+
+3.2 Descent through a weighted chain
+    We first expand IsTriangle.weightedChain_descent (TriangleNorms.lean:36--43). For
+𝑖 + 𝑛 < 𝑚, it produces 𝛽𝑛 , 𝜂𝑛 such that
+
+                                                                           𝑤𝑛+1
+                 𝑊𝑖+1,𝑛 (𝑑𝑖0 𝑎𝑖0 𝑦) = 𝑞𝑛 𝑑𝑖,𝑛 (𝑊𝑖,𝑛+1 𝑦),          𝑞𝑛 =            ,      (D1)
+                                                                          𝑤1 𝑤0 𝛽𝑛
+and
+                     ⟨𝑧, 𝑎𝑖,𝑛 𝑊𝑖,𝑛 𝑗𝑖 𝑦⟩ = 𝜂𝑛 ⟨𝑑𝑖,𝑛 𝑧, 𝑊𝑖+1,𝑛 𝑗𝑖+1 𝑦⟩.           (D2)
+Moreover, under 𝐺, 𝑀 (𝑛, 𝜂𝑛 𝛽𝑛 ).
+  Base 𝑛 = 0. Take 𝛽0 = 𝜂0 = 1. Since 𝑊𝑖,1 = 𝑤0 𝑎𝑖,0 and 𝑊𝑖+1,0 = 𝑊𝑖,0 = id, (D1) is
+immediate. Equation (D2) is exactly (FA), and 𝑀 (0, 1) gives the cost assertion.
+28                                                            MESHAAL ALENEZI WITH AI ASSISTANCE
+
+   Inductive step. Assume (D1)-(D2) at length 𝑛, and apply (SQ)-(AD) to the next square,
+writing 𝑏 and 𝜏 for their scalars. Set
+
+                                      𝛽𝑛+1 = 𝛽𝑛 𝑏,          𝜂𝑛+1 = 𝜂𝑛 𝜏 .
+   For the vector identity, begin with the induction hypothesis, then use (SQ) as an equality of
+vectors (its 𝑧 is arbitrary), and finally use 𝑊𝑖,𝑛+2 = 𝑤𝑛+1 𝑎𝑖,𝑛+1 𝑊𝑖,𝑛+1 :
+
+                        𝑊𝑖+1,𝑛+1 (𝑑𝑖0 𝑎𝑖0 𝑦) = 𝑤𝑛 𝑞𝑛 𝑎𝑖+1,𝑛 𝑑𝑖,𝑛 (𝑊𝑖,𝑛+1 𝑦)
+                                                     −1
+                                        = 𝑞𝑛 𝑏 𝑤𝑛+2 𝑑𝑖,𝑛+1 𝑎𝑖,𝑛+1 (𝑊𝑖,𝑛+1 𝑦)
+                                             𝑤𝑛+2
+                                        =            𝑑𝑖,𝑛+1 (𝑊𝑖,𝑛+2 𝑦).
+                                          𝑤1 𝑤0 𝛽𝑛 𝑏
+Since 𝛽𝑛 𝑏 = 𝛽𝑛 𝑏, this is (D1) at 𝑛 + 1. Only the nonzero weights are cancelled; the identity
+remains valid when 𝑏 = 0.
+   For the adjoint identity, let 𝑥 be the adjoint image of 𝑧 supplied by (AD). Conjugate symmetry,
+𝑊𝑖,𝑛+1 = 𝑤𝑛 𝑎𝑖,𝑛 𝑊𝑖,𝑛 , the induction hypothesis, and (AD) give
+
+                      ⟨𝑧, 𝑎𝑖,𝑛+1 𝑊𝑖,𝑛+1 𝑗𝑖 𝑦⟩ = 𝑤𝑛 ⟨𝑥, 𝑎𝑖,𝑛 𝑊𝑖,𝑛 𝑗𝑖 𝑦⟩
+                                              = 𝑤𝑛 𝜂𝑛 ⟨𝑑𝑖,𝑛 𝑥, 𝑊𝑖+1,𝑛 𝑗𝑖+1 𝑦⟩
+                                              = 𝑤𝑛 𝜂𝑛 𝜏 ⟨𝑑𝑖,𝑛+1 𝑧, 𝑎𝑖+1,𝑛 𝑊𝑖+1,𝑛 𝑗𝑖+1 𝑦⟩
+                                        = 𝜂𝑛+1 ⟨𝑑𝑖,𝑛+1 𝑧, 𝑊𝑖+1,𝑛+1 𝑗𝑖+1 𝑦⟩.
+The last step uses 𝑊𝑖+1,𝑛+1 = 𝑤𝑛 𝑎𝑖+1,𝑛 𝑊𝑖+1,𝑛 and 𝑤𝑛 ≠ 0.
+     Finally, 𝑀 (𝑛, 𝜂𝑛 𝛽𝑛 ), 𝑀 (0, 𝜏 ), and 𝑀 (1, 𝑏) imply 𝑀 (1, 𝜏 𝑏) and then
+
+                         𝑀 (𝑛 + 1, (𝜂𝑛 𝛽𝑛 )(𝜏 𝑏)) = 𝑀 (𝑛 + 1, 𝜂𝑛+1 𝛽𝑛+1 ).
+This proves both the formula and its cost bound.
+
+3.3 Injectivity, including zero descent scalars
+   IsTriangle.eq_zero_of_weightedChain (TriangleNorms.lean:47--49) is proved by the
+same induction, without assuming 𝛽𝑛 ≠ 0.
+   At 𝑛 = 0, 𝑊𝑖,0 𝑗𝑖 𝑦 = 0 implies 𝑦 = 0 because 𝑗𝑖 is an isometry. For the successor, suppose
+𝑊𝑖,𝑛+1 𝑗𝑖 𝑦 = 0. Applying 𝑑𝑖,𝑛 and using (D1) gives
+
+                           𝑊𝑖+1,𝑛 (𝑑𝑖0 𝑎𝑖0 𝑗𝑖 𝑦) = 𝑞𝑛 𝑑𝑖,𝑛 (𝑊𝑖,𝑛+1 𝑗𝑖 𝑦) = 0.
+If 𝑣 is supplied by (NZ), this says 𝑊𝑖+1,𝑛 𝑗𝑖+1 𝑣 = 0. The induction hypothesis gives 𝑣 = 0, and
+(NZ) then gives 𝑦 = 0. This argument is valid even if 𝑞𝑛 = 0; no scalar is divided out.
+
+3.4 The inner weighted-chain identity K
+    Now expand IsTriangle.inner_weightedChain_eq (TriangleNorms.lean:54--66). Be-
+sides the triangle, let 𝑠 ∶ 𝑈 → 𝑉 be a function and let 𝑆𝑡,𝑖 be endomorphisms of 𝑈. Assume, for
+each 𝑖 < 𝑚, every 𝑡, every 𝑥 ∶ 𝑉, and every 𝑦 ∶ 𝑈,
+
+                            𝑤0 ⟨𝑎𝑖,0 𝑗𝑖 𝑥, 𝑎𝑖,0 𝑗𝑖 (𝑠𝑦)⟩ = ⟨𝑥, 𝑠(𝑆𝑡,𝑖 𝑦)⟩.   (HS)
+   The theorem says: for every 𝑛, 𝑖 with 𝑖 + 𝑛 = 𝑚, there is a function 𝜅𝑛 such that 𝑀 (𝑛2 , 𝜅𝑛 ),
+and for every 𝑡 there is 𝑇𝑡,𝑛,𝑖 ∈ Endℂ 𝑈 with
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 29
+
+
+                                                𝑚−1
+                                  det 𝑇𝑡,𝑛,𝑖 = ∏ det 𝑆𝑡,𝑘 ,          (DET)
+                                                𝑘=𝑖
+and, for all 𝑥 ∶ 𝑉 and 𝑦 ∶ 𝑈,
+                            ⟨𝑊𝑖,𝑛 𝑗𝑖 𝑥, 𝑊𝑖,𝑛 𝑗𝑖 (𝑠𝑦)⟩
+                                           𝑤 𝑤𝑛
+                                 = 𝜅𝑛 (𝑡) 0 1 ⟨𝑥, 𝑠(𝑇𝑡,𝑛,𝑖 𝑦)⟩. (G_n)
+                                             𝑤𝑛
+The scalar 𝜅𝑛 is chosen before the quantifier over 𝑡; 𝑇 may depend on 𝑡.
+    Base. For 𝑛 = 0 (hence 𝑖 = 𝑚), take 𝜅0 = 1 and 𝑇 = id. The product is empty, the weight
+is 𝑤0 /𝑤0 = 1, and (G0) is just preservation of inner products by 𝑗𝑖 . The cost is 𝑀 (0, 1).
+   Inductive setup. Assume (G𝑛) at (𝑛, 𝑖 + 1), with 𝜅𝑛 and 𝑇𝑛 . Take 𝛽𝑛 , 𝜂𝑛 from (D1)-(D2),
+and let 𝑧𝑡 (𝑥) denote the vector 𝑣 supplied by (NZ) for the first arrow applied to 𝑗𝑖 𝑥. Thus
+
+                                      𝑗𝑖+1 (𝑧𝑡 (𝑥)) = 𝑑𝑖0 𝑎𝑖0 𝑗𝑖 𝑥.
+Define 𝑋 = 𝑊𝑖,𝑛 𝑗𝑖 𝑥, 𝑌 = 𝑊𝑖,𝑛 𝑗𝑖 (𝑠𝑦), and
+
+            𝑋 ′ = 𝑊𝑖+1,𝑛 𝑗𝑖+1 (𝑧𝑡 (𝑥)),         𝑌 ′ = 𝑊𝑖+1,𝑛 𝑗𝑖+1 (𝑠𝑦),          𝑅 = 𝑑𝑖,𝑛 𝑎𝑖,𝑛 𝑋.
+From (D1) and 𝑊𝑖,𝑛+1 = 𝑤𝑛 𝑎𝑖,𝑛 𝑊𝑖,𝑛 ,
+
+                                           𝑋 ′ = 𝑞𝑛 𝑤𝑛 𝑅.      (R)
+    The case 𝛽𝑛 = 0. In this case 𝑞𝑛 = 0, and (R) together with injectivity from Section 3.3
+gives 𝑧𝑡 (𝑥) = 0. Property (NZ) then gives 𝑥 = 0. Hence both sides of the desired Gram identity
+vanish. This is why the proof needs no nonvanishing assumption on the square scalar.
+   The case 𝛽𝑛 ≠ 0. All weights are nonzero, so (R) gives 𝑅 = (𝑞𝑛 𝑤𝑛 )−1 𝑋 ′ . Since the weights
+are real and 𝑞𝑛 = 𝑤𝑛+1 /(𝑤1 𝑤0 𝛽𝑛 ),
+
+                                             𝑤0 𝑤1 𝛽𝑛
+                                     (𝑞𝑛 𝑤𝑛 )−1 =     .   (SC)
+                                             𝑤𝑛 𝑤𝑛+1
+Now apply the chain definition, (D2), (R), and the induction hypothesis (G𝑛):
+
+                             ⟨𝑊𝑖,𝑛+1 𝑗𝑖 𝑥, 𝑊𝑖,𝑛+1 𝑗𝑖 (𝑠𝑦)⟩
+                              = 𝑤𝑛2 ⟨𝑎𝑖,𝑛 𝑋, 𝑎𝑖,𝑛 𝑌 ⟩
+                              = 𝑤𝑛2 𝜂𝑛 ⟨𝑅, 𝑌 ′ ⟩
+                                      𝑤 𝑤 𝑤
+                              = 𝜂𝑛 𝛽𝑛 0 1 𝑛 ⟨𝑋 ′ , 𝑌 ′ ⟩
+                                        𝑤𝑛+1
+                                   𝑤02 𝑤1𝑛+1
+                              = 𝜂𝑛 𝛽𝑛 𝜅𝑛     ⟨𝑧𝑡 (𝑥), 𝑠(𝑇𝑛 𝑦)⟩. (M1)
+                                     𝑤𝑛+1
+(The real weight 𝑤𝑛 appears squared because it scales both arguments.)
+   It remains to identify the last pairing. Using (FA), the definition of 𝑧𝑡 (𝑥), the isometry 𝑗𝑖+1 ,
+and (HS),
+
+                                ⟨𝑧𝑡 (𝑥), 𝑠(𝑇𝑛 𝑦)⟩ = ⟨𝑗𝑖+1 𝑧𝑡 (𝑥), 𝑗𝑖+1 𝑠(𝑇𝑛 𝑦)⟩
+                                                 = ⟨𝑑𝑖0 𝑎𝑖0 𝑗𝑖 𝑥, 𝑗𝑖+1 𝑠(𝑇𝑛 𝑦)⟩
+                                                 = ⟨𝑎𝑖0 𝑗𝑖 𝑥, 𝑎𝑖0 𝑗𝑖 𝑠(𝑇𝑛 𝑦)⟩,
+                             𝑤0 ⟨𝑧𝑡 (𝑥), 𝑠(𝑇𝑛 𝑦)⟩ = ⟨𝑥, 𝑠(𝑆𝑡,𝑖 𝑇𝑛 𝑦)⟩.      (M2)
+30                                                      MESHAAL ALENEZI WITH AI ASSISTANCE
+
+Substitution of (M2) into (M1) yields exactly (G𝑛+1 ) with
+
+                                𝜅𝑛+1 = (𝜂𝑛 𝛽𝑛 )𝜅𝑛 ,    𝑇𝑛+1 = 𝑆𝑡,𝑖 ∘ 𝑇𝑛 .
+The weight cancellation is explicit:
+                                        𝑤0 𝑤1 𝛽𝑛 𝑤0 𝑤1𝑛 1       𝑤 𝑤𝑛+1
+                                𝑤𝑛2 ⋅           ⋅      ⋅    = 𝛽𝑛 0 1 .
+                                        𝑤𝑛 𝑤𝑛+1   𝑤𝑛     𝑤0      𝑤𝑛+1
+
+      The cost input 𝑀 (𝑛, 𝜂𝑛 𝛽𝑛 ) and induction input 𝑀 (𝑛2 , 𝜅𝑛 ) give
+
+                          𝑀 ((𝑛 + 1)2 , 𝜅𝑛+1 ),        𝑛 + 𝑛2 ≤ (𝑛 + 1)2 .
+Determinant multiplicativity gives
+
+                                                         𝑚−1               𝑚−1
+                   det 𝑇𝑛+1 = det 𝑆𝑡,𝑖 det 𝑇𝑛 = det 𝑆𝑡,𝑖 ∏ det 𝑆𝑡,𝑘 = ∏ det 𝑆𝑡,𝑘 .
+                                                        𝑘=𝑖+1               𝑘=𝑖
+Thus both (DET) and (G𝑛) follow. Taking 𝑛 = 𝑚, 𝑖 = 0 is precisely the K produced at
+RowVolume.lean:44--46.
+   Cost interpretation. The recurrence is 𝑛 + 𝑛2 ≤ (𝑛 + 1)2 , not a count of exactly 𝑚2
+geometric turns. The guide’s “after 𝑚2 turns” should be replaced by “the cost recurrence is
+padded to the uniform bound 𝑚2 .”
+
+3.5 Supplying the concrete Hecke hypothesis hS
+      At RowVolume.lean:39--46, instantiate the triangle by D.exists_isTriangle false and
+set
+
+                   𝑆𝜗,𝑖 = 𝐶𝑖 • 𝐻𝜗,𝑖 ,      𝐻𝜗,𝑖 = 𝐷.ℎ𝑒𝑐𝑘𝑒𝑂𝑛𝐺𝑜𝑜𝑑 (𝐷.𝑠𝑝𝑎𝑐𝑒𝑌 0) 𝑝𝜗,𝑖 .
+Here:
+  • 𝐶𝑖 comes from D.hasSum_inner_triLiftfalse (TriangleArrows.lean:77--82), whose
+second summation formula has limit 𝑤0 ⟨𝑎𝑥, 𝑎𝑦⟩;
+  • 𝐴𝑗 ≠ 0 and the auxiliary-lift summation formula come from auxLift_injective_and_
+hasSum_inner (CharacterLiftNorm.lean:113--132);
+  • exists_common_hecke_rallis (GoodFormTransfer.lean:27--30) takes the two HasSum
+formulas and returns one Hecke algebra element 𝑝𝜗,𝑖 expressing both bilinear forms.
+      Its first conclusion (e in RowVolume) says, in the notation above,
+
+                              𝑤0 ⟨𝑎𝑖,0 𝑗𝑖 𝑥, 𝑎𝑖,0 𝑗𝑖 (𝑠𝑦)⟩ = 𝐶𝑖 ⟨𝑥, 𝑠(𝐻𝜗,𝑖 𝑦)⟩.
+By linearity of the inner product in its second argument, the right side is ⟨𝑥, 𝑠((𝐶𝑖 •𝐻𝜗,𝑖 )𝑦)⟩. This
+is exactly (HS). The source expression .trans(inner_smul_right..).symm at RowVolume.lean:
+46 is precisely this rewriting, not an extra analytic step.
+   The second conclusion (e') gives the corresponding single-lift pairing. It is used below. The
+analytic proofs of the two Rallis formulas remain named inputs; the blocker’s algebraic use of
+their exact statements is now explicit.
+
+3.6 From K to the displayed volume formula
+   This section checks the normalization so that K is not left as an abstract identity disconnected
+from the theorem. Put
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 31
+
+
+          𝛿𝜗 = (𝐷.𝑎𝑢𝑥𝑃 𝑎𝑖𝑟 𝜗 1).𝑔𝑟𝑎𝑚𝐹 𝑎𝑐𝑡𝑜𝑟,          𝑅𝜗 = 𝑁 𝑎𝑡.𝑐𝑎𝑟𝑑 (𝐷.𝔪 𝜗 0).𝑅𝑒𝑠𝑅𝑖𝑛𝑔,
+          𝒲 = 𝑁 𝑎𝑡.𝑐𝑎𝑟𝑑 (𝑊 𝑒𝑦𝑙𝐼𝑛𝑑𝑒𝑥 (𝐷.𝑌 𝑚) 𝐷.𝑐𝑜𝑙𝑢𝑚𝑛𝑠𝑌 ).
+   stdLevelIndex_lastResLevel_eq (ChainNorms.lean:19--37) gives fixed 𝛾 and 𝑙 ∶ ℤ such
+that
+
+                                                                           𝑤𝑚
+            𝐼𝜗 ∶= 𝐷.𝑠𝑡𝑑𝐿𝑒𝑣𝑒𝑙𝐼𝑛𝑑𝑒𝑥(𝐷.𝑙𝑎𝑠𝑡𝑅𝑒𝑠𝐿𝑒𝑣𝑒𝑙 𝜗) = 𝛾𝑅𝜗𝑙 𝛿𝜗𝑚                   .       (IND)
+                                                                          𝑤0 𝑤1𝑚
+inner_iotaAtLevel (ChainNorms.lean:42--47) says
+                                   ⟨𝜄𝜗 𝑥, 𝜄𝜗 𝑦⟩ = 𝐼𝜗 𝒲⟨𝑊0,𝑚 𝑥, 𝑊0,𝑚 𝑦⟩.
+Combining this with K from Section 3.4 makes the reciprocal weights cancel:
+                                   𝑤 𝑤𝑚
+                        𝐼𝜗 𝒲 ⋅ 𝑘(𝜗) 0 1 = 𝑘(𝜗)𝛾𝒲𝑅𝜗𝑙 𝛿𝜗𝑚 .     (CAN)
+                                    𝑤𝑚
+Hence the chain Gram form is multiplication of the 𝑇𝜗 Gram form by
+                                           𝑎𝜗 = 𝑘(𝜗)𝛾𝒲𝑅𝜗𝑙 𝛿𝜗𝑚 .
+
+   The determinant lemma normDet_sq_eq_pow_mul_det (RowVolume.lean:15--19) is just
+                            𝑢∗ 𝑢 = 𝑎𝑆       ⟹     det(𝑢∗ 𝑢) = 𝑎dim 𝑈 det 𝑆;
+its proof compares Gram operators by testing against every pair of vectors. Applying it to Θ𝜗 ,
+taking complex norms as the source does at RowVolume.lean:52--54, and using
+                              𝑚−1
+                   det 𝑇𝜗 = ∏ det(𝐶𝑖 𝐻𝜗,𝑖 ),           det(𝐶𝑖 𝐻𝜗,𝑖 ) = 𝐶𝑖𝑟 det 𝐻𝜗,𝑖 ,
+                              𝑖=0
+gives
+                                    𝑚−1
+                     𝔷(𝜗) = |𝑎𝜗 |𝑟 ∏ |𝐶𝑖 |𝑟 ℎ𝜗,𝑖 ,     ℎ𝜗,𝑖 = | det 𝐻𝜗,𝑖 |.        (Z)
+                                     𝑖=0
+
+    For a single lift, the second common-Hecke identity (e') and the same determinant lemma
+give
+                                  𝜆𝑖+1 (𝜗) = |𝐴𝑖+1 𝛿𝜗 |𝑟 ℎ𝜗,𝑖 . (L)
+The dimension exponent is the same 𝑟 by finrank_rows_eq_finrank_goodForms
+(GoodFormTransfer.lean:114--118), and the determinant on 𝑊𝑖+1 is identified with that
+on 𝑌0 by det_heckeOnGood_eq (GoodFormTransfer.lean:91--98). The lift index 𝑖 + 1 and
+twist 𝜗𝑖+1 agree with liftVolume; the coefficient in (L) is exactly the a' coefficient supplied at
+RowVolume.lean:41--43.
+   Now define, exactly as in RowVolume.lean:47--50,
+                                    𝑚−1
+                                         𝐶𝑖
+                           𝜌 = (∏            ) 𝒲𝛾,        𝑐(𝜗) = 𝑘(𝜗)𝜌𝑅𝜗𝑙 .
+                                    𝑖=0
+                                        𝐴𝑖+1
+Taking the product of (L) and comparing with (Z), with 𝐴𝑗 ≠ 0 from CharacterLiftNorm.lean:
+113--115, yields
+                            𝑚−1
+                    ‖𝑐(𝜗)‖𝑟 ∏ 𝜆𝑖+1 (𝜗) = |𝑘𝛾𝒲𝑅𝑙 |𝑟 (∏ |𝐶𝑖 |𝑟 ) |𝛿|𝑚𝑟 ∏ ℎ𝜗,𝑖
+                             𝑖=0                            𝑖                  𝑖
+                                            = 𝔷(𝜗).
+Thus the common 𝛿𝜗𝑚 cancels by comparison of the two explicit expressions, not by an unjustified
+assumption that some exchange scalar is nonzero. The factors 𝐶𝑖 /𝐴𝑖+1 in the source formula
+are now accounted for. The index change between 𝑖 = 0, … , 𝑚 − 1 and 𝑗 = 1, … , 𝑚 is the
+prod_Ico_add'/prod_range normalization at RowVolume.lean:51,55.
+32                                                           MESHAAL ALENEZI WITH AI ASSISTANCE
+
+    The cost also matches. Since 𝑘 costs 𝑚2 squares, while 𝜌 is twist-independent and ‖𝑅𝜗𝑙 ‖2 =
+𝑅𝜗 , CostsSquares.of_norm_sq_eq_mul_card_zpow gives cost 0 for 𝜗 ↦ 𝜌𝑅𝜗𝑙 (CostOfSquares.
+ 2𝑙
+
+lean:31--38). CostsSquares.mul (CostOfSquares.lean:20--24) therefore gives cost 𝑚 +0 ≤  2
+
+𝑚2 for 𝑐.
+   Finally, iotaAtLevel_injective (ChainNorms.lean:49--55) and injectivity of the row sub-
+type make Θ𝜗 injective. By normDet_eq_zero_iff_ker_ne_bot, 𝔷(𝜗) ≠ 0. This nonvanishing
+does not depend on proving 𝑘(𝜗) ≠ 0. Each goodLift is likewise injective by auxLift_injective
+(CharacterLiftNorm.lean:145--148), so this introduces no nonvanishing assumption into the
+weighted-chain induction.
+                                                                                                 □
+Lemma 3.5 (First-order Ribet construction). Assume the block representation, spanning, trace-
+ideal, auxiliary-prime tie, cocycle, and triangle-cost hypotheses stated at RibetFirstOrder.lean:
+91--106. There is a coefficient 𝑐 furnishing a Ribet element, with valuation bounded by
+
+           𝑏0 + ∑ (𝑏𝑒 + 𝑡(∑ addVal(𝑜𝑣 (1)) + 2#𝑠 addVal(𝐶)) + (#𝐽 + 1) addVal(𝐶)) .
+                 𝑒           𝑣
+Here 𝑏0 measures the initial denominator, 𝑏𝑒 the character-channel costs, 𝐶 the common tie
+denominator, and 𝑜𝑣 the first-order annihilating polynomials.
+
+Calculation. 5.1 The tying elements k and q_e (lines 107–121)
+      Induction over 𝑥 ∈ 𝒳, using a left inverse of the unit y_x-1, constructs 𝑘 ∈ 𝐴 such that
+
+                            𝜂𝑒 (𝑘) = 1   (𝑒 < 𝑡),        𝜓𝑥 (𝑘) = 0   (𝑥 ∈ 𝒳).
+   The induction multiplies by a unit multiple of y_xI-U(𝛾_x). The factor kills 𝜓_x by h_0,
+while h𝛾 makes its 𝜂_e-value a unit multiple of y_x-1.
+      The Lagrange nodal polynomials at the values 𝜉_e(a) give 𝑞𝑒 ∈ 𝐴 with
+
+                                                        𝐶,   𝑖 = 𝑒,
+                                         𝜂𝑖 (𝑞𝑒 ) = {
+                                                        0,   𝑖 ≠ 𝑒.
+    Existence of the required coefficient is exactly hC: the product of the nonzero character dif-
+ferences at a divides C. No distinctness or nonzero-divisor assumption beyond that divisibility is
+added.
+
+5.2 Finite deviation coordinates and the relation module N (lines 122–150)
+   A finite set s_0 spans the deviations u(g)-1 as a module over the coefficient ring. The index
+type is 𝑊 ⊔𝑠0 ⊔𝑠, and V sends coordinates to the corresponding group-algebra deviations U(x_i)-
+1. The finite-support vector z expresses every original deviation in these coordinates (hz). The
+normaliser 𝜔 is transported to these coordinates.
+      The module N is the preimage under V of the sum of:
+     • the span of elements whose every translated trace lies in 𝒥; and
+     • right multiples of V(v(𝜔)) by ker(𝜂_0).
+   Lines 135–148 prove six kinds of membership, denoted le,hg,hx,hK,h𝜏,h𝜔,hW. They en-
+code respectively vanishing 𝜒_x(V(r)), the cocycle identity, coordinate relations, linear relations
+among the original deviations, the tie relation, multiplication of the normaliser by U(g)-1, and
+multiplication by p. These are the relations consumed by both the initial determinant and every
+character channel.
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 33
+
+5.3 Initial determinant B_0 and the master block identity (lines 151–169)
+   Surjectivity of 𝜓_0 follows from h𝜌 and 𝜓_0(U(g))=𝜌_𝜋(g).    The general lemma
+exists_rows_addVal_det_le (BlockFittingBound.lean:14--30) then gives a square matrix
+B_0 whose rows lie in N and
+
+                         𝑣(𝛿0 ) ≤ 𝑏0 ,       𝛿0 = det(comp(𝐵0 ↦ 𝜓0 (𝐵0 ))).
+   The length input is hb_0; the defining relations of its cocycle/projection module are supplied
+by hg,hK,h𝜏,h𝜔,hx. The strict condition b_0<v(p_0) required by the general lemma is exactly
+hlt.
+   For any matrix ℳ of the same shape, R and D give the determinant factorization
+
+                       det 𝜒𝑥 (ℳ) = det 𝜓𝑥 (ℳ) ∏ det 𝜂𝑒 (ℳ),            𝑥 ∈ 𝒳.
+                                                    𝑒<𝑡
+
+    Here det on 𝜒 and 𝜓 includes the flattening Matrix.comp. The equality is just hu: after
+reindexing, the matrix is block diagonal with one 𝜌 block and one 1 × 1 block per character.
+Determinants are unchanged by the reindexing and multiply over blocks.
+
+5.4 Character-channel verification and the residual (lines 170–193)
+    For each e, E_e evaluates a tuple through 𝜂_e and restricts to the non-W coordinates. The
+assertion B applies hb to the corresponding formsMod module. Its cocycle relation follows from
+hg and hK; vanishing at 𝛿_v follows from hx and h𝛿. The peculiar scalar-torsion condition in hb
+is proved using h𝜔, hC, the expansion of ribetNormaliser, hy 𝜋, and hlt.
+    The local-ring part of that last argument is clear: a sum of two nonunits cannot equal the unit
+y_𝜋-1. The p_0-multiple is a nonunit because hlt forces v(p_0)>0. What remains insufficiently
+expanded in this report is the preceding explicit normaliser computation K and its combination
+with h𝜔 at lines 178–184 that identifies the other summand and gives its required annihilation
+relation. This is recorded as the residual in Section 7 rather than replaced by the phrase “Ribet’s
+method applies.”
+    The output of B, together with mem_of_forall_form_eq_zero, next supplies relations m.
+Induction over the character set combines these relations into elements 𝜈𝑖 ∈ 𝑁 with Kronecker-
+delta evaluations on the s_0 block (hn,hn'). Finally A_e is row-vector multiplication by the
+matrix written at line 193: upper rows are the negatives of the evaluated 𝜈-rows and the lower
+block is the identity. This is the matrix that makes the Schur-complement calculation in Section
+5.6 possible.
+
+5.5 Channelwise Fitting ideals and the low-support ideal (lines 194–205)
+   Let 𝔮 be the ideal of polynomials supported on exponents not below or equal to Δ:
+
+                           𝑃 ∈𝔮          ⟺    [𝑋 𝑛 ]𝑃 = 0 for every 𝑛 ≤ Δ.
+   This is restrictSupportIdeal applied to the complement of the lower set Iic(Δ). Define
+
+                                𝔔𝑒 = 𝔮 ∶ (𝑋 <𝑒 ) = {𝑃 ∶ 𝑃 𝑋 <𝑒 ∈ 𝔮}.
+   For each character channel, exists_mem_fittingIdeal_block (lines 30–55) yields Γ𝑒 ∈ Λ
+such that
+
+                                    𝑣(Γ̄ 𝑒 ) ≤ 𝑏𝑒 + (|𝐼𝑒 | + |𝑠|)𝑣(𝐶)
+34                                                           MESHAAL ALENEZI WITH AI ASSISTANCE
+
+    and Γ𝑒 𝑋 𝐼𝑒 belongs to the Fitting ideal of the channel relation module enlarged by 𝔮𝑒 . The four
+inputs checked at lines 197–204 are respectively: multiplication by p, the coordinate relations,
+the tie relation modulo p using h𝜀, and the earlier-variable condition. If i<j and 𝑗 ∈ 𝐼𝑒 , then
+either 𝑖 ∈ 𝐼𝑒 or ty(i)<e; in the latter case multiplication by X_i lands in 𝔮𝑒 .
+    For clarity, the general Fitting-ideal lemma at lines 30–55 is not an unbounded black box. Its
+cost comes from two applications of fittingIdeal.exists_cost_le_relLength, one triangular
+iteration costing 𝐶 |𝐼𝑒 | , and the final |s| coordinate relations costing 𝐶 |𝑠| . HasTriangleCost
+bounds the sum of the two relative lengths by b_e; hence the displayed valuation. The underly-
+ing definition fittingIdealN=span{detB|everyrowofBliesinN} is at FittingDuality.lean:
+213--215.
+      Applying fittingIdeal.sup_smul_top_le gives decompositions
+
+                             Γ𝑒 𝑋 𝐼𝑒 = 𝑑𝑒 + 𝜁𝑒 ,       𝑑𝑒 ∈ Fitt(𝒩𝑒 ),   𝜁𝑒 ∈ 𝔔𝑒 .
+
+      Expanding d_e in the determinant generators of the Fitting ideal gives
+
+                                           𝑑𝑒 = ∑ 𝑤𝑒ℓ det 𝐵𝑒ℓ .
+                                                   ℓ
+
+   The rows of 𝐵𝑒ℓ have lifts 𝑤𝑒ℓ
+                               ′
+                                  in N; this is the content of choices B,h,e',w',k' at lines
+207–209.
+
+5.6 The matrix M and its character determinant (lines 206–218)
+      For a choice i=(i_e) of one determinant generator in each channel, M(i) has three row blocks:
+     • at 𝑣 ∈ 𝑊, the coordinate row supported at v with value o_v(U(𝛿_v));
+     • at s_0, the rows 𝜈;
+     • at s, the sum ∑_e q_e w'_e,i_e.
+  Fix a character i (temporarily using the source’s letter). Applying 𝜂_i produces a block
+matrix with the following structure:
+1. On the W block it is diagonal. Indeed h𝛿 gives 𝜉_i(𝛿_v)=1, hence
+                                          𝜂𝑖 (𝑜𝑣 (𝑈 (𝛿𝑣 ))) = 𝑜𝑣 (1).
+The determinant contributed by this block is ∏_v o_v(1).
+2. The upper-right block after W is zero, so ordinary block-triangular determinants apply.
+3. By hn', the next diagonal block is the identity. The remaining determinant is therefore a
+Schur complement with respect to that identity.
+4. The definition of A_i, the lifts k', and 𝜂_i(q_e)=C𝛿_ie identify that Schur complement as C
+B_i,j_i. There are no contributions from 𝑒 ≠ 𝑖, because 𝜂_i(q_e)=0.
+      Consequently
+
+                                        det(𝐶𝐵𝑖,𝑗𝑖 ) = 𝐶 |𝑠| det 𝐵𝑖,𝑗𝑖
+      (the matrix has |s| rows), and the exact identity e at lines 212–218 is
+
+
+                      det 𝜂𝑖 (𝑀 (𝑗)) = C(𝑎sc ) det 𝐵𝑖,𝑗𝑖 ,      𝑎sc = (∏ 𝑜𝑣 (1))𝐶 |𝑠| .
+                                                                         𝑣
+
+   This explains a normalization absent from the old prose: the exponent is |s|, not 1, because
+C multiplies an entire 𝑠 × 𝑠 block.
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 35
+
+5.7 Why d_e may be replaced by Γ𝑒 𝑋 𝐼𝑒 at low coefficients (lines 219–223)
+   The ordered-product identity (Finset.prod_add_ordered) states
+
+                      ∏(𝑑𝑒 + 𝜁𝑒 ) = ∏ 𝑑𝑒 + ∑ 𝜁𝑒 (∏ (𝑑𝑓 + 𝜁𝑓 ))(∏ 𝑑𝑓 ).
+                         𝑒                    𝑒        𝑒       𝑓<𝑒           𝑓>𝑒
+
+   For each summand,
+
+                                            ∏ (𝑑𝑓 + 𝜁𝑓 ) = ∏ (Γ𝑓 𝑋 𝐼𝑓 )
+                                            𝑓<𝑒              𝑓<𝑒
+
+   is divisible by 𝑋 . Hence that summand is divisible by 𝜁𝑒 𝑋 <𝑒 , which lies in 𝔮 by 𝜁𝑒 ∈ 𝔮𝑒 .
+                    <𝑒
+
+Since 𝔮 is an ideal, the whole error term lies in 𝔮. For every 𝐷 ∈ Λ,
+
+                                        𝐷 ∏(Γ𝑒 𝑋 𝐼𝑒 ) − 𝐷 ∏ 𝑑𝑒 ∈ 𝔮.
+                                              𝑒                    𝑒
+
+   Equivalently, hd' says
+
+
+                             [𝑋 𝑛 ](𝐷 ∏ Γ𝑒 𝑋 𝐼𝑒 ) = [𝑋 𝑛 ](𝐷 ∏ 𝑑𝑒 )        (𝑛 ≤ Δ).
+                                        𝑒                              𝑒
+
+   Finally, the fibers I_e partition J, so
+
+                                                  ∏ 𝑋 𝐼𝑒 = 𝑋 Δ .
+                                                   𝑒
+
+   This is the precise support argument that the previous exposition omitted.
+
+5.8 Applying the Cramer construction (lines 224–230)
+    The earlier internal theorem exists_ribet_element_cramer (RibetCramer.lean:40--46)
+has two relevant outputs. First, hS gives the required constant-polynomial family 𝛽 in S. Second,
+for each choice tuple i, with
+
+                         ℎ𝑖 = 𝑘(∏ 𝑤𝑒,𝑖𝑒 )𝑞0 ,              ℳ𝑖 = 𝐵0 + 𝑘(𝑀 (𝑖) − 𝐵0 ),
+                                    𝑒
+
+   it supplies 𝑓𝑖 ∈ 𝑆 such that 𝑓𝑖 C(𝛽) ∈ 𝒥. Whenever the annihilation side condition holds, its
+value is
+
+                                     𝑓𝑖 (𝑦) = 𝜄(det 𝜒𝑦 (ℳ𝑖 ) tr 𝜒𝑦 (ℎ𝑖 )).
+
+     For 𝑦 ∈ 𝒳, the side condition follows from the block form: 𝜓_y(k)=0 kills the 𝜌 block;
+𝜂_e(q_0)=0 for 𝑒 ≠ 0 kills the nontrivial character blocks; and the ker 𝜂_0 assumption kills the
+remaining trivial-character block. Rows of ℳ𝑖 lie in N by hB_0, hn, the determinant-generator
+lifts, and hH; the last verifies the W rows.
+
+5.9 Summing all Cramer elements (lines 231–237)
+   On 𝒳, evaluate the determinant and trace separately.
+   Trace. The 𝜌 block is zero because 𝜓_y(k)=0. For 𝑒 ≠ 0, 𝜂_e(q_0)=0. Since 𝜂_0(k)=1,
+𝜂_0(q_0)=C, and scalars w are fixed by 𝜂_0, only the trivial character survives:
+
+                                             tr 𝜒𝑦 (ℎ𝑖 ) = 𝐶 ∏ 𝑤𝑒,𝑖𝑒 .
+                                                               𝑒
+36                                                     MESHAAL ALENEZI WITH AI ASSISTANCE
+
+     Determinant. Since 𝜓_y(k)=0, the 𝜌 determinant is just
+
+                                          𝑑𝑦 ∶= det 𝜓𝑦 (𝐵0 ).
+     Since 𝜂_e(k)=1, the e character block is 𝜂_e(M(i)), to which Section 5.6 applies. Thus
+
+                                 det 𝜒𝑦 (ℳ𝑖 ) = 𝑑𝑦 𝑎sc
+                                                    𝑡
+                                                       ∏ det 𝐵𝑒,𝑖𝑒 .
+                                                        𝑒
+
+     Combining the two gives
+
+                                               𝑡
+                               𝑓𝑖 (𝑦) = 𝜄(𝑑𝑦 𝐶𝑎sc ∏(𝑤𝑒,𝑖𝑒 det 𝐵𝑒,𝑖𝑒 )).
+                                                   𝑒
+
+   Now sum over all independent choices i_e. Finite distributivity (Fintype.prod_sum) turns
+the sum of products into a product of sums:
+
+                                                    𝑡
+                         𝐹 (𝑦) ∶= ∑ 𝑓𝑖 (𝑦) = 𝜄(𝑑𝑦 𝐶𝑎sc ∏ ∑ 𝑤𝑒ℓ det 𝐵𝑒ℓ )
+                                   𝑖                        𝑒       ℓ
+                                                     𝑡
+                                            = 𝜄(𝑑𝑦 𝐶𝑎sc ∏ 𝑑𝑒 ).
+                                                        𝑒
+
+   Apply Section 5.7 with 𝐷 = 𝑑𝑦 𝐶𝑎sc
+                                   𝑡
+                                      and map coefficients by 𝜄. This is exactly H: for 𝑦 ∈ 𝒳
+and 𝑛 ≤ Δ,
+
+
+                             [𝑋 𝑛 ]𝐹 (𝑦) = 𝜄([𝑋 𝑛 ](𝑑𝑦 𝐶𝑎sc
+                                                         𝑡
+                                                            (∏ Γ𝑒 )𝑋 Δ )).
+                                                                𝑒
+
+     If 𝑛 < Δ, then Δ ≰ 𝑛; coeff_mul_monomial' therefore makes the right side zero. At 𝑛 = Δ,
+it is the constant coefficient of the factor before 𝑋 Δ . At 𝑦 = 𝜋, define
+
+                                         𝑡 ∏ Γ = 𝛿 𝐶 𝑎 𝑡 ∏ Γ̄ ,
+                                𝑐 = 𝑑𝜋 𝐶𝑎sc   𝑒   0   sc     𝑒
+                                              𝑒                         𝑒
+
+   where 𝑑𝜋̄ = 𝛿0 because 𝜓_0 is the zero-variable specialization of 𝜓𝜋 . This is the coefficient
+hidden by the underscore in H and the first underscore of the final exact.
+   The final assembly is now immediate: hS supplies property 1; 𝐹 = ∑𝑖 𝑓𝑖 is in S and 𝐹C(𝛽) =
+∑𝑖 𝑓𝑖 C(𝛽) ∈ 𝒥; and 𝛽_y=0 on 𝒳 because the entire trivial-character column of the normaliser
+matrix is zero (𝜉_0=1), so det_eq_zero_of_column_eq_zero applies. The coefficient assertions
+are the two cases just proved.
+
+5.10 Valuation expansion and normalization (lines 241–245)
+     The scalar a_sc gives
+
+                                  𝑣(𝑎sc ) = ∑ 𝑣(𝑜𝑣 (1)) + |𝑠|𝑣(𝐶).
+                                             𝑣
+
+     Multiplicativity of the constant coefficient and addVal, followed by e_0 and hl, yields
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 37
+
+
+                 𝑣(𝑐) = 𝑣(𝛿0 ) + 𝑣(𝐶) + 𝑡 𝑣(𝑎sc ) + ∑ 𝑣(Γ̄ 𝑒 )
+                                                     𝑒
+
+                      ≤ 𝑏0 + 𝑣(𝐶) + 𝑡(∑ 𝑣(𝑜𝑣 (1)) + |𝑠|𝑣(𝐶))
+                                         𝑣
+
+                           + ∑(𝑏𝑒 + (|𝐼𝑒 | + |𝑠|)𝑣(𝐶))
+                              𝑒
+                      = 𝑏0 + ∑ 𝑏𝑒 + 𝑡 ∑ 𝑣(𝑜𝑣 (1)) + 2𝑡|𝑠|𝑣(𝐶) + (|𝐽 | + 1)𝑣(𝐶)
+                               𝑒         𝑣
+
+                      = 𝑏0 + ∑ 𝑏𝑒 + 𝑡(∑ 𝑣(𝑜𝑣 (1)) + 2|𝑠|𝑣(𝐶)) + (|𝐽 | + 1)𝑣(𝐶).
+                               𝑒             𝑣
+
+   The last equality uses ∑_e|I_e|=|J| and ∑_e<t|s|=t|s|. This accounts explicitly for all
+three C-losses: one from q_0 in the trace, t|s| from the character determinants through 𝑎𝑠 𝑐𝑡 ,
+and another t|s| inside the sum of the Γ_e bounds, in addition to the |J| tie cost.
+                                                                                                    □
+Lemma 3.6 (A common twist for all Selmer groups). Given finitely many row representations and
+𝑀, there is an 𝑚-fold anticyclotomic twist 𝜏 such that, for every power 𝜗 = 𝜏 𝑛 in the lift range, the
+inverse avatar satisfies the auxiliary-twist bounds, every twisted row has a Selmer-length certificate
+modulo ℓ𝑀 , and every ramified 𝐿-value ratio obeys ‖𝜄ℓ (ratio)−1 ‖ ≤ exp(9 crudeUnit log ℓ). The
+precise row and auxiliary-place conditions are in TwistForRows.lean:14--19.
+
+Calculation. Choose auxiliary places away from all bad places and build a universal family of
+equations for the twists. The anticyclotomic twisting theorem supplies a character satisfying
+the Selmer bounds and the ramified local-ratio estimates simultaneously. Ensure its first 𝑚
+powers remain nontrivial at the required ramified places, then package it as an 𝑚-fold twist.
+This is the construction at TwistForRows.lean:20--44, with existence of fit families supplied
+downstream.                                                                                 □
+Lemma 3.7 (Choice of fit families of twists). For every admissible 𝐷, there is an 𝑚-fold twist
+family 𝜃𝜄 , one for each isomorphism 𝜄 ∶ ℂ ≃ ℚℓ , satisfying the congruence and ratio conditions
+IsFitFamily. The family is chosen simultaneously for all 𝜄, not independently one prime at a
+time.
+
+Calculation. Selmer-length bounds and first-order Ribet elements give congruences between lifts
+and auxiliary forms. The 𝑝-adic local-loss estimates show that lifting crystalline extension classes
+costs only the permitted amount. One anticyclotomic twist satisfies all conditions simultane-
+ously, including small ramified 𝐿-value ratios; package these choices into IsFitFamily. See
+FitTwistsExist.lean:24 and the TwistForRows/Ribet/Lift chain.                                     □
+Lemma 3.8 (Length estimate for few low jumps). In an unramified Kummer chart with 𝑝 ≥ 5,
+suppose the two sides have widely separated weights with no small multiple near the gap and their
+jumps lie in the specified windows. Then crystalline classes either avoid the negative window or
+their duals are confined near zero. Moreover, if at most 𝑚 jumps lie in [−𝜂, 𝜂], the relative length
+outside the cup-orthogonal submodule is at most
+                       11 𝑘.𝑓(𝑚(𝑎 + 1) + finrank(𝐿)(𝑊 + 1)) length(𝑂/𝑝𝑂),
+with the exact side and class hypotheses of ExponentTheorems.lean:69--74.
+
+Calculation. The depth lemma bounds the constants forced by a class that reaches the low win-
+dow. Expand lattice elements in a Hodge basis: each low jump costs depth, and cup products
+against congruent dual lattices kill all but the listed contributions. The sparse gap leaves only
+𝑚(𝑎 + 1) low-weight terms and 𝑊 + 1 window-width terms per dimension, times the explicit
+factor 11𝑘.𝑓. This summarizes the FewLowJumps/CupOrthogonalityBounds chain; it is not a
+bound on the whole crystalline cohomology group.                                               □
+38                                                     MESHAAL ALENEZI WITH AI ASSISTANCE
+
+Lemma 3.9 (Cup-product bounds with sparse thick letters). Assume the side-pairing is either
+unramified with 𝑝 ≥ 7 or has constant sign vector. Suppose 𝐺 + 𝑉 ≤ 𝜂, 𝑏 is sufficiently large
+relative to 𝑝𝐽 and 𝑊, no thick letter returns under the displayed two-step Frobenius composition,
+and
+                        4(𝐽 + 1 + different exponent + log𝑝 (2𝑏))𝑊 ≤ 𝑋.
+Then the scaled cup bounds hold with constant
+                                           104 𝑋(𝐽 + 1),
+for the two normalizations 𝑐, 𝑐′ in the declaration.
+
+Calculation. Apply the cut-window cup bounds and then combine the two sizes of letter. Sparsity
+prevents a thick letter from recurring after the stated Frobenius moves, so each letter can be
+charged only once in each of the 𝐽 + 1 positions. The different and logarithmic cut costs fit inside
+𝑋, giving the uniform factor 104 𝑋(𝐽 + 1) rather than a bound growing with the number of all
+letters. This is SparseThickLetters.lean:253--271.                                                □
+Lemma 3.10 (A determinant inequality). Let 𝑢𝜗 ∶ 𝑊 → 𝐻𝜗 be maps on a finite-dimensional
+inner-product space, with 𝑢𝑜 injective and 𝑥 a basis. Suppose all conjugates of the untwisted Gram
+determinant have modulus at most 𝑒𝛼 , |𝛾|−2 has height at most 𝑔, and finite local losses sum to
+at most 𝛿. If integral matrices recombine the twisted images with determinant bounded below as
+specified in OneDeterminant.lean:129--136, then the squared volume ratios 𝑢𝜃𝜄 /𝑢𝑜 have height
+at most
+                                           𝛼 + 2𝛿 + 𝑘𝑔,
+where 𝑘 is the determinant’s homogeneity degree.
+
+Calculation. Pair one integral recombination-matrix with its conjugate. Integrality of all in-
+ner products makes the paired matrix integral, so its determinant has local norm at most
+one. The determinant of the Gram matrix is the squared covolume; multiplicativity of de-
+terminants converts the lower determinant bound into the local height bound. Assemble the
+archimedean bound 𝛼, the two index costs 2𝛿, and the 𝑘-th power of the scalar height 𝑔. See
+OneDeterminant.lean:137--148.                                                               □
+Lemma 3.11 (Local lower bound for the jet exponent). For a small nonsplit prime 𝑝, a lift index
+𝑗 < 𝑚, and a finite set 𝑒𝑣 of infinite places, the jet exponent is bounded below by
+          gain(𝑝)                          1 − 𝜒𝐾 (𝑝)                𝑎     𝑓(log 𝑏)2 (𝑎/𝑝)
+                  − collisionSum(𝑝, 𝑒𝑣) +              #(tops ∩ 𝑒𝑣) −                      .
+             𝑚                                 2                     𝑥1          𝑚
+The four terms are, respectively, predicted divisibility, collision loss, the nonsplit contribution,
+and truncation cost.
+
+Calculation. Use lowColumns_lowBoxes_bounds to get 𝑘𝑤 ≤ 𝑙𝑜𝑤𝐵𝑜𝑥𝑒𝑠 ≤ 𝑘𝑤 + 𝑥60 and
+𝑙𝑜𝑤𝐶𝑜𝑙𝑢𝑚𝑛𝑠 ≤ 𝑤 + 𝑥60 (JetExponentBound.lean:152--163). Unfold gain and jetExponent,
+set 𝑁 = 𝑏𝑜𝑥𝑒𝑠(𝐷.𝜅) and 𝑢 = 𝑎/(𝑝𝑚) (JetExponentBound.lean:171--174).               Then
+𝑁 = #(𝑡𝑜𝑝𝑠) 𝑎 + ∑𝜎 𝑙𝑜𝑤𝐵𝑜𝑥𝑒𝑠(𝑗, 𝜎) and 𝑢 ≥ 𝑥60 , so log𝑝 𝑁 is bounded by log2 𝑏 with the
+same numerical slack as in the source (JetExponentBound.lean:177--179). Truncating at
+𝑒 ≤ log𝑝 𝑁 loses at most 4𝑓𝑢(log𝑝 𝑁 + 1), where 𝑓 counts the infinite places.
+   The remaining exponent is split into couplingCount, two local asks, the top-place term
+and the term at 1 (JetExponentBound.lean:181--188). The two local asks produce the
+predicted gain, while collisionSum accounts exactly for the couplings marked as collisions. The
+top-place indicator gives (1 − 𝜒𝐾 (𝑝))#(𝑡𝑜𝑝𝑠 ∩ 𝑒𝑣) 𝑎/(2𝑥1 ) after splitting on 𝜒𝐾 (𝑝) ∈ {−1, 0, 1}
+(JetExponentBound.lean:189--191). Finally, positivity of the collision sum and the bounds
+on low columns show that cutting the geometric tail costs no more than 4𝑓𝑢(log𝑝 𝑁 + 1)
+(JetExponentBound.lean:193--201). This is bounded by 𝑓(log 𝑏)2 𝑎/(𝑝𝑚) using log 𝑏 ≥ 2 and
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 39
+
+𝑢 = 𝑎/(𝑝𝑚). Assembling the four contributions gives the exact lower bound, not merely an
+estimate up to constants.                                                              □
+Lemma 3.12 (The rational product formula in logarithms). For 𝑞 ∈ ℚ in lowest terms 𝑎/𝑏
+and 𝑀 > max(|𝑎|, 𝑏), log |𝑞| + ∑𝑝<𝑀, 𝑝 prime log |𝑞|𝑝 = 0. The positivity convention is that the
+logarithm is taken of the real absolute value of 𝑞; the support of the second sum is finite.
+
+Calculation. Only primes dividing the numerator or denominator contribute.                   Factor
+𝑞 = ± ∏𝑝 𝑝𝑣𝑝 (𝑞) ; then log |𝑞| = ∑𝑝 𝑣𝑝 (𝑞) log 𝑝 and log |𝑞|𝑝 = −𝑣𝑝 (𝑞) log 𝑝 for real 𝑞 > 0, with
+signs treated separately in the declaration’s coercion. Cancel each summand. This elementary
+identity is the finite arithmetic core used by HeightLe.nonneg.                                  □
+Lemma 3.13 (Nonnegativity from the product formula). If the constant family 1, indexed by the
+ℓ-adic embeddings used in the proof, has height at most 𝑐, then 𝑐 ≥ 0. No assertion is made for an
+arbitrary family: nonnegativity comes from the product formula, not from positivity of individual
+local norms.
+
+Calculation. A height witness supplies a nonzero algebraic number 𝐻 with archimedean and ℓ-
+adic bounds. Adjoin 𝐻 to ℚ to work in a number field. Bound the norm of 𝐻 by the product
+of all archimedean embeddings and compare the finite-place norms with the given ℓ-adic bounds.
+Their product is exactly the logarithmic product formula, so the total logarithmic height is zero;
+any upper bound 𝑐 is therefore nonnegative. See Heights.lean:65--77.                            □
+
+                       4. Forms, filling and the covolume bounds
+
+Lemma 4.1 (Height bound per row). For admissible data 𝐷, write ℎ0 for heightPerRow, ℎmain =
+𝑚𝑘 U for mainHeight, rem for remainder, and ℬ = 𝑓𝑎(log 𝑏)3 for budget. Then
+                                      ℎ0 ≤ ℎmain − 𝑚 rem +ℬ.
+Here 𝑚 is the number of lifts and 𝑘 the source rank.
+
+Calculation. Apply Stirling’s upper bound to log 𝑎!. The level-window inequality for log 𝑁 then
+gives, after expanding ℎ0 , the terms 𝑚(𝑤̄ + 𝐺) and 𝐺 + 15 log 𝑏/2. The first cancels against the
+lift excess; the remaining logarithmic error is absorbed by ℬ using the scale inequalities. The two
+prime-sum terms combine into −𝑚 rem. This follows ShortAndEnough.lean:48--71, including
+the definition of 𝐺 = log(𝑔 rd𝐸 /2𝜋).                                                             □
+Lemma 4.2 (Stirling comparison for the jet size). Put st(𝑙) = log(𝑙!) − 𝑙 log(Ω/𝑔), where Ω is
+bigOmega and 𝑔 = 𝑔0 𝑔1 . If 𝑙 ≤ 𝑟 + 𝑒 for natural 𝑙, 𝑟, 𝑒, then
+                           st(𝑙) ≤ st(𝑟) + 𝑒(log(𝑟 + 𝑒 + 1) − log(Ω/𝑔)).
+
+Calculation. From 𝑙! ∣ (𝑟 + 𝑒)! write (𝑟 + 𝑒)! = 𝑙! times an ascending factorial. Bound that
+ascending factorial by (𝑟 + 𝑒 + 1)𝑒 , take logarithms, and subtract 𝑙 log(Ω/𝑔) from both sides.
+Replace 𝑙 = 𝑟 + 𝑒 − (𝑟 + 𝑒 − 𝑙) and use nonnegativity of log(Ω/𝑔) in the admissible range. This is
+the elementary calculation at SizeEstimates.lean:55--60.                                        □
+Lemma 4.3 (One-sided Poisson induction). Let 𝐽 be a nonnegative sieve system with scale
+𝑐𝑎 = vol(𝒪) ∏𝑣 frameScaleSq(𝑣, 𝑎)−2 . If frequency error is at most 𝜀, weights Λ are nonnegative,
+and (∑𝑝 Λ𝑖,𝑝 )2 ≤ Γ ∏𝑎<𝑖 𝑐𝑎 , then for every 𝑖 ≤ 𝑛 and every finite set of units 𝑉,
+
+                         ℜ ∑ 𝐽𝑖+1 (𝑝, 𝑞) ≤ (∏ 𝑐𝑎 )(𝐸𝑛 + (2𝑖 + 1)Γ𝜀).
+                           𝑡∈𝑉 ,𝑝,𝑞             𝑎≤𝑖
+
+Calculation. Induct on 𝑖. Poisson summation writes the new quadratic form as a main integral
+plus a sum over nonzero frequencies. Positivity lets one discard unwanted terms rather than
+estimate absolute cancellation. The induction hypothesis controls earlier frames, while the two
+40                                                   MESHAAL ALENEZI WITH AI ASSISTANCE
+
+cross terms involving the new frame cost at most 2Γ𝜀; the new diagonal contributes the remaining
+Γ𝜀. Transforming Haar measure accounts for 𝑐𝑖 . See GlobalSieve.lean:92--163.                  □
+Lemma 4.4 (A crude scale bound). For admissible data, |ℎmain | + 𝑚| rem | ≤ 𝑏2 𝑥99 . The existing
+component milestone uses the equivalent packaged form with a threshold 𝑐0 (𝑃 ) below which all
+sufficiently large explicit 𝜅 work.
+
+Calculation. The class weight satisfies |𝜆(𝜈)| ≤ 2𝜈, giving a direct bound on each prime ask.
+Expand ℎmain and rem, apply the triangle inequality, then absorb every resulting monomial into
+𝑏2 𝑥99 using the wide scale gaps. The Chowla-Selberg constant is bounded by the fixed parameter
+constant, so no uniformity in 𝑑 is needed beyond the parameter record. This is ShortAndEnough.
+lean:74--83.                                                                                 □
+Lemma 4.5 (Short ramified forms span). The ramified columns are spanned over ℂ by columns
+that are exp(ℬ)-short, where ℬ = 𝑓𝑎(log 𝑏)3 . Here “short” means integral at every finite place
+and having all squared-norm conjugates bounded by exp(ℬ); it does not merely mean pointwise
+small at one embedding.
+
+Calculation. The ramifying operator has controlled cokernel and sends suitable integral rep-
+resentatives to short columns. Pull back a spanning set through this operator, then apply
+span_isShort_eq_top with the class automorphism trivial and the different and weight esti-
+mates supplied by the data. Finally use the scale inequalities to replace the resulting archimedean
+bound by ℬ. This is ChainValuation.lean:251--257.                                                 □
+Lemma 4.6 (A positive-kernel sieve). For admissible filling data, the real part of the Bessel-
+bandlimit quadratic form is bounded by a volume times main energy plus a frequency error. With
+𝑐𝑖 = vol(𝒪) ∏𝑣 frameScaleSq(𝑣, 𝑖)−2 , the right side is
+
+                                        1 + 𝑏−10            1
+                       (∏ 𝑐𝑖 ) (𝑒 ∏              +                      ).
+                        𝑖<𝑛         𝑣
+                                          deg𝑣     besselDegree 𝑏6𝑘𝑓+10
+The quadratic form and the 𝑇-unit, frame, and Bessel conventions are exactly those of
+GlobalSieve.lean:166--179; positivity comes from the bandlimited Bessel kernels.
+
+Calculation. Apply   S.one_sided_poisson       to    the    Bessel-bandlimited   system
+(GlobalSieve.lean:184--190).    Nonnegativity comes from hΛ and the kernels, while
+sum_frequencies_le and the frame-scale normalizations provide the frequency-error
+hypothesis.   At stage 𝑖, the pad-tuple coordinates and frameScaleSq determine the
+scale 𝑐𝑖 = 𝑣𝑜𝑙(𝒪) ∏𝑣 𝑓𝑟𝑎𝑚𝑒𝑆𝑐𝑎𝑙𝑒𝑆𝑞(𝑣, 𝑖)−2 , exactly as in the one-sided Poisson formula
+(GlobalSieve.lean:190--200).
+   The frequency estimate is evaluated with Γ a power of 𝑏. prod_range_succ peels off the last
+coordinate and Fin.cases distinguishes the last frame from all earlier ones, while denomIndex
+identifies the local index. The scale product therefore becomes ∏𝑖<𝑛 𝑐𝑖 , with no additional in-
+equality hidden in the reindexing (GlobalSieve.lean:201--208).
+   The two error terms are now identified: the main Bessel energy, controlled by 𝑒 ∏𝑣 (1 +
+𝑏 )/𝑑𝑒𝑔𝑣 , and the frequency remainder 𝑏−(6𝑘𝑓+10) /𝑏𝑒𝑠𝑠𝑒𝑙𝐷𝑒𝑔𝑟𝑒𝑒. They follow respectively from
+ −10
+
+IsAdmissible.prod_band_le_inv_deg, rd_le_b, and k_le_b (GlobalSieve.lean:209--210).
+Consequently the real part of the quadratic form obeys the exact displayed bound, with no
+assertion of full square cancellation.                                                       □
+Lemma 4.7 (Second moment of the main term). For admissible filling data, let 𝔡 be mainEnergy,
+𝑏 the scale, 𝑘 the local dimension, and 𝑆𝑔 a set of chosen places. Then
+                    energy(fixingSet(𝑆𝑔, 𝐷)) ≤ (1 − 𝑏−4 )(1 + 9𝑏−4 )𝔡 𝑏−6𝑘#𝑆𝑔 .
+The energy is the weighted second-moment sum over the fixing set, not an 𝐿2 norm with an extra
+positivity assumption.
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 41
+
+Calculation. 3.1 The two weighted-energy splits (CrudeEnergy.lean:180--189)
+   For every 𝜀 > 0, energy_add_le (SchurTest.lean:34--38) follows from the pointwise in-
+equality
+
+                              ‖𝑎 + 𝑏‖2 ≤ (‖𝑎‖ + ‖𝑏‖)2
+                                      = ‖𝑎‖2 + 2‖𝑎‖ ‖𝑏‖ + ‖𝑏‖2
+                                      ≤ (1 + 𝜀)‖𝑎‖2 + (1 + 𝜀−1 )‖𝑏‖2 .
+   The last step is 2𝑢𝑣 ≤ 𝜀𝑢2 + 𝜀−1 𝑣2 . Division by 𝜈 2 and summation preserve the inequality. In
+the source both applications use 𝜀 = 𝑏4 > 0.
+   Write 𝑞 = 𝑏−4 . First decompose the full amplitude as its full-minus-cut part plus its cut part.
+By energy_sub_cut_le (SchurTest.lean:40--58) and 𝔡1 ≤ 𝐶,
+
+                               ℰΩ (𝐴full cut
+                                    𝑇 − 𝐴𝑇 ) ≤ 𝑏
+                                                 −30
+                                                     𝔡1 ≤ 𝑏−30 𝐶.
+   Next split the cut terms into 𝐷0 = {termDisc = 0} and 𝐷1 = {termDisc ≠ 0} using
+amplitudeSum_split (SchurTest.lean:30--32). Thus, if 𝐸0 , 𝐸1 denote the two cut energies,
+
+                  ℰΩ (𝐴full        4 −30
+                       𝑇 ) ≤ (1 + 𝑏 )𝑏   𝐶 + (1 + 𝑞)((1 + 𝑏4 )𝐸0 + (1 + 𝑞)𝐸1 ).
+   The level inputs are:
+  • On 𝐷1 , hasLevel_last (NearTerms.lean:230--231) gives level 𝑗 = last. Hence
+energy_le_of_level_pairs (CrudeEnergy.lean:108--160), with exactly assumptions 1–4
+above, yields 𝐸1 ≤ 𝑤 + 𝐶/(𝑏30 4𝑗.𝑟𝑒𝑣 ) = 𝑤 + 𝑏−30 𝐶.
+  • On 𝐷0 , CharsAgree.exists_hasLevel (CrudeEnergy.lean:67--82) supplies a level when-
+ever the characters agree. The last clause of HasLevel (CrudeBoundDefs.lean:90--93) says 𝜚 <
+𝑗 ⟺ termDisc ≠ 0; since the discriminant is zero, that level is < 𝑗𝑙𝑎𝑠𝑡 . energy_le_of_level_lt
+(CrudeEnergy.lean:166--172) therefore gives 𝐸0 ≤ 𝐶/(𝑏30 4𝑛.𝑟𝑒𝑣 ) = 𝑏−30 𝐶 at 𝑛 = 𝑗𝑙𝑎𝑠𝑡 . Its in-
+duction also disposes of terms with disagreeing characters by amplitudeSum_eq_zero_of_not_
+charsAgree.
+  • (last 𝜚).𝑟𝑒𝑣 = 0 by Fin.rev_last, which explains both denominators 40 = 1. Stability of
+the intersections and restriction of the normal-form hypothesis are the side conditions discharged
+at compact lines 190–191; the relevant invariance is frameDisc_frameGram_besselU_mul and
+isStable_hasLevel.
+   Substitution therefore gives the precise aggregate estimate
+
+                                ℰΩ (𝐴full         2
+                                     𝑇 ) ≤ (1 + 𝑞) 𝑤 + 𝐵 𝑏
+                                                           −30
+                                                               𝐶,
+   where
+
+                            𝐵 = (1 + 𝑏4 ) + (1 + 𝑞)(1 + 𝑏4 ) + (1 + 𝑞)2 .
+   Since 𝑞 = 𝑏−4 and 𝑏 ≠ 0,
+
+                                      𝐵 = 2𝑏4 + 4 + 3𝑞 + 𝑞 2 .
+   For 𝑏 ≥ 1000, 𝑞 ≤ 10−12 , so 4 + 3𝑞 + 𝑞 2 < 5 < 𝑏4 and 𝐵 < 3𝑏4 . Consequently
+
+                                   𝐵𝑏−30 𝐶 < 3𝑏−26 𝐶 ≤ 𝑏−12 𝐶,
+42                                                      MESHAAL ALENEZI WITH AI ASSISTANCE
+
+   because 3 ≤ 𝑏14 and 𝐶 ≥ 0. This proves the exact displayed conclusion (1 + 𝑞)2 𝑤 + 𝑏−12 𝐶; no
+hidden positivity or summability assumption is used.
+
+3.2 Scale bookkeeping in Moments.lean:108--120
+     Set 𝑞0 = 𝑆.levelPrime(0). The relevant source hypotheses are
+
+                                𝑚 ≤ 𝑓,       𝜏 44 𝔡1 ≤ 𝔡,            𝑞0 ≥ 𝑏10 ,
+   from respectively Sg.card_le_univ plus card_chosenPlaces,                  IsAdmissible.
+besselEnergy_le,   and Filling.le_levelPrime (Setup.lean:32,38,310).                    The
+of_size_bounds wrapper supplies 𝑏 ≥ 1000, 𝜏 ≥ 2, and nonnegativity of 𝔡, 𝔡1 .
+     Apply section 3.1 with
+
+               𝑋 = 𝑞0𝑚 ,      𝐶 = 𝑦𝔡,       𝑤 = (1 + 𝑞)𝑦𝔡,              𝑅 = {Λ ∣ 𝑆𝑔 ≠ univ}.
+     The hypotheses are used as follows.
+     (a) The normal-form and 𝔡1 bounds. Dividing 𝜏 44 𝔡1 ≤ 𝔡 by 𝜏 24 > 0 gives
+
+                      𝜏 20 𝔡1 ≤ 𝜏 −24 𝔡 = (𝜏 4 )−6 𝔡 = 𝑏−6𝑘𝑓 𝔡 ≤ 𝑏−6𝑘𝑚 𝔡 = 𝑦𝔡 = 𝐶.
+   The last inequality uses 𝑚 ≤ 𝑓, 𝑏 ≥ 1, and 𝔡 ≥ 0. This single chain proves hy, hence
+implication 2 of section 2.1. Also 𝔡1 ≤ 𝜏 20 𝔡1 ≤ 𝐶, because 𝜏 ≥ 2.
+    (b) The omitted-link alternative. If 𝑆𝑔 ≠ univ, then 𝑅 is all links and the antecedent is
+false. If 𝑆𝑔 = univ, then 𝑅 = ∅ and 𝑚 = 𝑓. In that case
+
+                                                            𝑘𝑓
+                                 𝜏 12     𝑏3𝑘𝑓       𝑏3
+                                      𝔡 =      𝔡 = (    )        𝔡
+                                 𝑋𝑘       𝑞0𝑘𝑓       𝑞0
+                                        ≤ 𝑏−7𝑘𝑓 𝔡 ≤ 𝑏−6𝑘𝑓 𝔡 = 𝑦𝔡 = 𝐶.
+   Here 𝑞0 ≥ 𝑏10 gives the first inequality and 𝑏 ≥ 1 the second. This is the actual use of the
+omitted-link assumption; it is not a generic tail estimate independent of 𝑆𝑔.
+     (c) Fixing the required prime norm. Take the image of 𝑆𝑔 under
+
+                                        𝑤 ⟼ ((0, 𝑤), (𝐷𝑤).1).
+    It is injective, every listed prime is 𝑞0 , and its norm product is 𝑞0𝑚 = 𝑋. For 𝑠 ∈ Ω, the first
+conjunct of fixingSet supplies the required fixed nonzero vector at each place. Thus every 𝑠 ∈ Ω
+satisfies FixesNormAtLeast s X. Primality of 𝑞0 gives 𝑋 ≠ 0.
+    The remaining nonnegativity conditions follow from 𝑏 > 0, 𝑦 ≥ 0, and 𝔡 ≥ 0. Apart from the
+link-energy inequality itself, section 3.1 now yields
+
+                  ℰΩ (𝐴full            2
+                       univ ) ≤ (1 + 𝑞) ((1 + 𝑞)𝑦𝔡) + 𝑏
+                                                        −12
+                                                            𝑦𝔡 = ((1 + 𝑞)3 + 𝑞 3 )𝑦𝔡.
+
+3.3 The stated saving (Moments.lean:120)
+     There is an exact polynomial identity
+
+                       (1 − 𝑞)(1 + 9𝑞) − ((1 + 𝑞)3 + 𝑞 3 ) = 𝑞(5 − 12𝑞 − 2𝑞 2 ).
+   For 0 ≤ 𝑞 ≤ 1/16 (much weaker than 𝑞 ≤ 10−12 ), the last factor is positive: 𝑞 2 ≤ 𝑞/16, hence
+12𝑞 + 2𝑞 2 ≤ (193/16)𝑞 ≤ 193/256 < 5. Since 𝑦𝔡 ≥ 0, this proves
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 43
+
+
+
+                               ((1 + 𝑞)3 + 𝑞 3 )𝑦𝔡 ≤ (1 − 𝑞)(1 + 9𝑞)𝑦𝔡,
+   which is exactly the boxed statement. The factor 1 − 𝑏−4 is therefore an aggregate algebraic
+consequence, not a separately established pairwise sieve saving.
+
+3.4 The remaining link-energy goal and pair support (Moments.lean:121--130)
+   The link-energy input is
+
+                      linkEnergy(𝐷1 , Ω, 𝑅) ≤ ENNReal.ofReal((1 + 𝑞)𝑦𝔡 𝜈 2 ).
+   Since
+
+            𝐷1 ∩ link−1 {Λ} = termsOfLink(Λ) = {𝛾 ∣ termDisc(𝛾) ≠ 0, link(𝛾) = Λ},
+    the summand is the squared extended norm of one link block (Setup.lean:402--404). After
+combining the 𝑠, Λ sums with ENNReal.tsum_prod, tsum_subtype_support restricts by equality
+to the support of this nonnegative summand. For tsums in ℝ≥0 ∪ {∞}, ENNReal.summable.tsum_
+le_of_sum_le says that a uniform bound on every finite partial sum implies the required tsum
+bound. This is why no separate summability proof appears at line 122.
+   Fix such a finite set 𝐹 and a support point 𝑗. Its amplitude is nonzero. If 𝑆𝑔 = univ, then
+𝑅 = ∅, so there are no such support points. Otherwise the second disjunct in fixingSet gives 𝑤
+and
+
+                          𝑧𝑙 ∶ leadingMinor(𝑍(𝑠𝑤 ), 𝑙) ≠ 0       for every 𝑙.
+    The required nonvanishing hypothesis of exists_hasSum_cosetAmplitude is proved by trans-
+porting any alleged zero minor to 𝑤. More precisely, take 𝛾 ∈ termsOver(𝑐, 𝑠, 𝑐′ ), with 𝑘 satisfying
+reduction(𝑘) = 𝑠 and 𝑘 = termPosition(𝑐, 𝑐′ , 𝛾). If 𝐷𝑙 (𝛾) = leadingMinor(frameProducts(𝛾), 𝑙) =
+0, then:
+1. frameGram_termPosition (NearTerms.lean:262--266) identifies the adelic frame Gram
+matrix of 𝑘 with the adelic matrix of frameProducts 𝛾;
+2. map_splitGram_latMiddle (LevelBridge.lean:29--30) makes applying reduceAt w to the
+Gram matrix agree with the Gram matrix of the reduction;
+3. the ring homomorphism commutes with matrix multiplication, taking principal submatrices,
+and determinants (Matrix.map_mul, submatrix_map, and RingHom.map_det), exactly as used at
+lines 125–130.
+    Thus 𝐷𝑙 (𝛾) = 0 maps to 𝑧𝑙 = 0, a contradiction. This accounts for the actual determinant
+calculation; the source is not merely asserting that “incoherent pairs vanish.”
+   exists_hasSum_cosetAmplitude (GlobalToLocal.lean:175--208) now supplies, for each
+nonzero block, 𝑡 ∈ 𝐸 × , 𝜎, a lift 𝑛, and 𝐿𝑝 such that
+  • 𝜎 ∈ 𝐺𝑇𝜚 and its top frame product is 𝑡;
+  • |𝑡|2𝑣 > 𝑁 2 at every infinite place, its reduction lifts 𝑠, and the link is link(𝑤1 𝜎);
+  • 𝐴𝑗 = ∑𝑝 𝐿𝑗,𝑝 as a HasSum;
+  • for each 𝑝, finite-place coset amplitudes tend to 𝐿𝑗,𝑝 as the finite place set tends to atTop.
+    The remaining correlation and head-density comparison is a named input at this interface.
+It provides the packet and frequency terms used in the energy estimate; the finite numerical
+inequalities do not themselves establish that comparison.                                  □
+44                                                    MESHAAL ALENEZI WITH AI ASSISTANCE
+
+Lemma 4.8 (Integral forms of bounded length and index). There are 𝑞 ∈ ℚ>0 and 𝐵 = 𝑞𝜋, a
+scalar multiple of the projected Poincaré map, such that: (a) a spanning set 𝑆 of integral ramified
+columns has ‖Θ1 (𝐵𝑠 𝜑)‖2𝜎 ≤ exp(ℎmain − 𝑚 rem +ℬ log 𝑏) for every 𝑠, 𝜑, 𝜎; and (b) families built
+from 𝐵𝑠 𝜑 with 𝑠 in a finite 𝑡 have index at most #𝑡 dim(columns) ℬ.
+
+Calculation. First choose the rational scalar using exists_rat_log_eq_and_padic_norm_eq,
+with exponent ⌊𝑎𝑙𝑙𝑜𝑤𝑒𝑑𝐿𝑜𝑠𝑠(𝑙) − 𝑔𝑎𝑖𝑛(𝑙)⌋ on nonsplit primes and ⌊𝑎𝑙𝑙𝑜𝑤𝑒𝑑𝐿𝑜𝑠𝑠(𝑙)⌋ at
+the level prime (ShortAndEnough.lean:141--145). Then log 𝑞 = ∑𝑙 ⌊𝑎𝑙𝑙𝑜𝑤𝑒𝑑𝐿𝑜𝑠𝑠(𝑙) −
+1𝑛𝑜𝑛𝑠𝑝𝑙𝑖𝑡 (𝑙)𝑔𝑎𝑖𝑛(𝑙)⌋ log 𝑙 and the 𝑙-adic norm of 𝑞 has exponent the negative of
+that integer.         D.seesaw.choose_spec supplies Ψ and the spanning set 𝑆, while
+D.span_short_ramifiedColumns proves that the integral ramified columns span
+(ShortAndEnough.lean:146--147).
+    For length, scalar multiplication commutes with the projected Poincaré map and normSqAt_
+goodProjTranslate_le reduces to weylNormSq_Bmu_le. That lemma gives excess 𝐵 + ℎ0 +
+2 ∑ 𝑔𝑎𝑖𝑛 log 𝑝 + ℬ (LocalStatement.lean:201--227). Take 𝐵 = 2 log 𝑞 + ℬ, substitute the
+definition of log 𝑞, then use heightPerRow_le, Int.floor_le and sum_allowedLoss_mul_log_le
+(ShortAndEnough.lean:150--153). The level budget and scale inequalities yield the exact bound
+ℎ𝑚𝑎𝑖𝑛 − 𝑚 𝑟𝑒𝑚 + ℬ log 𝑏. This explains how 𝑞 trades longer or shorter forms against smaller
+denominators.
+    For the index, exists_indexDvd_Bmu_divisible gives at each ℓ a submodule of 𝑝-power
+index and a rescaling making every 𝐵𝜇 value integral (ShortAndEnough.lean:154--168;
+LocalStatement.lean:285--307). IndexDvd.sup converts the local matrix into the form
+required by Data.IndexLe, and goodProjTranslate_mem_integralForms certifies all translates.
+The logarithm of the determinant loss is bounded by the corresponding allowed-loss exponent,
+so the total is at most #𝑡 ⋅ 𝑓𝑖𝑛𝑟𝑎𝑛𝑘(𝐶𝑜𝑙𝑢𝑚𝑛) ⋅ ℬ by sum_allowedLoss_mul_log_le. The
+final valuation computation at ShortAndEnough.lean:165--168 supplies the determinant
+normalization.                                                                            □
+Lemma 4.9 (Almost spanning forms). For admissible 𝐷, the column and row spaces are nonzero,
+and there is a finite set 𝑡 of group elements with #𝑡 dim(columns) ≤ 5 𝑟𝐷 log(1 + 𝑏2 ) such that the
+ranges of the projected Poincaré maps indexed by 𝑡 span at least (1 − 4/𝑏2 )𝑟𝐷 dimensions. Here
+𝑟𝐷 is rowDim.
+
+Calculation. The Poincaré second moment controls correlations of the translates. The positive-
+kernel sieve loses only the displayed logarithmic factor, and sum_le_of_positive_type turns
+the energy estimate into a codimension bound for the span. Nonvanishing of the target space
+is part of the same argument, so a later basis cannot be vacuous. This is the deduction at
+ShortAndEnough.lean:173 from the filling and real-place packages.                           □
+Lemma 4.10 (Independent families and the covolume bound). There are 𝑛 ≥ (1 − 4/𝑏2 )𝑟𝐷 inde-
+pendent rows 𝑦1 , … , 𝑦𝑛 with index at most some 𝛿 ≤ 5𝑟𝐷 log(1 + 𝑏2 )ℬ and, at every automorphism
+𝜎, squared lift covolume at most exp(𝑛(ℎmain − 𝑚 rem +ℬ log 𝑏)).
+
+Calculation. Apply Theorem B to get the translates, then take a basis of their span. Theorem
+A supplies short representatives of the same vectors, so this basis has the required index and
+covolume. Theorem B’s dimension bound is exactly the lower bound on 𝑛, and covolume of the
+span is bounded from the individual lengths by covolumeSq_le. This is the 15-line assembly at
+LongForms.lean:83--97.                                                                       □
+
+                               5. Covolume height arithmetic
+
+Lemma 5.1 (Crude auxiliary forms span the rows). There are square-cost scalars 𝑐(𝜗) such that
+rows 𝑦 with two properties span all rows: the rescaled row (𝑐(𝜗)/𝑐(1))𝑦 is integral at the required
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 45
+
+finite places and embeddings, and every lift has Weyl norm squared at most exp(𝑥21 𝑏2 ) at every
+automorphism.
+
+Calculation. The square law moves periods along the two grids. Deep-level forms vanish on
+the relevant orthogonal complement, so path-turn identities propagate a spanning family from
+the first path to the last. The auxiliary forms obtained this way are crude but have uniform
+integral and archimedean bounds. Their only role is to complete the independent family in
+heightLe_volume_rows, so precision may be sacrificed for the large exp(𝑥21 𝑏2 ) bound.     □
+Lemma 5.2 (Height of the completed determinant). Let 𝑦1 , … , 𝑦𝑛 be independent rows with
+𝑛 ≥ (1 − 4/𝑏2 )𝑟𝐷 , index at most 𝛿, and untwisted covolume at most 𝑒𝑉 at every automorphism.
+For a fit family 𝜃𝜄 , the ratios 𝔷(𝜃𝜄 )/𝔷(1) have height at most
+                                            𝑉 + 2𝛿 + 𝑟𝐷 𝑏.
+Here 𝔷 is the chain covolume and 𝑟𝐷 the row dimension.
+
+Calculation. Use crude_rows to complete the independent family to a basis. Extend the index
+matrices by the scalar associated with each auxiliary row. Apply one_determinant: 𝑉 bounds
+all archimedean Gram determinants, 2𝛿 pays the two integral recombinations, and the auxiliary
+scalar costs 𝑟𝐷 𝑏. Monotonicity of height and the scale inequalities give the displayed bound. This
+is exactly the assembly at LongForms.lean:39--60.                                                □
+Lemma 5.3 (Height of a single-lift volume ratio). For a fit family 𝜃𝜄 and lift 1 ≤ 𝑗 ≤ 𝑚, write
+𝜆𝑗 (𝜗) for liftVolume, 𝑟𝐷 for rowDim, 𝑘 for source rank, U for dirCost, and 𝐵0 = ℬ/(𝑚𝑘).
+Then the family 𝜆𝑗 (1)/𝜆𝑗 (𝜃𝜄 ) has height at most
+                                         𝑟𝐷 𝑘(𝐵0 log 𝑏 − U).
+Thus each lift repays the cost of the idle directions.
+
+Calculation. Use comparison forms to express the lift volume by the determinant of the com-
+pressed Gram operator. Archimedean bounds control this determinant; 𝑝-adic bounds are sup-
+plied by integrality of the comparison forms. The fit-family denominator bound clears the residual
+determinant at each prime. Factor the Hecke-value product and apply its height estimate, then
+identify 𝑟𝐷 𝑘𝐵0 log 𝑏 with the per-row budget. This is LiftVolumeHeight.lean:103--130.          □
+Lemma 5.4 (Height of the squared volume ratio). For a fit family 𝜃𝜄 , the family 𝜄 ↦ 𝔷(1)2 /𝔷(𝜃𝜄 )2
+has height at most 2𝑟𝐷 (2ℬ log 𝑏 − ℎmain ), where ℬ log 𝑏 = 𝑓𝑎(log 𝑏)4 .
+
+Calculation. Factor 𝔷 as in RowVolume. The per-lift height bound is 𝑟𝐷 (ℬ log 𝑏 − ℎmain ) after
+multiplying over all 𝑚 lifts, while the constants contribute one further ℬ log 𝑏 after taking squares
+and powers. Heights multiply under products and powers, so these terms add to the displayed
+bound. Nonvanishing of 𝔷 makes the ratios legitimate. See LongForms.lean:24--32.                   □
+Lemma 5.5 (Lower bound for integral forms). Let 𝑦1 , … , 𝑦𝑛 be independent rows with 𝑛 ≥ (1 −
+4/𝑏2 )𝑟𝐷 , index at most 𝛿, and untwisted covolume at most 𝑒𝑉 . Then 𝑟𝐷 (ℎmain −3ℬ log 𝑏) ≤ 𝑉 +2𝛿.
+
+Calculation. Choose a fit family of twists. Form the pointwise identity
+                                  (𝔷(𝜃𝜄 )/𝔷(1))2 (𝔷(1)2 /𝔷(𝜃𝜄 )2 ) = 1.
+The first factor has height at most 𝑉 + 2𝛿 + 𝑟𝐷 𝑏 by heightLe_volume_rows; the second has
+height at most 2𝑟𝐷 (2ℬ log 𝑏 − ℎmain ) by the squared ratio lemma. Heights add, and the constant
+family 1 has nonnegative height by the product formula. Rearrangement and 𝑟𝐷 𝑏 ≤ 𝑟𝐷 ℬ log 𝑏
+give Theorem C.                                                                               □
+46                                                    MESHAAL ALENEZI WITH AI ASSISTANCE
+
+                         6. Prime errors and the final statements
+
+Lemma 6.1 (The covolume comparison for the prime remainder). For admissible data, 𝑚 rem ≤
+(log 𝑏)2 ℬ.
+
+Calculation. Proof of the star inequality at New/Main.lean:121--146
+   Let 𝐷 be admissible data and write 𝑑 = rowDim(𝐷) > 0, 𝑅 = 𝐷. remainder, 𝑚 = 𝐷.𝑚, and
+𝐵0 = 𝐷. budget. Put
+                          𝐿 = log(𝑏)𝐵0 ,     𝐻 = mainHeight −𝑚𝑅 + 𝐿.
+The source’s def_h is an equality, not an estimate or an assumed sign for 𝐻.
+
+1. The family supplied by A and B
+   exists_family_covolumeSq_le chooses an independent family 𝑦 ∶ Fin 𝑛 → 𝐷. rows with
+three properties:
+   • (1 − 4/𝑏2 )𝑑 ≤ 𝑛, so 0 ≤ 𝑑 − 𝑛 ≤ 4𝑑/𝑏2 ; • an index bound 2𝛿 ≤ 10𝑑 log(1 + 𝑏2 )𝐵0 ; •
+a covolume bound indexed by 𝐻, namely the covolume squared of the lifted family is at most
+exp(𝑛𝐻).
+   Independence matters because integral_forms_long applies to precisely this kind of family.
+The lower dimension estimate is separately used to control the factor 𝑑 − 𝑛; it is not hidden in
+the covolume estimate.
+
+2. Theorem C and the first comparison
+     Apply integral_forms_long to that family. It gives
+                         𝑑(mainHeight −3𝐿) ≤ 𝑑𝐻 + (𝑑 − 𝑛)(−𝐻) + 2𝛿.
+This is the first inequality in the calc block called both. It is the only place where the lower-
+bound theorem is needed. At this point 𝑑𝐻 is still present on the right; no cancellation has yet
+occurred.
+
+3. Charge the missing dimensions and indices
+     The crude estimate gives
+                                          −𝐻 ≤ 𝑏2 𝑥99 .
+Because 0 ≤ 𝑑 − 𝑛 ≤ 4𝑑/𝑏2 , multiplication yields
+                                       (𝑑 − 𝑛)(−𝐻) ≤ 4𝑑𝑥99 .
+Nonnegativity is checked from the cardinality bound, not assumed from notation. Substitution
+into Theorem C and use of the index bound gives
+                      𝑑(mainHeight −3𝐿) ≤ 𝑑𝐻 + 4𝑥99 + 10𝑑 log(1 + 𝑏2 )𝐵0 .
+The last term is exactly 2𝛿 replaced by its upper bound, not a new independent error term.
+
+4. Divide by the positive row dimension
+   Since 𝑑 > 0, divide the preceding inequality by 𝑑 and substitute 𝐻 = mainHeight −𝑚𝑅 + 𝐿.
+The common mainHeight terms give the algebraic identity
+                                𝑚𝑅 − 4𝐿 ≤ 4𝑥99 + 10 log(1 + 𝑏2 )𝐵0 ,
+which is equivalent to
+                            𝑚𝑅 ≤ 4𝐿 + 4𝑥99 + 10 log(1 + 𝑏2 )𝐵0 .
+This explains why 𝑑𝐻 disappears instead of being bounded a second time. Positivity of 𝑑 is what
+makes le_of_mul_le_mul_leftbothd0 valid.
+SUPPLEMENTARY DERIVATIONS FOR THE RIEMANN HYPOTHESIS AND DIRICHLET GRH 47
+
+5. Absorb the error terms
+    Finally D.le_of_hasLogBound absorbs the remaining powers and logarithms into log(𝑏)2 𝐵0 .
+The conclusion is literally
+                                          𝑚𝑅 ≤ log(𝑏)2 𝐵0 .
+It is an upper bound for the weighted nonsplit-prime remainder, not a lower bound, a square-root
+estimate, or a claim of positivity for mainHeight, 𝑅, or either error contribution separately. The
+proof uses positivity only in the two required places: division by 𝑑 and the scale package that
+performs the final absorption.
+   For example, compute the cancellation before the general absorption: with 𝑑 = 2,
+mainHeight = 50, 𝑚𝑅 = 10, 𝐿 = 3, 𝑛 = 1, and 𝛿 = 24, one gets 𝐻 = 43 and 82 ≤ 91. After
+replacing the index and logarithmic costs in that example, 10 ≤ 54, which is the target bound
+with log 𝑏 = 3 and 𝐵0 = 6.                                                                  □
+Lemma 6.2 (Eventual upper bound for the prime error). For a parameter record 𝑃 and 0 < 𝜀 <
+1/100, for all sufficiently large 𝑥, 𝑅𝑁0 (𝑥) ≤ 𝑥8𝜀−1/2 . The Lean exponent is 8𝜀 + 2−1 − 1, which
+is the same number.
+
+Calculation. Apply (⋆) to the data at 𝑥. With 𝑡 = 106 log 𝑥, the window lemma finds 𝑢 =
+log 𝑥1 ′ ∈ [𝑡, 𝑡2 ] where 𝑅𝑁0 (𝑥1 ′) − 𝑐𝑅1 (𝑥1 ′) ≤ 𝑒−𝑡 . Data.remainder_eq splits the first term into
+the desired error at 𝑥 and that window error. The first term is bounded by 𝑓(log 𝑏)5 /(𝑚#𝑡ℎ𝑖𝑐𝑘);
+             √
+since 𝑚 ≍ 𝑥, this is 𝑂(𝑥−1/2+8𝜀 ). Finally replace 𝑥1 by 𝑥1 ′ while preserving its scale inequalities.
+This is Main.lean:151--168.                                                                         □
+Lemma 6.3 (Nonvanishing in the right half-plane). For every positive 𝑞, every 𝜒 mod 𝑞, and
+ℜ𝜌 > 1/2, except (𝜒, 𝜌) = (1, 1), 𝐿(𝜌, 𝜒) ≠ 0. All characters, primitive or imprimitive, and all
+nonzero moduli are included.
+
+Calculation. Suppose 𝐿(𝜌, 𝜒) = 0. Set 𝜀 = (min(Re 𝜌, 1) − 1/2)/51, so 0 < 𝜀 < 1/100 and
+8𝜀 + 1/2 < Re 𝜌. Change level to 𝑁0 = 18480𝑞, where the zero persists. Landau’s criterion
+at modulus 𝑁0 and unit class 𝑎 = 9240𝑞 − 1 applies because each prime 𝑑 in this class gives
+parameters 𝑃 to which the one-sided bound applies at 𝛽 = 8𝜀 + 1/2 > 1/2. The class squares
+to 1, which is the arithmetic condition used by the prime-error package. Contradiction. See
+Main.lean:174--192.                                                                      □
+Lemma 6.4 (Dirichlet zeros on the critical line). For every positive 𝑁, every 𝜒 mod 𝑁 and 𝑠
+with 0 < ℜ𝑠 < 1, 𝐿(𝑠, 𝜒) = 0 implies ℜ𝑠 = 1/2.
+
+Calculation. If Re 𝑠 > 1/2, the zero-free half-plane already gives a contradiction. If Re 𝑠 < 1/2,
+use the functional equation: the zero is reflected to a zero at 1−𝑠, whose real part is 1−Re 𝑠 > 1/2.
+The gamma and Γℝ factors are nonzero on the relevant domain, so reflection cannot introduce or
+remove the asserted zero spuriously. Hence only Re 𝑠 = 1/2 remains. This is New.zeros_on_line
+applied to New.grh.                                                                                □
+Lemma 6.5 (Dirichlet nonvanishing implies RH). Every zeta zero in 0 < ℜ𝑠 < 1 has real part
+1/2. The linked
+
+Calculation. Identify 𝜁 with the 𝐿-function of the trivial character modulo 1. On the right of 1/2,
+New.grh excludes zeros directly. On the left, reflect by the completed-zeta functional equation to
+1 − 𝑠, then apply the same criterion. Critical-strip inequalities rule out both the pole at 1 and
+nonpositive-integer exceptions; the even negative trivial zeros are already outside the strip. This
+is the specialization underlying New.zeta_zeros_on_line.                                         □
+Lemma 6.6 (The Riemann hypothesis). Every zero 𝑠 ≠ 1 of 𝜁, other than the trivial zeros
+−2(𝑛 + 1) with 𝑛 ∈ ℕ, has ℜ𝑠 = 1/2. This is Mathlib’s RiemannHypothesis; it is broader than
+the statement restricted a priori to the critical strip.
+48                                                          MESHAAL ALENEZI WITH AI ASSISTANCE
+
+Calculation. Apply New.zeta_zeros_on_line to New.grh. In the critical strip use the previous
+entry. Outside it, if a nontrivial zero lay on the left, reflection moves it to the right of 1/2,
+where nonvanishing applies. The functional equation’s exclusions are precisely the pole at 1 and
+nonpositive integers; among the latter, the even negative integers are the trivial zeros excluded
+by the statement, and the odd negative integers are handled by the zeta zero characterization and
+real-part arithmetic. The compact source discharges this case analysis at Main.lean:202--204.
+                                                                                                □
+Lemma 6.7 (Zeta zeros off the negative even integers). Assume 𝜁(𝑠) = 0, with 𝑠 ≠ 1 and with
+𝑠 ≠ −2(𝑛 + 1) for every 𝑛 ∈ ℕ. Then Re 𝑠 = 1/2. The direct condition 0 < Re 𝑠 < 1 is not
+imposed. When that strip is supplied, its pole and negative-even exclusions follow from the real
+parts, giving the critical-strip specialization without diminishing Re 𝑠 = 1/2.
+
+Calculation. Apply Mathlib’s full theorem from the previous entry. In the open strip 𝑠 cannot
+equal 1 or any trivial zero −2(𝑛 + 1): the first fails Re 𝑠 < 1 and each second has negative real
+part, contradicting Re 𝑠 > 0. Hence the full theorem specializes verbatim to the critical-strip
+target.                                                                                        □
+
+                               7. Assembly of the main argument
+
+   For admissible data, the covolume comparison is 𝑚 rem ≤ (log 𝑏)2 ℬ, obtained after dividing
+by the positive row dimension. The prime-error decomposition then divides by all of 𝑚, 𝑎 and 𝑇,
+each positive, yielding the leading term
+                                       (log 𝑏)2 ℬ
+                                                  + 𝑒−10 log 𝑥 .
+                                                        6
+
+                                          𝑚𝑎𝑇
+The second scale is a point 𝑢 ∈ [𝑡, 𝑡 ] supplied by the polar window. The one-sided estimate
+                                      2
+
+feeds Landau’s criterion, and the good quadratic twist removes the subtracted residue channel.
+Finally, the ordinary Dirichlet and zeta functional equations reflect a putative zero to 1 − 𝑠. The
+strip formulation for Dirichlet characters is therefore deduced without adding a strip hypothesis
+to the full zeta statement.
+
+                                               References
+[1] L. Alpöge, Remark on a proof of RH and of GRH for Dirichlet 𝐿-functions, public research note, 20 November
+    2026. https://alpo.ge/remark.pdf.
+[2] L. Sernau with colleagues at Anthropic and Claude, GRH for Dirichlet 𝐿-functions, in Lean 4, compact
+    edition, 25 November 2026. https://github.com/lsernau/grh-lean.
+[3] W. D. Banks, The Alpöge–Claude proof of the Riemann hypothesis, arXiv:2612.09198v1 (2026), 39 pages.
+    https://arxiv.org/abs/2612.09198.
+[4] M. O. Rubinstein, An outline of the shortened proof of the Riemann Hypothesis, version 1.5.15, University of
+    Waterloo, 2026. https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/.
+[5] H. Davenport, Multiplicative Number Theory, Graduate Texts in Mathematics, Springer New York, 1980.
+    https://doi.org/10.1007/978-1-4757-5927-3.
+[6] H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory I: Classical Theory, Cambridge University
+    Press, 2006. https://doi.org/10.1017/CBO9780511618314.
+[7] E. Landau, Über einen Satz von Tschebyschef, Mathematische Annalen 61 (1906), 527–550. https://doi.
+    org/10.1007/BF01449495.
+[8] W. T. Gan, Y. Qiu, and S. Takeda, The regularized Siegel–Weil formula (the second term identity) and the
+    Rallis inner product formula, Inventiones mathematicae 198 (2014), 739–831. https://doi.org/10.1007/
+    s00222-014-0509-0.
+[9] F. A. Behrend, On sets of integers which contain no three terms in arithmetical progression, Proceedings of
+    the National Academy of Sciences 32 (1946), 331–332. https://doi.org/10.1073/pnas.32.12.331.
+

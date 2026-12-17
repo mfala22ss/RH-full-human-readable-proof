@@ -1,0 +1,19 @@
+\section{Mathematical changelog}
+
+\subsection*{Changes in mathematical content}
+
+\begin{enumerate}[label=(MC\arabic*)]
+\item \textbf{Zeta-zero predicate.} The final zeta statement now matches the actual declaration in both directions: $\zeta(s)=0$ implies $\Re s=1/2$ whenever $s\ne1$ and $s\ne-2(n+1)$ for every natural $n$. The extra hypothesis $0<\Re s<1$ is not imposed. The critical-strip statement is explicitly a specialization obtained by excluding the pole and the negative even integers by real part. This replaces the narrower prose statement and addresses the step formerly labelled spine-rh in the review data. The declaration\footnote{Formal declaration targeted by this change: \texttt{riemannZeta_eq_zero_re}, {\tt src/Main.lean:6}.} is itself unchanged.
+\item \textbf{Prime-error normalization.} The bound now explicitly divides the normalized numerator by the complete positive product $maT$, and includes the signed residual window term. No cancellation by $m$ alone is substituted for that exact identity.
+\item \textbf{Build scope.} The former statement that the compact Lean 4.35.0 project was not replayed has been replaced by the measured successful replay. Its dependency is closed in the new record, without thereby assigning new grades to the local prose exposition. The former 24 GB RAM explanation is replaced by the actual storage-quota failure and measured resource information.
+\item \textbf{Arithmetic conventions.} The identification of principal functions is explicit in both principal and nonprincipal branches. The final ordinary Dirichlet theorem preserves all moduli, all characters and the principal pole exception. The broad strip conclusion is separated explicitly from the full zeta-zero predicate. These are precision changes to prose; they do not modify the formal statements.
+\item \textbf{Bibliographic metadata.} Cambridge's \emph{Multiplicative Number Theory I} is dated 2006, and Davenport's \emph{Multiplicative Number Theory} is dated 1980, as confirmed by the DOI metadata. Assertions requiring full primary statements are not supplied from those metadata alone; they remain marked UNVERIFIED in the verification report.
+\end{enumerate}
+
+\subsection*{Reading and presentation changes}
+
+The mathematical text is reorganized according to definitions, analytic inputs, arithmetic covolumes, the covolume comparison, one-sided analysis and functional equations. It no longer uses phase numbers, project log structures or folds older documents into the paper. All source concordance, tooling, grade and execution material is isolated in this report. Specific proofs that had incomplete output fields or historical version explanations are not silently accepted as self-contained ordinary proofs merely because the real development compiles.
+
+Historical packages on disk are not overwritten or edited by this delivery. They were archival inputs. Their now-obsolete replay limitation is corrected here and only current phase 8 material is described as a complete full replay.
+
+No declaration name in the source tree was changed, and no formal statement was weakened or strengthened to preserve readability. In places where the usual rank or normalization would be ambiguous, the supplement names the intended record and points to the corresponding formal statement at the exact line.

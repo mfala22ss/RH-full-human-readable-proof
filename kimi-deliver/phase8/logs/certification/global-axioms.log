@@ -1,0 +1,3 @@
+'New.grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.zeros_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.zeta_zeros_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]

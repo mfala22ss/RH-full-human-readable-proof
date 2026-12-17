@@ -1,0 +1,32 @@
+\section{Certification performed}
+
+\subsection{Pinned inputs and build}
+
+The source is the compact project at commit \texttt{72fead102f663d5c7a407964a13dc0cf9d977207}. The exact instruction is \texttt{lake build}. The configured toolchain is Lean 4.35.0 with the requested compiler commit \texttt{eb6cafb7290e8bd5f2937522d8d804f58f02bafc}. Its Lake version is 5.0.0-src+eb6cafb. The source MathLib revision is \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+
+The complete build succeeded with exit status 0: \emph{Build completed successfully (9843 jobs)}. It included \texttt{Statements}, \texttt{New.Main} and \texttt{Main}. The output declarations import the built development, not unverified source stubs. The deliberate placeholder in \texttt{Challenge.lean} is not one of the configured default targets and is not imported by \texttt{Main}. It is not counted as a missing proof in the build.
+
+All nine dependency checkouts were read at their actual revisions and compared with the manifest before compilation. The committed manifest did not change. The manifest SHA-256 is \texttt{1390a02c1729c30db51ee0b19ea7199a129ed899ac571a48956da719573590ae}. Mathlib was obtained with \texttt{lake exe cache get}, which downloaded and decompressed 9,031 cached files. No claim is made that all of Mathlib was separately rebuilt from source.
+
+\subsection{Global axiom reports}
+
+The following declarations were checked by importing the compiled target. Every report contains precisely \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorryAx} or any extra axiom.
+
+\begin{enumerate}
+ \item \texttt{riemannHypothesis}
+ \item \texttt{riemannZeta_eq_zero_re}
+ \item \texttt{LFunction_ne_zero_of_half_lt_re}
+ \item \texttt{LFunction_eq_zero_re}
+ \item \texttt{LFunction_eq_zero_re_of_isPrimitive}
+ \item \texttt{New.grh}
+ \item \texttt{New.zeros_on_line}
+ \item \texttt{New.zeta_zeros_on_line}
+\end{enumerate}
+
+This is machine verification of the exact formal proof covered by the replay. It is not a claim that this report is independent mathematical referee approval, or that this prose reproduces all the formal mathematics independently.
+
+\subsection{Execution record and resource correction}
+
+The full successful run took 58 minutes 13.48 seconds. The GNU time entry records user CPU time 12,114.60 seconds, system CPU time 797.86 seconds, and maximum resident set size 9,197,728 KiB. That is approximately 8.8 GiB, or 9.2 GB in decimal storage units. It is not a total obtained by summing distinct memory across separate jobs, and it is not evidence of a 24 GB memory requirement.
+
+Earlier compilation attempts failed while writing compiled modules with \texttt{EDQUOT}. The measured storage limit was 16 GiB, not a RAM shortage. The downloaded \texttt{.ltar} cache archives, which had already been decompressed, were removed to recover about 934 MB. This did not affect sources, proofs, toolchain or built libraries. After the storage limit was increased to 32 GiB, compilation resumed from existing artifacts and completed. No general claim is retained that the compact project was not replayed or not run.

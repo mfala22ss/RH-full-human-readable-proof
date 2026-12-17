@@ -1,0 +1,409 @@
+Workspace: /workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact
+Source HEAD: 72fead102f663d5c7a407964a13dc0cf9d977207
+Lake binary: Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+Command: lake build (source configuration unchanged)
+⚠ [9047/9843] Replayed Lib.General.LinearAlgebra.Base
+warning: src/Lib/General/LinearAlgebra/Base.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9051/9843] Replayed Lib.GaloisRep.Pseudocharacter.FibreSum
+warning: src/Lib/GaloisRep/Pseudocharacter/FibreSum.lean:135:65: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lib/GaloisRep/Pseudocharacter/FibreSum.lean:161:91: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: src/Lib/GaloisRep/Pseudocharacter/FibreSum.lean:167:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+warning: src/Lib/GaloisRep/Pseudocharacter/FibreSum.lean:153:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9054/9843] Replayed Lib.Adelic.Hecke.ClassMean
+warning: src/Lib/Adelic/Hecke/ClassMean.lean:69:58: This simp argument is unused:
+  Set.subset_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [card_preimage, filter_eq_self.2, ← mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9060/9843] Replayed Lib.Adelic.Hecke.HeckeBasic
+warning: src/Lib/Adelic/Hecke/HeckeBasic.lean:66:73: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+⚠ [9061/9843] Replayed Lib.General.LinearAlgebra.ColumnLattices
+warning: src/Lib/General/LinearAlgebra/ColumnLattices.lean:156:17: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lib/General/LinearAlgebra/ColumnLattices.lean:156:42: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9064/9843] Replayed Lib.Adelic.Adeles.AdeleTopology
+warning: src/Lib/Adelic/Adeles/AdeleTopology.lean:13:18: `multiplicity_eq_one_of_not_finiteMultiplicity` does not have the `[simp]` attribute
+warning: src/Lib/Adelic/Adeles/AdeleTopology.lean:31:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+warning: src/Lib/Adelic/Adeles/AdeleTopology.lean:121:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+⚠ [9066/9843] Replayed Lib.General.LinearAlgebra.ValuedMatrix
+warning: src/Lib/General/LinearAlgebra/ValuedMatrix.lean:73:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+ℹ [9069/9843] Replayed Lib.General.NumberTheory.Embeddings
+info: src/Lib/General/NumberTheory/Embeddings.lean:12:8: Try these:
+  [apply] [grind .] for pattern: [@star (RingHom #3 `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+  [apply] [grind
+    =>] for pattern: [IsTotallyComplex #3 #2, @star (RingHom _ `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+⚠ [9075/9843] Replayed Lib.Adelic.QuotientMeasure.Packing
+warning: src/Lib/Adelic/QuotientMeasure/Packing.lean:110:58: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ℹ [9076/9843] Replayed Lib.Adelic.QuotientMeasure.Unimodular
+info: src/Lib/Adelic/QuotientMeasure/Unimodular.lean:145:65: Try this:
+  [apply] field_simp
+⚠ [9083/9843] Replayed Lib.ClassField.HeckeL.EulerProduct
+warning: src/Lib/ClassField/HeckeL/EulerProduct.lean:281:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+⚠ [9088/9843] Replayed Lib.General.Algebra.AdicRingHomExt
+warning: src/Lib/General/Algebra/AdicRingHomExt.lean:137:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+⚠ [9091/9843] Replayed Lib.General.LinearAlgebra.HaarUnique
+warning: src/Lib/General/LinearAlgebra/HaarUnique.lean:82:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+⚠ [9092/9843] Replayed Lib.General.LinearAlgebra.HuaIntegral
+warning: src/Lib/General/LinearAlgebra/HuaIntegral.lean:26:34: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9098/9843] Replayed Lib.Weil.Construction.Model
+warning: src/Lib/Weil/Construction/Model.lean:91:73: `LinearIsometry.lipschitz` has been deprecated: Use `LinearIsometry.lipschitzWith` instead
+⚠ [9101/9843] Replayed Lib.General.Combinatorics.Average
+warning: src/Lib/General/Combinatorics/Average.lean:63:38: `SetLike.le_def` has been deprecated: Use `IsConcreteLE.le_iff` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.le_def` to `IsConcreteLE.le_iff x`).
+⚠ [9106/9843] Replayed Lib.PadicHodge.PeriodRings.CpIntegers
+warning: src/Lib/PadicHodge/PeriodRings/CpIntegers.lean:102:41: `Isometry.lipschitz` has been deprecated: Use `Isometry.lipschitzWith` instead
+ℹ [9108/9843] Replayed Lib.Shimura.Uniformisation.LieExponential
+info: src/Lib/Shimura/Uniformisation/LieExponential.lean:247:78: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [9116/9843] Replayed Lib.General.Geometry.PointFunctions
+warning: src/Lib/General/Geometry/PointFunctions.lean:104:82: This simp argument is unused:
+  lift_fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [*]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [9117/9843] Replayed Lib.General.Geometry.ProjectiveSpace
+info: src/Lib/General/Geometry/ProjectiveSpace.lean:185:29: Try these:
+  [apply] [grind
+    .] for pattern: [@LandsIn #6 #4 (@CategoryStruct.comp `[Scheme] `[Scheme.instCategory.toCategoryStruct] #4 #5 #6 #0 #3) #2]
+  [apply] [grind
+    =>] for pattern: [@LandsIn #6 #5 #3 #2, @LandsIn #6 #4 (@CategoryStruct.comp `[Scheme] `[Scheme.instCategory.toCategoryStruct] #4 #5 #6 #0 #3) #2]
+  [apply] [grind!
+    =>] for pattern: [@LandsIn #6 #5 #3 #2, @CategoryStruct.comp `[Scheme] `[Scheme.instCategory.toCategoryStruct] #4 #5 #6 #0 #3]
+⚠ [9121/9843] Replayed Lib.Cohomology.Etale.TestRings
+warning: src/Lib/Cohomology/Etale/TestRings.lean:47:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+ℹ [9128/9843] Replayed Lib.General.NumberTheory.ClassNumberBound
+info: src/Lib/General/NumberTheory/ClassNumberBound.lean:23:83: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [9133/9843] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9134/9843] Built Lib.Adelic.Adeles.AdelicAbs (4.3s)
+✔ [9137/9843] Built Lib.Cohomology.Etale.FilteredColimits (5.8s)
+⚠ [9138/9843] Built Lib.General.Groups.ArtinDefs (6.0s)
+warning: src/Lib/General/Groups/ArtinDefs.lean:42:39: `nhds_basis_clopen` has been deprecated: Use `nhds_basis_isClopen` instead
+
+Note: The updated constant has a different type:
+  ∀ {X : Type u_1} [inst : TopologicalSpace X] [ZeroDimensionalSpace X] (x : X),
+    (nhds x).HasBasis (fun s ↦ IsClopen s ∧ x ∈ s) _root_.id
+instead of
+  ∀ {X : Type u_1} [inst : TopologicalSpace X] [ZeroDimensionalSpace X] (x : X),
+    (nhds x).HasBasis (fun s ↦ x ∈ s ∧ IsClopen s) _root_.id
+✔ [9139/9843] Built Lib.General.Algebra.DisjointUnions (4.3s)
+✔ [9140/9843] Built Lib.General.Geometry.ConstantFunctions (12s)
+✔ [9141/9843] Built Lib.General.Analysis.FundamentalDomain (8.0s)
+✔ [9142/9843] Built Lib.Adelic.QuotientMeasure.IwasawaIntegration (9.5s)
+✔ [9143/9843] Built Lib.Shimura.Uniformisation.ModuliPoint (3.4s)
+✔ [9144/9843] Built Lib.Weil.Construction.OrthogonalSum (7.7s)
+✔ [9145/9843] Built Lib.ClassField.Places.Places (8.4s)
+✔ [9146/9843] Built Lib.PadicHodge.PeriodRings.Ainf (11s)
+✔ [9147/9843] Built Lib.GaloisRep.Hilbert90.UnitaryHilbert90 (13s)
+⚠ [9148/9843] Built Lib.Adelic.Adeles.IdeleHilbert90 (16s)
+warning: src/Lib/Adelic/Adeles/IdeleHilbert90.lean:177:60: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9149/9843] Built Lib.Analytic.PolyaVinogradov.PolyaVinogradov (9.1s)
+✔ [9150/9843] Built Lib.ClassField.GaloisCohomology.CupProduct (6.3s)
+✔ [9151/9843] Built New.Exchange.TriangleNorms (9.3s)
+✔ [9152/9843] Built Lib.Adelic.Unitary.SpaceGram (3.4s)
+⚠ [9153/9843] Built Lib.Adelic.Cartan.ProjectiveModules (19s)
+warning: src/Lib/Adelic/Cartan/ProjectiveModules.lean:67:27: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+warning: src/Lib/Adelic/Cartan/ProjectiveModules.lean:105:58: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9154/9843] Built Lib.DiscreteSeries.Haar.LogDerivative (4.7s)
+✔ [9155/9843] Built Lib.LocalGL.Green.MackeyFormula (26s)
+✔ [9156/9843] Built Lib.General.Measure.HaarModulus (9.4s)
+✔ [9157/9843] Built Lib.General.Algebra.ZerosCostDegree (15s)
+⚠ [9158/9843] Built Lib.Adelic.Witt.FrameAction (15s)
+warning: src/Lib/Adelic/Witt/FrameAction.lean:131:95: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9159/9843] Built Lib.Cyclotomic.Voronoi.StickelbergerInteger (51s)
+✔ [9160/9843] Built Lib.Cohomology.Etale.BijectiveComparisons (11s)
+✔ [9161/9843] Built New.Endgame.PrimeError (15s)
+✔ [9162/9843] Built Lib.Adelic.Adeles.RationalPoints (10s)
+⚠ [9163/9843] Built Lib.Adelic.Unitary.CongruenceLevel (26s)
+warning: src/Lib/Adelic/Unitary/CongruenceLevel.lean:51:55: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9164/9843] Built Lib.PadicComparison.Crystalline.CrystallineTests (4.1s)
+✔ [9165/9843] Built Lib.ClassField.Places.LocalFrobenius (10s)
+✔ [9166/9843] Built Lib.Adelic.QuotientMeasure.CocompactIntegrable (15s)
+✔ [9167/9843] Built Lib.PadicHodge.PeriodRings.ThetaKernel (11s)
+✔ [9168/9843] Built Lib.Analytic.DirichletTheta.MellinTheta (9.6s)
+✔ [9169/9843] Built Lib.Shimura.ComplexTheta.ThetaDimension (28s)
+✔ [9170/9843] Built Lib.General.LinearAlgebra.ElementOfMatrix (3.8s)
+⚠ [9171/9843] Built Lib.Weil.Construction.GaussSumSign (6.1s)
+warning: src/Lib/Weil/Construction/GaussSumSign.lean:18:40: `IsIntegral.exists_int_iff_exists_rat` has been deprecated: Use `IsIntegral.mem_range_ratCast_iff` instead
+✔ [9172/9843] Built Lib.GaloisRep.BaseChange.OrbitClassSum (21s)
+ℹ [9173/9843] Built Lib.ClassField.GreenbergWiles.ExtendCharacter (15s)
+info: src/Lib/ClassField/GreenbergWiles/ExtendCharacter.lean:33:75: Try this:
+  [apply] ring_nf!
+  
+  The `ring!` tactic failed to close the goal. Use `ring_nf!` to obtain a normal form.
+    
+  Note that `ring!` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [9174/9843] Built Lib.General.Algebra.GeneralisedIndex (3.5s)
+✔ [9175/9843] Built Lib.DiscreteSeries.Haar.CompactDualMeasure (14s)
+ℹ [9176/9843] Built Lib.Weil.Fock.FockAction (7.8s)
+info: src/Lib/Weil/Fock/FockAction.lean:49:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [9177/9843] Built Lib.LocalGL.Green.InductionMean (12s)
+✔ [9178/9843] Built Lib.General.Topology.LocalDefs (3.0s)
+⚠ [9179/9843] Built New.Core.ModuleIndex (6.0s)
+warning: src/New/Core/ModuleIndex.lean:40:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9180/9843] Built Lib.GLn.SchurModule.Nabla (11s)
+ℹ [9181/9843] Built New.TwistedHecke.TwistingData (14s)
+info: src/New/TwistedHecke/TwistingData.lean:100:17: Try these:
+  [apply] [grind! .] for pattern: [@HPow.hPow #7 `[ℕ] _ _ #3 #2]
+  [apply] [grind! =>] for pattern: [@LE.le #7 _, @LE.le _ _ (@OfNat.ofNat _ `[1] _) #3, @HPow.hPow _ `[ℕ] _ _ #3 #2]
+✔ [9182/9843] Built Lib.DiscreteSeries.Bruhat.EichlerMaps (8.6s)
+✔ [9183/9843] Built Lib.General.Algebra.FittingDuality (18s)
+✔ [9184/9843] Built Lib.DiscreteSeries.Bruhat.FloorGroups (18s)
+⚠ [9185/9843] Built Lib.Cohomology.Etale.Partitions (10s)
+warning: src/Lib/Cohomology/Etale/Partitions.lean:52:2: syntax 'Lean.Parser.Tactic.rwaAtLegacyLocation' has been deprecated: use `rw [...] at ... <;> assumption` instead
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+⚠ [9186/9843] Built Lib.Cohomology.Etale.AcyclicTests (22s)
+warning: src/Lib/Cohomology/Etale/AcyclicTests.lean:53:10: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+warning: src/Lib/Cohomology/Etale/AcyclicTests.lean:52:70: macro 'Lean.Parser.Term.fun' (expanded from 'Lean.Parser.Term.anonymousCtor') produces deprecated syntax 'Mathlib.Tactic.Peel.peel': use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+⚠ [9187/9843] Built Lib.ClassField.Places.AdeleNorm (9.4s)
+warning: src/Lib/ClassField/Places/AdeleNorm.lean:106:4: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9188/9843] Built Lib.Adelic.Adeles.AdditiveCharBasic (5.8s)
+⚠ [9189/9843] Built New.Data.Different (16s)
+info: src/New/Data/Different.lean:158:64: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: src/New/Data/Different.lean:342:18: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9190/9843] Built Lib.General.Groups.CyclicSubrep (4.0s)
+⚠ [9191/9843] Built Lib.Cohomology.Hodge.CupProduct (25s)
+warning: src/Lib/Cohomology/Hodge/CupProduct.lean:130:42: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: src/Lib/Cohomology/Hodge/CupProduct.lean:184:71: Try this:
+  [apply] rfl
+✔ [9192/9843] Built Lib.ClassField.Places.LocalExtension (6.2s)
+⚠ [9193/9843] Built Lib.General.NumberTheory.UpsilonValues (8.9s)
+warning: src/Lib/General/NumberTheory/UpsilonValues.lean:60:18: `multiplicity_eq_one_of_not_finiteMultiplicity` does not have the `[simp]` attribute
+✔ [9194/9843] Built Lib.PadicComparison.Descent.ReductionModP (14s)
+⚠ [9195/9843] Built Lib.CM.Sigma.SigmaFunction (13s)
+warning: src/Lib/CM/Sigma/SigmaFunction.lean:130:32: This simp argument is unused:
+  image_pair
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Submodule.map_span, SetLike.ext_iff, Submodule.mem_span_pair, ← forall_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9196/9843] Built Lib.General.Algebra.InertResidue (6.3s)
+✔ [9197/9843] Built Lib.PadicHodge.PeriodRings.AmaxStructure (20s)
+✔ [9198/9843] Built Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs (8.1s)
+✔ [9199/9843] Built Lib.Analytic.Primes.AuxiliaryPrimes (22s)
+⚠ [9200/9843] Built Lib.DiscreteSeries.Haar.HaarColumnChart (10s)
+warning: src/Lib/DiscreteSeries/Haar/HaarColumnChart.lean:54:50: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lib/DiscreteSeries/Haar/HaarColumnChart.lean:55:36: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lib/DiscreteSeries/Haar/HaarColumnChart.lean:55:58: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9201/9843] Built Lib.General.NumberTheory.LocalProduct (7.8s)
+ℹ [9202/9843] Built Lib.Weil.Fock.FockTensor (14s)
+info: src/Lib/Weil/Fock/FockTensor.lean:61:48: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [9203/9843] Built Lib.GLn.SchurModule.Bordering (10s)
+✔ [9204/9843] Built Lib.LocalGL.Green.CuspidalFunction (17s)
+⚠ [9205/9843] Built New.TwistedHecke.DeepFormCost (18s)
+warning: src/New/TwistedHecke/DeepFormCost.lean:70:22: This simp argument is unused:
+  coeff_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [polyOfCoeffs, ι, prod_fintype, prod_ite, ← map_pow, ← map_prod, coeff_prod_X_pow] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9206/9843] Built Lib.General.Measure.Place (16s)
+✔ [9207/9843] Built Lib.Cohomology.Etale.ClosedClasses (2.0s)
+✔ [9208/9843] Built Lib.General.NumberTheory.StableLattice (15s)
+✔ [9209/9843] Built Lib.Adelic.Poincare.BesselSubgroup (5.8s)
+✔ [9210/9843] Built Lib.Cohomology.Etale.Relations (4.2s)
+✖ [9211/9843] Building Lib.ClassField.HeckeCharacter.CharacterLevels (166ms)
+error: unknown system error -122 (error code: 122)
+✖ [9212/9843] Building Lib.Shimura.IntegralModel.GroupBaseChange (141ms)
+error: unknown system error -122 (error code: 122)
+✖ [9213/9843] Building Lib.Adelic.Adeles.AdeleSelfDual (121ms)
+error: unknown system error -122 (error code: 122)
+✖ [9214/9843] Building Lib.LocalGL.Iwahori.IwahoriConjugation (149ms)
+error: unknown system error -122 (error code: 122)
+✖ [9215/9843] Building Lib.ClassField.Places.UnramifiedCharacters (238ms)
+error: unknown system error -122 (error code: 122)
+✖ [9216/9843] Building Lib.General.Algebra.TensorCohomology (138ms)
+error: unknown system error -122 (error code: 122)
+✖ [9217/9843] Building Lib.Cohomology.ProperBaseChange.KummerLine (188ms)
+error: unknown system error -122 (error code: 122)
+✖ [9218/9843] Building Lib.CM.Sigma.CurveTheta (132ms)
+error: unknown system error -122 (error code: 122)
+✖ [9219/9843] Building Lib.Shimura.GoodReduction.ThetaOrthogonality (173ms)
+error: unknown system error -122 (error code: 122)
+✖ [9220/9843] Building Lib.Adelic.Adeles.AdelicModulus (168ms)
+error: unknown system error -122 (error code: 122)
+✖ [9221/9843] Building Lib.PadicHodge.PeriodRings.BdRPlus (125ms)
+error: unknown system error -122 (error code: 122)
+✖ [9222/9843] Building Lib.DiscreteSeries.Theta.OscillatorDefs (150ms)
+error: unknown system error -122 (error code: 122)
+✖ [9223/9843] Building Lib.DiscreteSeries.FlenstedJensen.RightDerivatives (221ms)
+error: unknown system error -122 (error code: 122)
+✖ [9224/9843] Building New.RealPlace.Size (20s)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/build/lib/lean /workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean --tstack=400000 /workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/src/New/RealPlace/Size.lean -o /workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/build/lib/lean/New/RealPlace/Size.olean -i /workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/build/lib/lean/New/RealPlace/Size.ilean -c /workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/build/ir/New/RealPlace/Size.c --setup /workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/build/ir/New/RealPlace/Size.setup.json --json
+info: stderr:
+failed to write '/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/build/lib/lean/New/RealPlace/Size.olean': failed to create file
+error: Lean exited with code 1
+✖ [9225/9843] Building Lib.DiscreteSeries.Rigidity.CasimirBound (305ms)
+error: unknown system error -122 (error code: 122)
+✖ [9226/9843] Building Lib.Analytic.QuadraticTwist.ZeroFreeTwist (290ms)
+error: unknown system error -122 (error code: 122)
+✖ [9228/9843] Building Lib.DiscreteSeries.Haar.SphereFibreIntegral (156ms)
+error: unknown system error -122 (error code: 122)
+✖ [9230/9843] Building Lib.Weil.Fock.MixedFockModel (218ms)
+error: unknown system error -122 (error code: 122)
+✖ [9238/9843] Building Lib.LocalGL.Green.FrobeniusOrbits (118ms)
+error: unknown system error -122 (error code: 122)
+✖ [9239/9843] Building Lib.GLn.SchurModule.Interlacing (271ms)
+error: unknown system error -122 (error code: 122)
+✖ [9249/9843] Building New.TwistedHecke.ClassMeans (121ms)
+error: unknown system error -122 (error code: 122)
+✖ [9373/9843] Building Lib.DiscreteSeries.Bruhat.BigCell (177ms)
+error: unknown system error -122 (error code: 122)
+✖ [9474/9843] Building Lib.General.Geometry.OpenSubfunctors (152ms)
+error: unknown system error -122 (error code: 122)
+✖ [9696/9843] Building Lib.Cohomology.Etale.RelativeChains (146ms)
+error: unknown system error -122 (error code: 122)
+✔ [9702/9843] Built Lib.GaloisRep.BaseChange.BaseChangePlaces (7.4s)
+✖ [9746/9843] Building Lib.Cohomology.Etale.ContinuityAtlas (8.0s)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/build/lib/lean /workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean --tstack=400000 /workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/src/Lib/Cohomology/Etale/ContinuityAtlas.lean -o /workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/build/lib/lean/Lib/Cohomology/Etale/ContinuityAtlas.olean -i /workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/build/lib/lean/Lib/Cohomology/Etale/ContinuityAtlas.ilean -c /workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/build/ir/Lib/Cohomology/Etale/ContinuityAtlas.c --setup /workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/build/ir/Lib/Cohomology/Etale/ContinuityAtlas.setup.json --json
+info: stderr:
+failed to write '/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/rh-certification/source/grh-compact/.lake/build/lib/lean/Lib/Cohomology/Etale/ContinuityAtlas.olean': failed to create file
+error: Lean exited with code 1
+Some required targets logged failures:
+- Lib.ClassField.HeckeCharacter.CharacterLevels
+- Lib.Shimura.IntegralModel.GroupBaseChange
+- Lib.Adelic.Adeles.AdeleSelfDual
+- Lib.LocalGL.Iwahori.IwahoriConjugation
+- Lib.ClassField.Places.UnramifiedCharacters
+- Lib.General.Algebra.TensorCohomology
+- Lib.Cohomology.ProperBaseChange.KummerLine
+- Lib.CM.Sigma.CurveTheta
+- Lib.Shimura.GoodReduction.ThetaOrthogonality
+- Lib.Adelic.Adeles.AdelicModulus
+- Lib.PadicHodge.PeriodRings.BdRPlus
+- Lib.DiscreteSeries.Theta.OscillatorDefs
+- Lib.DiscreteSeries.FlenstedJensen.RightDerivatives
+- New.RealPlace.Size
+- Lib.DiscreteSeries.Rigidity.CasimirBound
+- Lib.Analytic.QuadraticTwist.ZeroFreeTwist
+- Lib.DiscreteSeries.Haar.SphereFibreIntegral
+- Lib.Weil.Fock.MixedFockModel
+- Lib.LocalGL.Green.FrobeniusOrbits
+- Lib.GLn.SchurModule.Interlacing
+- New.TwistedHecke.ClassMeans
+- Lib.DiscreteSeries.Bruhat.BigCell
+- Lib.General.Geometry.OpenSubfunctors
+- Lib.Cohomology.Etale.RelativeChains
+- Lib.Cohomology.Etale.ContinuityAtlas
+error: build failed
+Command exited with non-zero status 1
+	Command being timed: "/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lake build"
+	User time (seconds): 867.69
+	System time (seconds): 65.73
+	Percent of CPU this job got: 384%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:02.84
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7672576
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 168
+	Minor (reclaiming a frame) page faults: 15077095
+	Voluntary context switches: 482436
+	Involuntary context switches: 634012
+	Swaps: 0
+	File system inputs: 786384
+	File system outputs: 1990000
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

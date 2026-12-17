@@ -1,0 +1,29 @@
+deliver/phase8/provenance.tex:31:14:1:Command terminated with space.
+deliver/phase8/provenance.tex:43:42:1:Command terminated with space.
+deliver/phase8/provenance.tex:48:47:1:Command terminated with space.
+deliver/phase8/provenance.tex:50:60:1:Command terminated with space.
+deliver/phase8/provenance.tex:66:13:1:Command terminated with space.
+deliver/phase8/provenance.tex:107:268:13:Intersentence spacing (`\@') should perhaps be used.
+deliver/phase8/provenance.tex:115:22:1:Command terminated with space.
+deliver/phase8/provenance.tex:118:17:1:Command terminated with space.
+deliver/phase8/provenance.tex:185:84:13:Intersentence spacing (`\@') should perhaps be used.
+deliver/phase8/provenance.tex:209:25:36:You should put a space in front of parenthesis.
+deliver/phase8/provenance.tex:254:246:13:Intersentence spacing (`\@') should perhaps be used.
+deliver/phase8/provenance.tex:255:114:8:Wrong length of dash may have been used.
+deliver/phase8/provenance.tex:255:116:8:Wrong length of dash may have been used.
+deliver/phase8/provenance.tex:255:121:8:Wrong length of dash may have been used.
+deliver/phase8/provenance.tex:255:126:8:Wrong length of dash may have been used.
+deliver/phase8/provenance.tex:256:18:8:Wrong length of dash may have been used.
+deliver/phase8/provenance.tex:256:107:13:Intersentence spacing (`\@') should perhaps be used.
+deliver/phase8/provenance.tex:258:11:8:Wrong length of dash may have been used.
+deliver/phase8/provenance.tex:258:16:8:Wrong length of dash may have been used.
+deliver/phase8/provenance.tex:258:255:8:Wrong length of dash may have been used.
+deliver/phase8/provenance.tex:258:259:8:Wrong length of dash may have been used.
+deliver/phase8/provenance.tex:258:264:8:Wrong length of dash may have been used.
+deliver/phase8/provenance.tex:262:64:13:Intersentence spacing (`\@') should perhaps be used.
+/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/phase8/chktex-build/chktex: WARNING -- Could not find global resource file.
+ChkTeX v1.7.10 - Copyright 1995-96 Jens T. Berger Thielemann.
+Compiled with POSIX extended regex support.
+No errors printed; 23 warnings printed; No user suppressed warnings; No line suppressed warnings.
+See the manual for how to suppress some or all of these warnings/errors.
+The manual is available at https://www.nongnu.org/chktex/ChkTeX.pdf

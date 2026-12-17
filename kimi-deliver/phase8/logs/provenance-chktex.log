@@ -1,0 +1,5 @@
+# Scoped ChkTeX run. Unfiltered results and narrowly justified suppressions are retained separately.
+/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/phase8/chktex-build/chktex: WARNING -- Could not find global resource file.
+ChkTeX v1.7.10 - Copyright 1995-96 Jens T. Berger Thielemann.
+Compiled with POSIX extended regex support.
+No errors printed; No warnings printed; 24 user suppressed warnings; No line suppressed warnings.

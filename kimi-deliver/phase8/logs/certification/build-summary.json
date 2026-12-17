@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "zip": "deliver/rh-certification.zip",
+  "members": 29,
+  "sha256": "8b2fdba9efc4782f394d7baf20539a1d54894bb62a2811223ab06999b7e4a1c6",
+  "build_successful": true,
+  "expected_declarations_checked": 8,
+  "unexpected_axioms": false,
+  "wall_clock": "58:13.48",
+  "maximum_resident_set_size_kib": 9197728
+}

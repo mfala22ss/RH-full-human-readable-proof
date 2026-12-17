@@ -1,0 +1,141 @@
+% Shared mathematical settings. Process terminology is confined to provenance.tex.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=24mm,includefoot]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage{unicode-math}
+\usepackage{fancyhdr}
+\usepackage{fvextra}
+\usepackage{seqsplit}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}[SmallCapsFont={lmromancaps10-regular.otf}]
+\setmathfont{Latin Modern Math}
+\setmonofont{lmmono10-regular.otf}[BoldFont={lmmonolt10-bold.otf},ItalicFont={lmmonoslant10-regular.otf}]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{theorem*}{Theorem}
+\numberwithin{equation}{section}
+\setlist{nosep,leftmargin=2.0em}
+\setlength{\emergencystretch}{7em}
+\setlength{\parskip}{.45em}
+\setlength{\parindent}{1.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[RE]{\small MESHAAL ALENEZI WITH AI ASSISTANCE}
+\fancyhead[LO]{\small\runtitle}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}{\textit{The hypotheses and statement are those of the corresponding formal lemma cited in the declaration concordance in the verification report.}}
+\newcommand{\formalparagraph}{\noindent\textit{The formal argument gives precisely this conclusion. We use it as an explicitly identified mathematical input.}}
+\newcommand{\calchead}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\smallskip}
+
+\DeclareMathOperator{\ISPolar}{IsPolar}
+\DeclareMathOperator{\ExpBudget}{\mathcal B}
+\DeclareMathOperator{\MainRemainder}{\operatorname{rem}}
+
+
+\DeclareMathOperator{\rowdimension}{r_{D}}
+\DeclareMathOperator{\IntegralBudget}{\mathcal I}
+\DeclareMathOperator{\ErrorTerm}{R}
+\DeclareMathOperator{\entirePrincipalL}{\widetilde{\mathcal L}}
+\DeclareMathOperator{\Riemann}{\Re}
+\DeclareMathOperator{\imaginary}{\Im}
+
+\DeclareMathOperator{\lclass}{\lambda}
+
+\setlength{\headheight}{12pt}
+\renewcommand{\qedsymbol}{\ensuremath{\mdlgwhtsquare}}
+
+\providecommand{\runtitle}{NOTE FOR REFEREES}
+
+\title[NOTE FOR REFEREES]{Note for referees}
+
+\author{Meshaal Alenezi with AI assistance}
+\date{17 December 2026}
+
+\pdfvariable trailerid {[<70d53454fbaa9e4838f03a8fec3a6932> <70d53454fbaa9e4838f03a8fec3a6932>]}
+
+\begin{document}
+
+\begin{abstract}
+We advise the reader on the role of referee checking for the Riemann hypothesis and Dirichlet GRH. The first page gives the logical route from covolume and height estimates to the one-sided prime bound and critical-line conclusions. The note then lists mathematical inputs and interfaces for theorem-level judgement.
+\end{abstract}
+\maketitle
+\section*{Main statements}
+
+\begin{theorem*}
+If $\zeta(s)=0$, with $s\ne1$ and $s\ne-2(n+1)$ for every natural $n$, then $\Re s=1/2$. The pole at $1$ and the negative even zeros are excluded, and no additional strip hypothesis is required. In particular, every zeta zero with $0<\Re s<1$ has real part $1/2$.
+\end{theorem*}
+
+\begin{theorem*}
+For every positive modulus $N$ and every Dirichlet character $\chi$ of that modulus,
+\[
+ L(\rho,\chi)\ne0\qquad(\Re\rho>1/2),
+\]
+except for the principal pole $\chi=1$ at $\rho=1$. For every such character with $L(\rho,\chi)=0$ and $0<\Re\rho<1$, we also have $\Re\rho=1/2$. The strip assertion specializes immediately to primitive characters, while the half-plane assertion requires no primitivity hypothesis.
+\end{theorem*}
+
+The proof is Levent Alpöge's, with Claude. The theorem and its formal argument are stated by the source at a fixed hash. This note directs referee attention to the mathematical interfaces between the several parts, rather than to the typing conventions of a particular exposition.
+
+\section*{Logical route}
+
+For admissible data, the prime error is controlled through a covolume comparison, not by computing zeros. Short integral forms and enough almost spanning translates give an independent target family with controlled index and covolume. Reciprocal determinant heights bound the same integral forms from below. If $r_D$ is the target dimension, $\mathfrak H$ the main height, $L=(\log b)\mathcal B$ and $H$ the adjusted height, the lower comparison is
+\[
+ r_D(\mathfrak H-3L)\le V+2\delta.
+\]
+For a chosen family with $n$ independent elements and $V=dH$, crude codimension control gives $(d-n)(-H)\le4dx^{99}$. Dividing by $d>0$ shows
+\[
+ m\,\mathrm{rem}\le(\log b)^2\mathcal B.
+\]
+Because $m$ is chosen comparable to $\sqrt x$, this yields a first inert-prime saving.
+
+The second scale is obtained by the polar window results, which search an interval $[t,t^2]$ for an exceptionally small error combination. Exact division by the whole positive $maT$ separates that combination from the scaled leading term. It yields the eventual inert-prime estimate
+\[
+ R_{N_0}(x)\le x^{8\varepsilon+1/2-1}
+\]
+with the full source range in $\varepsilon$, not a falsely universal bound at every $x$ or an absolute-value estimate.
+
+The one-sided estimate begins with the signed problem, but the Landau positivity criterion forces the residues of the polar distribution to vanish. A nonvanishing quadratic twist removes the opposite-sign channel. Level changes and a self-inverse arithmetic residue provide the needed arithmetic parameters. That establishes the half-plane nonvanishing of every Dirichlet $L$-function. The ordinary and principal regularized functions are not conflated; the principal pole is separated.
+
+Finally, the ordinary functional equation for Dirichlet characters and the zeta functional equation transport a putative zero $\rho$ to $1-\rho$, with reflection of the character in the Dirichlet case. Unless $\Re\rho=1/2$, one member of this pair has real part greater than $1/2$, contradicting the preceding conclusion. Negative even zeta zeros are excluded by their negative real parts in the usual strip specialization, and $s=1$ by the pole.
+
+\section*{Imported mathematical results}
+
+The argument imports precise results in the following areas, not merely generic statements belonging to the same area.
+
+\begin{itemize}[leftmargin=1.8em]
+\item Construction of permissible parameters, ranks and two prime windows.
+\item Prime-error polar formulation, logarithmic derivatives, removable normalization at zero and at the pole $s=1$, and the moment window.
+\item Quadratic-twist selection avoiding a prescribed zero, with the primitive and imprimitive forms distinguished.
+\item Poincaré second moments, positive-kernel filling and the spread of target forms.
+\item The descending chain of theta lifts and covolume factorization through injective maps, with no assumption of nonzero sequential scalar.
+\item Selmer-length normalizers, fit families and ramified height estimates, odd-class integers and the corresponding finite-prime sums.
+\item Reciprocal determinants, the naive product formula in height bookkeeping, and finite-support nonvanishing where actually used.
+\item Ordinary functional equations, proper functional preservation of zeros at finite level, and the exact pole exclusions in the final statement.
+\end{itemize}
+
+Where a subsequent deduction is elementary, it can be checked as a linear, ring, field or finite-cardinality calculation. The underlying existence claims require a more substantial inspection of the source construction, not quotation under generic names.
+
+\section*{Questions for referee judgement}
+
+\begin{enumerate}[leftmargin=1.8em]
+ \item Are the admissible data and all primes, classes, time windows and density factors instantiated with their actual hypotheses and expected signs? In particular, is positivity of $maT$ explicit wherever the remainder identity divides by it?
+ \item Does the covolume comparison keep track of the same family, the full lower bound $r_D(\mathfrak H-3L)$, and both index and crude codimension errors? Can an exchange scalar vanish without affecting nonvanishing of the actual determinant?
+ \item Are the polar transform's measurable, growth and removable-pole hypotheses retained, and do the twist and one-sided Landau criterion really discharge all opposite-sign residue contributions?
+ \item Is the principal $L$-function distinguished from its entire regularization and gamma completion at $s=1$? Are primitive and imprimitive levels treated with the proper finite factors?
+ \item Are the two primary textbook references, Corollary 11.19 and Lemma 15.1, exact in normalization, uniformity and endpoint behavior? Those comparisons remain marked UNVERIFIED in the verification report, and are not to be inferred merely from metadata.
+\end{enumerate}
+
+Formal verification cannot replace expert mathematical judgement of the deep analytic, automorphic, and local imported arguments.
+
+\end{document}

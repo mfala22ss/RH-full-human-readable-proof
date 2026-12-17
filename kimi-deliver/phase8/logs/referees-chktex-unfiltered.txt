@@ -1,0 +1,13 @@
+deliver/phase8/referees.tex:31:14:1:Command terminated with space.
+deliver/phase8/referees.tex:43:42:1:Command terminated with space.
+deliver/phase8/referees.tex:48:47:1:Command terminated with space.
+deliver/phase8/referees.tex:50:60:1:Command terminated with space.
+deliver/phase8/referees.tex:66:13:1:Command terminated with space.
+deliver/phase8/referees.tex:71:98:13:Intersentence spacing (`\@') should perhaps be used.
+deliver/phase8/referees.tex:98:27:3:You should enclose the previous parenthesis with `{}'.
+/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/phase8/chktex-build/chktex: WARNING -- Could not find global resource file.
+ChkTeX v1.7.10 - Copyright 1995-96 Jens T. Berger Thielemann.
+Compiled with POSIX extended regex support.
+No errors printed; 7 warnings printed; No user suppressed warnings; No line suppressed warnings.
+See the manual for how to suppress some or all of these warnings/errors.
+The manual is available at https://www.nongnu.org/chktex/ChkTeX.pdf

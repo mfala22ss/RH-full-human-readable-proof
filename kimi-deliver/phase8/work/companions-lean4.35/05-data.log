@@ -1,0 +1,6 @@
+'Section05.cross_principal_of_same_class' depends on axioms: [propext]
+'Section05.window_modulus_multiple_of_four' depends on axioms: [propext]
+'Section05.tower_power_identity' depends on axioms: [propext]
+'Section05.scalar_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section05.density_model_first_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section05.density_model_order' depends on axioms: [propext, Classical.choice, Quot.sound]

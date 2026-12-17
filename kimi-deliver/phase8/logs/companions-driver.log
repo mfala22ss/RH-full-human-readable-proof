@@ -1,0 +1,17 @@
+01-introduction exit 0 axiom reports 3
+02-architecture exit 0 axiom reports 6
+03-relations exit 0 axiom reports 1
+04-analytic exit 0 axiom reports 5
+05-data exit 0 axiom reports 6
+06-upper-bound exit 0 axiom reports 9
+07-analytic-components exit 0 axiom reports 9
+08-arithmetic exit 0 axiom reports 8
+09-residual exit 0 axiom reports 12
+10-lower-bound exit 0 axiom reports 9
+11-final-bound exit 0 axiom reports 8
+12-final-wrappers exit 0 axiom reports 16
+{
+  "companions": 12,
+  "axiom_reports": 92,
+  "unexpected_axiom_reports": 0
+}

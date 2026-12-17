@@ -1,0 +1,295 @@
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 15 June 2025. Version 4.87.
+Force everything to be remade.
+Latexmk: applying rule 'lualatex'...
+Rule 'lualatex':  Reasons for rerun
+Category 'other':
+  Rerun of 'lualatex' forced or previously required:
+    Reason or flag: 'go_mode'
+
+------------
+Run number 1 of rule 'lualatex'
+------------
+------------
+Running 'lualatex  -interaction=nonstopmode -halt-on-error -file-line-error -recorder -output-directory="/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/phase8/build/derivations"  "derivations.tex"'
+------------
+This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian) 
+ restricted system commands enabled.
+(./derivations.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ (/usr/share/texlive/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+ (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/unicode-math/unicode-math.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-luatex.def))
+(/usr/share/texlive/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fix-cm.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/ts1enc.def))
+(/usr/share/texlive/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex)))
+ (/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fvextra/fvextra.sty
+(/usr/share/texlive/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/upquote/upquote.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/textcomp.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/lineno/lineno.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty))))
+(/usr/share/texlive/texmf-dist/tex/latex/seqsplit/seqsplit.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/luatex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty))
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hluatex.def
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scra
+tch/phase8/build/derivations/derivations.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: luatex
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+
+Package unicode-math Warning: Using \overbracket and \underbracket from
+(unicode-math)                `mathtools' package.
+(unicode-math)                 
+(unicode-math)                 Use \Uoverbracket and \Uunderbracket for
+(unicode-math)                original `unicode-math' definition.
+
+
+Package unicode-math Warning: I'm going to overwrite the following commands
+(unicode-math)                from the `mathtools' package: 
+(unicode-math)                 
+(unicode-math)                     \dblcolon, \coloneqq, \Coloneqq, \eqqcolon.
+(unicode-math)                
+(unicode-math)                 
+(unicode-math)                 Note that since I won't overwrite the other
+(unicode-math)                colon-like commands, using them will lead to
+(unicode-math)                inconsistencies.
+
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scra
+tch/phase8/build/derivations/derivations.out)
+(/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scra
+tch/phase8/build/derivations/derivations.out) [1{/var/lib/texmf/fonts/map/pdfte
+x/updmap/pdftex.map}] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12] [13]
+[14]
+Underfull \hbox (badness 10000) in paragraph at lines 888--890
+\TU/LatinModernRoman(0)/m/n/10.95 (The li-brary state-ment is $\TU/lmmono10-reg
+ular.otf(0)/m/n/10.95 norm_le_interp_of_mem_verticalClosedStrip'$ \TU/LatinMode
+rnRoman(0)/m/n/10.95 in
+[15] [16] [17]
+Underfull \hbox (badness 5460) in paragraph at lines 1026--1028
+\TU/LatinModernRoman(0)/m/n/10.95 This is $\TU/lmmono10-regular.otf(0)/m/n/10.9
+5 exists_isPrimitive_changeLevel_eq$ \TU/LatinModernRoman(0)/m/n/10.95 ($\TU/lm
+mono10-regular.otf(0)/m/n/10.95 ZeroSymmetry.lean:19-[]-[]23$\TU/LatinModernRom
+an(0)/m/n/10.95 ). Choose
+[18] [19] [20] [21] [22] [23] [24]
+Underfull \hbox (badness 1072) in paragraph at lines 1389--1396
+\TU/LatinModernRoman(0)/m/n/10.95 when-ever $\TU/LatinModernMath(1)/m/n/10.95 
+Ψ(𝑦) ≠ 0$\TU/LatinModernRoman(0)/m/n/10.95 . More ex-plic-itly, \TU/lmmon
+o10-regular.otf(0)/m/n/10.95 integral_prod_symm \TU/LatinModernRoman(0)/m/n/10.
+95 and \TU/lmmono10-regular.otf(0)/m/n/10.95 modKernel_sum_right
+
+Underfull \hbox (badness 4713) in paragraph at lines 1389--1396
+\TU/LatinModernRoman(0)/m/n/10.95 ($\TU/lmmono10-regular.otf(0)/m/n/10.95 TwoLi
+neTerms.lean:82-[]-[]89$\TU/LatinModernRoman(0)/m/n/10.95 ) sep-a-rate the two 
+row blocks; \TU/lmmono10-regular.otf(0)/m/n/10.95 fromRows_toRows \TU/LatinMode
+rnRoman(0)/m/n/10.95 proves
+
+Underfull \hbox (badness 6157) in paragraph at lines 1389--1396
+\TU/LatinModernRoman(0)/m/n/10.95 the point-indicator fac-tor-iza-tion; \TU/lmm
+ono10-regular.otf(0)/m/n/10.95 hE \TU/LatinModernRoman(0)/m/n/10.95 in its com-
+muted form han-dles the char-ac-ter
+
+Underfull \hbox (badness 1629) in paragraph at lines 1389--1396
+\TU/LatinModernRoman(0)/m/n/10.95 twist; and lines 127--130 use \TU/lmmono10-re
+gular.otf(0)/m/n/10.95 h_3.coe_formLift\TU/LatinModernRoman(0)/m/n/10.95 , \TU/
+lmmono10-regular.otf(0)/m/n/10.95 h_4.coe_formLift\TU/LatinModernRoman(0)/m/n/1
+0.95 , rapid de-cay, and
+
+Underfull \hbox (badness 10000) in paragraph at lines 1389--1396
+\TU/lmmono10-regular.otf(0)/m/n/10.95 ThetaKernel.integral_lift_eq_integral_des
+cent$ \TU/LatinModernRoman(0)/m/n/10.95 ($\TU/lmmono10-regular.otf(0)/m/n/10.95
+ DualPair/Lift.lean:114-[]-[]120$\TU/LatinModernRoman(0)/m/n/10.95 ) to
+[25]
+Underfull \hbox (badness 3492) in paragraph at lines 1435--1442
+\TU/lmmono10-regular.otf(0)/m/n/10.95 pairTheta_modDatum_decay \TU/LatinModernR
+oman(0)/m/n/10.95 ($\TU/lmmono10-regular.otf(0)/m/n/10.95 ModularDataDecay.lean
+:56-[]-[]67$\TU/LatinModernRoman(0)/m/n/10.95 ), with nonempty mod-u-lus
+[26]
+Underfull \hbox (badness 2005) in paragraph at lines 1471--1472
+[][]\TU/LatinModernRoman(0)/b/n/10.95 Lemma 3.4 \TU/LatinModernRoman(0)/m/n/10.
+95 (Fac-tor-iza-tion of the chain co-vol-ume)\TU/LatinModernRoman(0)/b/n/10.95 
+. []\TU/LatinModernRoman(0)/m/it/10.95 There is a con-stant func-tion $\TU/Lati
+nModernMath(1)/m/n/10.95 𝑐$\TU/LatinModernRoman(0)/m/it/10.95 ,
+[27] [28] [29] [30]
+Underfull \hbox (badness 10000) in paragraph at lines 1783--1785
+\TU/LatinModernRoman(0)/m/n/10.95 The di-men-sion ex-po-nent is the same $\TU/L
+atinModernMath(1)/m/n/10.95 𝑟$ \TU/LatinModernRoman(0)/m/n/10.95 by $\TU/lmm
+ono10-regular.otf(0)/m/n/10.95 finrank_rows_eq_finrank_goodForms$
+[31]
+Underfull \hbox (badness 1953) in paragraph at lines 1848--1849
+[]\TU/LatinModernRoman(0)/m/n/10.95 Sur-jec-tiv-ity of $\TU/LatinModernMath(1)/
+m/n/10.95 𝜓$\TU/lmmono10-regular.otf(0)/m/n/10.95 _0 \TU/LatinModernRoman(0)
+/m/n/10.95 fol-lows from \TU/lmmono10-regular.otf(0)/m/n/10.95 h$\TU/LatinModer
+nMath(1)/m/n/10.95 𝜌$ \TU/LatinModernRoman(0)/m/n/10.95 and $\TU/LatinModern
+Math(1)/m/n/10.95 𝜓$\TU/lmmono10-regular.otf(0)/m/n/10.95 _0(U(g))=$\TU/Lati
+nModernMath(1)/m/n/10.95 𝜌$\TU/lmmono10-regular.otf(0)/m/n/10.95 _$\TU/Latin
+ModernMath(1)/m/n/10.95 𝜋$\TU/lmmono10-regular.otf(0)/m/n/10.95 (g)\TU/Latin
+ModernRoman(0)/m/n/10.95 . The gen-eral lemma
+[32] [33] [34] [35] [36] [37]
+Underfull \hbox (badness 1845) in paragraph at lines 2152--2153
+\TU/LatinModernRoman(0)/m/n/10.95 set $\TU/LatinModernMath(1)/m/n/10.95 𝑁 = 
+𝑏𝑜𝑥𝑒𝑠(𝐷.𝜅)$ \TU/LatinModernRoman(0)/m/n/10.95 and $\TU/Lat
+inModernMath(1)/m/n/10.95 𝑢 = 𝑎/(𝑝𝑚)$ \TU/LatinModernRoman(0)/m/n/1
+0.95 ($\TU/lmmono10-regular.otf(0)/m/n/10.95 JetExponentBound.lean:171-[]-[]174
+$\TU/LatinModernRoman(0)/m/n/10.95 ). Then
+[38]
+Underfull \hbox (badness 2970) in paragraph at lines 2162--2163
+[]\TU/LatinModernRoman(0)/m/n/10.95 Only primes di-vid-ing the nu-mer-a-tor or 
+de-nom-i-na-tor con-tribute. Fac-tor
+[39]
+Underfull \hbox (badness 10000) in paragraph at lines 2220--2221
+[]\TU/LatinModernRoman(0)/m/n/10.95 Ap-ply \TU/lmmono10-regular.otf(0)/m/n/10.9
+5 S.one_sided_poisson \TU/LatinModernRoman(0)/m/n/10.95 to the Bessel-bandlimit
+ed sys-tem
+
+Underfull \hbox (badness 1742) in paragraph at lines 2220--2221
+\TU/LatinModernRoman(0)/m/n/10.95 ($\TU/lmmono10-regular.otf(0)/m/n/10.95 Globa
+lSieve.lean:184-[]-[]190$\TU/LatinModernRoman(0)/m/n/10.95 ). Non-neg-a-tiv-ity
+ comes from \TU/lmmono10-regular.otf(0)/m/n/10.95 h$\TU/LatinModernMath(1)/m/n/
+10.95 Λ$ \TU/LatinModernRoman(0)/m/n/10.95 and the ker-nels, while
+
+Underfull \hbox (badness 6893) in paragraph at lines 2220--2221
+\TU/lmmono10-regular.otf(0)/m/n/10.95 sum_frequencies_le \TU/LatinModernRoman(0
+)/m/n/10.95 and the frame-scale nor-mal-iza-tions pro-vide the frequency-error
+
+Underfull \hbox (badness 2111) in paragraph at lines 2220--2221
+\TU/LatinModernRoman(0)/m/n/10.95 hy-poth-e-sis. At stage $\TU/LatinModernMath(
+1)/m/n/10.95 𝑖$\TU/LatinModernRoman(0)/m/n/10.95 , the pad-tuple co-or-di-na
+tes and \TU/lmmono10-regular.otf(0)/m/n/10.95 frameScaleSq \TU/LatinModernRoman
+(0)/m/n/10.95 de-ter-mine the
+[40] [41]
+Underfull \hbox (badness 10000) in paragraph at lines 2329--2333
+[]\TU/LatinModernRoman(0)/m/n/10.95 from re-spec-tively \TU/lmmono10-regular.ot
+f(0)/m/n/10.95 Sg.card_le_univ \TU/LatinModernRoman(0)/m/n/10.95 plus \TU/lmmon
+o10-regular.otf(0)/m/n/10.95 card_chosenPlaces\TU/LatinModernRoman(0)/m/n/10.95
+ , $\TU/lmmono10-regular.otf(0)/m/n/10.95 IsAdmissible.
+
+Underfull \hbox (badness 10000) in paragraph at lines 2329--2333
+\TU/lmmono10-regular.otf(0)/m/n/10.95 besselEnergy_le$\TU/LatinModernRoman(0)/m
+/n/10.95 , and \TU/lmmono10-regular.otf(0)/m/n/10.95 Filling.le_levelPrime \TU/
+LatinModernRoman(0)/m/n/10.95 ($\TU/lmmono10-regular.otf(0)/m/n/10.95 Setup.lea
+n:32,38,310$\TU/LatinModernRoman(0)/m/n/10.95 ). The
+[42] [43]
+Underfull \hbox (badness 2285) in paragraph at lines 2492--2493
+\TU/LatinModernRoman(0)/m/n/10.95 with ex-po-nent $\TU/LatinModernMath(1)/m/n/1
+0.95 ⌊𝑎𝑙𝑙𝑜𝑤𝑒𝑑𝐿𝑜𝑠𝑠(𝑙) − 𝑔𝑎𝑖
+𝑛(𝑙)⌋$ \TU/LatinModernRoman(0)/m/n/10.95 on non-split primes and $\TU/L
+atinModernMath(1)/m/n/10.95 ⌊𝑎𝑙𝑙𝑜𝑤𝑒𝑑𝐿𝑜𝑠𝑠(
+𝑙)⌋$ \TU/LatinModernRoman(0)/m/n/10.95 at
+
+Underfull \hbox (badness 10000) in paragraph at lines 2492--2493
+\TU/LatinModernRoman(1)/b/n/10.95 1[]\TU/LatinModernMath(1)/m/n/10.95 (𝑙)
+𝑔𝑎𝑖𝑛(𝑙)⌋ [] 𝑙$ \TU/LatinModernRoman(0)/m/n/10.95 and the $\
+TU/LatinModernMath(1)/m/n/10.95 𝑙$\TU/LatinModernRoman(0)/m/n/10.95 -adic no
+rm of $\TU/LatinModernMath(1)/m/n/10.95 𝑞$ \TU/LatinModernRoman(0)/m/n/10.95
+ has ex-po-nent the neg-a-tive of
+
+Underfull \hbox (badness 5036) in paragraph at lines 2492--2493
+\TU/LatinModernRoman(0)/m/n/10.95 that in-te-ger. \TU/lmmono10-regular.otf(0)/m
+/n/10.95 D.seesaw.choose_spec \TU/LatinModernRoman(0)/m/n/10.95 sup-plies $\TU/
+LatinModernMath(1)/m/n/10.95 Ψ$ \TU/LatinModernRoman(0)/m/n/10.95 and the span
+-ning set $\TU/LatinModernMath(1)/m/n/10.95 𝑆$\TU/LatinModernRoman(0)/m/n/10
+.95 , while
+
+Underfull \hbox (badness 10000) in paragraph at lines 2492--2493
+\TU/lmmono10-regular.otf(0)/m/n/10.95 D.span_short_ramifiedColumns$ \TU/LatinMo
+dernRoman(0)/m/n/10.95 proves that the in-te-gral ram-i-fied columns span
+[44] [45] [46] [47] [48]
+(/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scra
+tch/phase8/build/derivations/derivations.aux))
+(see the transcript file for additional information)
+ 2128 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 3 glue, 4 kern, 1 glyph, 391 attribute, 69 glue_sp
+ec, 391 attribute_list, 1 write, 2 pdf_action nodes
+   avail lists: 1:2,2:711,3:371,4:71,5:668,6:59,7:10987,8:74,9:826,10:26,11:822
+
+</usr/share/texmf/fonts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/
+fonts/opentype/public/lm/lmmono10-regular.otf></usr/share/texmf/fonts/opentype/
+public/lm/lmroman10-bolditalic.otf></usr/share/texmf/fonts/opentype/public/lm/l
+mroman10-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman8-regular.o
+tf></usr/share/texmf/fonts/opentype/public/lm/lmmonolt10-bold.otf></usr/share/t
+exmf/fonts/opentype/public/lm/lmroman8-regular.otf></usr/share/texmf/fonts/open
+type/public/lm/lmroman9-italic.otf></usr/share/texmf/fonts/opentype/public/lm/l
+mmonoslant10-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmmono10-re
+gular.otf></usr/share/texmf/fonts/opentype/public/lm-math/latinmodern-math.otf>
+</usr/share/texmf/fonts/opentype/public/lm/lmroman10-regular.otf></usr/share/te
+xmf/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/share/texmf/fonts/
+opentype/public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentype/public
+/lm-math/latinmodern-math.otf></usr/share/texmf/fonts/opentype/public/lm/lmroma
+n10-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmromancaps10-regula
+r.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman9-regular.otf></usr/sha
+re/texmf/fonts/opentype/public/lm/lmroman10-bold.otf>
+Output written on derivations.pdf (48 pages, 374638 bytes).
+Transcript written on derivations.log.
+Latexmk: Getting log file '/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/phase8/build/derivations/derivations.log'
+Latexmk: Examining '/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/phase8/build/derivations/derivations.fls'
+Latexmk: Examining '/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/phase8/build/derivations/derivations.log'
+Latexmk: Log file says output to 'derivations.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+Latexmk: All targets (/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/phase8/build/derivations/derivations.pdf) are up-to-date
+

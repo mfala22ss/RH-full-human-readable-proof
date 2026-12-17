@@ -1,0 +1,320 @@
+{
+  "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "checks": [
+    {
+      "file": "src/New/Data/DataExist.lean",
+      "line": 20,
+      "excerpt": "lemma exists_three_term_free {G H} [CommGroup G] [CommGroup H] (\u03c6 : G \u2192* H) c g (n M L : \u2115)",
+      "name": "exists_three_term_free",
+      "label": "ch1-behrend"
+    },
+    {
+      "file": "src/New/Data/DataExist.lean",
+      "line": 41,
+      "excerpt": "lemma exists_mul_principal {K} [Field K] [NumberField K] {I J : Fin (classNumber K + 1) \u2192 FinPlace",
+      "name": "exists_mul_principal",
+      "label": "ch1-class-group"
+    },
+    {
+      "file": "src/New/Data/Magnitudes.lean",
+      "line": 34,
+      "excerpt": "lemma placeClass_of_thick : \u2200 \u03c3 \u2208 D.thick, P.placeClass \u27e8_, rfl\u27e9 \u03c3 = -1 :=",
+      "name": "Data.placeClass_of_thick",
+      "label": "ch1-place-thick"
+    },
+    {
+      "file": "src/New/Endgame/ShortAndEnough.lean",
+      "line": 48,
+      "excerpt": "lemma Data.heightPerRow_le : D.heightPerRow \u2264 D.mainHeight - D.m * D.remainder + D.budget := by",
+      "name": "Data.heightPerRow_le",
+      "label": "ch1-height-row"
+    },
+    {
+      "file": "src/New/Endgame/OneSidedCriterion.lean",
+      "line": 41,
+      "excerpt": "lemma IsPolar.eventually_moment_le {E r} (h : IsPolar E r) : \u2200\u1da0 R in \ud835\udcdd[>] 3, \u2200\u1da0 t in atTop,",
+      "name": "IsPolar.eventually_moment_le",
+      "label": "ch1-moments"
+    },
+    {
+      "file": "src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean",
+      "line": 193,
+      "excerpt": "lemma exists_entireL_quadTwist_ne_zero {\u03b2} y {a : ZMod N} (h\u03b2 : 1 / 2 < \u03b2) (ha : IsUnit a) (H :",
+      "name": "exists_entireL_quadTwist_ne_zero",
+      "label": "ch1-quad-twist"
+    },
+    {
+      "file": "src/New/Endgame/PrimeError.lean",
+      "line": 69,
+      "excerpt": "lemma isPolar_primeError (hd : d % 8 = 7) (h : M.Coprime d) : IsPolar (primeError d M \u00b7.exp) fun s \u21a6",
+      "name": "isPolar_primeError",
+      "label": "spine-polar"
+    },
+    {
+      "file": "src/Lib/Weil/CompactLift/RallisFormula.lean",
+      "line": 148,
+      "excerpt": "lemma seesaw_periods [WeilData E]",
+      "name": "seesaw_periods",
+      "label": "ch2-seesaw"
+    },
+    {
+      "file": "src/New/TwistedHecke/RootLemma.lean",
+      "line": 88,
+      "excerpt": "lemma TwistingData.root_lemma i (ha : a \u2260 a') \u03c4 c {f \u03b1} (l : \u2115) (h : \u2200 g \u2208 levi W \u03c4,",
+      "name": "TwistingData.root_lemma",
+      "label": "ch2-root"
+    },
+    {
+      "file": "src/New/Columns/SizeEstimates.lean",
+      "line": 55,
+      "excerpt": "lemma jetSize_le_add {l r e : \u2115} (h : l \u2264 r + e) :",
+      "name": "Data.jetSize_le_add",
+      "label": "ch2-jet-size"
+    },
+    {
+      "file": "src/New/Filling/GlobalSieve.lean",
+      "line": 92,
+      "excerpt": "lemma one_sided_poisson {n J En \u039b \u03b2} (K :",
+      "name": "Filling.one_sided_poisson",
+      "label": "ch2-poisson"
+    },
+    {
+      "file": "src/New/Endgame/ShortAndEnough.lean",
+      "line": 74,
+      "excerpt": "lemma Data.abs_mainHeight_add_remainder_le : |D.mainHeight| + D.m * |D.remainder| \u2264",
+      "name": "Data.abs_mainHeight_add_remainder_le",
+      "label": "spine-crude"
+    },
+    {
+      "file": "src/New/Exchange/ExchangeTheorem.lean",
+      "line": 16,
+      "excerpt": "lemma exchange_theorem \u03c3 (hs : negCount s = negCount t + negCount t') {e} (he : card a =",
+      "name": "exchange_theorem",
+      "label": "ch3-exchange"
+    },
+    {
+      "file": "src/New/Selmer/RibetFirstOrder.lean",
+      "line": 91,
+      "excerpt": "lemma ribet_first_order [DVR O] [Fintype Y] [Fintype J] [LinearOrder J] {r : Type} [Fintype r] {t}",
+      "name": "ribet_first_order",
+      "label": "ch3-ribet"
+    },
+    {
+      "file": "src/New/Lift/ExponentTheorems.lean",
+      "line": 69,
+      "excerpt": "lemma KummerChart.few_low_jumps (hk : IsUnramified) (hp : 5 \u2264 p) {a \u03b7 W} {b : _ \u2192 \u2115} {\u03b5 : _ \u2192",
+      "name": "Lift.KummerChart.few_low_jumps",
+      "label": "ch3-low-jumps"
+    },
+    {
+      "file": "src/New/Heights/OneDeterminant.lean",
+      "line": 129,
+      "excerpt": "lemma one_determinant {\u03b8 : _ \u2192 \u0398} {H : \u0398 \u2192 Type} [\u2200 \u03d1, NormedAddCommGroup (H \u03d1)] [\u2200 \u03d1,",
+      "name": "one_determinant",
+      "label": "ch3-one-determinant"
+    },
+    {
+      "file": "src/New/Heights/Heights.lean",
+      "line": 28,
+      "excerpt": "lemma log_product_formula {M} {q : \u211a} (h : q.num.natAbs \u2294 q.den < M) : log q + \u2211 p \u2208 range M with",
+      "name": "log_product_formula",
+      "label": "spine-product-formula"
+    },
+    {
+      "file": "src/New/Data/DataExist.lean",
+      "line": 49,
+      "excerpt": "lemma exists_data P {\u03b5 : \u211d} (e0 : 0 < \u03b5 / 6) (e1 : \u03b5 < 1 / 100) : \u2200\u1da0 x in atTop, \u2203 D : Data P,",
+      "name": "exists_data",
+      "label": "spine-data"
+    },
+    {
+      "file": "src/New/Columns/JetExponentBound.lean",
+      "line": 168,
+      "excerpt": "lemma Data.le_jetExponent (hj : j < D.m) (H : D.IsSmallNonsplit p) ev :",
+      "name": "Data.le_jetExponent",
+      "label": "ch2-jet-exponent"
+    },
+    {
+      "file": "src/New/Endgame/OneSidedCriterion.lean",
+      "line": 73,
+      "excerpt": "lemma IsPolar.exists_window_sub_mul_le {E r E' r'} (h : IsPolar E r) (h' :",
+      "name": "IsPolar.exists_window_sub_mul_le",
+      "label": "spine-window"
+    },
+    {
+      "file": "src/New/Endgame/OneSidedCriterion.lean",
+      "line": 28,
+      "excerpt": "lemma entireL_ne_zero_of_primeError_le {M} [NeZero M] {a : ZMod M} {\u03b2} (h\u03b2 : 1 / 2 < \u03b2)",
+      "name": "entireL_ne_zero_of_primeError_le",
+      "label": "spine-landau"
+    },
+    {
+      "file": "src/New/Columns/ChainValuation.lean",
+      "line": 251,
+      "excerpt": "lemma span_short_ramifiedColumns : span \u2102 {\u03c6 : D.ramifiedColumns | IsShort D.budget.exp \u03c6.1.1} =",
+      "name": "Data.span_short_ramifiedColumns",
+      "label": "ch2-short-span"
+    },
+    {
+      "file": "src/New/Filling/GlobalSieve.lean",
+      "line": 172,
+      "excerpt": "lemma sieve [WeilData E] [T.StarStable]",
+      "name": "Filling.sieve",
+      "label": "ch2-sieve"
+    },
+    {
+      "file": "src/New/Exchange/OneSquare.lean",
+      "line": 59,
+      "excerpt": "lemma one_square {k\u2081 k\u2082 d k \u03a6\u2081 \u03a6\u2082 k' \u03a6\u2081' \u03a6\u2082' I} {a b \u03bd \ud835\udd2a \u03c7 : \u2200 _ : I, _} (h\u2082 : IsEdgeFamily b k\u2082 k d",
+      "name": "one_square",
+      "label": "ch3-one-square"
+    },
+    {
+      "file": "src/New/Lift/SparseThickLetters.lean",
+      "line": 253,
+      "excerpt": "lemma SidePairing.scaledCupBounds_sparse_thick (h\u03b5 : IsUnramified \u2227 7 \u2264 p \u2228 \u2200 i i', \u03b5 i = \u03b5 i')",
+      "name": "Lift.KummerChart.PairingSide.SidePairing.scaledCupBounds_sparse_thick",
+      "label": "ch3-sparse-cups"
+    },
+    {
+      "file": "src/New/Heights/Heights.lean",
+      "line": 65,
+      "excerpt": "lemma HeightLe.nonneg (h : HeightLe c 1) : 0 \u2264 c := by",
+      "name": "HeightLe.nonneg",
+      "label": "ch3-height-nonneg"
+    },
+    {
+      "file": "src/New/Endgame/ShortAndEnough.lean",
+      "line": 138,
+      "excerpt": "lemma Data.short_forms : \u2203 q > (0 : \u211a), \u2203 B, B = (q : \u2102) \u2022 D.projectedPoincare \u2227 (\u2203 S \u2286",
+      "name": "Data.short_forms",
+      "label": "spine-A"
+    },
+    {
+      "file": "src/New/Filling/Moments.lean",
+      "line": 105,
+      "excerpt": "lemma energy_fixingSet_le [WeilData E] {\ud835\udd30} {S : Filling E \ud835\udd30} [S.IsAdmissible] Sg D :",
+      "name": "Filling.energy_fixingSet_le",
+      "label": "ch2-energy"
+    },
+    {
+      "file": "src/New/Rows/RowVolume.lean",
+      "line": 37,
+      "excerpt": "lemma Data.volume_iota_eq_prod_liftVolume : \u2203 c, D.CostsSquares (D.m * D.m) c \u2227 \u2200 \u03d1, D.\ud835\udd37 \u03d1 \u2260 0 \u2227",
+      "name": "Data.volume_iota_eq_prod_liftVolume",
+      "label": "spine-volume"
+    },
+    {
+      "file": "src/New/Exchange/CrudeRows.lean",
+      "line": 191,
+      "excerpt": "lemma Data.crude_rows : \u2203 c : _ \u2192 \u2102\u02e3, D.CostsSquares (2 * D.m * D.m) (c \u00b7) \u2227 span \u2102 {y |",
+      "name": "Data.crude_rows",
+      "label": "spine-crude-rows"
+    },
+    {
+      "file": "src/New/Selmer/TwistForRows.lean",
+      "line": 14,
+      "excerpt": "lemma exists_mFoldTwist_selmerLengthLe {P} (D : Data P) \u2113 [ThePrime \u2113] (\u03b9 : PadicIso \u2113) {I : Type}",
+      "name": "exists_mFoldTwist_selmerLengthLe",
+      "label": "ch3-twist"
+    },
+    {
+      "file": "src/New/Endgame/ShortAndEnough.lean",
+      "line": 173,
+      "excerpt": "lemma Data.enough_forms : 0 < finrank \u2102 D.Column \u2227 0 < D.rowDim \u2227",
+      "name": "Data.enough_forms",
+      "label": "spine-B"
+    },
+    {
+      "file": "src/New/Endgame/LongForms.lean",
+      "line": 39,
+      "excerpt": "lemma Data.heightLe_volume_rows {\u03b8} (o : D.IsFitFamily \u03b8) :",
+      "name": "Data.heightLe_volume_rows",
+      "label": "ch3-volume-rows"
+    },
+    {
+      "file": "src/New/Selmer/FitTwistsExist.lean",
+      "line": 24,
+      "excerpt": "lemma exists_isFitFamily {P} (D : Data P) : \u2203 \u03b8, D.IsFitFamily \u03b8 := by",
+      "name": "exists_isFitFamily",
+      "label": "spine-fit"
+    },
+    {
+      "file": "src/New/Endgame/LongForms.lean",
+      "line": 78,
+      "excerpt": "lemma Data.exists_family_covolumeSq_le (D : Data P) : \u2203 n, \u2203 y : Fin n \u2192 _, LinearIndependent \u2102 y \u2227",
+      "name": "Data.exists_family_covolumeSq_le",
+      "label": "spine-family"
+    },
+    {
+      "file": "src/New/Rows/LiftVolumeHeight.lean",
+      "line": 103,
+      "excerpt": "lemma heightLe_liftVolume_ratio {\u03b8} (O : D.IsFitFamily \u03b8) (j : D.LiftIndex) :",
+      "name": "Data.heightLe_liftVolume_ratio",
+      "label": "ch3-lift-ratio"
+    },
+    {
+      "file": "src/New/Endgame/LongForms.lean",
+      "line": 19,
+      "excerpt": "lemma Data.heightLe_volume_ratio_sq {\u03b8} (o : D.IsFitFamily \u03b8) : HeightLe (2 * D.rowDim *",
+      "name": "Data.heightLe_volume_ratio_sq",
+      "label": "spine-ratio-sq"
+    },
+    {
+      "file": "src/New/Endgame/LongForms.lean",
+      "line": 63,
+      "excerpt": "lemma Data.integral_forms_long : D.rowDim * (D.mainHeight - 3 * (D.logB * D.budget)) \u2264",
+      "name": "Data.integral_forms_long",
+      "label": "spine-C"
+    },
+    {
+      "file": "src/New/Main.lean",
+      "line": 121,
+      "excerpt": "lemma star_inequality {P} {D : Data P} : D.m * D.remainder \u2264 D.logB ^ 2 * D.budget :=",
+      "name": "star_inequality",
+      "label": "spine-star"
+    },
+    {
+      "file": "src/New/Main.lean",
+      "line": 149,
+      "excerpt": "lemma eventually_primeError_le_rpow (P : Parameters) {\u03b5 : \u211d} (h : 0 < \u03b5 / 6 \u2227 \u03b5 < 1 / 100) :",
+      "name": "eventually_primeError_le_rpow",
+      "label": "spine-one-sided"
+    },
+    {
+      "file": "src/New/Main.lean",
+      "line": 174,
+      "excerpt": "lemma New.grh : DirichletLNonvanishingRightOfHalf := fun q _ \u03c7 \u03c1 h\u03c1 pole zero \u21a6 by",
+      "name": "New.grh",
+      "label": "spine-grh"
+    },
+    {
+      "file": "src/New/Main.lean",
+      "line": 194,
+      "excerpt": "lemma New.zeros_on_line (h : DirichletLNonvanishingRightOfHalf) : DirichletLZerosOnLine :=",
+      "name": "New.zeros_on_line",
+      "label": "spine-grh-line"
+    },
+    {
+      "file": "src/New/Main.lean",
+      "line": 200,
+      "excerpt": "lemma New.zeta_zeros_on_line (h : DirichletLNonvanishingRightOfHalf) :",
+      "name": "New.zeta_zeros_on_line",
+      "label": "spine-rh-transfer"
+    },
+    {
+      "file": "src/Main.lean",
+      "line": 4,
+      "excerpt": "theorem riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh",
+      "name": "riemannHypothesis",
+      "label": "spine-rh-full"
+    },
+    {
+      "file": "src/Main.lean",
+      "line": 6,
+      "excerpt": "theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine := riemannHypothesis",
+      "name": "riemannZeta_eq_zero_re",
+      "label": "spine-rh"
+    }
+  ]
+}

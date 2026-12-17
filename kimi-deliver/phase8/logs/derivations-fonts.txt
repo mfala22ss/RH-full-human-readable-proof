@@ -1,0 +1,21 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+TTUUBR+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     40  0
+UEYNCV+LMRoman9-Regular              CID Type 0C       Identity-H       yes yes yes     41  0
+TQAPIH+LMRomanCaps10-Regular         CID Type 0C       Identity-H       yes yes yes     42  0
+BRGPZX+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     43  0
+BHNCMT+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     44  0
+CXHJOJ+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes     46  0
+ZCEEPE+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     47  0
+IILVCF+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     48  0
+AHUDRX+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     49  0
+PLDDKY+LMMono10-Regular              CID Type 0C       Identity-H       yes yes yes     50  0
+MFPFQH+LMMonoSlant10-Regular         CID Type 0C       Identity-H       yes yes yes     53  0
+YIIDNV+LMRoman9-Italic               CID Type 0C       Identity-H       yes yes yes     54  0
+OVUXPR+LMRoman8-Regular              CID Type 0C       Identity-H       yes yes yes     55  0
+ASACIA+LMMonoLt10-Bold               CID Type 0C       Identity-H       yes yes yes     70  0
+QHTAIZ+LMRoman8-Regular              CID Type 0C       Identity-H       yes yes yes     71  0
+GKNLDP+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes    119  0
+LSLDXK+LMRoman10-BoldItalic          CID Type 0C       Identity-H       yes yes yes    161  0
+VKZGLS+LMMono10-Regular              CID Type 0C       Identity-H       yes yes yes    267  0
+DKDHBM+LMRoman9-Bold                 CID Type 0C       Identity-H       yes yes yes    320  0

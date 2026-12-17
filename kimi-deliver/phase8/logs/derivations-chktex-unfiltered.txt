@@ -1,0 +1,241 @@
+deliver/phase8/derivations.tex:31:14:1:Command terminated with space.
+deliver/phase8/derivations.tex:43:42:1:Command terminated with space.
+deliver/phase8/derivations.tex:48:47:1:Command terminated with space.
+deliver/phase8/derivations.tex:50:60:1:Command terminated with space.
+deliver/phase8/derivations.tex:66:13:1:Command terminated with space.
+deliver/phase8/derivations.tex:81:126:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:81:334:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:81:357:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:85:98:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:89:127:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:89:196:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:93:89:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:93:112:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:93:185:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:105:172:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:199:17:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:203:3:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:203:15:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:237:18:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:241:25:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:267:40:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:289:10:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:290:63:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:294:22:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:294:30:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:308:49:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:346:18:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:359:18:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:359:38:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:362:5:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:370:63:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:409:51:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:421:40:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:434:5:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:434:18:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:441:14:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:474:212:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:474:214:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:496:54:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:517:14:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:518:48:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:663:36:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:671:19:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:674:10:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:674:16:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:674:34:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:674:47:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:679:16:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:680:31:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:683:32:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:683:101:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:692:30:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:694:39:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:742:9:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:761:31:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:761:43:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:801:104:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:816:18:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:817:44:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/derivations.tex:820:18:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:838:33:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:840:12:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:840:35:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:850:14:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:861:13:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:908:171:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:911:20:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:930:177:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:951:22:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:956:105:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:960:21:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:963:16:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:974:9:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:975:7:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:979:41:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:982:17:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:987:49:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:988:17:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1002:39:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1017:72:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1028:16:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1057:27:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1065:33:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1068:17:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1069:22:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1102:18:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1103:6:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1146:70:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1182:136:8:Wrong length of dash may have been used.
+deliver/phase8/derivations.tex:1184:251:8:Wrong length of dash may have been used.
+deliver/phase8/derivations.tex:1212:64:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1229:22:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1230:20:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1234:29:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1234:67:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1235:23:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1240:35:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1241:19:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1242:33:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1256:40:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1272:67:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1287:20:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/derivations.tex:1325:47:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1367:33:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1367:53:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1417:24:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1428:9:8:Wrong length of dash may have been used.
+deliver/phase8/derivations.tex:1538:38:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1538:73:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1549:6:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1556:24:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1558:114:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1570:35:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1620:114:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1632:28:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1635:7:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1635:10:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1640:78:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1640:82:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1643:15:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1643:19:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1644:26:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1656:23:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1665:21:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1666:37:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1667:41:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1668:38:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1669:24:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1670:25:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1680:35:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1688:8:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1689:21:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1700:62:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:1769:43:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1770:16:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1823:63:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1825:62:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1836:58:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1836:233:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1841:67:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1841:69:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1841:96:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1843:150:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1843:152:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1843:314:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1848:89:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1848:107:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1855:181:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1872:195:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1886:93:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1899:9:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1899:394:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1906:16:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1922:24:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1922:87:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1924:118:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1924:120:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1930:114:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1934:72:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1937:103:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1937:252:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:1955:56:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1970:22:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1973:66:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1976:18:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1983:28:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:1991:8:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:2013:88:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:2013:145:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:2020:76:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:2020:114:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:2026:46:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:2032:24:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:2032:83:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:2032:85:36:You should put a space in front of parenthesis.
+deliver/phase8/derivations.tex:2103:241:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:2108:363:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2148:269:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2152:370:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:2152:515:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:2152:543:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:2154:591:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:2154:672:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2162:116:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:2176:189:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2180:42:40:You should put punctuation outside inner math mode.
+deliver/phase8/derivations.tex:2188:18:40:You should put punctuation outside inner math mode.
+deliver/phase8/derivations.tex:2188:38:40:You should put punctuation outside inner math mode.
+deliver/phase8/derivations.tex:2188:112:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2192:123:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2192:237:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2208:124:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2216:226:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2220:415:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2224:100:35:You should perhaps use `\deg' instead.
+deliver/phase8/derivations.tex:2241:17:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2294:8:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2300:28:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2317:6:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2349:10:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2365:30:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2392:8:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2393:13:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2402:23:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2411:11:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2479:49:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:2526:271:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:2530:310:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:2538:374:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:2542:71:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2542:99:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2542:197:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2556:43:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2557:16:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2557:44:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2559:50:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:2559:296:25:You might wish to put this between a pair of `{}'
+deliver/phase8/derivations.tex:2565:52:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2612:96:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2613:14:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2624:305:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2668:75:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2670:15:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/derivations.tex:2675:123:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/derivations.tex:2678:137:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/derivations.tex:2681:31:8:Wrong length of dash may have been used.
+deliver/phase8/derivations.tex:2681:110:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/derivations.tex:2684:132:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/derivations.tex:2687:107:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/derivations.tex:2690:73:13:Intersentence spacing (`\@') should perhaps be used.
+deliver/phase8/derivations.tex:2690:127:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/derivations.tex:2693:106:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/derivations.tex:2696:63:8:Wrong length of dash may have been used.
+deliver/phase8/derivations.tex:2696:199:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/derivations.tex:2699:178:12:Interword spacing (`\ ') should perhaps be used.
+/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/phase8/chktex-build/chktex: WARNING -- Could not find global resource file.
+ChkTeX v1.7.10 - Copyright 1995-96 Jens T. Berger Thielemann.
+Compiled with POSIX extended regex support.
+No errors printed; 235 warnings printed; No user suppressed warnings; No line suppressed warnings.
+See the manual for how to suppress some or all of these warnings/errors.
+The manual is available at https://www.nongnu.org/chktex/ChkTeX.pdf

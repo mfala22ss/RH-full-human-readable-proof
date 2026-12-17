@@ -1,0 +1,8 @@
+'Section11.missing_dimension_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section11.star_bound_from_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section11.unit_class_squared' depends on axioms: [propext, Quot.sound]
+'Section11.rhoEpsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section11.rho_epsilon_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section11.exponential_substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section11.prime_error_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Section11.star_denominator_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]

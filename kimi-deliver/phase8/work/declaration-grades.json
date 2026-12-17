@@ -1,0 +1,281 @@
+{
+  "counts": {
+    "EXPLAINED": 24,
+    "CHECKED": 21,
+    "INFERRED": 0
+  },
+  "promotions": [],
+  "policy": "Retained self-review expository statuses; no grade was upgraded because the full formal proof compiles.",
+  "records": [
+    {
+      "label": "ch1-behrend",
+      "lean": "exists_three_term_free",
+      "loc": "src/New/Data/DataExist.lean:20",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "ch1-class-group",
+      "lean": "exists_mul_principal",
+      "loc": "src/New/Data/DataExist.lean:41",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "ch1-place-thick",
+      "lean": "Data.placeClass_of_thick",
+      "loc": "src/New/Data/Magnitudes.lean:34",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "ch1-height-row",
+      "lean": "Data.heightPerRow_le",
+      "loc": "src/New/Endgame/ShortAndEnough.lean:48",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "ch1-moments",
+      "lean": "IsPolar.eventually_moment_le",
+      "loc": "src/New/Endgame/OneSidedCriterion.lean:41",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "ch1-quad-twist",
+      "lean": "exists_entireL_quadTwist_ne_zero",
+      "loc": "src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "spine-polar",
+      "lean": "isPolar_primeError",
+      "loc": "src/New/Endgame/PrimeError.lean:69",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "ch2-seesaw",
+      "lean": "seesaw_periods",
+      "loc": "src/Lib/Weil/CompactLift/RallisFormula.lean:148",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "ch2-root",
+      "lean": "TwistingData.root_lemma",
+      "loc": "src/New/TwistedHecke/RootLemma.lean:88",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "ch2-jet-size",
+      "lean": "Data.jetSize_le_add",
+      "loc": "src/New/Columns/SizeEstimates.lean:55",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "ch2-poisson",
+      "lean": "Filling.one_sided_poisson",
+      "loc": "src/New/Filling/GlobalSieve.lean:92",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "spine-crude",
+      "lean": "Data.abs_mainHeight_add_remainder_le",
+      "loc": "src/New/Endgame/ShortAndEnough.lean:74",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "ch3-exchange",
+      "lean": "exchange_theorem",
+      "loc": "src/New/Exchange/ExchangeTheorem.lean:16",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "ch3-ribet",
+      "lean": "ribet_first_order",
+      "loc": "src/New/Selmer/RibetFirstOrder.lean:91",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "ch3-low-jumps",
+      "lean": "Lift.KummerChart.few_low_jumps",
+      "loc": "src/New/Lift/ExponentTheorems.lean:69",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "ch3-one-determinant",
+      "lean": "one_determinant",
+      "loc": "src/New/Heights/OneDeterminant.lean:129",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "spine-product-formula",
+      "lean": "log_product_formula",
+      "loc": "src/New/Heights/Heights.lean:28",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "spine-data",
+      "lean": "exists_data",
+      "loc": "src/New/Data/DataExist.lean:49",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "ch2-jet-exponent",
+      "lean": "Data.le_jetExponent",
+      "loc": "src/New/Columns/JetExponentBound.lean:168",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "spine-window",
+      "lean": "IsPolar.exists_window_sub_mul_le",
+      "loc": "src/New/Endgame/OneSidedCriterion.lean:73",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "spine-landau",
+      "lean": "entireL_ne_zero_of_primeError_le",
+      "loc": "src/New/Endgame/OneSidedCriterion.lean:28",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "ch2-short-span",
+      "lean": "Data.span_short_ramifiedColumns",
+      "loc": "src/New/Columns/ChainValuation.lean:251",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "ch2-sieve",
+      "lean": "Filling.sieve",
+      "loc": "src/New/Filling/GlobalSieve.lean:172",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "ch3-one-square",
+      "lean": "one_square",
+      "loc": "src/New/Exchange/OneSquare.lean:59",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "ch3-sparse-cups",
+      "lean": "Lift.KummerChart.PairingSide.SidePairing.scaledCupBounds_sparse_thick",
+      "loc": "src/New/Lift/SparseThickLetters.lean:253",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "ch3-height-nonneg",
+      "lean": "HeightLe.nonneg",
+      "loc": "src/New/Heights/Heights.lean:65",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "spine-A",
+      "lean": "Data.short_forms",
+      "loc": "src/New/Endgame/ShortAndEnough.lean:138",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "ch2-energy",
+      "lean": "Filling.energy_fixingSet_le",
+      "loc": "src/New/Filling/Moments.lean:105",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "spine-volume",
+      "lean": "Data.volume_iota_eq_prod_liftVolume",
+      "loc": "src/New/Rows/RowVolume.lean:37",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "spine-crude-rows",
+      "lean": "Data.crude_rows",
+      "loc": "src/New/Exchange/CrudeRows.lean:191",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "ch3-twist",
+      "lean": "exists_mFoldTwist_selmerLengthLe",
+      "loc": "src/New/Selmer/TwistForRows.lean:14",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "spine-B",
+      "lean": "Data.enough_forms",
+      "loc": "src/New/Endgame/ShortAndEnough.lean:173",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "ch3-volume-rows",
+      "lean": "Data.heightLe_volume_rows",
+      "loc": "src/New/Endgame/LongForms.lean:39",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "spine-fit",
+      "lean": "exists_isFitFamily",
+      "loc": "src/New/Selmer/FitTwistsExist.lean:24",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "spine-family",
+      "lean": "Data.exists_family_covolumeSq_le",
+      "loc": "src/New/Endgame/LongForms.lean:78",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "ch3-lift-ratio",
+      "lean": "Data.heightLe_liftVolume_ratio",
+      "loc": "src/New/Rows/LiftVolumeHeight.lean:103",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "spine-ratio-sq",
+      "lean": "Data.heightLe_volume_ratio_sq",
+      "loc": "src/New/Endgame/LongForms.lean:19",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "spine-C",
+      "lean": "Data.integral_forms_long",
+      "loc": "src/New/Endgame/LongForms.lean:63",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "spine-star",
+      "lean": "star_inequality",
+      "loc": "src/New/Main.lean:121",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "spine-one-sided",
+      "lean": "eventually_primeError_le_rpow",
+      "loc": "src/New/Main.lean:149",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "spine-grh",
+      "lean": "New.grh",
+      "loc": "src/New/Main.lean:174",
+      "grade": "EXPLAINED"
+    },
+    {
+      "label": "spine-grh-line",
+      "lean": "New.zeros_on_line",
+      "loc": "src/New/Main.lean:194",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "spine-rh-transfer",
+      "lean": "New.zeta_zeros_on_line",
+      "loc": "src/New/Main.lean:200",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "spine-rh-full",
+      "lean": "riemannHypothesis",
+      "loc": "src/Main.lean:4",
+      "grade": "CHECKED"
+    },
+    {
+      "label": "spine-rh",
+      "lean": "riemannZeta_eq_zero_re",
+      "loc": "src/Main.lean:6",
+      "grade": "EXPLAINED"
+    }
+  ]
+}

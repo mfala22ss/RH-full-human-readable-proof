@@ -1,0 +1,44 @@
+{
+  "source": "https://msc2020.org/MSC_2020.csv",
+  "maintainers": "Mathematical Reviews and zbMATH",
+  "sha256": "f7c889354c202551fe01f89bad2ae95ccadec4c57ac1f6f9de38bbd658d3c78c",
+  "codes": {
+    "11M26": {
+      "code": "11M26",
+      "text": "Nonreal zeros of \\(\\zeta (s)\\) and \\(L(s, \\chi)\\); Riemann and other hypotheses",
+      "description": "Nonreal zeros of \\(\\zeta (s)\\) and \\(L(s, \\chi)\\); Riemann and other hypotheses"
+    },
+    "11N13": {
+      "code": "11N13",
+      "text": "Primes in congruence classes",
+      "description": "Primes in congruence classes"
+    },
+    "11F27": {
+      "code": "11F27",
+      "text": "Theta series; Weil representation; theta correspondences",
+      "description": "Theta series; Weil representation; theta correspondences"
+    },
+    "11G15": {
+      "code": "11G15",
+      "text": "Complex multiplication and moduli of abelian varieties",
+      "description": "Complex multiplication and moduli of abelian varieties [See also 14K22]"
+    },
+    "68V20": {
+      "code": "68V20",
+      "text": "Formalization of mathematics in connection with theorem provers",
+      "description": "Formalization of mathematics in connection with theorem provers [See also 03B35, 68V15]"
+    },
+    "68V15": {
+      "code": "68V15",
+      "text": "Theorem proving (automated and interactive theorem provers, deduction, resolution, etc.)",
+      "description": "Theorem proving (automated and interactive theorem provers, deduction, resolution, etc.) [See also 03B35]"
+    }
+  },
+  "current_primary_verification": {
+    "status": 200,
+    "date_of_check_in_this_edition": "17 December 2026",
+    "method": "web_fetch of the exact official CSV URL, with direct examination of the six selected rows; complete byte equality with an archival spreadsheet is not asserted",
+    "selected_records_sha256": "fa36c9b4a2b696dea491ad1685c0ee224fafa9e9008c025f58152520c1493552",
+    "selected_record_file": "work/phase8/selected-msc-records.tsv"
+  }
+}

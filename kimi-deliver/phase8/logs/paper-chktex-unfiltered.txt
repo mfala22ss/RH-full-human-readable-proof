@@ -1,0 +1,37 @@
+deliver/phase8/paper.tex:31:14:1:Command terminated with space.
+deliver/phase8/paper.tex:43:42:1:Command terminated with space.
+deliver/phase8/paper.tex:48:47:1:Command terminated with space.
+deliver/phase8/paper.tex:50:60:1:Command terminated with space.
+deliver/phase8/paper.tex:66:13:1:Command terminated with space.
+deliver/phase8/paper.tex:78:160:26:You ought to remove spaces in front of punctuation.
+deliver/phase8/paper.tex:105:93:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/paper.tex:107:129:25:You might wish to put this between a pair of `{}'
+deliver/phase8/paper.tex:211:11:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/paper.tex:211:17:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/paper.tex:211:33:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/paper.tex:255:18:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/paper.tex:255:42:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/paper.tex:307:30:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/paper.tex:330:71:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/paper.tex:334:225:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/paper.tex:358:29:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/paper.tex:360:50:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/paper.tex:360:88:3:You should enclose the previous parenthesis with `{}'.
+deliver/phase8/paper.tex:414:123:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/paper.tex:417:137:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/paper.tex:420:31:8:Wrong length of dash may have been used.
+deliver/phase8/paper.tex:420:110:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/paper.tex:423:132:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/paper.tex:426:107:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/paper.tex:429:73:13:Intersentence spacing (`\@') should perhaps be used.
+deliver/phase8/paper.tex:429:127:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/paper.tex:432:106:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/paper.tex:435:63:8:Wrong length of dash may have been used.
+deliver/phase8/paper.tex:435:199:12:Interword spacing (`\ ') should perhaps be used.
+deliver/phase8/paper.tex:438:178:12:Interword spacing (`\ ') should perhaps be used.
+/workspace/nucleus/work/projects/p-1ad494e3cd4b4ad2a8f04dd7034fbd5d/repo/.scratch/phase8/chktex-build/chktex: WARNING -- Could not find global resource file.
+ChkTeX v1.7.10 - Copyright 1995-96 Jens T. Berger Thielemann.
+Compiled with POSIX extended regex support.
+No errors printed; 31 warnings printed; No user suppressed warnings; No line suppressed warnings.
+See the manual for how to suppress some or all of these warnings/errors.
+The manual is available at https://www.nongnu.org/chktex/ChkTeX.pdf

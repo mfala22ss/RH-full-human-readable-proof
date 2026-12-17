@@ -1,0 +1,10 @@
+{
+  "method": "pdftocairo rendered PNGs were inspected with the image viewer; extracted text was inspected separately.",
+  "scope": "Representative central statements and both referee pages; this is not an all-pages independent referee review.",
+  "observations": [
+    {"document": "paper.pdf", "page": 1, "checked": "The zeta-zero theorem has no critical-strip premise and excludes the pole and negative even zeros; arbitrary Dirichlet characters and moduli are retained."},
+    {"document": "paper.pdf", "page": 6, "checked": "The covolume numerator is divided by the whole maT, with the signed second-scale residual and no cancellation by m alone."},
+    {"document": "derivations.pdf", "pages": [21, 22], "checked": "Complementary ranks/signs, the common nonzero L-value normalization and the division-before-nonvanishing order are displayed. No nonzero sequential square-law scalar is introduced."},
+    {"document": "referees.pdf", "pages": [1, 2], "checked": "The note fits two pages, gives both main statements, the logical route, imported arguments and explicit questions for expert judgement."}
+  ]
+}

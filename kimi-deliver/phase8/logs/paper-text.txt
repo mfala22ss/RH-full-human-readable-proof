@@ -1,0 +1,410 @@
+       COVOLUME BOUNDS AND THE RIEMANN HYPOTHESIS FOR
+                   DIRICHLET 𝐿-FUNCTIONS
+
+                               MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+       Abstract. We describe a proof of the Riemann hypothesis and of the generalized Riemann
+       hypothesis for Dirichlet 𝐿-functions of every modulus and every character, due to Alpöge, with
+       Claude, and formalized in Lean. Short integral forms, enough almost-spanning translates and
+       reciprocal determinant volumes give three complementary covolume estimates. The resulting
+       covolume comparison yields a prime-error bound. Polar transforms and a carefully chosen second
+       scale give an eventual one-sided bound for weighted inert primes. Landau’s positivity method
+       now provides half-plane nonvanishing for every Dirichlet 𝐿-function, with the principal pole at
+       𝑠 = 1 handled separately. The functional equation finally forces nontrivial zeros onto the critical
+       line. We give the arithmetic notation, the exact normalizations, and the deductions from this
+       data, keeping explicit which analytic and automorphic inputs enter the proof.
+
+
+
+Mathematical Subject Classification 2020: 11M26, 11N13, 11F27, 11G15, 68V20. The corre-
+sponding formal development is identified in the accompanying verification report. Riemann hy-
+pothesis, generalized Riemann hypothesis, Dirichlet 𝐿-functions, theta lifts, covolumes, heights,
+polar transforms.
+
+                             1. Principal statements and notation
+
+   The proof of the Riemann hypothesis and of the generalized Riemann hypothesis for Dirichlet
+𝐿-functions is Levent Alpöge’s, with Claude [1, 2] . This paper is an exposition of their argument,
+which is formalized in Lean. We present its analytic and arithmetic content, and prove those
+deductions that can be usefully displayed in ordinary notation. The deeper results are stated as
+explicitly identified mathematical inputs rather than hidden in a remark about formal proof. The
+corresponding declarations are listed in the accompanying verification report.
+   We first state the conclusion of the paper.
+Theorem 1.1. Let 𝑠 ∈ ℂ. If 𝜁(𝑠) = 0, with 𝑠 ≠ 1 and 𝑠 ≠ −2(𝑛 + 1) for every natural number
+𝑛, then
+                                                   1
+                                           Re 𝑠 = .
+                                                   2
+There is no additional requirement that 𝑠 belong to the critical strip 0 < Re 𝑠 < 1.
+Theorem 1.2. Let 𝑁 be a positive integer, 𝜒 an arbitrary Dirichlet character modulo 𝑁, and
+𝜌 ∈ ℂ with Re 𝜌 > 1/2. Then
+                                           𝐿(𝜌, 𝜒) ≠ 0
+unless 𝜒 is principal and 𝜌 = 1. If 𝜌 ∈ ℂ lies in 0 < Re 𝜌 < 1 and 𝐿(𝜌, 𝜒) = 0, then Re 𝜌 = 1/2.
+Primitive characters are an immediate specialization of the latter assertion, and no primitivity
+hypothesis is imposed in the former.
+
+    The hypothesis on 𝜒 in Theorem 1.2 is therefore unrestricted in both primitivity and imprim-
+itivity. The half-plane assertion is stronger than a statement about the usual critical strip alone.
+The formulation 𝜒 ≠ 1 or 𝜌 ≠ 1 captures its exception exactly.
+  Date: 17 December 2026.
+
+
+
+
+                                                       1
+2                                                      MESHAAL ALENEZI WITH AI ASSISTANCE
+
+1.1. Scales, prime errors and analytic data.
+Definition 1.3. An admissible data package 𝐷 contains logarithmic scales and finite arithmetic
+data. We write
+         𝑥 = exp(log 𝑋),       𝑥1 = exp(log 𝑋1 ),      𝑏 = exp(log 𝐵),     𝔅 = 𝑓𝑎(log 𝑏)3 ,
+where 𝑓 counts the infinite places of the CM-field entering the construction and 𝑎 is the length
+of the prime sum. Here 𝑃𝑎 𝑢(𝑎) is the weighted prime sum over a fixed top 𝑎𝑢, and 𝑃(𝑎) is its
+normalized arithmetic expectation. We put
+                           𝐿 = (log 𝑏)𝔅,      𝐻 = ℌ(𝐷) − 𝑚 rem(𝐷) + 𝐿,
+with ℌ(𝐷) = 𝑚𝑘 U, 𝑚 the number of theta lifts, 𝑘 one of the two rank parameters, and U the
+cost of one lift. Here rem(𝐷) is the centered prime-sum remainder, not its absolute value. Its
+definition is
+                                 rem(𝐷) = ∑(𝑃𝜏 (𝑎) − 𝑃(𝑎)),
+                                               𝜏∈𝒯
+for the set 𝒯 of tops. The dimension of the target space is denoted 𝑟𝐷 > 0.
+Definition 1.4. For a nonzero modulus 𝑀, quadratic field parameter 𝑑, and positive 𝑥, write
+𝑅𝑑,𝑀 (𝑥) for the centered weighted prime error. Let 𝑆𝑗,𝑑,𝑀 (𝑥) be the two smoothly normalized
+finite sums. Then
+                                                         log 𝑥
+                    𝑅𝑑,𝑀 (𝑥) = 𝑆0,𝑑,𝑀 (𝑥) − 𝑆1,𝑑,𝑀 (𝑥) −       − Re 𝐺𝑑,𝑀 (1),
+                                                         𝜑(𝑀 )
+where 𝐺𝑑,𝑀 is the character-averaged logarithmic derivative. The character sum is formed first
+and the elementary subtraction of 1 is then made once, not separately for every character. We
+set 𝐸𝑑,𝑀 (𝑣) = 𝑅𝑑,𝑀 (𝑒𝑣 ) when the actual argument of the error is exponential.
+Definition 1.5. A real-valued error function 𝐸 and a residue function 𝑟 satisfy the polar require-
+ments when 𝐸 is measurable, exponentially majorized for 𝑣 ≥ 0, and admits a meromorphic Φ
+such that                            ∞
+                             Φ(𝑠) = ∫      𝐸(𝑣)𝑒(1−𝑠)𝑣 𝑑𝑣    (Re 𝑠 > 2),
+                                     0
+with (𝑠 − 1)Φ(𝑠) analytic in Re 𝑠 ≥ 1 and
+                                 (𝑧 − 𝜌)Φ(𝑧) ⟶ 𝑟(𝜌)         (𝑧 → 𝜌)
+for every 𝜌 with Re 𝜌 > 0. The exceptional value at 1 is chosen so that this fact is compatible
+with the removable pole at 1; it is not computed by substituting into 𝑠(1 − 𝑠).
+Definition 1.6. For a Dirichlet character 𝜒 of level 𝑁, the regularized ordinary Dirichlet function
+̃ 𝑠) equals the ordinary 𝐿(𝑠, 𝜒) if 𝜒 is not principal. If 𝜒 is principal, it is the meromorphic
+𝐿(𝜒,
+continuation of (𝑠 − 1)𝐿(𝑠, 𝜒), with its value at 𝑠 = 1 replaced by the finite product
+                                             ∏(1 − 𝑝−1 ).
+                                             𝑝∣𝑁
+That product is nonzero. This function is not a gamma-completed Dirichlet function. We use the
+ordinary 𝐿-function in the exterior half-plane statement and this regularization in the prime-error
+distributions.
+Lemma 1.7. For every 𝐷 ∈ ℂ and every 𝑠 with 𝑠 ≠ 0 and 𝑠 ≠ 1,
+                                 𝐷      𝐷        𝐷
+                                     −     =           .
+                                𝑠−1     𝑠     𝑠(𝑠 − 1)
+
+Proof. We combine the fractions over their common denominator 𝑠(𝑠 − 1). Multiplication by
+that denominator gives 𝐷𝑠 − 𝐷(𝑠 − 1) = 𝐷 on both sides, and the denominators are nonzero by
+hypothesis.                                                                               □
+COVOLUME BOUNDS AND THE RIEMANN HYPOTHESIS FOR DIRICHLET 𝐿-FUNCTIONS                                  3
+
+   The numerator in Definition 1.5 uses precisely these two different denominators: the un-
+weighted transform supplies 1/𝑠, while the weighted transform supplies 1/(𝑠 − 1). No artificial
+division by 𝑚 alone is made in the arithmetic remainder formula.
+
+                                2. One-sided analytic estimates
+
+    A positive measurable transform forces a signed prime-error upper bound to vanish at all
+critical points of the twisted functions in a right half-plane. We first isolate the analytic structural
+lemmas used twice in the argument: at the one-sided Landau criterion and at the choice of the
+good second scale.
+Definition 2.1. Given a measurable real function 𝐸 with a Laplace transform Φ and an eventual
+upper bound
+                                          𝐸(𝑣) ≤ 𝑒(𝛽−1)𝑣 ,
+let 𝐾 = max(1, |𝐶|𝑒2𝑌 ) for a real constant 𝐶 in the exponential majorant of 𝐸 and a fixed cutoff
+𝑌. The corrected positive transform is
+                                                𝐾
+                                       Ψ(𝑠) =        − Φ(𝑠).
+                                               𝑠−𝛽
+At a punctured pole 𝜌 of Φ with residue 𝑟(𝜌), the residue of Ψ is −𝑟(𝜌).
+Lemma 2.2. For 𝐾 ≥ 1 and 0 ≤ 𝑣 ≤ 𝑌, let |𝐸(𝑣)| ≤ 𝐶𝑒𝑣 and |𝐶|𝑒2𝑌 ≤ 𝐾. If 𝛽 > 0, then
+                                            𝐸(𝑣)𝑒𝑣 ≤ 𝐾𝑒𝛽𝑣 .
+The same inequality holds at all 𝑣 ≥ 0 if the eventual bound 𝐸(𝑣) ≤ 𝑒(𝛽−1)𝑣 is available.
+
+Proof. For the large-input conclusion we multiply the exponential upper bound by 𝑒𝑣 to get
+𝐸(𝑣)𝑒𝑣 ≤ 𝑒𝛽𝑣 and use 𝐾 ≥ 1 and 𝑒𝛽𝑣 > 0. For 0 ≤ 𝑣 ≤ 𝑌, the growth hypothesis gives
+                              𝐸(𝑣)𝑒𝑣 ≤ |𝐶|𝑒2𝑣 ≤ |𝐶|𝑒2𝑌 ≤ 𝐾 ≤ 𝐾𝑒𝛽𝑣 ,
+where 𝐾𝑒𝛽𝑣 ≥ 𝐾 holds by 𝛽𝑣 ≥ 0.                                                                       □
+Lemma 2.3. If 𝑡 ≥ 0 and 0 ≤ 𝑋 ≤ 𝑒 , then 𝑡 + 𝑡𝑋 + 1 ≤ 𝑒 .
+                                        𝑡                       2𝑡
+
+
+Proof. The inequality 𝑡 + 1 ≤ 𝑒𝑡 and 𝑡𝑋 ≤ 𝑡𝑒𝑡 yield 𝑡 + 𝑡𝑋 + 1 ≤ 𝑒𝑡 + 𝑡𝑒𝑡 = (𝑡 + 1)𝑒𝑡 ≤ 𝑒2𝑡 .         □
+Lemma 2.4. If 𝐷 < 𝐴 + 𝐵 + 𝐶 and each of 𝐴, 𝐵, 𝐶 is at most 𝐷/3, then a contradiction follows.
+
+Proof. Summing the bounds gives 𝐴 + 𝐵 + 𝐶 ≤ 𝐷, incompatible with 𝐷 < 𝐴 + 𝐵 + 𝐶.                       □
+
+    The scale lemma applies to the two auxiliary integrals and the signed prime-error integral.
+The argument does not require every difference of error functions to be positive at every point. It
+instead proves that failure of the bound throughout [𝑡, 𝑡2 ] would produce a nonnegative integrand
+but a negative dominant moment, which is impossible.
+   For Taylor coefficients at an endpoint, the signs cancel as follows.
+Lemma 2.5. If 𝜎, 𝑧, 𝑣 ∈ ℝ and 𝑘 ∈ ℕ, then
+                                    (𝜎 − 𝑧)𝑘 (−𝑣)𝑘 = ((𝑧 − 𝜎)𝑣)𝑘 .
+
+Proof. The inside factors are additive inverses: (𝜎 − 𝑧)(−𝑣) = (𝑧 − 𝜎)𝑣. The identity follows by
+raising both sides to their common integer power 𝑘.                                            □
+
+    The sign calculation is necessary because the higher derivatives of the exponential Laplace
+factors have alternating signs, whereas Taylor coefficients of the positive transform are all of one
+sign on the real incremental side of the endpoint. Tonelli’s theorem identifies a finite Taylor-series
+sum with an unlimited integral when nonintegrability would otherwise arise.
+4                                                           MESHAAL ALENEZI WITH AI ASSISTANCE
+
+   The next formula is the order-difference identity behind the inclusion of both primary and
+quadratic channels.
+Remark (Polar versus prime-error data). The symbol polar means the full measurable and analytic
+package in Definition 1.5, not just an isolated meromorphic denominator. The resulting prime-
+error numerator is the difference of two order sums divided by 𝜑(𝑀 )𝑠(1 − 𝑠). The good twist is
+needed to eliminate the subtracted channel. One cannot infer an untwisted zero-free assertion
+from a single convenient twist.
+
+                            3. Arithmetic covolumes and heights
+
+   The arithmetic part of the proof compares two ways of computing the covolume of one nearly
+spanning family. The relevant matrix determinant is nonzero because the chain lift is injective.
+Square-law scalars may vanish and do not supply nonvanishing by themselves.
+   Let 𝜗 be an allowed twist, and 𝜆𝑗 (𝜗) the determinant volume associated with the 𝑗th lift. For
+a suitable scalar function 𝑐(𝜗), the complete chain covolume satisfies
+                                                         𝑚
+                                       𝔷(𝜗) = ‖𝑐(𝜗)‖𝑟𝐷 ∏ 𝜆𝑗 (𝜗),
+                                                        𝑗=1
+where 𝑟𝐷 is the target dimension. This is not a claim that each 𝑐(𝜗) is nonzero. Nor is it an
+identification of 𝑐(𝜗) with the sequential scalar in a one-step exchange relation. The product
+formula for ratios and their inverses supplies the cancellation needed to relate the lower height
+comparison to the lower covolume comparison.
+Definition 3.1. A family 𝑦 has a height bound HeightLe(𝑐, 𝑦) if there are a nonzero auxiliary
+factor 𝐻, an archimedean bound 𝛼, and local exponents 𝑒ℓ such that, for every complex auto-
+morphism 𝜎,
+                                         ‖𝜎𝐻‖ ≤ 𝑒𝛼 ,
+and for every prime ℓ and isomorphism 𝜄 onto a 𝑝-adic algebraic closure,
+                                            ‖𝜄(𝐻𝑦𝜄 )‖ ≤ 𝑒𝑒ℓ ,
+while, for all sufficiently large 𝑀,
+                                        𝛼+       ∑          𝑒ℓ ≤ 𝑐.
+                                             ℓ<𝑀, ℓ prime
+For applications to fit families, both denominator bounds and a separate ramified-ratio height
+bound in 𝑥999 are required; their exponents must not be conflated.
+Lemma 3.2. If 𝑧1 and 𝑧𝜗 are nonzero, then
+                                       (𝑧𝜗 /𝑧1 )2 ⋅ (𝑧1 /𝑧𝜗 )2 = 1.
+
+Proof. Both factors are well-defined nonzero complex numbers, and their ordinary algebraic prod-
+uct is 1.                                                                                     □
+
+    The constant family on the right-hand side of Lemma 3.2 has nonnegative height by the global
+product formula. The first factor has a height controlled by the completed determinant, while
+the squared ratio factor has a height bounded by a multiple of 2𝐿 − ℌ(𝐷). Comparisons are made
+at the same twists and with the same denominators. This is why a signed main-height term need
+not itself be nonnegative.
+Lemma 3.3. For 𝑞 = −6/5 and cutoff 𝑀 = 13,
+                              log |𝑞| + log(1/2) + log(1/3) + log 5 = 0.
+The valuations at 7 and 11 are zero.
+COVOLUME BOUNDS AND THE RIEMANN HYPOTHESIS FOR DIRICHLET 𝐿-FUNCTIONS                             5
+
+Proof. The numerator is −6 = (−1) ⋅ 2 ⋅ 3, and the denominator is 5. The three supporting
+nonarchimedean values are reciprocal to 2 and 3 and equal to 5, respectively. Since log |𝑞| =
+log(2 ⋅ 3/5), the four logarithms cancel exactly. The stated primes 7 and 11 divide neither
+numerator nor denominator. The sign of 𝑞 contributes no further term under the absolute-value
+convention.                                                                                 □
+
+    The finite-prime formula in Lemma 3.3 is a numerical instance rather than a proof of the
+global product formula. Its role is to show the normalization used when the signed heights of
+different local families are combined.
+
+                    4. Integral forms and the covolume comparison
+
+    We now summarize the three arithmetic stages that produce the nearly spanning family and
+its upper and lower bounds. The supplementary derivations describe the underlying objects and
+formal deductions. We state their conclusions in terms of the parameters actually used, rather
+than treating short forms or enough forms as internal project terminology.
+ 1. Integral forms of bounded length and index. After multiplying by a single positive rational
+    scalar, a spanning family of integral ramified columns has lift norms bounded by 𝑒𝐻 , with
+    index controlled by 𝔅 times the number of translations.
+ 2. Almost spanning forms. The second-moment and positive-kernel estimates provide translates
+    whose span has dimension at least (1 − 4𝑏−2 )𝑟𝐷 . The translation count is bounded in terms
+    of the dimension of the column space and log(1 + 𝑏2 ).
+ 3. Lower bound from reciprocal volumes. For every independent family of exactly this form,
+    whose index is bounded by 𝛿 and whose untwisted covolume is bounded by 𝑒𝑉 , the reciprocal-
+    volume identities give
+                                     𝑟𝐷 (ℌ − 3𝐿) ≤ 𝑉 + 2𝛿.                                 (4.1)
+    The last statement is not deduced merely by dividing by a single positive scalar. A zero scalar
+in the exchange relation is allowed. Injectivity provides the determinant nonzero, and the height
+comparison proceeds through the nonzero reciprocal volumes.
+Proposition 4.1. There is an independent family of dimension 𝑛 satisfying
+                                     (1 − 4𝑏−2 )𝑟𝐷 ≤ 𝑛 ≤ 𝑟𝐷 ,
+an index bound 𝛿 ≤ 5𝑟𝐷 log(1 + 𝑏2 )𝔅, and, at each automorphism 𝜎 of the coefficient field, a
+covolume bound indexed by 𝐻 as above. Theorem 5.1 applies to this family.
+
+   The family is selected inside the specified translated images, not by independently selecting an
+arbitrary basis of the target space. Its index and covolume make the lower bound (4.1) compatible
+with the upper bound at 𝐻.
+
+                           5. The covolume prime-error bound
+
+Theorem 5.1. For every admissible data package 𝐷,
+                                     𝑚 rem(𝐷) ≤ (log 𝑏)2 𝔅.
+
+Proof. Set 𝑅 = rem(𝐷), 𝑑 = 𝑟𝐷 , and 𝐿 = (log 𝑏)𝔅. Proposition 4.1 supplies the independent
+family and its three estimates. Using (4.1), writing 𝑉 = 𝑑𝐻 gives
+                        𝑑(ℌ − 3𝐿) ≤ 𝑑𝐻 + (𝑑 − 𝑛)(−𝐻) + 2𝛿 = 𝑛𝐻 + 2𝛿.
+Signed heights or remainders are not assumed to be positive.
+   The crude bound is −𝐻 ≤ 𝑏2 𝑥99 . Because 0 ≤ 𝑑 − 𝑛 ≤ 4𝑑/𝑏2 and 𝑏2 𝑥99 ≥ 0, we obtain
+                                             4𝑑
+                            (𝑑 − 𝑛)(−𝐻) ≤ 2 𝑏2 𝑥99 = 4𝑑𝑥99 ,
+                                             𝑏
+6                                                     MESHAAL ALENEZI WITH AI ASSISTANCE
+
+using 𝑏 > 0 to cancel the squares. The index estimate 2𝛿 ≤ 5𝑑 log(1 + 𝑏2 )𝔅 then gives
+                            𝑑(ℌ − 3𝐿) ≤ 𝑑𝐻 + 4𝑑𝑥99 + 10𝑑 log(1 + 𝑏2 )𝔅.                        (5.1)
+Dividing by the positive row dimension 𝑑 and rearranging yields
+                                 𝑚𝑅 ≤ 4𝐿 + 4𝑥99 + 10 log(1 + 𝑏2 )𝔅.
+The scale hierarchy finally absorbs the right-hand terms into (log 𝑏)2 𝔅; it is an elementary loga-
+rithmic bound, not a further covolume identity. This completes the proof.                        □
+Remark. The choice 𝑚 ∈ [𝑥1/2 , 2𝑥1/2 ] creates the saving 𝑥−1/2 in the first approximation to the
+inert-prime estimate. The scale hierarchy supplies 𝑏 lower bounds of polynomial type in 𝑥 and
+allows 𝐿 ≍ 𝑓𝑎(log 𝑏)4 . The bounds on 𝐻 and 𝑅 separately do not change the sign convention or
+the exact denominator.
+
+                                    6. The good second scale
+
+    A polar window supplies 𝑢 = log 𝑥1 ∈ [𝑡, 𝑡2 ], where the auxiliary prime-error combination is
+at most 𝑒−𝑡 . It is applied with 𝑡 = 106 log 𝑥. The modified admissible data change only log 𝑋1 to
+𝑢; the other records and the required scale inequalities are retained.
+    If remexplicit is the exact remainder in the data, and 𝑇 > 0 is the cardinality count associated
+to the thick places, then exact division by the whole positive product 𝑚𝑎𝑇 gives the identity
+                                     𝑚remexplicit               𝐴
+                           𝑅𝑁0 (𝑥) =              + (𝑅𝑁0 (𝑥1 ) − 𝑅1 (𝑥1 )) .                   (6.1)
+                                        𝑚𝑎𝑇                     𝑇
+The right-hand residual term is signed. The proof divides first by 𝑚, 𝑎 and 𝑇, each of which is
+positive in the scale hierarchy; it does not cancel 𝑚 alone.
+Theorem 6.1. For every parameter package 𝑃, with the congruence and coprimality conditions
+of the construction, and every 𝜀 with 0 < 𝜀 < 1/100, the centered inert-prime error satisfies
+                                        𝑅𝑁0 (𝑥) ≤ 𝑥8𝜀+1/2−1
+for all sufficiently large 𝑥.
+
+Proof. We apply Theorem 5.1 to the first term of (6.1). The polar window estimates bound the
+second term by 𝑒−10 log 𝑥 . These two operations give
+                   6
+
+
+
+                                          (log 𝑏)2 𝔅
+                                                     + 𝑒−10 log 𝑥 .
+                                                           6
+                                   𝑅𝑁0 (𝑥) ≤
+                                             𝑚𝑎𝑇
+The scale comparisons make the quotient 𝑓(log 𝑏)5 /(𝑚𝑇 ) at most 𝜑(𝑁0 )(log 𝑏)6 𝑥−1/2 , up to the
+exact factor in the parameter package. The other error term is exponentially small compared with
+the logarithmic gain already introduced. Consequently the eventual dominant bound is 𝑥8𝜀−1/2 ,
+matching the displayed exponent in the statement.                                              □
+
+                                7. Nonvanishing in the half-plane
+
+    Let 𝜌 be a proposed zero with Re 𝜌 > 1/2 of the ordinary Dirichlet function of 𝜒, where we
+exclude the principal pole correctly. Put
+                                          min(Re 𝜌, 1) − 1/2
+                                      𝜀=                     .
+                                                 51
+Then
+                       0 < 𝜀/6,      𝜀 < 1/100,     1/2 < 8𝜀 + 1/2 < Re 𝜌.
+If Re 𝜌 = 4/5, then 𝜀 = 1/170 and 8𝜀 + 1/2 = 93/170 < 4/5.
+   The first use of increasing level replaces an ordinary zero with a zero of the regularized
+function. This is a one-factor operation: if the original ordinary 𝐿-function is zero, the finite
+COVOLUME BOUNDS AND THE RIEMANN HYPOTHESIS FOR DIRICHLET 𝐿-FUNCTIONS                              7
+
+change-of-level product is zero without requiring nonvanishing of any Euler factor. The principal
+and nonprincipal branches are distinguished at this point, exactly as in Definition 1.6.
+   For primes in the selected residue class, the natural level 𝑁0 = 18480𝑞 and unit class 𝑎0 =
+9240𝑞 − 1 satisfy 𝑎20 = 1 (mod 𝑁0 ). The square-one fact supplies unit arithmetic and all prelim-
+inary coprimality conditions; primality remains a distinct input, rather than something inferred
+from the residue relation.
+    The eventual upper bound in Theorem 6.1 supplies the input for every such prime in the
+one-sided Landau criterion. It forces every critical prime-error distribution to have zero residue
+in Re 𝜌 > 1/2. A good nonvanishing twist eliminates the subtracted channel. The denominator
+in the order-difference formula is positive on the real range under consideration, so the surviving
+untwisted order contribution must vanish. This contradicts the proposed zero.
+Theorem 7.1. For every nonzero modulus and every Dirichlet character, the ordinary Dirichlet
+function has no zero with real part greater than 1/2, apart from the excluded pole of a principal
+character at 𝑠 = 1.
+
+                8. Functional equations and the final zero statements
+
+Proposition 8.1. If 𝐿(𝜌, 𝜒) = 0, then the functional equation and primitive reduction describe
+the corresponding zero of 𝐿(1 − 𝜌, 𝜒−1 ).
+
+Proof. The ordinary primitive Dirichlet functional equation first expresses 𝐿(1 − 𝜌, 𝜒−1 ) through
+a gamma factor, the modulus multiplier, and 𝐿(𝜌, 𝜒). Its factor is nonzero in the right half-plane.
+The pole at 𝑠 = 1 is handled separately through Definition 1.6. Primitive representatives with
+their inverse characters and conductor inversion let this relation survive a change of level: at a
+prime not dividing the primitive conductor, the factor 1 − 𝜒(𝑝)𝑝−𝜌 is nonzero because the product
+of the unitary character value with 𝑝−𝜌 has absolute value 𝑝− Re 𝜌 < 1; at the remaining primes,
+the factor is 1. The ordinary-mathematical assertions about gamma-factor nonvanishing and
+primitive reduction are identified separately from the preceding one-sided analytic estimate. □
+
+Proof of Theorem 1.2. The main half-plane assertion is Theorem 7.1. For 𝜌 in the critical strip
+with 𝐿(𝜌, 𝜒) = 0, Proposition 8.1 supplies the zero after the substitution 𝜌 ↦ 1 − 𝜌 and the
+conjugate character. One of 𝜌 and 1 − 𝜌 has real part larger than 1/2 unless Re 𝜌 = 1/2. If
+there were such a zero off the line, this would contradict the half-plane nonvanishing theorem.
+Consequently Re 𝜌 = 1/2. For a primitive 𝜒, no additional selection is necessary: the last sentence
+is a specialization of the all-character conclusion.                                             □
+
+Proof of Theorem 1.1. For the zeta function, the quotient variant of the functional equation gives
+𝜁(1 − 𝑠) = 0 from 𝜁(𝑠) = 0, without dividing by a gamma denominator. Theorem 7.1 rules out
+any right-half-plane zero, since the principal pole at 𝑠 = 1 is always excluded by its own condition
+in Theorem 1.1. Applying the same reflection to 𝑠 and 1 − 𝑠 now yields Re 𝑠 = 1/2 whenever 𝑠
+violates no hypothesis.
+    For completeness, if 0 < Re 𝑠 < 1, each excluded negative even zero 𝑠 = −2(𝑛+1) is impossible
+since its real part is negative, and 𝑠 = 1 is impossible since Re 𝑠 < 1. The ordinary critical-strip
+statement is therefore the specialization of the full statement. It must not be substituted for
+it.                                                                                               □
+
+    With this last identification, Theorems 1.2 and 1.1 constitute exactly the Riemann hypothesis
+and generalized Riemann hypothesis stated at the outset. The prime-error estimate is one-sided;
+it is not a two-sided or absolute-value estimate for all primes. Every auxiliary object is chosen
+before it is used and every last exclusion is stated explicitly.
+8                                                           MESHAAL ALENEZI WITH AI ASSISTANCE
+
+                               9. References and further reading
+
+    The original complete argument was presented in the formal development of Levent Alpöge,
+with Claude. William D. Banks gives an independent mathematical introduction to the same
+material [3]. Michael O. Rubinstein’s study guide analyzes the reduction and the three principal
+covolume bounds [4]. These are expositions, not alternative logical proofs of every result. The
+classical number theory conventions used here are those of Davenport [5] and Montgomery and
+Vaughan [6]. For the method of one-sided positive transforms, see Landau’s classical positivity
+theorem [7]. The criterion used above is stated with its own transform, growth, and residue
+hypotheses.
+    The background material on regularized Siegel-Weil duality is in the work of Gan, Qiu and
+Takeda [8]. The set constructions present in the arithmetic part have antecedents in Behrend [9].
+The no-three-term progression result is not the same statement as the finite cyclic-coset con-
+struction actually selected. These distinctions separate what the proof states from what its
+earlier literature motivates.
+
+                                               References
+[1] L. Alpöge, Remark on a proof of RH and of GRH for Dirichlet 𝐿-functions, public research note, 20 November
+    2026. https://alpo.ge/remark.pdf.
+[2] L. Sernau with colleagues at Anthropic and Claude, GRH for Dirichlet 𝐿-functions, in Lean 4, compact
+    edition, 25 November 2026. https://github.com/lsernau/grh-lean.
+[3] W. D. Banks, The Alpöge–Claude proof of the Riemann hypothesis, arXiv:2612.09198v1 (2026), 39 pages.
+    https://arxiv.org/abs/2612.09198.
+[4] M. O. Rubinstein, An outline of the shortened proof of the Riemann Hypothesis, version 1.5.15, University of
+    Waterloo, 2026. https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/.
+[5] H. Davenport, Multiplicative Number Theory, Graduate Texts in Mathematics, Springer New York, 1980.
+    https://doi.org/10.1007/978-1-4757-5927-3.
+[6] H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory I: Classical Theory, Cambridge University
+    Press, 2006. https://doi.org/10.1017/CBO9780511618314.
+[7] E. Landau, Über einen Satz von Tschebyschef, Mathematische Annalen 61 (1906), 527–550. https://doi.
+    org/10.1007/BF01449495.
+[8] W. T. Gan, Y. Qiu, and S. Takeda, The regularized Siegel–Weil formula (the second term identity) and the
+    Rallis inner product formula, Inventiones mathematicae 198 (2014), 739–831. https://doi.org/10.1007/
+    s00222-014-0509-0.
+[9] F. A. Behrend, On sets of integers which contain no three terms in arithmetical progression, Proceedings of
+    the National Academy of Sciences 32 (1946), 331–332. https://doi.org/10.1073/pnas.32.12.331.
+

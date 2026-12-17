@@ -1,0 +1,47 @@
+We use the theta exchange theorem as an analytic input, and verify here the scalar normalization at its interface. Let $W$, $V$ and $V'$ be hermitian spaces over a CM field, of ranks $N$, $A$ and $B$, with negative-sign counts $q$, $q_V$ and $q_{V'}$. Put $V=V'\oplus W$ through the prescribed splitting, and assume
+\[
+ A=B+2e,\qquad q=q_V+q_{V'},\qquad 2q+2\le N,
+ \qquad N\le2\mu_v+2q
+\]
+at every infinite place $v$, with $e$ a nonnegative integer. For a tame datum $(\mathfrak M,\nu,\mu,\chi)$, set $\gamma=\operatorname{rankTwist}(\nu^{-1},N)$ and
+\[
+ \Pi_{\mathfrak M,\nu}(e)
+ =\Bigl(\prod_{w\in\mathfrak M.\mathrm{places}}\operatorname{N}w\Bigr)^{e^2}
+  \prod_{j=1}^{e}\bigl|L^{\mathfrak M.\mathrm{places}}(j,\nu)\bigr|^2 .
+\]
+The finite product is taken over the recorded places, the second product is empty when $e=0$, and this is a nonnegative product of natural $L$-values, not a gamma completion.
+
+After a suitable rapid datum $v$ and a further rapid datum $x$ have been chosen, every partner pair $(\Phi,\Psi)$ gives the theta-integral identity
+\[
+ \Theta_{W,V,\gamma}(x,\Phi;g)
+ =c_{\mathfrak M,\nu}\int_{[U(V')]}
+ \Theta_{V',W,\gamma,\gamma}(v,\Psi;h,g)\,dh,
+\]
+where $c_{\mathfrak M,\nu}\ne0$ and, for a uniform $C$,
+\begin{equation}\label{eq:exchange-normalization}
+ \|c_{\mathfrak M,\nu}\|^2=C\,\Pi_{\mathfrak M,\nu}(e).
+\end{equation}
+The constant and rapid datum precede the choice of tame character; the scalar then depends on that character, and the partner data are quantified afterward. The integral measures and partner relation are those in the declaration cited in the concordance.
+
+\calchead{Rank and weight arithmetic.}
+The splitting gives $N=A+B$. Thus $N=2(B+e)$ and, after integer division by $2$,
+\begin{equation}\label{eq:exchange-rank}
+ N/2=B+e,\qquad A-N/2=e.
+\end{equation}
+In particular $N$ is even. If $k=N/2-q$, then $2q+2\le N$ yields $k\ge1$ and $N=2k+2q$, while the weight hypothesis becomes $k\le\mu_v$. All minima and subtractions here are taken in the same natural-number or integer ring as in the formal statement; no further analytic rank restriction is inserted.
+
+\calchead{Normalization and nonvanishing.}
+The complementary-rank descent produces a scalar $c^0$ and a uniform real normalization $C_{\mathrm{ex}}$ satisfying
+\[
+ C_{\mathrm{ex}}\|c^0\|^2
+ =\Lambda(e)\,\operatorname{equalRankThetaRatio}(\mathbb H\oplus W,\mathfrak c,z).
+\]
+Dual-pair flip multiplies $c^0$ by a unit-modulus character value and a unit-modulus phase. It therefore preserves this equation. The equal-rank input supplies the same rapid $z$ for all tame characters and a nonzero uniform $C_0$ such that the displayed ratio equals $C_0$. Finally \eqref{eq:exchange-rank} and $e\ge0$ identify $\Lambda(e)$ with $\Pi_{\mathfrak M,\nu}(e)$. Hence
+\[
+ C_{\mathrm{ex}}\|c\|^2=C_0\,\Pi_{\mathfrak M,\nu}(e).
+\]
+The right side is nonzero: the $L$-value product is positive and $C_0\ne0$. Consequently $C_{\mathrm{ex}}\ne0$ and $c\ne0$ before any division is performed. Only now may we write $C=C_0/C_{\mathrm{ex}}$ to obtain \eqref{eq:exchange-normalization}.
+
+Passing from the split local data to the modulus data uses one section of the surjective residue evaluation. It lifts both the Schwartz--Bruhat functions and their partner relation through the same residue map, so no separate normalization appears at this step.
+
+This derivation does not assert that the intermediate descent scalar is nonzero before the equal-rank and positivity inputs are used. It also says nothing about nonvanishing of the different sequential square-law scalar $\kappa$ appearing in the lift--descent relation. In particular, \eqref{eq:exchange-normalization} cannot be used to repair a missing nonzero denominator there.

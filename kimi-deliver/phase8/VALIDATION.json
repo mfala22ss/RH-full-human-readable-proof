@@ -1,0 +1,275 @@
+{
+  "schema": "phase8-document-validation-1",
+  "passed": true,
+  "documents": {
+    "paper": {
+      "pages": 8,
+      "abstract_words": 129,
+      "fatal_errors": 0,
+      "undefined_references": 0,
+      "undefined_citations": 0,
+      "duplicate_destinations": 0,
+      "missing_glyphs": 0,
+      "font_shape_substitutions": 0,
+      "rerun_warnings": 0,
+      "overfull_boxes": [],
+      "overfull_hboxes": 0,
+      "overfull_vboxes": 0,
+      "underfull_hboxes": 0,
+      "underfull_vboxes": 0,
+      "embedded_latin_modern_fonts": [
+        "LMMono10-Regular",
+        "LMRoman10-Bold",
+        "LMRoman10-Italic",
+        "LMRoman10-Regular",
+        "LMRoman8-Regular",
+        "LMRoman9-Bold",
+        "LMRoman9-Italic",
+        "LMRoman9-Regular",
+        "LMRomanCaps10-Regular",
+        "LatinModernMath-Regular"
+      ],
+      "bytes": 121698,
+      "sha256": "e99e36619777d2cab1864ceedf9a61800bd3cf1918ff87128619c39eb78ba4b8"
+    },
+    "derivations": {
+      "pages": 48,
+      "abstract_words": 63,
+      "fatal_errors": 0,
+      "undefined_references": 0,
+      "undefined_citations": 0,
+      "duplicate_destinations": 0,
+      "missing_glyphs": 0,
+      "font_shape_substitutions": 0,
+      "rerun_warnings": 0,
+      "overfull_boxes": [],
+      "overfull_hboxes": 0,
+      "overfull_vboxes": 0,
+      "underfull_hboxes": 23,
+      "underfull_vboxes": 0,
+      "embedded_latin_modern_fonts": [
+        "LMMono10-Regular",
+        "LMMonoLt10-Bold",
+        "LMMonoSlant10-Regular",
+        "LMRoman10-Bold",
+        "LMRoman10-BoldItalic",
+        "LMRoman10-Italic",
+        "LMRoman10-Regular",
+        "LMRoman8-Regular",
+        "LMRoman9-Bold",
+        "LMRoman9-Italic",
+        "LMRoman9-Regular",
+        "LMRomanCaps10-Regular",
+        "LatinModernMath-Regular"
+      ],
+      "bytes": 374638,
+      "sha256": "5dd421ba6c25c33938761afbbd769a39632586d42a51ea6cc2e56f9e5c06f40a"
+    },
+    "provenance": {
+      "pages": 8,
+      "abstract_words": 43,
+      "fatal_errors": 0,
+      "undefined_references": 0,
+      "undefined_citations": 0,
+      "duplicate_destinations": 0,
+      "missing_glyphs": 0,
+      "font_shape_substitutions": 0,
+      "rerun_warnings": 0,
+      "overfull_boxes": [],
+      "overfull_hboxes": 0,
+      "overfull_vboxes": 0,
+      "underfull_hboxes": 3,
+      "underfull_vboxes": 0,
+      "embedded_latin_modern_fonts": [
+        "LMMono10-Regular",
+        "LMRoman10-Bold",
+        "LMRoman10-Italic",
+        "LMRoman10-Regular",
+        "LMRoman8-Regular",
+        "LMRoman9-Italic",
+        "LMRoman9-Regular",
+        "LMRomanCaps10-Regular",
+        "LatinModernMath-Regular"
+      ],
+      "bytes": 94313,
+      "sha256": "8525269e39d4ee49bbdd72a3a84f996f9d11f90f818504c739075dfcda99c4a1"
+    },
+    "referees": {
+      "pages": 2,
+      "abstract_words": 48,
+      "fatal_errors": 0,
+      "undefined_references": 0,
+      "undefined_citations": 0,
+      "duplicate_destinations": 0,
+      "missing_glyphs": 0,
+      "font_shape_substitutions": 0,
+      "rerun_warnings": 0,
+      "overfull_boxes": [],
+      "overfull_hboxes": 0,
+      "overfull_vboxes": 0,
+      "underfull_hboxes": 0,
+      "underfull_vboxes": 0,
+      "embedded_latin_modern_fonts": [
+        "LMRoman10-Bold",
+        "LMRoman10-Italic",
+        "LMRoman10-Regular",
+        "LMRoman8-Regular",
+        "LMRoman9-Italic",
+        "LMRoman9-Regular",
+        "LMRomanCaps10-Regular",
+        "LatinModernMath-Regular"
+      ],
+      "bytes": 47923,
+      "sha256": "1cd076747bc837098231284b68d747762101f91933828337073bf4fa411ab7b4"
+    }
+  },
+  "lean_companions": {
+    "environment": {
+      "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "invocation": "lake env lean -DautoImplicit=false",
+      "compact_project": ".scratch/rh-certification/source/grh-compact",
+      "environment_location": "inside archive",
+      "scope": "Twelve module-independent companion files, not another compact build."
+    },
+    "counts": {
+      "companions": 12,
+      "axiom_reports": 92,
+      "unexpected_axiom_reports": 0
+    },
+    "companions": [
+      {
+        "section": "01-introduction",
+        "source": "deliver/section-audits/01-introduction/section-01.lean",
+        "sha256": "80ab5f2caca506380aee85c6b40e554abe85a1f51f197bcb158b5bc851c3161a",
+        "returncode": 0,
+        "axiom_reports": 3,
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "diagnostics": "'Section01.covolume_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section01.critical_line_of_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section01.epsilonAtFourFifths_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "section": "02-architecture",
+        "source": "deliver/section-audits/02-architecture/section-02.lean",
+        "sha256": "85e8ad1012516f8fb199ec962d1243e59c165daef79ad6a5f25bede5da013566",
+        "returncode": 0,
+        "axiom_reports": 6,
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "diagnostics": "'Section02.covolume_rho_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section02.inverse_square_eq_inverse_squared' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section02.partner_residue_identity' depends on axioms: [propext, Quot.sound]\n'Section02.partner_cap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section02.tower_power_identity' depends on axioms: [propext]\n'Section02.top_thick_ratio_le_log' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "section": "03-relations",
+        "source": "deliver/section-audits/03-relations/section-03.lean",
+        "sha256": "1d9004feddb5d942774a481c61dd74babe08c205813a72185f195754ffa490e8",
+        "returncode": 0,
+        "axiom_reports": 1,
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "diagnostics": "'Section03.nonzero_complex_modulus_can_differ' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "section": "04-analytic",
+        "source": "deliver/section-audits/04-analytic/section-04.lean",
+        "sha256": "4096d3c92a4bb45e4c81a2a29d89cb69e5f3ecb473791ecc88982b54b0845818",
+        "returncode": 0,
+        "axiom_reports": 5,
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "diagnostics": "'Section04.window_contradiction_of_three_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section04.moment_scalar_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section04.polar_difference_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section04.imag_at_one_of_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section04.critical_line_of_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "section": "05-data",
+        "source": "deliver/section-audits/05-data/section-05.lean",
+        "sha256": "fdca1606f71788d5e7f8be066c695ace91aa78bf0f954405928fcc24952fd535",
+        "returncode": 0,
+        "axiom_reports": 6,
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "diagnostics": "'Section05.cross_principal_of_same_class' depends on axioms: [propext]\n'Section05.window_modulus_multiple_of_four' depends on axioms: [propext]\n'Section05.tower_power_identity' depends on axioms: [propext]\n'Section05.scalar_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section05.density_model_first_equality' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section05.density_model_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "section": "06-upper-bound",
+        "source": "deliver/section-audits/06-upper-bound/section-06.lean",
+        "sha256": "23b923be03627edb20904b8a58bc8ba146d2c213f96291a40500034031861fb5",
+        "returncode": 0,
+        "axiom_reports": 9,
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "diagnostics": "'Section06.jet_size_of_log_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section06.finite_zpow_prod_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section06.finite_zpow_prod_log' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section06.heightPerRow_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section06.positivePart_class_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section06.potential_strict_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section06.enough_forms_model' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section06.small_sieve_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section06.tail_power_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "section": "07-analytic-components",
+        "source": "deliver/section-audits/07-analytic-components/section-07.lean",
+        "sha256": "390a0eeacd3f534722021d57d55812eabbfe0c23abc3c27ffd4d4d6e00775fc2",
+        "returncode": 0,
+        "axiom_reports": 9,
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "diagnostics": "'Section07.corrected_density_initial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section07.corrected_density_large' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section07.reciprocal_re_formula' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section07.taylor_coefficient_signs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section07.three_lines_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section07.nonsquare_pair_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section07.nonsquare_time_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section07.real_residue_zero_of_both_signs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section07.bad_prime_count_division' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "section": "08-arithmetic",
+        "source": "deliver/section-audits/08-arithmetic/section-08.lean",
+        "sha256": "90d57291997b8177836625e73f717e0adc9af5ece90abf19dcaaf586a36ec103",
+        "returncode": 0,
+        "axiom_reports": 8,
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "diagnostics": "'Section08.exchange_index' depends on axioms: [propext, Quot.sound]\n'Section08.exchange_nonzero_before_division' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section08.ribet_normalizer_evaluation' depends on axioms: [propext, Quot.sound]\n'Section08.zero_smul_of_unit_eq_zero' depends on axioms: [propext, Classical.choice]\n'Section08.unit_factor_of_mul' depends on axioms: [propext]\n'Section08.square_law_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section08.exchange_unit_phases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section08.exchange_weight_identity' depends on axioms: [propext, Quot.sound]\n"
+      },
+      {
+        "section": "09-residual",
+        "source": "deliver/section-audits/09-residual/section-09.lean",
+        "sha256": "c9313309a7df34a29672a78739ab84872a5b7d4a4d09dcba2ee4df8963b5d99c",
+        "returncode": 0,
+        "axiom_reports": 12,
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "diagnostics": "'Section09.twist_loss_model' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section09.sparse_exponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section09.sparse_geometric_tail' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section09.root_output_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section09.root_output_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section09.root_cross_inequalities' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section09.low_jump_coefficient_bound' depends on axioms: [propext, Quot.sound]\n'Section09.crude_sqrt_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section09.fit_valuation_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section09.fit_geometric_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section09.rowBudget_sum_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section09.comparison_volume_model' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "section": "10-lower-bound",
+        "source": "deliver/section-audits/10-lower-bound/section-10.lean",
+        "sha256": "3ea486314fae08c00147c7b19374198eac72868f8bfd5f1f7413207a13cec3dd",
+        "returncode": 0,
+        "axiom_reports": 9,
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "diagnostics": "'Section10.gram_determinant_model' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section10.reciprocal_ratio_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section10.reciprocal_volume_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section10.formal_volume_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section10.comparison_nonzero_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section10.crude_sign_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section10.two_scale_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section10.crude_dimension_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section10.neg_six_fifth_product_formula' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "section": "11-final-bound",
+        "source": "deliver/section-audits/11-final-bound/section-11.lean",
+        "sha256": "2a8c807365e2fdbdc5af0523dbaa243aee3d6bbc5eb70b1d26766bb1090f9bd5",
+        "returncode": 0,
+        "axiom_reports": 8,
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "diagnostics": "'Section11.missing_dimension_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section11.star_bound_from_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section11.unit_class_squared' depends on axioms: [propext, Quot.sound]\n'Section11.rhoEpsilon' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section11.rho_epsilon_model' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section11.exponential_substitution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section11.prime_error_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section11.star_denominator_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "section": "12-final-wrappers",
+        "source": "deliver/section-audits/12-final-wrappers/section-12.lean",
+        "sha256": "7e927e4f25175f6d2552311981be5023f5ec2f01c16d3ced9dbab289cb6d8cba",
+        "returncode": 0,
+        "axiom_reports": 16,
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "diagnostics": "'Section12.RiemannZetaZerosOnLine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section12.DirichletLNonvanishingRightOfHalf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section12.DirichletLZerosOnLine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section12.PrimitiveDirichletLZerosOnLine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section12.epsilon_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section12.rho_epsilon_example' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section12.class_self_mul' depends on axioms: [propext, Quot.sound]\n'Section12.class_is_unit' depends on axioms: [propext, Quot.sound]\n'Section12.parameter_mod_eight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section12.parameter_congruences' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section12.entireLModel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section12.ordinary_zero_to_entire_model' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section12.changeLevel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section12.zeta_statement_of_mathlib' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section12.critical_strip_of_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Section12.primitive_of_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    ]
+  },
+  "declaration_location_checks": {
+    "count": 45,
+    "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "passed": true
+  },
+  "statement_fidelity_checks": [
+    "The zeta theorem excludes the pole at 1 and the negative even zeros without adding a critical-strip hypothesis.",
+    "Dirichlet half-plane and critical-line statements use arbitrary characters at every nonzero modulus; primitivity is only a specialization.",
+    "The prime-error formula includes the full positive denominator maT and the signed polar-window residual.",
+    "The regularized principal function is distinguished from both ordinary L-functions and gamma completions.",
+    "The exchange-normalization calculation preserves complementary ranks/signs, nonzero common L-value factor and the distinction from the possibly zero sequential square-law scalar."
+  ],
+  "review_boundary": "The local document review is not independent mathematical referee approval. Formal certification applies to the pinned Lean development and the usual three foundational axioms, not to a new standalone ordinary-mathematical proof of every imported argument."
+}

@@ -1,0 +1,21 @@
+{
+  "documents": {
+    "paper": {
+      "pages": 8,
+      "abstract_words": 129
+    },
+    "derivations": {
+      "pages": 48,
+      "abstract_words": 63
+    },
+    "provenance": {
+      "pages": 8,
+      "abstract_words": 43
+    },
+    "referees": {
+      "pages": 2,
+      "abstract_words": 48
+    }
+  },
+  "passed": true
+}

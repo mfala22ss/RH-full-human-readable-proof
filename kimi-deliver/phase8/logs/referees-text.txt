@@ -1,0 +1,105 @@
+                                     NOTE FOR REFEREES
+
+                              MESHAAL ALENEZI WITH AI ASSISTANCE
+
+
+       Abstract. We advise the reader on the role of referee checking for the Riemann hypothesis and
+       Dirichlet GRH. The first page gives the logical route from covolume and height estimates to the
+       one-sided prime bound and critical-line conclusions. The note then lists mathematical inputs and
+       interfaces for theorem-level judgement.
+
+
+
+
+                                            Main statements
+
+Theorem. If 𝜁(𝑠) = 0, with 𝑠 ≠ 1 and 𝑠 ≠ −2(𝑛 + 1) for every natural 𝑛, then ℜ𝑠 = 1/2. The
+pole at 1 and the negative even zeros are excluded, and no additional strip hypothesis is required.
+In particular, every zeta zero with 0 < ℜ𝑠 < 1 has real part 1/2.
+Theorem. For every positive modulus 𝑁 and every Dirichlet character 𝜒 of that modulus,
+                                      𝐿(𝜌, 𝜒) ≠ 0         (ℜ𝜌 > 1/2),
+except for the principal pole 𝜒 = 1 at 𝜌 = 1. For every such character with 𝐿(𝜌, 𝜒) = 0 and
+0 < ℜ𝜌 < 1, we also have ℜ𝜌 = 1/2. The strip assertion specializes immediately to primitive
+characters, while the half-plane assertion requires no primitivity hypothesis.
+
+   The proof is Levent Alpöge’s, with Claude. The theorem and its formal argument are stated
+by the source at a fixed hash. This note directs referee attention to the mathematical interfaces
+between the several parts, rather than to the typing conventions of a particular exposition.
+
+                                             Logical route
+
+    For admissible data, the prime error is controlled through a covolume comparison, not by
+computing zeros. Short integral forms and enough almost spanning translates give an independent
+target family with controlled index and covolume. Reciprocal determinant heights bound the same
+integral forms from below. If 𝑟𝐷 is the target dimension, ℌ the main height, 𝐿 = (log 𝑏)ℬ and 𝐻
+the adjusted height, the lower comparison is
+                                         𝑟𝐷 (ℌ − 3𝐿) ≤ 𝑉 + 2𝛿.
+For a chosen family with 𝑛 independent elements and 𝑉 = 𝑑𝐻, crude codimension control gives
+(𝑑 − 𝑛)(−𝐻) ≤ 4𝑑𝑥99 . Dividing by 𝑑 > 0 shows
+                                            𝑚 rem ≤ (log 𝑏)2 ℬ.
+                                        √
+Because 𝑚 is chosen comparable to           𝑥, this yields a first inert-prime saving.
+   The second scale is obtained by the polar window results, which search an interval [𝑡, 𝑡2 ] for
+an exceptionally small error combination. Exact division by the whole positive 𝑚𝑎𝑇 separates
+that combination from the scaled leading term. It yields the eventual inert-prime estimate
+                                            𝑅𝑁0 (𝑥) ≤ 𝑥8𝜀+1/2−1
+with the full source range in 𝜀, not a falsely universal bound at every 𝑥 or an absolute-value
+estimate.
+  Date: 17 December 2026.
+
+
+
+                                                      1
+2                                                      MESHAAL ALENEZI WITH AI ASSISTANCE
+
+    The one-sided estimate begins with the signed problem, but the Landau positivity criterion
+forces the residues of the polar distribution to vanish. A nonvanishing quadratic twist removes
+the opposite-sign channel. Level changes and a self-inverse arithmetic residue provide the needed
+arithmetic parameters. That establishes the half-plane nonvanishing of every Dirichlet 𝐿-function.
+The ordinary and principal regularized functions are not conflated; the principal pole is separated.
+    Finally, the ordinary functional equation for Dirichlet characters and the zeta functional equa-
+tion transport a putative zero 𝜌 to 1 − 𝜌, with reflection of the character in the Dirichlet case.
+Unless ℜ𝜌 = 1/2, one member of this pair has real part greater than 1/2, contradicting the
+preceding conclusion. Negative even zeta zeros are excluded by their negative real parts in the
+usual strip specialization, and 𝑠 = 1 by the pole.
+
+                                Imported mathematical results
+
+   The argument imports precise results in the following areas, not merely generic statements
+belonging to the same area.
+    • Construction of permissible parameters, ranks and two prime windows.
+    • Prime-error polar formulation, logarithmic derivatives, removable normalization at zero and
+      at the pole 𝑠 = 1, and the moment window.
+    • Quadratic-twist selection avoiding a prescribed zero, with the primitive and imprimitive forms
+      distinguished.
+    • Poincaré second moments, positive-kernel filling and the spread of target forms.
+    • The descending chain of theta lifts and covolume factorization through injective maps, with
+      no assumption of nonzero sequential scalar.
+    • Selmer-length normalizers, fit families and ramified height estimates, odd-class integers and
+      the corresponding finite-prime sums.
+    • Reciprocal determinants, the naive product formula in height bookkeeping, and finite-support
+      nonvanishing where actually used.
+    • Ordinary functional equations, proper functional preservation of zeros at finite level, and the
+      exact pole exclusions in the final statement.
+   Where a subsequent deduction is elementary, it can be checked as a linear, ring, field or finite-
+cardinality calculation. The underlying existence claims require a more substantial inspection of
+the source construction, not quotation under generic names.
+
+                               Questions for referee judgement
+(1) Are the admissible data and all primes, classes, time windows and density factors instantiated
+    with their actual hypotheses and expected signs? In particular, is positivity of 𝑚𝑎𝑇 explicit
+    wherever the remainder identity divides by it?
+(2) Does the covolume comparison keep track of the same family, the full lower bound 𝑟𝐷 (ℌ −
+    3𝐿), and both index and crude codimension errors? Can an exchange scalar vanish without
+    affecting nonvanishing of the actual determinant?
+(3) Are the polar transform’s measurable, growth and removable-pole hypotheses retained, and
+    do the twist and one-sided Landau criterion really discharge all opposite-sign residue contri-
+    butions?
+(4) Is the principal 𝐿-function distinguished from its entire regularization and gamma completion
+    at 𝑠 = 1? Are primitive and imprimitive levels treated with the proper finite factors?
+(5) Are the two primary textbook references, Corollary 11.19 and Lemma 15.1, exact in nor-
+    malization, uniformity and endpoint behavior? Those comparisons remain marked UNVER-
+    IFIED in the verification report, and are not to be inferred merely from metadata.
+   Formal verification cannot replace expert mathematical judgement of the deep analytic, au-
+tomorphic, and local imported arguments.
+

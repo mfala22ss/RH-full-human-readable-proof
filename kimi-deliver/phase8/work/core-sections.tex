@@ -1,0 +1,336 @@
+\section{Principal statements and notation}\label{sec:mainstatements}
+
+The proof of the Riemann hypothesis and of the generalized Riemann hypothesis for Dirichlet $L$-functions is Levent Alpöge's, with Claude~\cite{Alpoge,Sernau} . This paper is an exposition of their argument, which is formalized in Lean. We present its analytic and arithmetic content, and prove those deductions that can be usefully displayed in ordinary notation. The deeper results are stated as explicitly identified mathematical inputs rather than hidden in a remark about formal proof. The corresponding declarations are listed in the accompanying verification report.
+
+We first state the conclusion of the paper.
+
+\begin{theorem}\label{thm:rh}
+Let $s\in\mathbb C$. If $\zeta(s)=0$, with $s\neq1$ and $s\neq-2(n+1)$ for every natural number $n$, then
+\[
+ \operatorname{Re}s=\frac12.
+\]
+There is no additional requirement that $s$ belong to the critical strip $0<\operatorname{Re}s<1$.
+\end{theorem}
+
+\begin{theorem}\label{thm:dirichlet-grh}
+Let $N$ be a positive integer, $\chi$ an arbitrary Dirichlet character modulo $N$, and $\rho\in\mathbb C$ with $\operatorname{Re}\rho>1/2$. Then
+\[
+ L(\rho,\chi)\neq0
+\]
+unless $\chi$ is principal and $\rho=1$. If $\rho\in\mathbb C$ lies in $0<\operatorname{Re}\rho<1$ and $L(\rho,\chi)=0$, then $\operatorname{Re}\rho=1/2$. Primitive characters are an immediate specialization of the latter assertion, and no primitivity hypothesis is imposed in the former.
+\end{theorem}
+
+The hypothesis on $\chi$ in Theorem \ref{thm:dirichlet-grh} is therefore unrestricted in both primitivity and imprimitivity. The half-plane assertion is stronger than a statement about the usual critical strip alone. The formulation $\chi\neq1$ or $\rho\neq1$ captures its exception exactly.
+
+\subsection{Scales, prime errors and analytic data}
+
+\begin{definition}\label{def:admissible-data}
+An admissible data package $D$ contains logarithmic scales and finite arithmetic data. We write
+\[
+ x=\exp(\log X),\qquad x_1=\exp(\log X_1),\qquad b=\exp(\log B),\qquad \mathfrak B=fa(\log b)^3,
+\]
+where $f$ counts the infinite places of the CM-field entering the construction and $a$ is the length of the prime sum. Here $P_	au(a)$ is the weighted prime sum over a fixed top $	au$, and $\overline P(a)$ is its normalized arithmetic expectation. We put
+\[
+ L=(\log b)\mathfrak B,\qquad H=\mathfrak H(D)-m\MainRemainder(D)+L,
+\]
+with $\mathfrak H(D)=mk\,\mathrm U$, $m$ the number of theta lifts, $k$ one of the two rank parameters, and $\mathrm U$ the cost of one lift. Here $\MainRemainder(D)$ is the centered prime-sum remainder, not its absolute value. Its definition is
+\[
+ \MainRemainder(D)=\sum_{\tau\in\mathcal T}(P_\tau(a)-\overline P(a)),
+\]
+for the set $\mathcal T$ of tops. The dimension of the target space is denoted $r_D>0$.
+\end{definition}
+
+\begin{definition}\label{def:prime-error}
+For a nonzero modulus $M$, quadratic field parameter $d$, and positive $x$, write $R_{d,M}(x)$ for the centered weighted prime error. Let $S_{j,d,M}(x)$ be the two smoothly normalized finite sums. Then
+\[
+ R_{d,M}(x)=S_{0,d,M}(x)-S_{1,d,M}(x)
+ -\frac{\log x}{\varphi(M)}-\operatorname{Re}G_{d,M}(1),
+\]
+where $G_{d,M}$ is the character-averaged logarithmic derivative. The character sum is formed first and the elementary subtraction of $1$ is then made once, not separately for every character. We set $E_{d,M}(v)=R_{d,M}(e^v)$ when the actual argument of the error is exponential.
+\end{definition}
+
+\begin{definition}\label{def:polar-transform}
+A real-valued error function $E$ and a residue function $r$ satisfy the polar requirements when $E$ is measurable, exponentially majorized for $v\ge0$, and admits a meromorphic $\Phi$ such that
+\[
+ \Phi(s)=\int_0^{\infty}E(v)e^{(1-s)v}\,dv\qquad(\operatorname{Re}s>2),
+\]
+with $(s-1)\Phi(s)$ analytic in $\operatorname{Re}s\ge1$ and
+\[
+ (z-\rho)\Phi(z)\longrightarrow r(\rho)\qquad(z\to\rho)
+\]
+for every $\rho$ with $\operatorname{Re}\rho>0$. The exceptional value at $1$ is chosen so that this fact is compatible with the removable pole at $1$; it is not computed by substituting into $s(1-s)$.
+\end{definition}
+
+\begin{definition}\label{def:principal-regularization}
+For a Dirichlet character $\chi$ of level $N$, the regularized ordinary Dirichlet function $\widetilde L(\chi,s)$ equals the ordinary $L(s,\chi)$ if $\chi$ is not principal. If $\chi$ is principal, it is the meromorphic continuation of $(s-1)L(s,\chi)$, with its value at $s=1$ replaced by the finite product
+\[
+ \prod_{p\mid N}(1-p^{-1}).
+\]
+That product is nonzero. This function is not a gamma-completed Dirichlet function. We use the ordinary $L$-function in the exterior half-plane statement and this regularization in the prime-error distributions.
+\end{definition}
+
+\begin{lemma}\label{lem:denominator}
+For every $D\in\mathbb C$ and every $s$ with $s\neq0$ and $s\neq1$,
+\[
+ \frac{D}{s-1}-\frac{D}{s}=\frac{D}{s(s-1)}.
+\]
+\end{lemma}
+\begin{proof}
+We combine the fractions over their common denominator $s(s-1)$. Multiplication by that denominator gives $Ds-D(s-1)=D$ on both sides, and the denominators are nonzero by hypothesis.
+\end{proof}
+
+The numerator in Definition \ref{def:polar-transform} uses precisely these two different denominators: the unweighted transform supplies $1/s$, while the weighted transform supplies $1/(s-1)$. No artificial division by $m$ alone is made in the arithmetic remainder formula.
+
+\section{One-sided analytic estimates}\label{sec:one-sided-analysis}
+
+A positive measurable transform forces a signed prime-error upper bound to vanish at all critical points of the twisted functions in a right half-plane. We first isolate the analytic structural lemmas used twice in the argument: at the one-sided Landau criterion and at the choice of the good second scale.
+
+\begin{definition}\label{def:landau-density}
+Given a measurable real function $E$ with a Laplace transform $\Phi$ and an eventual upper bound
+\[
+ E(v)\le e^{(\beta-1)v},
+\]
+let $K=\max(1,|C|e^{2Y})$ for a real constant $C$ in the exponential majorant of $E$ and a fixed cutoff $Y$. The corrected positive transform is
+\[
+ \Psi(s)=\frac{K}{s-\beta}-\Phi(s).
+\]
+At a punctured pole $\rho$ of $\Phi$ with residue $r(\rho)$, the residue of $\Psi$ is $-r(\rho)$.
+\end{definition}
+
+\begin{lemma}\label{lem:two-interval-density}
+For $K\ge1$ and $0\le v\le Y$, let $|E(v)|\le Ce^v$ and $|C|e^{2Y}\le K$. If $\beta>0$, then
+\[
+ E(v)e^v\le Ke^{\beta v}.
+\]
+The same inequality holds at all $v\ge0$ if the eventual bound $E(v)\le e^{(\beta-1)v}$ is available.
+\end{lemma}
+\begin{proof}
+For the large-input conclusion we multiply the exponential upper bound by $e^v$ to get $E(v)e^v\le e^{\beta v}$ and use $K\ge1$ and $e^{\beta v}>0$. For $0\le v\le Y$, the growth hypothesis gives
+\[
+ E(v)e^v\le |C|e^{2v}\le |C|e^{2Y}\le K\le Ke^{\beta v},
+\]
+where $Ke^{\beta v}\ge K$ holds by $\beta v\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:moment-envelope}
+If $t\ge0$ and $0\le X\le e^t$, then $t+tX+1\le e^{2t}$.
+\end{lemma}
+\begin{proof}
+The inequality $t+1\le e^t$ and $tX\le te^t$ yield $t+tX+1\le e^t+te^t=(t+1)e^t\le e^{2t}$.
+\end{proof}
+
+\begin{lemma}\label{lem:three-thirds}
+If $D<A+B+C$ and each of $A,B,C$ is at most $D/3$, then a contradiction follows.
+\end{lemma}
+\begin{proof}
+Summing the bounds gives $A+B+C\le D$, incompatible with $D<A+B+C$.
+\end{proof}
+
+The scale lemma applies to the two auxiliary integrals and the signed prime-error integral. The argument does not require every difference of error functions to be positive at every point. It instead proves that failure of the bound throughout $[t,t^2]$ would produce a nonnegative integrand but a negative dominant moment, which is impossible.
+
+For Taylor coefficients at an endpoint, the signs cancel as follows.
+
+\begin{lemma}\label{lem:taylor-sign}
+If $\sigma,z,v\in\mathbb R$ and $k\in\mathbb N$, then
+\[
+ (\sigma-z)^k(-v)^k=((z-\sigma)v)^k.
+\]
+\end{lemma}
+\begin{proof}
+The inside factors are additive inverses: $(\sigma-z)(-v)=(z-\sigma)v$. The identity follows by raising both sides to their common integer power $k$.
+\end{proof}
+
+The sign calculation is necessary because the higher derivatives of the exponential Laplace factors have alternating signs, whereas Taylor coefficients of the positive transform are all of one sign on the real incremental side of the endpoint. Tonelli's theorem identifies a finite Taylor-series sum with an unlimited integral when nonintegrability would otherwise arise.
+
+The next formula is the order-difference identity behind the inclusion of both primary and quadratic channels.
+
+\begin{remark}[Polar versus prime-error data]
+The symbol \emph{polar} means the full measurable and analytic package in Definition \ref{def:polar-transform}, not just an isolated meromorphic denominator. The resulting prime-error numerator is the difference of two order sums divided by $\varphi(M)s(1-s)$. The good twist is needed to eliminate the subtracted channel. One cannot infer an untwisted zero-free assertion from a single convenient twist.
+\end{remark}
+
+\section{Arithmetic covolumes and heights}\label{sec:covolumes}
+
+The arithmetic part of the proof compares two ways of computing the covolume of one nearly spanning family. The relevant matrix determinant is nonzero because the chain lift is injective. Square-law scalars may vanish and do not supply nonvanishing by themselves.
+
+Let $\vartheta$ be an allowed twist, and $\lambda_j(\vartheta)$ the determinant volume associated with the $j$th lift. For a suitable scalar function $c(\vartheta)$, the complete chain covolume satisfies
+\[
+ \mathfrak z(\vartheta)=\|c(\vartheta)\|^{r_D}\prod_{j=1}^{m}\lambda_j(\vartheta),
+\]
+where $r_D$ is the target dimension. This is not a claim that each $c(\vartheta)$ is nonzero. Nor is it an identification of $c(\vartheta)$ with the sequential scalar in a one-step exchange relation. The product formula for ratios and their inverses supplies the cancellation needed to relate the lower height comparison to the lower covolume comparison.
+
+\begin{definition}\label{def:heightle}
+A family $y$ has a height bound $\operatorname{HeightLe}(c,y)$ if there are a nonzero auxiliary factor $H$, an archimedean bound $\alpha$, and local exponents $e_\ell$ such that, for every complex automorphism $\sigma$,
+\[
+ \|\sigma H\|\le e^\alpha,
+\]
+and for every prime $\ell$ and isomorphism $\iota$ onto a $p$-adic algebraic closure,
+\[
+ \|\iota(Hy_\iota)\|\le e^{e_\ell},
+\]
+while, for all sufficiently large $M$,
+\[
+ \alpha+\sum_{\ell<M,\ \ell\text{ prime}}e_\ell\le c.
+\]
+For applications to fit families, both denominator bounds and a separate ramified-ratio height bound in $x^{999}$ are required; their exponents must not be conflated.
+\end{definition}
+
+\begin{lemma}\label{lem:reciprocal-ratio}
+If $z_1$ and $z_\vartheta$ are nonzero, then
+\[
+ (z_\vartheta/z_1)^2\cdot(z_1/z_\vartheta)^2=1.
+\]
+\end{lemma}
+\begin{proof}
+Both factors are well-defined nonzero complex numbers, and their ordinary algebraic product is $1$.
+\end{proof}
+
+The constant family on the right-hand side of Lemma \ref{lem:reciprocal-ratio} has nonnegative height by the global product formula. The first factor has a height controlled by the completed determinant, while the squared ratio factor has a height bounded by a multiple of $2L-\mathfrak H(D)$. Comparisons are made at the same twists and with the same denominators. This is why a signed main-height term need not itself be nonnegative.
+
+\begin{lemma}\label{lem:product-formula-model}
+For $q=-6/5$ and cutoff $M=13$,
+\[
+ \log|q|+\log(1/2)+\log(1/3)+\log 5=0.
+\]
+The valuations at $7$ and $11$ are zero.
+\end{lemma}
+\begin{proof}
+The numerator is $-6=(-1)\cdot2\cdot3$, and the denominator is $5$. The three supporting nonarchimedean values are reciprocal to $2$ and $3$ and equal to $5$, respectively. Since $\log|q|=\log(2\cdot3/5)$, the four logarithms cancel exactly. The stated primes $7$ and $11$ divide neither numerator nor denominator. The sign of $q$ contributes no further term under the absolute-value convention.
+\end{proof}
+
+The finite-prime formula in Lemma \ref{lem:product-formula-model} is a numerical instance rather than a proof of the global product formula. Its role is to show the normalization used when the signed heights of different local families are combined.
+
+\section{Integral forms and the covolume comparison}\label{sec:covolume-comparison}
+
+We now summarize the three arithmetic stages that produce the nearly spanning family and its upper and lower bounds. The supplementary derivations describe the underlying objects and formal deductions. We state their conclusions in terms of the parameters actually used, rather than treating short forms or enough forms as internal project terminology.
+
+\begin{enumerate}[label=\arabic*.]
+ \item \emph{Integral forms of bounded length and index.} After multiplying by a single positive rational scalar, a spanning family of integral ramified columns has lift norms bounded by $e^H$, with index controlled by $\mathfrak B$ times the number of translations.
+ \item \emph{Almost spanning forms.} The second-moment and positive-kernel estimates provide translates whose span has dimension at least $(1-4b^{-2})r_D$. The translation count is bounded in terms of the dimension of the column space and $\log(1+b^2)$.
+ \item \emph{Lower bound from reciprocal volumes.} For every independent family of exactly this form, whose index is bounded by $\delta$ and whose untwisted covolume is bounded by $e^V$, the reciprocal-volume identities give
+ \begin{equation}\label{eq:lower-covolume}
+ r_D(\mathfrak H-3L)\le V+2\delta.
+ \end{equation}
+\end{enumerate}
+
+The last statement is not deduced merely by dividing by a single positive scalar. A zero scalar in the exchange relation is allowed. Injectivity provides the determinant nonzero, and the height comparison proceeds through the nonzero reciprocal volumes.
+
+\begin{proposition}\label{prop:family-comparison}
+There is an independent family of dimension $n$ satisfying
+\[
+ (1-4b^{-2})r_D\le n\le r_D,
+\]
+an index bound $\delta\le5r_D\log(1+b^2)\mathfrak B$, and, at each automorphism $\sigma$ of the coefficient field, a covolume bound indexed by $H$ as above. Theorem \ref{thm:star} applies to this family.
+\end{proposition}
+
+The family is selected inside the specified translated images, not by independently selecting an arbitrary basis of the target space. Its index and covolume make the lower bound \eqref{eq:lower-covolume} compatible with the upper bound at $H$.
+
+\section{The covolume prime-error bound}\label{sec:covolume-error}
+
+\begin{theorem}\label{thm:star}
+For every admissible data package $D$,
+\[
+ m\MainRemainder(D)\le(\log b)^2\mathfrak B.
+\]
+\end{theorem}
+\begin{proof}
+Set $R=\MainRemainder(D)$, $d=r_D$, and $L=(\log b)\mathfrak B$. Proposition \ref{prop:family-comparison} supplies the independent family and its three estimates. Using \eqref{eq:lower-covolume}, writing $V=dH$ gives
+\[
+ d(\mathfrak H-3L)\le dH+(d-n)(-H)+2\delta
+ =nH+2\delta.
+\]
+Signed heights or remainders are not assumed to be positive.
+
+The crude bound is $-H\le b^2x^{99}$. Because $0\le d-n\le4d/b^2$ and $b^2x^{99}\ge0$, we obtain
+\[
+ (d-n)(-H)\le\frac{4d}{b^2}b^2x^{99}=4dx^{99},
+\]
+using $b>0$ to cancel the squares. The index estimate $2\delta\le5d\log(1+b^2)\mathfrak B$ then gives
+\begin{equation}\label{eq:covolume-middle}
+ d(\mathfrak H-3L)\le dH+4dx^{99}+10d\log(1+b^2)\mathfrak B.
+\end{equation}
+Dividing by the positive row dimension $d$ and rearranging yields
+\[
+ mR\le4L+4x^{99}+10\log(1+b^2)\mathfrak B.
+\]
+The scale hierarchy finally absorbs the right-hand terms into $(\log b)^2\mathfrak B$; it is an elementary logarithmic bound, not a further covolume identity. This completes the proof.
+\end{proof}
+
+\begin{remark}\label{rem:m-scaling}
+The choice $m\in[x^{1/2},2x^{1/2}]$ creates the saving $x^{-1/2}$ in the first approximation to the inert-prime estimate. The scale hierarchy supplies $b$ lower bounds of polynomial type in $x$ and allows $L\asymp f a(\log b)^4$. The bounds on $H$ and $R$ separately do not change the sign convention or the exact denominator.
+\end{remark}
+
+\section{The good second scale}\label{sec:second-scale}
+
+A polar window supplies $u=\log x_1\in[t,t^2]$, where the auxiliary prime-error combination is at most $e^{-t}$. It is applied with $t=10^6\log x$. The modified admissible data change only $\log X_1$ to $u$; the other records and the required scale inequalities are retained.
+
+If $\mathrm{rem}_{\rm explicit}$ is the exact remainder in the data, and $T>0$ is the cardinality count associated to the thick places, then exact division by the whole positive product $maT$ gives the identity
+\begin{equation}\label{eq:prime-decomposition}
+ R_{N_0}(x)=\frac{m\mathrm{rem}_{\rm explicit}}{maT}
+ +\left(R_{N_0}(x_1)-\frac{A}{T}R_1(x_1)\right).
+\end{equation}
+The right-hand residual term is signed. The proof divides first by $m$, $a$ and $T$, each of which is positive in the scale hierarchy; it does not cancel $m$ alone.
+
+\begin{theorem}\label{thm:one-sided-bound}
+For every parameter package $P$, with the congruence and coprimality conditions of the construction, and every $\varepsilon$ with $0<\varepsilon<1/100$, the centered inert-prime error satisfies
+\[
+ R_{N_0}(x)\le x^{8\varepsilon+1/2-1}
+\]
+for all sufficiently large $x$.
+\end{theorem}
+\begin{proof}
+We apply Theorem \ref{thm:star} to the first term of \eqref{eq:prime-decomposition}. The polar window estimates bound the second term by $e^{-10^6\log x}$. These two operations give
+\[
+ R_{N_0}(x)\le \frac{(\log b)^2\mathfrak B}{maT}+e^{-10^6\log x}.
+\]
+The scale comparisons make the quotient $f(\log b)^5/(mT)$ at most $\varphi(N_0)(\log b)^6x^{-1/2}$, up to the exact factor in the parameter package. The other error term is exponentially small compared with the logarithmic gain already introduced. Consequently the eventual dominant bound is $x^{8\varepsilon-1/2}$, matching the displayed exponent in the statement.
+\end{proof}
+
+\section{Nonvanishing in the half-plane}\label{sec:halfplane}
+
+Let $\rho$ be a proposed zero with $\operatorname{Re}\rho>1/2$ of the ordinary Dirichlet function of $\chi$, where we exclude the principal pole correctly. Put
+\[
+ \varepsilon=\frac{\min(\operatorname{Re}\rho,1)-1/2}{51}.
+\]
+Then
+\[
+ 0<\varepsilon/6,\qquad \varepsilon<1/100,
+  \qquad 1/2<8\varepsilon+1/2<\operatorname{Re}\rho.
+\]
+If $\operatorname{Re}\rho=4/5$, then $\varepsilon=1/170$ and $8\varepsilon+1/2=93/170<4/5$.
+
+The first use of increasing level replaces an ordinary zero with a zero of the regularized function. This is a one-factor operation: if the original ordinary $L$-function is zero, the finite change-of-level product is zero without requiring nonvanishing of any Euler factor. The principal and nonprincipal branches are distinguished at this point, exactly as in Definition \ref{def:principal-regularization}.
+
+For primes in the selected residue class, the natural level $N_0=18480q$ and unit class $a_0=9240q-1$ satisfy $a_0^2=1\pmod{N_0}$. The square-one fact supplies unit arithmetic and all preliminary coprimality conditions; primality remains a distinct input, rather than something inferred from the residue relation.
+
+The eventual upper bound in Theorem \ref{thm:one-sided-bound} supplies the input for every such prime in the one-sided Landau criterion. It forces every critical prime-error distribution to have zero residue in $\operatorname{Re}\rho>1/2$. A good nonvanishing twist eliminates the subtracted channel. The denominator in the order-difference formula is positive on the real range under consideration, so the surviving untwisted order contribution must vanish. This contradicts the proposed zero.
+
+\begin{theorem}\label{thm:halfplane-derived}
+For every nonzero modulus and every Dirichlet character, the ordinary Dirichlet function has no zero with real part greater than $1/2$, apart from the excluded pole of a principal character at $s=1$.
+\end{theorem}
+
+\section{Functional equations and the final zero statements}\label{sec:functional-equation}
+
+\begin{proposition}\label{prop:reflection-argument}
+If $L(\rho,\chi)=0$, then the functional equation and primitive reduction describe the corresponding zero of $L(1-\rho,\chi^{-1})$.
+\end{proposition}
+\begin{proof}
+The ordinary primitive Dirichlet functional equation first expresses $L(1-\rho,\chi^{-1})$ through a gamma factor, the modulus multiplier, and $L(\rho,\chi)$. Its factor is nonzero in the right half-plane. The pole at $s=1$ is handled separately through Definition \ref{def:principal-regularization}. Primitive representatives with their inverse characters and conductor inversion let this relation survive a change of level: at a prime not dividing the primitive conductor, the factor $1-\chi(p)p^{-\rho}$ is nonzero because the product of the unitary character value with $p^{-\rho}$ has absolute value $p^{-\operatorname{Re}\rho}<1$; at the remaining primes, the factor is $1$. The ordinary-mathematical assertions about gamma-factor nonvanishing and primitive reduction are identified separately from the preceding one-sided analytic estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:dirichlet-grh}]
+The main half-plane assertion is Theorem \ref{thm:halfplane-derived}. For $\rho$ in the critical strip with $L(\rho,\chi)=0$, Proposition \ref{prop:reflection-argument} supplies the zero after the substitution $\rho\mapsto1-\rho$ and the conjugate character. One of $\rho$ and $1-\rho$ has real part larger than $1/2$ unless $\operatorname{Re}\rho=1/2$. If there were such a zero off the line, this would contradict the half-plane nonvanishing theorem. Consequently $\operatorname{Re}\rho=1/2$. For a primitive $\chi$, no additional selection is necessary: the last sentence is a specialization of the all-character conclusion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:rh}]
+For the zeta function, the quotient variant of the functional equation gives $\zeta(1-s)=0$ from $\zeta(s)=0$, without dividing by a gamma denominator. Theorem \ref{thm:halfplane-derived} rules out any right-half-plane zero, since the principal pole at $s=1$ is always excluded by its own condition in Theorem \ref{thm:rh}. Applying the same reflection to $s$ and $1-s$ now yields $\operatorname{Re}s=1/2$ whenever $s$ violates no hypothesis.
+
+For completeness, if $0<\operatorname{Re}s<1$, each excluded negative even zero $s=-2(n+1)$ is impossible since its real part is negative, and $s=1$ is impossible since $\operatorname{Re}s<1$. The ordinary critical-strip statement is therefore the specialization of the full statement. It must not be substituted for it.
+\end{proof}
+
+With this last identification, Theorems \ref{thm:dirichlet-grh} and \ref{thm:rh} constitute exactly the Riemann hypothesis and generalized Riemann hypothesis stated at the outset. The prime-error estimate is one-sided; it is not a two-sided or absolute-value estimate for all primes. Every auxiliary object is chosen before it is used and every last exclusion is stated explicitly.
+
+\section{References and further reading}\label{sec:bibl-remarks}
+
+The original complete argument was presented in the formal development of Levent Alpöge, with Claude. William D. Banks gives an independent mathematical introduction to the same material \cite{Banks}. Michael O. Rubinstein's study guide analyzes the reduction and the three principal covolume bounds \cite{Rubinstein}. These are expositions, not alternative logical proofs of every result. The classical number theory conventions used here are those of Davenport \cite{Davenport} and Montgomery and Vaughan \cite{MV}. For the method of one-sided positive transforms, see Landau's classical positivity theorem \cite{Landau}. The criterion used above is stated with its own transform, growth, and residue hypotheses.
+
+The background material on regularized Siegel-Weil duality is in the work of Gan, Qiu and Takeda \cite{GQT}. The set constructions present in the arithmetic part have antecedents in Behrend \cite{Behrend}. The no-three-term progression result is not the same statement as the finite cyclic-coset construction actually selected. These distinctions separate what the proof states from what its earlier literature motivates.
