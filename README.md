@@ -432,6 +432,19 @@ Click a page to enlarge it.
 | [<img src="docs/images/phase8-glue/page-5.png" width="200" alt="Page 5: Theorems A, B and C stated without proof, and the covolume prime-error bound">](docs/images/phase8-glue/page-5.png) | [<img src="docs/images/phase8-glue/page-6.png" width="200" alt="Page 6: the good second scale and half-plane nonvanishing">](docs/images/phase8-glue/page-6.png) | [<img src="docs/images/phase8-glue/page-7.png" width="200" alt="Page 7: functional equations and the final zero statements">](docs/images/phase8-glue/page-7.png) | [<img src="docs/images/phase8-glue/page-8.png" width="200" alt="Page 8: references">](docs/images/phase8-glue/page-8.png) |
 | 4, 5. **A, B, C stated, not proved**; prime-error bound | 6, 7. Second scale; half-plane | 8. Functional equation; zeros on the line | 9. References |
 
+**The note for referees (2 pages).** It comes with the paper. Page 1 states the two theorems and the
+logical route from the covolume comparison to the critical line. Page 2 lists the imported results in
+eight areas, fit families and Selmer-length normalizers among them, and then asks five questions.
+In Claude Code's reading, all five questions concern bookkeeping: signs, hypotheses, normalizations and
+two textbook references, still marked UNVERIFIED. None of them asks a referee whether the deep
+theorems (A, B and C) are true, even though the note itself says that judgement is what formal
+verification cannot replace.
+
+| | |
+|:---:|:---:|
+| [<img src="docs/images/phase8-glue/referees-page-1.png" width="200" alt="Note for referees, page 1: main statements and logical route">](docs/images/phase8-glue/referees-page-1.png) | [<img src="docs/images/phase8-glue/referees-page-2.png" width="200" alt="Note for referees, page 2: imported results and five questions for referee judgement">](docs/images/phase8-glue/referees-page-2.png) |
+| Main statements; logical route | Imported results; five questions |
+
 ### The full papers
 
 For the complete argument, rather than a section at a time:
