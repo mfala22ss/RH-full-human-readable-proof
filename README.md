@@ -440,6 +440,11 @@ two textbook references, still marked UNVERIFIED. None of them asks a referee wh
 theorems (A, B and C) are true, even though the note itself says that judgement is what formal
 verification cannot replace.
 
+**Fixed in [docs/22](docs/22-questions-for-referees.md)** ([PDF](docs/22-questions-for-referees.pdf)).
+It adds six theorem-level questions: Theorems A, B and C, whether one family serves all three, the
+bridge from a one-sided prime bound to no zeros, and the textbook prime windows. Each one names its
+Lean declaration and where Zhou et al. and Liu write the argument out. Kimi's note is kept as delivered.
+
 | | |
 |:---:|:---:|
 | [<img src="docs/images/phase8-glue/referees-page-1.png" width="200" alt="Note for referees, page 1: main statements and logical route">](docs/images/phase8-glue/referees-page-1.png) | [<img src="docs/images/phase8-glue/referees-page-2.png" width="200" alt="Note for referees, page 2: imported results and five questions for referee judgement">](docs/images/phase8-glue/referees-page-2.png) |
@@ -622,6 +627,7 @@ Grades: **INFERRED** means a summary only; **CHECKED** means the prose matches t
 | 19 | [Phase 9 prompt](docs/19-kimi-phase9-prompt.md) ([PDF](docs/19-kimi-phase9-prompt.pdf)) | Kimi prompt to turn every open dependency into a written lemma in the paper |
 | 20 | [Polymath raw AI output](docs/20-polymath-raw-ai-output.md) ([PDF](docs/20-polymath-raw-ai-output.pdf)) | All 19 posts in the G.R.H. Polymath `#raw AI output` channel, how they differ from this repository, and what is worth posting there |
 | 21 | [Written proofs compared](docs/21-written-proofs-compared.md) ([PDF](docs/21-written-proofs-compared.pdf), [concordance CSV](docs/21-concordance.csv)) | Why our translation of a verified proof still had 59 gaps, and section by section which written proofs (Zhou et al., Liu, Banks, two Polymath notes) fill them |
+| 22 | [Questions for referees](docs/22-questions-for-referees.md) ([PDF](docs/22-questions-for-referees.pdf)) | The theorem-level questions the phase 8 referee note leaves out: Theorems A, B and C, the shared family, the Landau bridge and the prime windows, each tied to its Lean declaration and to Zhou et al. and Liu |
 | A | [Node ids](docs/APPENDIX-node-ids.md) | All 170 Prove2Me node ids and 4 mission links |
 
 ## Scripts
