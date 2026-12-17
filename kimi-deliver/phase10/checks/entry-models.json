@@ -1,0 +1,648 @@
+[
+  {
+    "label": "height-operations",
+    "title": "Height bounds add for finite products and natural powers",
+    "chapter": 1,
+    "lean": "HeightLe.mul; HeightLe.prod; HeightLe.pow",
+    "loc": "src/New/Heights/Heights.lean:47-60",
+    "statement": "If $y$ has bound $c$ and $z$ has bound $c^\\prime$, then $yz$ has bound $c+c^\\prime$. Finite products add bounds and $y^n$ has bound $nc$ for $n\\in\\mathbb N$.",
+    "dependencies": [],
+    "open_dependencies": [],
+    "explanation": {
+      "plain": "Products of families add their height exponents; the values need not be nonnegative.",
+      "objects": "A witness is $(H,\\alpha,e)$ with $H\\ne0$ and local exponents $e_\\ell$ as defined at `Heights.lean:21-24`.",
+      "role": "This operation combines lift products and squared ratios. Without it, the two covolume bounds cannot be assembled.",
+      "idea": "Multiply the global auxiliary numbers and add the corresponding archimedean and local exponents.",
+      "proof": "Use $HK,\\alpha+\\beta,e+f$. Norm submultiplicativity gives $\\|\\iota(HKy_\\iota z_\\iota)\\|\\le e^{e(\\ell)+f(\\ell)}$, and the prime sums add beyond both cutoffs. The empty product uses `HeightLe.of_le` with $H=1,\u0007lpha=0,e=0$ at `Heights.lean:42-43`, and $n=0$ is that empty product. Induction gives finite products and the constant product gives powers at `Heights.lean:47-60`.",
+      "example": "height-product",
+      "hypotheses": [
+        "Both bounds refer to global witnesses at all places.",
+        "Norms are submultiplicative.",
+        "A sufficiently large common cutoff is chosen."
+      ],
+      "remaining": "The definition itself is the only input; no positivity is introduced."
+    },
+    "proof": "Use $HK,\\alpha+\\beta,e+f$. Norm submultiplicativity gives $\\|\\iota(HKy_\\iota z_\\iota)\\|\\le e^{e(\\ell)+f(\\ell)}$, and the prime sums add beyond both cutoffs. The empty product uses `HeightLe.of_le` with $H=1,\u0007lpha=0,e=0$ at `Heights.lean:42-43`, and $n=0$ is that empty product. Induction gives finite products and the constant product gives powers at `Heights.lean:47-60`.",
+    "faithfulness": "The prose agrees with all three source operations and does not add subtraction or positivity. Natural powers use the same family repeatedly.",
+    "attribution": "Formal argument: Levent Alpöge and Claude. Exposition and local reconstruction: AI assistant, 2026-12-17.",
+    "checks": [
+      "checks/height-product.json"
+    ],
+    "grade": "EXPLAINED",
+    "grade_before_review": "CHECKED",
+    "p4_recommendation": "EXPLAINED",
+    "repair_attempts": 1
+  },
+  {
+    "label": "spine-product-formula",
+    "title": "The logarithmic rational product formula has finite support",
+    "chapter": 1,
+    "lean": "log_product_formula",
+    "loc": "src/New/Heights/Heights.lean:28",
+    "statement": "For nonzero reduced $q=a/b$ and $\\max(|a|,b)<M$, $\\log|q|+\\sum_{p<M,p\\ \\mathrm{prime}}\\log|q|_p=0$.",
+    "dependencies": [],
+    "open_dependencies": [],
+    "explanation": {
+      "plain": "Archimedean and finite-prime absolute values cancel after logarithms, once the cutoff contains numerator and denominator.",
+      "objects": "$v_p(q)$ is the prime valuation and $|q|_p=p^{-v_p(q)}$, in the source normalization at `Heights.lean:28-32`.",
+      "role": "This identity gives the global sign result for the constant family one. It cannot be replaced by local positivity.",
+      "idea": "Prime factorization pairs each archimedean term with its finite-prime negative.",
+      "proof": "Write $|q|=\\prod_pp^{v_p(q)}$. Then $\\log|q|=\\sum_pv_p(q)\\log p$ and $\\log|q|_p=-v_p(q)\\log p$. The finite support condition pairs all terms, exactly as in `log_product_formula`.",
+      "example": "rational-product-formula",
+      "hypotheses": [
+        "$q$ is reduced and nonzero.",
+        "The exact numeric hypothesis is $\\max(|a|,b)<M$, equivalently `q.num.natAbs sup q.den < M` at `Heights.lean:28`.",
+        "Consequently the cutoff includes every prime dividing numerator or denominator."
+      ],
+      "remaining": "Only the rational case is proved here; the algebraic norm uses the next entry."
+    },
+    "proof": "Write $|q|=\\prod_pp^{v_p(q)}$. Then $\\log|q|=\\sum_pv_p(q)\\log p$ and $\\log|q|_p=-v_p(q)\\log p$. The finite support condition pairs all terms, exactly as in `log_product_formula`.",
+    "faithfulness": "The prose restricts to nonzero $q$, which is the intended application. The degenerate zero convention in Lean is not used. Absolute values remove any sign issue.",
+    "attribution": "Formal argument: Levent Alpöge and Claude. Exposition and local reconstruction: AI assistant, 2026-12-17.",
+    "checks": [
+      "checks/rational-product-formula.json"
+    ],
+    "grade": "EXPLAINED",
+    "grade_before_review": "CHECKED",
+    "p4_recommendation": "EXPLAINED",
+    "repair_attempts": 1
+  },
+  {
+    "label": "ch3-height-nonneg",
+    "title": "A height bound for the constant family one is nonnegative",
+    "chapter": 1,
+    "lean": "HeightLe.nonneg",
+    "loc": "src/New/Heights/Heights.lean:65",
+    "statement": "If $y_\\iota=1$ for every $\\iota$ and $\\operatorname{HeightLe}(c,y)$, then $c\\ge0$.",
+    "dependencies": [
+      {
+        "label": "spine-product-formula",
+        "kind": "logical"
+      }
+    ],
+    "open_dependencies": [],
+    "explanation": {
+      "plain": "Local exponents may be signed, but their eventual sum with the archimedean bound cannot be negative for constant one.",
+      "objects": "One global nonzero $H$ obeys $\\|\\sigma H\\|\\le e^\u0007lpha$ and $\\|\\iota H\\|_\\ell\\le e^{e_\\ell}$. `HeightLe` is defined at `Heights.lean:21-23`; auxiliary algebraicity is `isAlgebraic_of_padic` at `src/Lib/CM/Genus/QuadraticZeta.lean:17`.",
+      "role": "The reciprocal product is constant one. This proposition is not valid for an arbitrary family.",
+      "idea": "A single algebraic auxiliary $H$ has a rational norm whose product formula balances the local contributions.",
+      "proof": "Uniform finite bounds under every isomorphism into $\\overline{\\mathbb Q_2}$ force $H$ to be algebraic: transcendence would allow an image of arbitrarily large norm. Put $K=\\mathbb Q(H)$ and $N=N_{K/\\mathbb Q}(H)$. Extend each embedding and multiply to get $\nu^{-1}\\log|N|_\\infty\\le\u0007lpha$ and $\nu^{-1}\\log|N|_\\ell\\le e_\\ell$. Their total is zero by the rational product formula, so the eventual height inequality gives $0\\le c$ (`Heights.lean:65-77`). A degree-two example in the computed checks has $N(1+\\sqrt2)=-1$, showing the normalized product concretely while illustrating nothing about general algebraicity.",
+      "example": "height-nonneg-model",
+      "hypotheses": [
+        "One global $H$ is used at every place.",
+        "Every embedding obeys the local bound.",
+        "$N(H)$ is nonzero.",
+        "All cutoffs are large enough for the height and prime support."
+      ],
+      "remaining": "Only global nonnegativity for constant one is proved; no fit-family or arbitrary-family estimate follows."
+    },
+    "proof": "Uniform finite bounds under every isomorphism into $\\overline{\\mathbb Q_2}$ force $H$ to be algebraic: transcendence would allow an image of arbitrarily large norm. Put $K=\\mathbb Q(H)$ and $N=N_{K/\\mathbb Q}(H)$. Extend each embedding and multiply to get $\nu^{-1}\\log|N|_\\infty\\le\u0007lpha$ and $\nu^{-1}\\log|N|_\\ell\\le e_\\ell$. Their total is zero by the rational product formula, so the eventual height inequality gives $0\\le c$ (`Heights.lean:65-77`). A degree-two example in the computed checks has $N(1+\\sqrt2)=-1$, showing the normalized product concretely while illustrating nothing about general algebraicity.",
+    "faithfulness": "Hypotheses and conclusion agree exactly. The account clarifies why $H$ is algebraic and why all embeddings, not just one, enter the norms.",
+    "attribution": "Formal argument: Levent Alpöge and Claude. Exposition and local reconstruction: AI assistant, 2026-12-17.",
+    "checks": [
+      "checks/height-nonneg-model.json"
+    ],
+    "grade": "EXPLAINED",
+    "grade_before_review": "CHECKED",
+    "p4_recommendation": "EXPLAINED",
+    "repair_attempts": 1,
+    "example_model": "Add the degree-two norm model $H=1+\\sqrt2\\in K=\\mathbb Q(\\sqrt2)$: $N_{K/\\mathbb Q}(H)=-1$, so the normalized norm product is one. This is a model, not a substitute for the general argument."
+  },
+  {
+    "label": "chain-nonvanishing",
+    "title": "The restricted chain map has nonzero volume",
+    "chapter": 2,
+    "lean": "Data.iotaAtLevel_injective",
+    "loc": "src/New/Exchange/ChainNorms.lean:53",
+    "statement": "For every $m$-fold twist, $\\Theta_\\vartheta$ is injective and $\\mathfrak z(\\vartheta)=\\mathsf V(\\Theta_\\vartheta)\\ne0$.",
+    "dependencies": [
+      {
+        "label": "OD-7",
+        "kind": "definitional"
+      }
+    ],
+    "open_dependencies": [
+      "OD-7"
+    ],
+    "explanation": {
+      "plain": "Covolume reciprocals are defined by chain injectivity, not by assuming that a one-step exchange scalar is nonzero.",
+      "objects": "$\\mathsf V(u)=\\operatorname{normDet}(u)^2$, $\\Theta_\\vartheta$ is `Data.Θ` at `RowVolume.lean:27`, and $\\mathfrak z$ is the squared volume at line 30. The spaces are finite-dimensional complex inner-product spaces.",
+      "role": "Every reciprocal below requires nonzero covolumes. Without it, the algebraic product $R^2S=1$ is not valid.",
+      "idea": "An orthonormal-basis volume vanishes exactly when the kernel is nontrivial.",
+      "proof": "`Data.iotaAtLevel_injective` supplies injectivity at `ChainNorms.lean:53-55`, and restriction to the row subtype preserves it. `normDet_eq_zero_iff_ker_ne_bot` gives $\\mathfrak z(\u000bartheta)\ne0$, also used at `RowVolume.lean:50-51`. No $\\kappa\ne0$ hypothesis is used. The weighted-chain input is `exists_isTriangle` at `TriangleArrows.lean:113` and `IsTriangle.eq_zero_of_weightedChain` at `TriangleNorms.lean:47-49`, not the downstream factorization theorem.",
+      "example": "chain-nonzero-model",
+      "hypotheses": [
+        "Finite-dimensional inner-product spaces are used.",
+        "Weighted-chain injectivity is supplied by the source."
+      ],
+      "remaining": "OD-7 records the weighted-triangle construction used for chain injectivity. OD-1 is downstream, so it is not an input to this entry."
+    },
+    "proof": "`Data.iotaAtLevel_injective` supplies injectivity at `ChainNorms.lean:53-55`, and restriction to the row subtype preserves it. `normDet_eq_zero_iff_ker_ne_bot` gives $\\mathfrak z(\u000bartheta)\ne0$, also used at `RowVolume.lean:50-51`. No $\\kappa\ne0$ hypothesis is used. The weighted-chain input is `exists_isTriangle` at `TriangleArrows.lean:113` and `IsTriangle.eq_zero_of_weightedChain` at `TriangleNorms.lean:47-49`, not the downstream factorization theorem.",
+    "faithfulness": "The source proves almost the same nonzero conclusion inside the volume factorization. The prose separates the kernel reason from the normalization, without adding an exchange-scalar premise.",
+    "attribution": "Formal argument: Levent Alpöge and Claude. Exposition and local reconstruction: AI assistant, 2026-12-17.",
+    "checks": [
+      "checks/chain-nonzero-model.json"
+    ],
+    "grade": "CHECKED",
+    "grade_before_review": "CHECKED",
+    "p4_recommendation": "CHECKED",
+    "repair_attempts": 1,
+    "example_model": "The computed model uses an injective matrix with nonzero squared volume and a rank-deficient matrix with zero squared volume. These illustrate the norm criterion directly in finite dimensions rather than only the scalar Gram determinant."
+  },
+  {
+    "label": "spine-volume",
+    "title": "The chain volume factors into single-lift volumes",
+    "chapter": 2,
+    "lean": "Data.volume_iota_eq_prod_liftVolume",
+    "loc": "src/New/Rows/RowVolume.lean:37",
+    "statement": "There exists $c:D.MFoldTwist\to\\mathbb C$ with $D.CostsSquares(m^2)c$ such that, for every $m$-fold twist, $\\mathfrak z(\u000bartheta)\ne0$ and $\\mathfrak z(\u000bartheta)=\\|c(\u000bartheta)\\|^d\\prod_{j\\in\\operatorname{Icc}(1,m)}D.liftVolume(\u000bartheta,j)$.",
+    "dependencies": [
+      {
+        "label": "chain-nonvanishing",
+        "kind": "logical"
+      },
+      {
+        "label": "height-operations",
+        "kind": "logical"
+      },
+      {
+        "label": "OD-1",
+        "kind": "definitional"
+      }
+    ],
+    "open_dependencies": [
+      "OD-1"
+    ],
+    "explanation": {
+      "plain": "The full chain volume is a level factor times the volume from each of the $m$ lifts.",
+      "objects": "$D.liftVolume(\u000bartheta,j)=((D.goodLift(\u000bartheta.pow(j),j)).normDet:\\mathbb C)^2$ (`RowVolume.lean:23`). The condition $D.CostsSquares(m^2)c$ means that for every fit $\theta$, the family $(\\|c(\theta_\\iota)/c(1)\\|^2)^{-1}$ has height at most $m^2(2tx^{999})$ (`CostOfSquares.lean:17-18`).",
+      "role": "The reciprocal volume comparison needs one-lift estimates combined with the correct dimension and normalization.",
+      "idea": "Compare Gram forms and their determinants rather than naively multiplying determinants of successive maps.",
+      "proof": "If $\\langle ux,uy\rangle=a\\langle x,Sy\rangle$, `normDet_sq_eq_pow_mul_det` gives $\\mathsf V(u)=a^{\\dim U}\\det S$ at `RowVolume.lean:15-19`. Apply it to the chain and every good lift, as at lines 52-54. Their Hecke determinants and level/Weyl factors give the required $c$ and the product over `Finset.Icc 1 D.m` in `RowVolume.lean:37-58`. The CostSquares bound is part of the source proposition, not an assertion inferred from the factorization.",
+      "example": "chain-factorization-model",
+      "hypotheses": [
+        "There is a chosen $c$ satisfying the exact `CostsSquares (m*m) c` condition.",
+        "All $m$-fold twists and $j\\in\\operatorname{Icc}(1,m)$ are included.",
+        "The comparison spaces and inner-product normalizations are fixed by the weighted-chain construction."
+      ],
+      "remaining": "OD-1 retains the construction of $c$ and its normalization; the algebraic shape is all that is expanded here."
+    },
+    "proof": "If $\\langle ux,uy\rangle=a\\langle x,Sy\rangle$, `normDet_sq_eq_pow_mul_det` gives $\\mathsf V(u)=a^{\\dim U}\\det S$ at `RowVolume.lean:15-19`. Apply it to the chain and every good lift, as at lines 52-54. Their Hecke determinants and level/Weyl factors give the required $c$ and the product over `Finset.Icc 1 D.m` in `RowVolume.lean:37-58`. The CostSquares bound is part of the source proposition, not an assertion inferred from the factorization.",
+    "faithfulness": "The same power $d=\\operatorname{rowDim}$ and the same twist powers appear as in the source. No chain determinant is substituted for its Gram determinant.",
+    "attribution": "Formal argument: Levent Alpöge and Claude. Exposition and local reconstruction: AI assistant, 2026-12-17.",
+    "checks": [
+      "checks/chain-factorization-model.json"
+    ],
+    "grade": "CHECKED",
+    "grade_before_review": "CHECKED",
+    "p4_recommendation": "INFERRED",
+    "repair_attempts": 1
+  },
+  {
+    "label": "compressed-det-nonzero",
+    "title": "Comparison forms make the compressed determinant nonzero",
+    "chapter": 2,
+    "lean": "Data.det_compressedGramOp",
+    "loc": "src/New/Rows/LiftVolumeHeight.lean:35",
+    "statement": "If $u_\\vartheta^*g_\\vartheta=\\gamma_\\vartheta A$, $A$ is surjective, $\\gamma_\\vartheta\\ne0$ and the hook scalar is nonzero, then $\\det G_\\vartheta\\ne0$ for $G_\\vartheta=\\eta\\operatorname{pr}_{L_\\vartheta}g_\\vartheta g_\\vartheta^*|_{L_\\vartheta}$.",
+    "dependencies": [
+      {
+        "label": "chain-nonvanishing",
+        "kind": "logical"
+      },
+      {
+        "label": "OD-4",
+        "kind": "definitional"
+      }
+    ],
+    "open_dependencies": [
+      "OD-4"
+    ],
+    "explanation": {
+      "plain": "A comparison determinant supplies both nonvanishing and the separation used by the eigenvalue estimate.",
+      "objects": "$L_\u000bartheta=u_\u000bartheta(U)$. All spaces are finite-dimensional complex inner-product spaces; `compressedGramOp` is defined at `LiftVolumeHeight.lean:26-27`.",
+      "role": "The eigenvector argument needs nonzero vectors, and `HeightLe` needs a nonzero untwisted determinant as its auxiliary factor.",
+      "idea": "A surjective linear map has injective adjoint, and multiplication by a nonzero scalar preserves this.",
+      "proof": "The identity is $\\mathsf V(u)\\det G=\\eta^{\\dim L}\\mathsf V(g^*u)$ (`det_compressedGramOp`, lines 35-37). `adjoint_comp_eq_conj_smul` at lines 31-32 gives $g^*u=\\overline\\gamma A^*$. If $A^*x=0$ and $At=y$, then $\\langle y,x\rangle=\\langle At,x\rangle=\\langle t,A^*x\rangle=0$ for every $y$, so $x=0$. Thus $g^*u$ is injective. Since $\\eta\ne0$, the right side of the determinant identity is nonzero; the product on the left is nonzero, hence $\\det G\ne0$. The source inline proof is `T` and `sep` at `LiftVolumeHeight.lean:113-117`. The new companion `Phase09Section02.compressed_det_ne_zero_of_comparison` uses no injectivity assumption on $u$.",
+      "example": "compressed-det-model",
+      "hypotheses": [
+        "$A$ is surjective.",
+        "$\\gamma$ and the hook scalar are nonzero.",
+        "The actual comparison forms exist by the named input."
+      ],
+      "remaining": "OD-4 is the coset-kernel construction, which is not independently expanded."
+    },
+    "proof": "The identity is $\\mathsf V(u)\\det G=\\eta^{\\dim L}\\mathsf V(g^*u)$ (`det_compressedGramOp`, lines 35-37). `adjoint_comp_eq_conj_smul` at lines 31-32 gives $g^*u=\\overline\\gamma A^*$. If $A^*x=0$ and $At=y$, then $\\langle y,x\rangle=\\langle At,x\rangle=\\langle t,A^*x\rangle=0$ for every $y$, so $x=0$. Thus $g^*u$ is injective. Since $\\eta\ne0$, the right side of the determinant identity is nonzero; the product on the left is nonzero, hence $\\det G\ne0$. The source inline proof is `T` and `sep` at `LiftVolumeHeight.lean:113-117`. The new companion `Phase09Section02.compressed_det_ne_zero_of_comparison` uses no injectivity assumption on $u$.",
+    "faithfulness": "The source identity is paired with the inline `T`/`sep` argument at `LiftVolumeHeight.lean:113-117`. The new companion in `sections/02-one-lift/section-02.lean` states the abstract consequence without the unnecessary $u$-injectivity premise. OD-4 remains the formal comparison-form construction.",
+    "attribution": "Formal argument: Levent Alpöge and Claude. Exposition and local reconstruction: AI assistant, 2026-12-17.",
+    "checks": [
+      "checks/compressed-det-model.json"
+    ],
+    "grade": "CHECKED",
+    "grade_before_review": "CHECKED",
+    "p4_recommendation": "INFERRED",
+    "repair_attempts": 1,
+    "nonvanishing_loc": "src/New/Rows/LiftVolumeHeight.lean:113-117"
+  },
+  {
+    "label": "arch-compressed-det",
+    "title": "The compressed determinant satisfies an archimedean exponential bound",
+    "chapter": 2,
+    "lean": "Data.norm_det_compressedGramOp_arch_le",
+    "loc": "src/New/Rows/LiftVolumeHeight.lean:76",
+    "statement": "Let $L=(D.goodLift(\u000bartheta,j)).range$, suppose $g^*$ is injective on $L$ and $g(g^*L)$ is tested, and let $S$ be the exact bound $\\eta\\|g\\zeta\\|_\\sigma^2\\le e^\beta\\sum_a\\operatorname{weylNormSq}(\\sigma\\circ\\zeta_a)$ for every table $\\zeta$ and automorphism $\\sigma$. Then every characteristic root obeys $|\\sigma\u0007lpha|\\le e^\beta$, and $|\\sigma\\det G|\\le e^{(\\dim L)\beta}$. In the actual one-lift application, this $S$ is available for the untwisted $g_1$ (`ComparisonForms.lean:206`) and is applied there.",
+    "dependencies": [
+      {
+        "label": "compressed-det-nonzero",
+        "kind": "logical"
+      },
+      {
+        "label": "OD-4",
+        "kind": "definitional"
+      }
+    ],
+    "open_dependencies": [
+      "OD-4"
+    ],
+    "explanation": {
+      "plain": "One $e^\\beta$ factor per root gives exactly $\\dim(L)\\beta$ in the determinant exponent.",
+      "objects": "$G$ is `compressedGramOp` with hook scalar $\\eta$ and table map $gl$, $L$ is the lift range, and $\beta=2rB_0$ in the application. The norm is $normSqAt_\\sigma=\\operatorname{classSum}_{\\operatorname{stdRatPoints}(\\operatorname{levelOf}(H))}(\\lambda g,\\operatorname{weylNormSq}(\\sigma\\circ\u000barphi(g)))$ at `LevelForms.lean:164`. Roots include multiplicity.",
+      "role": "The archimedean half of the one-lift height estimate concerns a determinant, not individual entries of the Gram matrix.",
+      "idea": "Use an eigenvector to cancel a positive coordinate-table norm, then factor the determinant into its roots.",
+      "proof": "For $Gz=\u0007lpha z$, separation makes $\\zeta=g^*z$ nonzero. Expand $\\langle Gz,z\rangle=\u0007lpha\\langle z,z\rangle=\\eta\\langle g\\zeta,z\rangle$. Conjugate Cauchy-Schwarz and tested projection contraction reduce the remaining inequality to exactly two applications of $S$ on the two square-root sides (`LiftVolumeHeight.lean:88-95`). Each application contributes $e^{\beta/2}$; their product is $e^\beta$ per root, not three separate such factors. The range hypothesis permits `range_goodLift_le` at line 90. Positive-definite Weyl norm cancels after the conjugate-table bookkeeping. Splitting $\\det G$ into roots with multiplicity gives $|\\sigma\\det G|=\\prod_i|\\sigma\u0007lpha_i|\\le e^{d\beta}$.",
+      "example": "arch-roots-model",
+      "hypotheses": [
+        "$L$ is exactly the range of `D.goodLift`; this is needed for the tested projection.",
+        "Separation and exact testedness hold for the same $gl$ and twist.",
+        "The exact $S$ inequality holds for all $\\zeta,\\sigma$; for the actual comparison data it is supplied at the untwisted $gl 1$, and no twisted size bound is assumed.",
+        "The Weyl pairing is positive definite, and roots are counted with multiplicity."
+      ],
+      "remaining": "OD-4 supplies tested comparison objects; the generic root-product step is checked independently in the companion."
+    },
+    "proof": "For $Gz=\u0007lpha z$, separation makes $\\zeta=g^*z$ nonzero. Expand $\\langle Gz,z\rangle=\u0007lpha\\langle z,z\rangle=\\eta\\langle g\\zeta,z\rangle$. Conjugate Cauchy-Schwarz and tested projection contraction reduce the remaining inequality to exactly two applications of $S$ on the two square-root sides (`LiftVolumeHeight.lean:88-95`). Each application contributes $e^{\beta/2}$; their product is $e^\beta$ per root, not three separate such factors. The range hypothesis permits `range_goodLift_le` at line 90. Positive-definite Weyl norm cancels after the conjugate-table bookkeeping. Splitting $\\det G$ into roots with multiplicity gives $|\\sigma\\det G|=\\prod_i|\\sigma\u0007lpha_i|\\le e^{d\beta}$.",
+    "faithfulness": "Exactly two square-root uses yield a total $\\beta$ per root, not $2\\beta$. No entrywise estimate replaces the root argument.",
+    "attribution": "Formal argument: Levent Alpöge and Claude. Exposition and local reconstruction: AI assistant, 2026-12-17.",
+    "checks": [
+      "checks/arch-roots-model.json"
+    ],
+    "grade": "CHECKED",
+    "grade_before_review": "CHECKED",
+    "p4_recommendation": "INFERRED",
+    "repair_attempts": 1
+  },
+  {
+    "label": "padic-compressed-det",
+    "title": "Finite-place compressed determinants are bounded by denominator exponents",
+    "chapter": 2,
+    "lean": "Data.norm_det_compressedGramOp_padic_le",
+    "loc": "src/New/Rows/LiftVolumeHeight.lean:47",
+    "statement": "Let $sep:\forall z\\in L,gl^*z=0\\Rightarrow z=0$, let every $z\\in L$ have $gl(gl^*z)$ tested for $D.e_0$ on $L^\\perp$, and let conjugate Weyl-gauge integrality imply $gl(\\zeta)\\in integralForms(\u000barphi)$. If $h:DenominatorLe(\\iota,D.e_0,L,\beta)$, then $|\\iota\\det G|\\le e^{(\\dim L)(D.r)\beta}$. In a fit application $\beta=\\gamma_\\ell$ and the separate `IsFitFamily.denominator_le` field gives $\\sum_{\\ell\\in T}\\gamma_\\ell\\le B_0$ for every finite prime set $T$.",
+    "dependencies": [
+      {
+        "label": "compressed-det-nonzero",
+        "kind": "logical"
+      },
+      {
+        "label": "OD-4",
+        "kind": "definitional"
+      },
+      {
+        "label": "OD-5",
+        "kind": "definitional"
+      }
+    ],
+    "open_dependencies": [
+      "OD-4",
+      "OD-5"
+    ],
+    "explanation": {
+      "plain": "The local denominator exponents have the precise bound $(\\dim L)r\\gamma_\\ell$; the fit family separately forces their sum over any finite prime set to be at most $B_0$.",
+      "objects": "$B_0=\\mathcal B/(mk)=D.budget/(D.mD.k)$ at `FitTwists.lean:250`, with $\\mathcal B=D.fD.a(\\log b)^3$ at `AdmissibleData.lean:143`. The local hypothesis $\beta$ in the determinant lemma is identified with $\\gamma_\\ell$ only at the fit-family application. The separation, exact test and conjugate-integrality requirements are at `LiftVolumeHeight.lean:40-49`.",
+      "role": "Global height needs a local bound at every embedding and a uniform total across finite sets of primes.",
+      "idea": "Dual coordinates turn the compressed determinant into a pairing covered by `DenominatorLe`.",
+      "proof": "`exists_auerbach` at `LiftVolumeHeight.lean:60-63` uses separation to choose a basis and dual coordinate maps. At line 64, `DenominatorLe` is applied with the cardinality of the row index. Conjugate integrality is used at line 66 and testedness at line 65. The determinant evaluation at 67-70 gives $|\\iota\\det G|\\le e^{(\\dim L)(D.r)\beta}$. In the fit-family application, the separate field `denominator_le` supplies the global inequality $\\sum_{\\ell\\in T}\\gamma_\\ell\\le B_0$, not this determinant lemma itself (see `LiftVolumeHeight.lean:51-70` and `FitTwists.lean:258-259`).",
+      "example": "padic-det-model",
+      "hypotheses": [
+        "Separation holds and is used for the Auerbach choice.",
+        "The exact testedness and conjugate Weyl-gauge integrality conditions hold for the same map and place.",
+        "$h:DenominatorLe(\\iota,D.e_0,L,\beta)$ is a local premise.",
+        "The separate sum over primes is a consequence of `IsFitFamily.denominator_le`, not part of the local lemma."
+      ],
+      "remaining": "OD-5 retains the actual Auerbach basis and coordinates; OD-2 and OD-4 supply fit denominators and integrality."
+    },
+    "proof": "`exists_auerbach` at `LiftVolumeHeight.lean:60-63` uses separation to choose a basis and dual coordinate maps. At line 64, `DenominatorLe` is applied with the cardinality of the row index. Conjugate integrality is used at line 66 and testedness at line 65. The determinant evaluation at 67-70 gives $|\\iota\\det G|\\le e^{(\\dim L)(D.r)\beta}$. In the fit-family application, the separate field `denominator_le` supplies the global inequality $\\sum_{\\ell\\in T}\\gamma_\\ell\\le B_0$, not this determinant lemma itself (see `LiftVolumeHeight.lean:51-70` and `FitTwists.lean:258-259`).",
+    "faithfulness": "The local exponent contains $\\dim(L)r\\gamma_\\ell$; the separate global sum is at most $B_0$. No independent construction of the Auerbach basis is claimed.",
+    "attribution": "Formal argument: Levent Alpöge and Claude. Exposition and local reconstruction: AI assistant, 2026-12-17.",
+    "checks": [
+      "checks/padic-det-model.json"
+    ],
+    "grade": "CHECKED",
+    "grade_before_review": "CHECKED",
+    "p4_recommendation": "INFERRED",
+    "repair_attempts": 1
+  },
+  {
+    "label": "ch3-lift-ratio",
+    "title": "One lift has a height bound with a signed directional term",
+    "chapter": 2,
+    "lean": "Data.heightLe_liftVolume_ratio",
+    "loc": "src/New/Rows/LiftVolumeHeight.lean:103",
+    "statement": "For a fit family, $\\operatorname{HeightLe}(dk(B_0\\log b-\\operatorname{dirCost}),\\lambda_j(1)/\\lambda_j(\\theta_\\iota))$ for each $j$, with $d=\\operatorname{rowDim}$.",
+    "dependencies": [
+      {
+        "label": "arch-compressed-det",
+        "kind": "logical"
+      },
+      {
+        "label": "padic-compressed-det",
+        "kind": "logical"
+      },
+      {
+        "label": "height-operations",
+        "kind": "logical"
+      },
+      {
+        "label": "OD-3",
+        "kind": "definitional"
+      },
+      {
+        "label": "OD-4",
+        "kind": "definitional"
+      },
+      {
+        "label": "OD-5",
+        "kind": "definitional"
+      }
+    ],
+    "open_dependencies": [
+      "OD-3",
+      "OD-4",
+      "OD-5"
+    ],
+    "explanation": {
+      "plain": "One volume ratio combines two determinant bounds with an inverse Hecke-value height bound, subtracting $k\\operatorname{dirCost}$.",
+      "objects": "$B_0=\\mathcal B/(mk)$ and $\\Gamma_j=\\operatorname{heckeValueProd}$. The volume uses $\\mathsf V(u)=\\operatorname{normDet}(u)^2$.",
+      "role": "Multiplying over $m$ lifts supplies the negative main-height term in the reciprocal comparison.",
+      "idea": "The comparison determinant ratio, multiplied by the $-d$ power of the Hecke ratio, is exactly the lift-volume ratio. The $d$-power is needed because norm determinant is homogeneous in dimension $d$.",
+      "proof": "The determinant identity and $g_\u000bartheta^*u_\u000bartheta=\\overline\\gamma_\u000bartheta A^*$ give $\\lambda_j(1)/\\lambda_j(\u000bartheta)=(\\det G_\u000bartheta/\\det G_1)(\\Gamma_j(\u000bartheta)/\\Gamma_j(1))^{-d}$. Indeed, $V(g_\u000bartheta^*u_\u000bartheta)$ scales as $|\\gamma_\u000bartheta|^{2d}$ because the domain has dimension $d$; hence its normalized ratio is $(\\Gamma_j(\u000bartheta)/\\Gamma_j(1))^d$. Therefore OD-3 is raised to the power `D.rowDim`, exactly as in `LiftVolumeHeight.lean:121`. Apply the archimedean and finite-place estimates, `heightLe_of_eq_zpow_mul` for modulus powers, and the scale comparison at lines 122-127 to obtain $dk(B_0\\log b-\\operatorname{dirCost})$ at lines 103-105.",
+      "example": "single-lift-ratio-model",
+      "hypotheses": [
+        "The fit family supplies all denominator and Hecke hypotheses.",
+        "$\\det G_1$ and the comparison $\\gamma$ are nonzero.",
+        "The arch bound is used only at the untwisted $gl 1$, with testedness and finite-place bounds at the twist.",
+        "The admissible-scale comparison is applied exactly."
+      ],
+      "remaining": "OD-2 through OD-5 are the unexpanded constructions behind the bound."
+    },
+    "proof": "The determinant identity and $g_\u000bartheta^*u_\u000bartheta=\\overline\\gamma_\u000bartheta A^*$ give $\\lambda_j(1)/\\lambda_j(\u000bartheta)=(\\det G_\u000bartheta/\\det G_1)(\\Gamma_j(\u000bartheta)/\\Gamma_j(1))^{-d}$. Indeed, $V(g_\u000bartheta^*u_\u000bartheta)$ scales as $|\\gamma_\u000bartheta|^{2d}$ because the domain has dimension $d$; hence its normalized ratio is $(\\Gamma_j(\u000bartheta)/\\Gamma_j(1))^d$. Therefore OD-3 is raised to the power `D.rowDim`, exactly as in `LiftVolumeHeight.lean:121`. Apply the archimedean and finite-place estimates, `heightLe_of_eq_zpow_mul` for modulus powers, and the scale comparison at lines 122-127 to obtain $dk(B_0\\log b-\\operatorname{dirCost})$ at lines 103-105.",
+    "faithfulness": "The final height statement is exactly the source target. The displayed intermediate ratio now contains the required $-d$ power and the power of OD-3 is explicit. The computed model checks both $d=1$ and $d=2$. The statement adds no positivity or unit-modulus premise.",
+    "attribution": "Formal argument: Levent Alpöge and Claude. Exposition and local reconstruction: AI assistant, 2026-12-17.",
+    "checks": [
+      "checks/single-lift-ratio-model.json"
+    ],
+    "grade": "CHECKED",
+    "grade_before_review": "CHECKED",
+    "p4_recommendation": "INFERRED",
+    "repair_attempts": 1,
+    "objects": "$B_0=\\mathcal B/(mk)$ at `FitTwists.lean:250`, $\\operatorname{dirCost}$ is `Data.dirCost` at `AdmissibleData.lean:151`, $m$ counts lifts, and $\\lambda_j(\u000bartheta)=D.liftVolume(\u000bartheta,j)$ at `RowVolume.lean:23`. Also $\\Gamma_j=\\operatorname{heckeValueProd}$. All lift volumes use $\\mathsf V(u)=\\operatorname{normDet}(u)^2$.",
+    "example_model": "For the model $d=2$, $\\det G_\u000bartheta/\\det G_1=1$ and $\\Gamma_j(\u000bartheta)/\\Gamma_j(1)=2$, the normalized volume ratio is $1\\cdot2^{-2}=1/4$, not $1/2$. The companion also checks the $d=1$ case."
+  },
+  {
+    "label": "ch3-one-determinant",
+    "title": "Basis completion converts determinant data into a squared-volume height bound",
+    "chapter": 2,
+    "lean": "one_determinant",
+    "loc": "src/New/Heights/OneDeterminant.lean:129",
+    "statement": "Suppose $u(o)$ is injective on $W$, $x$ is an independent full basis, $h_\u0007lpha$ bounds its untwisted Gram determinant, $\\gamma_\\iota\ne0$ for every $\\iota$, $(\\|\\gamma_\\iota\\|^2)^{-1}$ has height at most $g$, and finite exponent sums are at most $\\delta$. Given the exact tested-pairing bound $w$ and the local matrices $l$ satisfying $e^{-e_\\ell}|\\gamma_\\iota|^k\\le|\\iota(\\det M)|$ and integrality of every transformed row, the squared-volume ratio has height at most $\u0007lpha+2\\delta+kg$.",
+    "dependencies": [
+      {
+        "label": "height-operations",
+        "kind": "logical"
+      },
+      {
+        "label": "chain-nonvanishing",
+        "kind": "logical"
+      },
+      {
+        "label": "OD-1",
+        "kind": "definitional"
+      },
+      {
+        "label": "OD-6",
+        "kind": "definitional"
+      }
+    ],
+    "open_dependencies": [
+      "OD-1",
+      "OD-6"
+    ],
+    "explanation": {
+      "plain": "A full basis accounts for two integral-recombination losses and the auxiliary scalar contributions.",
+      "objects": "The generic lemma `one_determinant` concerns an independent full basis of $W$ with `finrank = card S`; `hu` is global linear injectivity of $u(o)$ on $W$, not mere injectivity on basis vectors. Its exact hypotheses are at `OneDeterminant.lean:129-136`. In `heightLe_volume_rows` these are instantiated through `IndexLe` and the crude spans at `LongForms.lean:43-52`.",
+      "role": "A volume ratio requires a full basis, while the almost-spanning theorem supplies only $n$ independent vectors.",
+      "idea": "Pair two integral recombinations so the corresponding Gram determinant is integral while retaining its original lower determinant bound.",
+      "proof": "`exists_extend_basis_of_span_eq_top` completes the family. Linear independence of images under globally injective $u(o)$ makes the untwisted Gram determinant nonzero (`OneDeterminant.lean:137`). Pair the local matrix at $j$ with the matrix at $j\\circ\\mathrm{conj}$. Exact tested-pairing condition $w$ makes the paired Gram determinant integral. The determinant bound in $l$ then supplies two exponent contributions with total $2\\delta$. The nonzero scalar condition $\\gamma_\\iota\ne0$ permits the cancellation giving $kg$; the untwisted Gram bound contributes $\u0007lpha$ (`OneDeterminant.lean:138-149`).",
+      "example": "one-determinant-model",
+      "hypotheses": [
+        "$u(o)$ is injective as a linear map on $W$ and $x$ is a full independent basis.",
+        "The untwisted Gram determinant bound $h_\u0007lpha$ holds under every automorphism.",
+        "$\\gamma_\\iota\ne0$ for every $\\iota$, with its stated inverse-square height bound.",
+        "The exact $w$ and $l$ conditions hold, including determinant lower bounds and integrality for all transformed rows."
+      ],
+      "remaining": "OD-6 supplies the crude completion and its scale absorption for Theorem C."
+    },
+    "proof": "`exists_extend_basis_of_span_eq_top` completes the family. Linear independence of images under globally injective $u(o)$ makes the untwisted Gram determinant nonzero (`OneDeterminant.lean:137`). Pair the local matrix at $j$ with the matrix at $j\\circ\\mathrm{conj}$. Exact tested-pairing condition $w$ makes the paired Gram determinant integral. The determinant bound in $l$ then supplies two exponent contributions with total $2\\delta$. The nonzero scalar condition $\\gamma_\\iota\ne0$ permits the cancellation giving $kg$; the untwisted Gram bound contributes $\u0007lpha$ (`OneDeterminant.lean:138-149`).",
+    "faithfulness": "The formula retains homogeneity $k$ and coefficient $2\\delta$. It does not identify index with entrywise Gram size.",
+    "attribution": "Formal argument: Levent Alpöge and Claude. Exposition and local reconstruction: AI assistant, 2026-12-17.",
+    "checks": [
+      "checks/one-determinant-model.json"
+    ],
+    "grade": "CHECKED",
+    "grade_before_review": "CHECKED",
+    "p4_recommendation": "INFERRED",
+    "repair_attempts": 1
+  },
+  {
+    "label": "ch3-volume-rows",
+    "title": "The twisted-to-untwisted row-volume ratio has bounded height",
+    "chapter": 3,
+    "lean": "Data.heightLe_volume_rows",
+    "loc": "src/New/Endgame/LongForms.lean:39",
+    "statement": "Let $\theta:\\operatorname{PrimePadicIso}\to D.MFoldTwist$ and $o:D.IsFitFamily(\theta)$. If $y$ is independent, $(1-4/b^2)d\\le n$, $I:D.IndexLe(y,\\delta)$ and $hV:\forall\\sigma,\\operatorname{covSq}_\\sigma(\\Theta_1\\circ y)\\le e^V$, then $\\operatorname{HeightLe}(V+2\\delta+db,\\mathfrak z(\theta_\\iota)/\\mathfrak z(1))$.",
+    "dependencies": [
+      {
+        "label": "ch3-one-determinant",
+        "kind": "logical"
+      },
+      {
+        "label": "OD-6",
+        "kind": "definitional"
+      }
+    ],
+    "open_dependencies": [
+      "OD-6"
+    ],
+    "explanation": {
+      "plain": "The row determinant gains $V$, twice the index loss, and a final scale increment absorbed into $db$.",
+      "objects": "$V$ controls untwisted conjugate covolume, $\\delta$ controls finite sums of local losses, and $d=\\operatorname{rowDim}$.",
+      "role": "This is $R$ in Theorem C. A fit family alone is insufficient: all three row hypotheses are used by the source.",
+      "idea": "Complete the family, apply `one_determinant`, and let scale comparison absorb the remaining increments.",
+      "proof": "Extend to a full row basis using crude rows. The original covolume controls the $y$-part; completion and inverse scalars add $A_{\rm comp}+kG_{\rm crude}$. `one_determinant` yields the exponent $V+2\\delta+A_{\rm comp}+kG_{\rm crude}$. At `LongForms.lean:53-55`, `D.le_of_hasLogBound` and `nlinarith [D.logB.exp_pos]` absorb those final two increments into $db$; that calculation is OD-6. The resulting family has height at most $V+2\\delta+db$, with the squared norm convention.",
+      "example": "volume-rows-model",
+      "hypotheses": [
+        "$\theta:\\operatorname{PrimePadicIso}\to D.MFoldTwist$ and the active $o:D.IsFitFamily(\theta)$ are supplied.",
+        "Independence and the lower cardinality bound hold.",
+        "Index and untwisted covolume hypotheses have the source quantifier order.",
+        "Crude completion and the exact scale absorption at `LongForms.lean:53-55` are supplied."
+      ],
+      "remaining": "OD-2 and OD-6 remain; the final absorption is not reconstructed as an independent crude-row proof."
+    },
+    "proof": "Extend to a full row basis using crude rows. The original covolume controls the $y$-part; completion and inverse scalars add $A_{\rm comp}+kG_{\rm crude}$. `one_determinant` yields the exponent $V+2\\delta+A_{\rm comp}+kG_{\rm crude}$. At `LongForms.lean:53-55`, `D.le_of_hasLogBound` and `nlinarith [D.logB.exp_pos]` absorb those final two increments into $db$; that calculation is OD-6. The resulting family has height at most $V+2\\delta+db$, with the squared norm convention.",
+    "faithfulness": "All five active inputs $i,hn,I,hV,o$ now match the source. The existence theorem for fit families is not an input to this conditional lemma: OD-2 belongs to its later instantiation in Theorem C. Crude completion and absorption remain OD-6.",
+    "attribution": "Formal argument: Levent Alpöge and Claude. Exposition and local reconstruction: AI assistant, 2026-12-17.",
+    "checks": [
+      "checks/volume-rows-model.json"
+    ],
+    "grade": "CHECKED",
+    "grade_before_review": "CHECKED",
+    "p4_recommendation": "INFERRED",
+    "repair_attempts": 1
+  },
+  {
+    "label": "spine-ratio-sq",
+    "title": "The reciprocal squared volume has bounded height",
+    "chapter": 3,
+    "lean": "Data.heightLe_volume_ratio_sq",
+    "loc": "src/New/Endgame/LongForms.lean:19",
+    "statement": "For a fit family, $\\operatorname{HeightLe}(2d(2L-\\operatorname{mainHeight}),\\mathfrak z(1)^2/\\mathfrak z(\\theta_\\iota)^2)$, where $L=(\\log b)\\mathcal B$.",
+    "dependencies": [
+      {
+        "label": "spine-volume",
+        "kind": "logical"
+      },
+      {
+        "label": "ch3-lift-ratio",
+        "kind": "logical"
+      },
+      {
+        "label": "height-operations",
+        "kind": "logical"
+      },
+      {
+        "label": "OD-1",
+        "kind": "definitional"
+      },
+      {
+        "label": "OD-3",
+        "kind": "definitional"
+      },
+      {
+        "label": "OD-4",
+        "kind": "definitional"
+      },
+      {
+        "label": "OD-5",
+        "kind": "definitional"
+      }
+    ],
+    "open_dependencies": [
+      "OD-1",
+      "OD-3",
+      "OD-4",
+      "OD-5"
+    ],
+    "explanation": {
+      "plain": "One-lift products give $2d(L-\\operatorname{mainHeight})$ and chain normalization supplies the remaining $2dL$.",
+      "objects": "$L=(\\log b)\\mathcal B$, $\\mathcal B=D.budget=D.fD.a(\\log b)^3$ at `AdmissibleData.lean:143`, $B_0=\\mathcal B/(mk)$ at `FitTwists.lean:250`, and $\\operatorname{mainHeight}=mk\\operatorname{dirCost}$ at `ShortAndEnough.lean:32`. Chain volumes and normalization are as in `RowVolume.lean`.",
+      "role": "This supplies $S$ in Theorem C. Omitting the normalization or one square would change the cancellation.",
+      "idea": "Multiply over lifts, square, and combine with the $d$th power of the normalization height.",
+      "proof": "Multiply one-lift bounds. Since $mkB_0\\log b=L$ and $mk\\operatorname{dirCost}=\\operatorname{mainHeight}$, the product has bound $d(L-\\operatorname{mainHeight})$ (`LongForms.lean:24-27`), and squaring gives $2d(L-\\operatorname{mainHeight})$. Separately, `CostsSquares (m*m)c` gives height $m^2(2tx^{999})$ for the normalized inverse square. The admissible comparison $m^2(2tx^{999})\\le2L$ is applied by `mono` at `LongForms.lean:29-30`. Raising that bound to the $d$th power gives $2dL$. Product and power rules give $2d(2L-\\operatorname{mainHeight})$ at lines 31-32.",
+      "example": "ratio-square-model",
+      "hypotheses": [
+        "Factorization and nonzero volumes hold.",
+        "All one-lift and normalization inputs use the same fit family.",
+        "The `CostsSquares` bound and admissible-scale comparison $m^2(2tx^{999})\\le2L$ are used.",
+        "The squared norm convention is consistent."
+      ],
+      "remaining": "OD-1 through OD-5 remain upstream; this entry is only their height bookkeeping."
+    },
+    "proof": "Multiply one-lift bounds. Since $mkB_0\\log b=L$ and $mk\\operatorname{dirCost}=\\operatorname{mainHeight}$, the product has bound $d(L-\\operatorname{mainHeight})$ (`LongForms.lean:24-27`), and squaring gives $2d(L-\\operatorname{mainHeight})$. Separately, `CostsSquares (m*m)c` gives height $m^2(2tx^{999})$ for the normalized inverse square. The admissible comparison $m^2(2tx^{999})\\le2L$ is applied by `mono` at `LongForms.lean:29-30`. Raising that bound to the $d$th power gives $2dL$. Product and power rules give $2d(2L-\\operatorname{mainHeight})$ at lines 31-32.",
+    "faithfulness": "Numerator, denominator and both squares match the source. The reserved $h$ from STYLE.md is not reused for `mainHeight`.",
+    "attribution": "Formal argument: Levent Alpöge and Claude. Exposition and local reconstruction: AI assistant, 2026-12-17.",
+    "checks": [
+      "checks/ratio-square-model.json"
+    ],
+    "grade": "CHECKED",
+    "grade_before_review": "CHECKED",
+    "p4_recommendation": "CHECKED",
+    "repair_attempts": 1
+  },
+  {
+    "label": "spine-C",
+    "title": "Reciprocal heights prove the lower covolume inequality",
+    "chapter": 3,
+    "lean": "Data.integral_forms_long",
+    "loc": "src/New/Endgame/LongForms.lean:63-71",
+    "statement": "Let $i$ state that $y$ is linearly independent over $\\mathbb C$; $hn:(1-4/b^2)d\\le n$, $I:D.IndexLe(y,\\delta)$ and $hV:\forall\\sigma,\\operatorname{covSq}_\\sigma(\\Theta_1\\circ y)\\le e^V$. Then $d(\\operatorname{mainHeight}-3L)\\le V+2\\delta$.",
+    "dependencies": [
+      {
+        "label": "ch3-height-nonneg",
+        "kind": "logical"
+      },
+      {
+        "label": "ch3-volume-rows",
+        "kind": "logical"
+      },
+      {
+        "label": "spine-ratio-sq",
+        "kind": "logical"
+      },
+      {
+        "label": "chain-nonvanishing",
+        "kind": "logical"
+      },
+      {
+        "label": "OD-1",
+        "kind": "definitional"
+      },
+      {
+        "label": "OD-2",
+        "kind": "definitional"
+      },
+      {
+        "label": "OD-6",
+        "kind": "definitional"
+      }
+    ],
+    "open_dependencies": [
+      "OD-1",
+      "OD-2",
+      "OD-6"
+    ],
+    "explanation": {
+      "plain": "The product of reciprocal covolume heights cannot be negative. This sign statement becomes the lower covolume inequality.",
+      "objects": "$R_\\iota=\\mathfrak z(\theta_\\iota)/\\mathfrak z(1)$ and $S_\\iota=\\mathfrak z(1)^2/\\mathfrak z(\theta_\\iota)^2$, so $R^2S=\\mathbf 1$. The target is `Data.integral_forms_long` at `LongForms.lean:63-71`; $d=\\operatorname{rowDim}$ (`Main.lean:125`), $L=\\log b\\cdot D.budget$ (`Main.lean:126`), and $\\operatorname{mainHeight}=mk\\operatorname{dirCost}$ (`ShortAndEnough.lean:32`).",
+      "role": "The main inequality uses this covolume lower bound. The cancellation does not prove the deep constructions supplying its two height inputs.",
+      "idea": "Turn $R^2S=1$ into nonnegativity from the product formula.",
+      "proof": "Squaring gives $\\operatorname{HeightLe}(2(V+2\\delta+db),R^2)$, and the reciprocal bound is $\\operatorname{HeightLe}(2d(2L-\\operatorname{mainHeight}),S)$. Their product is $\\mathbf1$, so $0\\le2(V+2\\delta+db)+2d(2L-\\operatorname{mainHeight})$. The source obtains the fit family existentially at `LongForms.lean:66`, forms this formula at 68-69, applies `HeightLe.nonneg`, and uses $db\\le dL$ with the `linarith` step at 70-71. Dividing by $2$ and rearranging proves $d(\\operatorname{mainHeight}-3L)\\le V+2\\delta$.",
+      "example": "theorem-c-scalars",
+      "hypotheses": [
+        "Both heights use compatible fit twists.",
+        "Both covolumes are nonzero.",
+        "Nonnegativity applies to constant one.",
+        "Admissible data provide $db\\le dL$."
+      ],
+      "remaining": "OD-1, OD-2 and OD-6 remain the origins of the two bounds. They are not discharged by cancellation."
+    },
+    "proof": "Squaring gives $\\operatorname{HeightLe}(2(V+2\\delta+db),R^2)$, and the reciprocal bound is $\\operatorname{HeightLe}(2d(2L-\\operatorname{mainHeight}),S)$. Their product is $\\mathbf1$, so $0\\le2(V+2\\delta+db)+2d(2L-\\operatorname{mainHeight})$. The source obtains the fit family existentially at `LongForms.lean:66`, forms this formula at 68-69, applies `HeightLe.nonneg`, and uses $db\\le dL$ with the `linarith` step at 70-71. Dividing by $2$ and rearranging proves $d(\\operatorname{mainHeight}-3L)\\le V+2\\delta$.",
+    "faithfulness": "No critical-strip or positivity premise is added. The statement is exactly the source target with all active row hypotheses preserved.",
+    "attribution": "Formal argument: Levent Alpöge and Claude. Exposition and local reconstruction: AI assistant, 2026-12-17.",
+    "checks": [
+      "checks/theorem-c-scalars.json"
+    ],
+    "grade": "EXPLAINED",
+    "grade_before_review": "CHECKED",
+    "p4_recommendation": "EXPLAINED",
+    "repair_attempts": 1
+  }
+]

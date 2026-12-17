@@ -1,0 +1,19 @@
+{
+  "lean_version": "4.35.0",
+  "companion_reports": 7,
+  "source_reports": 7,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unexpected_axioms": 0,
+  "all_expected_records_present": true,
+  "forbidden_tokens_present": false,
+  "build_logs": [
+    "reproductions/covolume-height-paper/logs/Section01-lean.log",
+    "reproductions/covolume-height-paper/logs/Section02-lean.log",
+    "reproductions/covolume-height-paper/logs/Section03-lean.log",
+    "logs/lean-audit.txt"
+  ]
+}

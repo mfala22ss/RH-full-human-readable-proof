@@ -1,0 +1,52 @@
+{
+  "schema": "phase10-paper-validation-1",
+  "passed": true,
+  "paper": "paper.pdf",
+  "pages": 9,
+  "source_revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "lean_version": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_worktree_clean": true,
+  "lean": {
+    "lean_version": "4.35.0",
+    "companion_reports": 7,
+    "source_reports": 7,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unexpected_axioms": 0,
+    "all_expected_records_present": true,
+    "forbidden_tokens_present": false,
+    "build_logs": [
+      "reproductions/covolume-height-paper/logs/Section01-lean.log",
+      "reproductions/covolume-height-paper/logs/Section02-lean.log",
+      "reproductions/covolume-height-paper/logs/Section03-lean.log",
+      "logs/lean-audit.txt"
+    ]
+  },
+  "computed_models": {
+    "checks_total": 25,
+    "checks_passed": 25,
+    "groups": 13,
+    "all_passed": true
+  },
+  "latex": {
+    "fatal_errors": 0,
+    "latex_warnings": 0,
+    "overfull_hboxes": 0,
+    "overfull_vboxes": 0,
+    "missing_glyphs": 0,
+    "unresolved_references": 0,
+    "unresolved_citations": 0
+  },
+  "source_policy": "No platform writes, no new toolchain, no complete compact build",
+  "verification_scope": "Focused local companion and exact source axiom reports; not a complete rebuild or independent human referee assessment.",
+  "report": "reports/REPORT.md",
+  "input_inventory": "reports/claims.md",
+  "issues": "reports/issues.md",
+  "archive": "../phase10.zip",
+  "publication_status": "Conditional covolume proof; deep formal inputs recorded as OD-1 to OD-7",
+  "older_artifacts": "Unchanged: prior reproductions and Phase 9; no external platform writes"
+}

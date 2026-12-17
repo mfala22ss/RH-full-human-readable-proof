@@ -430,6 +430,8 @@ deep theorems themselves are stated there, not derived. Page 5 lists Theorems A,
 and C (short forms, enough forms, integral forms long) as three numbered items with no proofs.
 Proposition 4.1 has neither a proof nor a citation, and the half-plane theorem 7.1 gets one paragraph.
 Those are the parts that Zhou et al. and Liu write out in full ([docs/21](docs/21-written-proofs-compared.md)).
+Kimi's phase 10 paper ([PDF](kimi-deliver/phase10/paper.pdf), [check](kimi-deliver/phase10/CHECK-REPORT.md)) has since
+written out the argument for Theorem C, conditional on seven inputs it quotes from the Lean source.
 Click a page to enlarge it.
 
 | | | | |
@@ -594,6 +596,7 @@ Grades: **INFERRED** means a summary only; **CHECKED** means the prose matches t
 | 6 | 11 / 27 / 7 | Re-audit demoted 6; compared other write-ups | [`phase6/SUMMARY.md`](phase6/SUMMARY.md), [delivery](kimi-deliver/phase6/README.md) |
 | 7 | **24 / 21 / 0** | Repaired the 6 demotions, closed the last 7, compared with Rubinstein v2, referee packet | [delivery](kimi-deliver/phase7/README.md), [`RESIDUAL-WORK.md`](kimi-deliver/phase7/reports/RESIDUAL-WORK.md) |
 | 8 | 24 / 21 / 0 (unchanged) | 8-page summary paper, 48-page derivations, provenance report, referee note; typeset to journal style | [delivery](kimi-deliver/phase8/README.md), [Claude Code's check](kimi-deliver/phase8/CHECK-REPORT.md) |
+| 10 | 24 / 21 / 0 (unchanged) | 9-page [paper on Theorem C](kimi-deliver/phase10/paper.pdf), the covolume lower bound, conditional on seven inputs quoted from the Lean source (OD-1 to OD-7); no phase 9 delivery is in this repository | [delivery](kimi-deliver/phase10/README.md), [Claude Code's check](kimi-deliver/phase10/CHECK-REPORT.md) |
 
 ## Repository map
 
@@ -601,7 +604,7 @@ Grades: **INFERRED** means a summary only; **CHECKED** means the prose matches t
 |---|---|
 | [`docs/`](#documents) | This project's documents, each with a typeset PDF |
 | [`derivations/`](derivations/README.md) | One page per step: statement, derivation, grade, Lean and Prove2Me links, reports |
-| [`kimi-deliver/`](kimi-deliver/phase7/README.md) | Kimi's deliveries for phases 5 to 7 and the [section reviews](kimi-deliver/section-audits/README.md), unchanged; [phase 7 passes Kimi's own `SHA256SUMS`](kimi-deliver/phase7/SHA256SUMS) (256 of 256 files) |
+| [`kimi-deliver/`](kimi-deliver/phase7/README.md) | Kimi's deliveries for phases 5 to 8 and [10](kimi-deliver/phase10/README.md), and the [section reviews](kimi-deliver/section-audits/README.md), unchanged; [phase 7 passes Kimi's own `SHA256SUMS`](kimi-deliver/phase7/SHA256SUMS) (256 of 256 files) |
 | [`kimi-work/`](kimi-work/README.md) | Kimi's working folders: the phase 4 swarm and the work for phases 2 to 6 |
 | [`kimi/`](kimi/PROMPT.md) | The prompts given to Kimi ([phase 2](kimi/PROMPT-phase2.md), [3](kimi/PROMPT-phase3.md), [5](kimi/PROMPT-phase5.md), [6](kimi/PROMPT-phase6.md), [7](kimi/PROMPT-phase7.md)) the [skills](kimi/skills/SKILL-human-proof-blueprint.md) it reads first, and the [house style](kimi/STYLE.md) for the section reviews |
 | [`phase1/`](phase1/FINAL-REPORT.md) to [`phase6/`](phase6/SUMMARY.md) | Kimi's per-phase reports |
