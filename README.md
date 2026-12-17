@@ -429,7 +429,7 @@ The proof and this project's notes also live on [Prove2Me](https://prove2.me). E
 | What | Link |
 |---|---|
 | The proof chain as 43 ordered milestones (this project) | [The compact Lean edition of the Alpöge and Claude proof of GRH: a guided formal reading](https://prove2.me/missions/The_compact_Lean_edition_of_the_Alp%C3%B6ge_and_Claude_proof_of_GRH_for_Dirichlet_L-functions%3A_a_guided_formal_reading) |
-| The community mission on the proof, with our seven notes (reading map, readers' guide, corrected Theorem B, analytic guide, endgame) | [Verifying the Alpöge–Claude Proof of the Riemann Hypothesis](https://prove2.me/missions/Verifying_the_Alp%C3%B6ge%E2%80%93Claude_Proof_of_the_Riemann_Hypothesis) |
+| The community mission on the proof, with our eight notes (reading map, readers' guide, corrected Theorem B, analytic guide, endgame, verification status) | [Verifying the Alpöge–Claude Proof of the Riemann Hypothesis](https://prove2.me/missions/Verifying_the_Alp%C3%B6ge%E2%80%93Claude_Proof_of_the_Riemann_Hypothesis) |
 | RH itself, Proved | [`Riemann_hypothesis`](https://prove2.me/theorems/91a06865-1b6c-4a2f-a519-8a38daad5ecf) and [`mathlib_riemannHypothesis`](https://prove2.me/theorems/f1eccbd4-3af0-46da-b120-55b13cc8d8db) |
 | GRH for Dirichlet L-functions, Proved | [`AlpoegeClaudeRH.DirichletL_zeros_on_line`](https://prove2.me/theorems/4bcb146e-fdf4-4c09-9e00-da78e7353fe7) |
 | Theorems A and C, with our accepted proofs | [`GRHLean.Data.short_forms`](https://prove2.me/theorems/3a093d8d-9319-5834-814e-bc6beaf20ebb) and [`GRHLean.Data.integral_forms_long`](https://prove2.me/theorems/7e9d17b1-6b8c-5db6-8aed-cf23a29bda50) |

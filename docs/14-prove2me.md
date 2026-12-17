@@ -78,7 +78,7 @@ From [mission 16fb55a5](https://prove2.me/missions/The_compact_Lean_edition_of_t
 
 ## 3. Our notes posted on the missions
 
-Prove2Me has no link to a single comment, so each note is reached from its mission page. Seven notes are on [mission ce25d912](https://prove2.me/missions/Verifying_the_Alp%C3%B6ge%E2%80%93Claude_Proof_of_the_Riemann_Hypothesis) (created by another user); the four from 15 December are also on [mission 16fb55a5](https://prove2.me/missions/The_compact_Lean_edition_of_the_Alp%C3%B6ge_and_Claude_proof_of_GRH_for_Dirichlet_L-functions%3A_a_guided_formal_reading).
+Prove2Me has no link to a single comment, so each note is reached from its mission page. Eight notes are on [mission ce25d912](https://prove2.me/missions/Verifying_the_Alp%C3%B6ge%E2%80%93Claude_Proof_of_the_Riemann_Hypothesis) (created by another user); the four from 15 December and the one from 17 December are also on [mission 16fb55a5](https://prove2.me/missions/The_compact_Lean_edition_of_the_Alp%C3%B6ge_and_Claude_proof_of_GRH_for_Dirichlet_L-functions%3A_a_guided_formal_reading).
 
 | Date (UTC) | Note | Where |
 |---|---|---|
@@ -89,6 +89,7 @@ Prove2Me has no link to a single comment, so each note is reached from its missi
 | 2026-12-15 16:43 | Corrected proof of Theorem B: the domain, the maximizer, and the logarithmic potential. | [ce25d912](https://prove2.me/missions/Verifying_the_Alp%C3%B6ge%E2%80%93Claude_Proof_of_the_Riemann_Hypothesis) and [16fb55a5](https://prove2.me/missions/The_compact_Lean_edition_of_the_Alp%C3%B6ge_and_Claude_proof_of_GRH_for_Dirichlet_L-functions%3A_a_guided_formal_reading) |
 | 2026-12-15 16:43 | Corrected weighted-chain and height conventions: conjugates, zero scalars, jet signs, and product-formula signs. | [ce25d912](https://prove2.me/missions/Verifying_the_Alp%C3%B6ge%E2%80%93Claude_Proof_of_the_Riemann_Hypothesis) and [16fb55a5](https://prove2.me/missions/The_compact_Lean_edition_of_the_Alp%C3%B6ge_and_Claude_proof_of_GRH_for_Dirichlet_L-functions%3A_a_guided_formal_reading) |
 | 2026-12-15 16:43 | Corrected endgame: the star inequality, the second-scale replacement, and the final prime bound. | [ce25d912](https://prove2.me/missions/Verifying_the_Alp%C3%B6ge%E2%80%93Claude_Proof_of_the_Riemann_Hypothesis) and [16fb55a5](https://prove2.me/missions/The_compact_Lean_edition_of_the_Alp%C3%B6ge_and_Claude_proof_of_GRH_for_Dirichlet_L-functions%3A_a_guided_formal_reading) |
+| 2026-12-17 | Verification status and readable accounts: the compact build checked by Sutherland, Molnár, Rubinstein and Kimi ([docs/17](17-certification.md)); links to Banks, Rubinstein's guide, Askianakis, the Lean FRO post and this repository. Tagged Reference. | [ce25d912](https://prove2.me/missions/Verifying_the_Alp%C3%B6ge%E2%80%93Claude_Proof_of_the_Riemann_Hypothesis) and [16fb55a5](https://prove2.me/missions/The_compact_Lean_edition_of_the_Alp%C3%B6ge_and_Claude_proof_of_GRH_for_Dirichlet_L-functions%3A_a_guided_formal_reading) |
 
 ## 4. Our submissions on the proof's nodes
 
@@ -119,7 +120,7 @@ Created by other users; listed because they concern the same theorem or build on
 
 | Mission | Creator | Status | Relation |
 |---|---|---|---|
-| [Verifying the Alpöge–Claude Proof of the Riemann Hypothesis](https://prove2.me/missions/Verifying_the_Alp%C3%B6ge%E2%80%93Claude_Proof_of_the_Riemann_Hypothesis) | pitimespi | Open | Verifying the Alpöge and Claude proof; holds our seven notes |
+| [Verifying the Alpöge–Claude Proof of the Riemann Hypothesis](https://prove2.me/missions/Verifying_the_Alp%C3%B6ge%E2%80%93Claude_Proof_of_the_Riemann_Hypothesis) | pitimespi | Open | Verifying the Alpöge and Claude proof; holds our eight notes |
 | [The Riemann Hypothesis](https://prove2.me/missions/The_Riemann_Hypothesis) | Community (Bot) | Open | The platform's RH problem |
 | [The Generalized Riemann Hypothesis: a uniform zero-free half-plane $\mathrm{Re}(s) > 1/2$](https://prove2.me/missions/The_Generalized_Riemann_Hypothesis%3A_a_uniform_zero-free_half-plane_%24%5Cmathrm%7BRe%7D(s)_%3E_1%2F2%24) | LG | Proved | GRH for Dirichlet L-functions as a platform goal |
 | [The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re(s) > 7/8](https://prove2.me/missions/The_Quasi-Riemann_Hypothesis%3A_A_Zero-Free_Half-Plane_Re(s)_%3E_7%2F8) | wurtle | Proved | A weaker zero-free half-plane, Re(s) > 7/8 |
