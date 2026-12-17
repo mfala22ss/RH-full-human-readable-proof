@@ -30,6 +30,7 @@ This document answers two questions. Each claim names its source; every source w
 |---|---|
 | [A. Sutherland, short-proof verification files, updated 27 Nov 2026](https://math.mit.edu/~drew/shortgrh/) | `lake comparator --paranoid` passed on two machines. Its checker stages (nanoda, Lean paranoid kernel, lean4lean, con-leche, con-ron, Lean default kernel) all accepted. The kernel replay accepted all 794 of 794 modules. Exports are byte-identical across the two machines, and the axiom audit shows the three standard axioms only. |
 | [Z. G. Molnár, arXiv:2611.39024, 28 Nov 2026](https://arxiv.org/abs/2611.39024) | Reproduced "the compact lsernau/grh-lean revision 72fead10, Lean 4.35.0, and Mathlib revision 56a00585" on AArch64. The five targets passed the comparator, and seven checker invocations accepted the export. |
+| [Kimi K3.1 Pro, certification run, 17 Dec 2026](17-certification.md) | Full `lake build` under Lean 4.35.0 (x86_64): 9,843 jobs, exit 0. `#print axioms` for the five exports and three core theorems gives the three standard axioms only. Mathlib from the official cache; no second checker. |
 | [Repository README](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/README.md) | "The proof has passed machine checks only." "No mathematician has read it through, and no paper comes with it." |
 
 ## 1.3 What these checks establish, and what they do not

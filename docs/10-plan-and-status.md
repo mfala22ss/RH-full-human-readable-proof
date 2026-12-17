@@ -34,8 +34,8 @@ the record. Nothing new is uploaded to Prove2Me: that adds no certainty and no u
 | 6 | 11 | 27 | 7 | Re-audit demoted 6 EXPLAINED (calculations cited, not shown); 2 more steps closed |
 | 7 | **24** | **21** | **0** | Repaired the 6 demotions and closed the last 7 INFERRED ([`RESIDUAL-WORK.md`](../kimi-deliver/phase7/reports/RESIDUAL-WORK.md)) |
 
-All grades are Kimi reviewing Kimi. Small checks run on Lean 4.33.1; the compact 4.35.0 proof
-was not replayed. Treat every grade as a draft until a human has read the step.
+All grades are Kimi reviewing Kimi. Small checks run on Lean 4.33.1. The compact 4.35.0 proof
+was not replayed for the grades; Kimi replayed it later, on 17 December 2026 ([docs/17](17-certification.md)). Treat every grade as a draft until a human has read the step.
 
 # 4. Other people's write-ups (searched 16 Dec 2026)
 
@@ -65,8 +65,10 @@ lattice-based development rather than the compact rewrite ([`RUBINSTEIN-V2-13.md
 4. The deep inputs in [`DEEP-INPUTS.md`](../kimi-deliver/phase7/reports/DEEP-INPUTS.md) are named, not explained.
 5. Montgomery and Vaughan Corollary 11.19 and Lemma 15.1 are still PENDING: someone needs the book
    ([`ATTRIBUTION.md`](../kimi-deliver/phase7/reports/ATTRIBUTION.md)).
-6. Neither Kimi nor this project has replayed the compact build. Independent replays exist
-   ([docs/12](12-verification.md) section 1.2).
+6. Done 17 December 2026: Kimi replayed the full compact build under Lean 4.35.0 (9,843 jobs, exit 0;
+   standard axioms only), adding to the independent replays in [docs/12](12-verification.md) section 1.2.
+   See [docs/17](17-certification.md). The phase 7 PDFs and section reviews 1, 4, 5, 9 and 12 still say it
+   was not run.
 7. Layout: `chktex` was not run; 29 overfull lines in the paper ([`VALIDATION.md`](../kimi-deliver/phase7/VALIDATION.md)).
 8. The empty Prove2Me submission 8dbd017d is still live (deprecate only on your yes).
 
