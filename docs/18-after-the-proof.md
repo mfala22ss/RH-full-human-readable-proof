@@ -46,12 +46,24 @@ verification alone is not enough
 [WinBuzzer, 2 Dec 2026](https://winbuzzer.com/2026/12/02/ai-assisted-proof-of-riemann-hypothesis-leaves-1-million-prize-undecided-xcxwbn/)).
 The Clay rule requiring publication followed by two years of acceptance is [UNVERIFIED] this session.
 
-The readable accounts are all incomplete, and none has been refereed:
+None of the readable accounts has been refereed. Two claim to be complete:
 
-- Banks's expository preprint ([arXiv:2612.09198](https://arxiv.org/abs/2612.09198)).
+- Liu's 698-page written proof ([arXiv:2611.38136](https://arxiv.org/abs/2611.38136)). It is an
+  independent re-derivation that cites deep published theorems.
+- Zhou, Terzopoulos and Wu ([arXiv:2612.13303](https://arxiv.org/abs/2612.13303)). It writes out every
+  argument of `src/New` at our commit as 113 units, and cites `src/Lib`.
+
+The others are incomplete:
+
+- Banks's expository preprint ([arXiv:2612.09198](https://arxiv.org/abs/2612.09198)) outlines
+  Theorems A, B and C.
 - Rubinstein's guides. His 265-page zeta paper reduces the main inequality to numbered hypotheses rather
   than proving them ([zeta paper v2](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf)).
-- This repository's readable form: 24 steps EXPLAINED and 21 CHECKED, all graded by Kimi itself.
+- This repository's readable form: 24 steps EXPLAINED and 21 CHECKED, all graded by Kimi itself. It
+  translates the top of each branch of the Lean tree and leaves 59 items open.
+
+Corrected 17 December 2026: this paragraph first said every readable account was incomplete. The
+comparison in [docs/21](21-written-proofs-compared.md) found the two complete ones.
 
 So the most basic open question is the explanation itself: why the method works.
 

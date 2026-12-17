@@ -590,6 +590,7 @@ Grades: **INFERRED** means a summary only; **CHECKED** means the prose matches t
 | 18 | [After the proof](docs/18-after-the-proof.md) ([PDF](docs/18-after-the-proof.pdf)) | What is still not understood about RH, what the proof gives for primes, and Kimi's 59 open dependencies classified, with how to close each ([CSV](docs/18-open-dependencies.csv)) |
 | 19 | [Phase 9 prompt](docs/19-kimi-phase9-prompt.md) ([PDF](docs/19-kimi-phase9-prompt.pdf)) | Kimi prompt to turn every open dependency into a written lemma in the paper |
 | 20 | [Polymath raw AI output](docs/20-polymath-raw-ai-output.md) ([PDF](docs/20-polymath-raw-ai-output.pdf)) | All 19 posts in the G.R.H. Polymath `#raw AI output` channel, how they differ from this repository, and what is worth posting there |
+| 21 | [Written proofs compared](docs/21-written-proofs-compared.md) ([PDF](docs/21-written-proofs-compared.pdf), [concordance CSV](docs/21-concordance.csv)) | Why our translation of a verified proof still had 59 gaps, and section by section which written proofs (Zhou et al., Liu, Banks, two Polymath notes) fill them |
 | A | [Node ids](docs/APPENDIX-node-ids.md) | All 170 Prove2Me node ids and 4 mission links |
 
 ## Scripts

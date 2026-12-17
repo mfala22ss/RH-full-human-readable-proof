@@ -1,0 +1,60 @@
+section,item,title,class,zhou,zhou_where,liu,liu_where,banks,banks_where
+01,5.1,Primary comparison for the prime-window input,T,CITED,"Lib folder, cited not re-proved (App. L)",CITED,"Montgomery-Vaughan Cor 11.21, Siegel-Walfisz (p27)",not assessed,
+01,5.2,Primary comparison for the form of Landau’s theorem,T,CITED,"Lib folder, cited not re-proved (App. L)",CITED,"MV Lemma 15.1, argument written p627",CITED,p11
+01,5.3,Independent replay,R,n/a,"replay, closed by docs/17",n/a,,n/a,
+02,5.1,Full local valuation argument for the model case,L,UNMAPPED,probably Thm 4 product-formula step,FULL*,"§7.4.3, §20",FULL?,"HeightLe.nonneg_of_one (p13), mapping unverified"
+02,5.2,Complete source proof of the covolume application,L,FULL,Thm 4 and main-theorem section,FULL,"§23, §45 (p624)",FULL,"Prop 4.1, pp15-16, other edition"
+02,5.3,Independent replay,R,n/a,"replay, closed by docs/17",n/a,,n/a,
+03,2.1,Ordinary analytic proof versus the cited outline,C,CITED,"Lib folder, cited not re-proved (App. L)",not assessed,,n/a,Banks is one of the expositions compared
+03,4.2,Exact correspondence with v2,V,n/a,route comparison,n/a,,n/a,
+03,5.1,Original manuscript hypotheses and alternative budget branches,V,n/a,route comparison,n/a,,n/a,
+03,6.1,Independent source replay,R,n/a,"replay, closed by docs/17",n/a,,n/a,
+04,6.1,Underlying analytic number theory for the series,C,CITED,"Lib folder, cited not re-proved (App. L)",CITED,MV,SKETCH,"Prop 3.2 ""only sketch"" (p3)"
+04,6.2,Full quadratic-twist density argument,C,CITED,"Lib folder, cited not re-proved (App. L)",FULL,"§46.2, pp627-629",SKETCH,p3
+04,6.3,Moment differentiation and Taylor analysis,C,CITED,"Lib folder, cited not re-proved (App. L)",DIFF,one-sided Mellin criterion,SKETCH,p3
+04,6.4,Primary textbook comparison for Landau’s theorem,T,CITED,"Lib folder, cited not re-proved (App. L)",CITED,MV Lemma 15.1 (p627),CITED,p11
+04,6.5,Functional-equation normalization,C,CITED,"Lib folder, cited not re-proved (App. L)",CITED,MV Cor 10.8,CITED,functional equation cited
+04,6.6,Independent compact replay,R,n/a,"replay, closed by docs/17",n/a,,n/a,
+05,4.2,Norm of the principal product,L,NOT LOCATED,,FULL,"p27, brief",ABSENT,p18
+05,6.1,The analytic proof of the prime-window theorem,T,CITED,"Lib folder, cited not re-proved (App. L)",CITED,MV Cor 11.21 (p27),not assessed,
+05,6.2,Primary textbook attribution for the prime windows,T,CITED,"Lib folder, cited not re-proved (App. L)",CITED,"MV Cor 11.21, not 11.19 as our row says: check the book",not assessed,
+05,6.3,The elementary sphere and factorization inputs,L,CITED,"Behrend, cited",FULL,p25,CITED,p18
+05,6.4,Filling and row-space nonvanishing,L,FULL,Thm 3,FULL,p198,SKETCH,p28
+05,6.5,Independent replay and library verification,R+L,REBUILT,own-layer Lean rebuild,n/a,"replay; L part as neighbours, Prop 47.1 p630",ABSENT,no build run (p36)
+06,2.3,The final scale and place-count comparison,L,FULL (title),unit 2.2,DIFF,"own constants, p33",CITED,Thm 7.1(a)
+06,3.5,Short spanning and archimedean norm inputs,L,FULL (title),unit 2.2,FULL,p294,SKETCH,p26
+06,3.6,Local divisibility and the index comparison,L,FULL,unit 2.3 and subtree,FULL,p294,SKETCH,p27
+06,4.5,The analytic spread and filling construction,L,FULL,"units 3, 3.1, 3.1.1, 3.1.1.1",FULL+CITED,pp197-198; dimension via Harris-Labesse p79,SKETCH,p28
+06,5.4,"Packet, correlation and analytic main-term inputs",L,FULL,units 3.1.x,FULL*,"§§9.3, 10-15",CITED,p29
+06,6.4,Complete scale-bound derivation and global replay,R+L,REBUILT,own-layer Lean rebuild,DIFF,"own constants, Prop 5.3 p33",ABSENT,no build run (p36)
+07,2.5,Primary comparison with Lemma 15.1,T,CITED,"Lib folder, cited not re-proved (App. L)",CITED,MV Lemma 15.1,CITED,p11
+07,2.6,General analytic theorem library,C,CITED,"Lib folder, cited not re-proved (App. L)",CITED,MV,not assessed,
+07,3.3,The prime-error polar construction,C,CITED,"Lib folder, cited not re-proved (App. L)",DIFF,one-sided Mellin criterion,SKETCH,p3
+07,4.3,Gaussian theta and interpolation inputs,C,CITED,"Lib folder, cited not re-proved (App. L)",FULL,using MV Thm 10.6,not assessed,
+07,4.5,Pólya-Vinogradov and the summable reductions,C,CITED,"Lib folder, cited not re-proved (App. L)",CITED,MV Thm 9.18,not assessed,
+07,5.3,"Primitive reduction, primitive twists, reciprocity and progressions",C,CITED,"Lib folder, cited not re-proved (App. L)",CITED,MV,not assessed,
+07,5.4,Independent replay and documentary coverage,R+C,CITED,"Lib folder, cited not re-proved (App. L)",n/a,replay; classical part cited to MV,not assessed,
+08,1.4,Fitting ideals and the determinant construction,L,FULL,unit 4.1.3.2.1.2; Lib FittingDuality cited,FULL,p386,ABSENT,p30
+08,1.5,Character ties and channel-length inputs,L,FULL,"units 4.1.3.3.1, 4.1.2.1.1",FULL*,"§§29.4, 29.5, 31",ABSENT,p30
+08,2.5,"Packet, local correlation and passage to a positive-type estimate",L,FULL,unit 3.1.1,FULL*,"§§9.3, 10-15",CITED,p29
+08,3.3,"Equal-rank, top-exchange and plane-descent analysis",L,FULL,units 4.2.1.1.x,FULL*,"§36.1.3, §36.1.6 (p474)",CITED,p30
+08,4.4,"Sequential limits, rapidity and simultaneous equivariance",L,FULL,unit 4.2.1.1; Lib rapidity inputs cited,FULL+CITED,"§§41.3-42.5; Muić, Wallach",ABSENT,p30
+08,4.5,Independent replay and the other components,R+L,REBUILT,own-layer Lean rebuild,n/a,replay,ABSENT,no build run (p36)
+09,1.4,The anticyclotomic selection and balanced rows,L,FULL,unit 4.1.2.1,FULL,p318,CITED,p30
+09,2.3,Construction of cuts and the cut-window walk,L,FULL,unit 4.1.3.2.3.2.1,FULL*,App. D.4.1 (p675),ABSENT,p34
+09,3.4,"The substitution, residue-field and minimality inputs",L,FULL (prose),"Lemma A3 stepanov_count, not Lean-rebuilt",FULL,p277,ABSENT,p34
+09,4.5,"Comparison forms, tested projection and the preceding Hecke height",L,FULL,"units 4.3.1, 4.3.2",FULL*,§38.5 (p517),SKETCH,p30
+09,5.3,"Grid periods, dual pairings and height normalization",L,FULL,"units 4.4.1, 4.4.2",FULL*,"§43, §44.3.3-4",CITED,p31
+09,6.3,The safe-pairing walk and depth operators,L,FULL,children of 4.1.3.2.3.2.1,FULL*,p686,ABSENT,p34
+09,7.6,"Rows, odd classes and the final denominator arguments",L,FULL,"units 4.1, 4.1.1, 4.1.3",UNCERTAIN,not located by name,CITED,p30
+09,7.7,Independent replay and the two scale comparisons,R+L,REBUILT,own-layer Lean rebuild,n/a,replay,ABSENT,no build run (p36)
+10,1.5,Triangle and Hecke-pairing inputs,L,FULL,"units 4.2, 4.2.1; Prop 4.2.A14 prose",FULL,pp606-610,SKETCH,chain factorization stated
+10,2.5,Comparison forms and fit-family construction,L,FULL,"units 4.3.1, 4.1",DIFF,"Hadamard and orthogonal projection, Prop 23.1",SKETCH,"p30, other edition"
+10,4.2,Common family and scalable coarse axioms,L,FULL,Thm 4; Lemma 4.A3,FULL (asymptotic),"§16.1, Props 5.1-5.3, p611",FULL,"assembly, pp31-32"
+11,1.3,Higher-level family data,L,FULL,main-theorem section,FULL,Prop 5.1 (p33),FULL,"assembly, pp31-32"
+11,2.4,The final scale-magnitude comparison,L,FULL,main-theorem section,DIFF,"pp611-612, Prop 44.2",FULL,deduction; data existence cited p32
+11,3.5,Polar moments and the record change,C,CITED,"Lib folder, cited not re-proved (App. L)",DIFF,one-sided Mellin criterion,not assessed,
+11,3.7,Scale normalization and compact replay,R+L,REBUILT,own-layer Lean rebuild,n/a,replay,ABSENT,no build run (p36)
+12,1.8,Analytic inputs to the half-plane conclusion,C,CITED,"Lib folder, cited not re-proved (App. L)",FULL,p631,FULL,pp11-12
+12,2.6,Primitive representatives and reflection,C,CITED,"Lib folder, cited not re-proved (App. L)",CITED,MV,FULL,pp11-12
+12,3.7,Compact replay and exported axiom reports,R,n/a,"replay, closed by docs/17",n/a,,n/a,
