@@ -62,22 +62,22 @@ The verdicts use these terms:
 | Our section | Ours | Zhou | Liu | Banks |
 |---|---|---|---|---|
 | 1. Introduction | glue, 2 textbook comparisons open | CITED (`Lib`) | CITED to Montgomery-Vaughan | FULL for the reflection |
-| 2. Architecture | 2 L items open | FULL (1 item unmapped) | FULL | FULL, other edition |
+| 2. Architecture | 2 L items open | FULL | FULL | FULL, other edition |
 | 3. Other expositions | route comparison | n/a | n/a | is one of them |
 | 4. Analytic reduction | 5 C/T items open | CITED (`Lib`) | twist density FULL; the rest CITED or DIFF | SKETCH |
-| 5. Admissible data | 4 L (1 with replay closed), 2 T items open | FULL, Behrend CITED, 1 item not located | FULL | ABSENT to SKETCH |
+| 5. Admissible data | 4 L (1 with replay closed), 2 T items open | FULL, Behrend CITED | FULL | ABSENT to SKETCH |
 | 6. Theorems A and B | 6 L items open | FULL | FULL; dimension via Harris-Labesse CITED | SKETCH |
 | 7. Twists | 7 C/T items (1 with replay closed) | CITED (`Lib`) | mostly CITED to Montgomery-Vaughan, some FULL | SKETCH or CITED |
 | 8. Ribet and exchange | 6 L items open | FULL | FULL or FULL\* | ABSENT or CITED |
-| 9. Local expansions | 8 L items open | FULL (Stepanov count in prose, not Lean-rebuilt) | FULL or FULL\*, 1 uncertain | ABSENT or CITED |
+| 9. Local expansions | 8 L items open | FULL (Stepanov count in prose, not Lean-rebuilt) | FULL or FULL\* | ABSENT or CITED |
 | 10. Theorem C | 3 L items open | FULL | FULL; fit family by a DIFF route | SKETCH |
 | 11. Star inequality | 3 L, 1 C items open | FULL | FULL or DIFF | FULL for the assembly |
 | 12. Final wrappers | 2 C items open | CITED (`Lib`) | FULL or CITED | FULL |
 
 Tallies over the 32 proof-specific (L) items, computed from the concordance:
 
-- **Zhou:** 24 FULL, 5 own-layer Lean rebuilds, 1 CITED, 1 not located, 1 unmapped.
-- **Liu:** 12 FULL, 9 FULL\*, 2 FULL with citations, 4 DIFF, 4 replay rows, 1 uncertain.
+- **Zhou:** 26 FULL, 5 own-layer Lean rebuilds, 1 CITED.
+- **Liu:** 12 FULL, 10 FULL\*, 2 FULL with citations, 4 DIFF, 4 replay rows.
 - **Banks:** 12 ABSENT, 8 CITED, 7 SKETCH, 5 FULL or probably FULL.
 
 # 4. What this changes
@@ -88,15 +88,17 @@ Tallies over the 32 proof-specific (L) items, computed from the concordance:
   is incomplete. That was wrong for these two, and it is corrected there.
 - **The classical analytic items (class C and T) are left to the textbook by everyone.** Zhou cites
   `Lib`. Liu cites Montgomery and Vaughan: Cor 11.19 and 11.21, Lemma 15.1, Thm 9.18 and Cor 10.8.
-  One discrepancy needs the book. Liu takes the prime windows from Cor 11.21 (Siegel-Walfisz), while
-  our row 05 6.2 names Cor 11.19.
+  The apparent discrepancy over the prime windows is settled from the book itself: Cor 11.19 is
+  the Siegel-Walfisz theorem for $\psi(x;q,a)$, and Cor 11.21 gives the same estimate for
+  $\vartheta$ and $\pi$, derived from 11.19. The Lean cites 11.19 and Liu uses 11.21, so both are
+  correct.
 - **Phase 9 is mostly redundant.** Its plan was to have Kimi write each open item as a lemma. All 32
-  L items have a written argument in Zhou or Liu, counting Liu's located but unread sections, and 24
-  have one in both. The useful work left is to check them
+  L items have a written argument in Zhou or Liu, counting Liu's located but unread sections, and 27
+  have one in both (24 before the corrections at the end). The useful work left is to check them
   rather than write them again:
     - read Zhou's units against Liu's sections where they meet;
-    - settle the items still unmapped or uncertain: 02 5.1, 05 4.2 and 09 7.6;
-    - check the Montgomery-Vaughan numbers.
+    - the three items left open here (02 5.1, 05 4.2, 09 7.6) and the Montgomery-Vaughan numbers
+      were settled on 17 December (see the correction note below).
 - **The question of why it works is still open, but it has a starting point.** Each of Zhou's units
   has a paragraph headed "Where the depth is". For the fit family it names Ribet's method, the
   twisting theorem and one claim. Those paragraphs are the closest thing yet to the short explanation
@@ -111,3 +113,24 @@ Tallies over the 32 proof-specific (L) items, computed from the concordance:
 - The two Zulip notes were scanned for hidden text and injected instructions, and none was found. The
   three arXiv texts were scanned for invisible Unicode, and none was found apart from benign
   bracket-drawing glyphs.
+
+# Corrections, 17 December 2026
+
+- **02 5.1** had been marked "unmapped, probably the Theorem 4 product-formula step". Its Lean
+  declaration is `norm_schurJet_le` (`New/Curve/JetDivisibility.lean:57`), and Zhou's index places it
+  in unit 2.3.2.1, under Theorem A. Now FULL.
+- **05 4.2**, the norm of the principal product, had been "not located" in Zhou. It is Lemma
+  2.1.1.A1 (`Data.absNorm_piGBar`), written out in full in the appendix to unit 2.1.1. Now FULL.
+- **09 7.6** had been "uncertain" in Liu. Liu §38.4 (p. 513) uses the odd-class integer $X_{\mathrm{odd}}$
+  in the denominator clearing. Located, body not read, so FULL\*.
+- **05 6.2**, Montgomery and Vaughan: checked in chapter 11 of the book, as hosted on
+  [Vaughan's Penn State page](https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf).
+  Cor 11.19 is labelled "The Siegel-Walfisz theorem" and is stated for $\psi(x;q,a)$; the book then
+  derives Cor 11.21, the same estimate for $\vartheta(x;q,a)$ and $\pi(x;q,a)$. The Lean comment in
+  `src/Lib/Analytic/Primes/AuxiliaryPrimes.lean:7` cites 11.19, and the Lean proves its own weak form
+  (one prime in a long window), so the textbook number is an attribution, not a premise.
+
+With these, all 32 L items have a located written argument in Zhou or Liu, 27 of them in both. In
+Zhou, 31 of 32 are written out or rebuilt; the remaining one, 05 6.3 (Behrend's construction), is
+cited there and written out in Liu (p. 25).
+

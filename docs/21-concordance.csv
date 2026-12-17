@@ -2,7 +2,7 @@ section,item,title,class,zhou,zhou_where,liu,liu_where,banks,banks_where
 01,5.1,Primary comparison for the prime-window input,T,CITED,"Lib folder, cited not re-proved (App. L)",CITED,"Montgomery-Vaughan Cor 11.21, Siegel-Walfisz (p27)",not assessed,
 01,5.2,Primary comparison for the form of Landau’s theorem,T,CITED,"Lib folder, cited not re-proved (App. L)",CITED,"MV Lemma 15.1, argument written p627",CITED,p11
 01,5.3,Independent replay,R,n/a,"replay, closed by docs/17",n/a,,n/a,
-02,5.1,Full local valuation argument for the model case,L,UNMAPPED,probably Thm 4 product-formula step,FULL*,"§7.4.3, §20",FULL?,"HeightLe.nonneg_of_one (p13), mapping unverified"
+02,5.1,Full local valuation argument for the model case,L,FULL,"unit 2.3.2.1 (divisibility, Schur jets, non-split prime): norm_schurJet_le, per Zhou index.tsv; checked 17 Dec",FULL*,"§7.4.3, §20",FULL?,"HeightLe.nonneg_of_one (p13), mapping unverified"
 02,5.2,Complete source proof of the covolume application,L,FULL,Thm 4 and main-theorem section,FULL,"§23, §45 (p624)",FULL,"Prop 4.1, pp15-16, other edition"
 02,5.3,Independent replay,R,n/a,"replay, closed by docs/17",n/a,,n/a,
 03,2.1,Ordinary analytic proof versus the cited outline,C,CITED,"Lib folder, cited not re-proved (App. L)",not assessed,,n/a,Banks is one of the expositions compared
@@ -15,9 +15,9 @@ section,item,title,class,zhou,zhou_where,liu,liu_where,banks,banks_where
 04,6.4,Primary textbook comparison for Landau’s theorem,T,CITED,"Lib folder, cited not re-proved (App. L)",CITED,MV Lemma 15.1 (p627),CITED,p11
 04,6.5,Functional-equation normalization,C,CITED,"Lib folder, cited not re-proved (App. L)",CITED,MV Cor 10.8,CITED,functional equation cited
 04,6.6,Independent compact replay,R,n/a,"replay, closed by docs/17",n/a,,n/a,
-05,4.2,Norm of the principal product,L,NOT LOCATED,,FULL,"p27, brief",ABSENT,p18
+05,4.2,Norm of the principal product,L,FULL,"Lemma 2.1.1.A1 (Data.absNorm_piGBar), appendix to unit 2.1.1; checked 17 Dec",FULL,"p27, brief",ABSENT,p18
 05,6.1,The analytic proof of the prime-window theorem,T,CITED,"Lib folder, cited not re-proved (App. L)",CITED,MV Cor 11.21 (p27),not assessed,
-05,6.2,Primary textbook attribution for the prime windows,T,CITED,"Lib folder, cited not re-proved (App. L)",CITED,"MV Cor 11.21, not 11.19 as our row says: check the book",not assessed,
+05,6.2,Primary textbook attribution for the prime windows,T,CITED,"Lib folder, cited not re-proved (App. L)",CITED,"MV Cor 11.21 (theta and pi form), derived in the book from Cor 11.19 (psi form, the Siegel-Walfisz theorem); the Lean cites 11.19; both correct, checked in the book 17 Dec",not assessed,
 05,6.3,The elementary sphere and factorization inputs,L,CITED,"Behrend, cited",FULL,p25,CITED,p18
 05,6.4,Filling and row-space nonvanishing,L,FULL,Thm 3,FULL,p198,SKETCH,p28
 05,6.5,Independent replay and library verification,R+L,REBUILT,own-layer Lean rebuild,n/a,"replay; L part as neighbours, Prop 47.1 p630",ABSENT,no build run (p36)
@@ -46,7 +46,7 @@ section,item,title,class,zhou,zhou_where,liu,liu_where,banks,banks_where
 09,4.5,"Comparison forms, tested projection and the preceding Hecke height",L,FULL,"units 4.3.1, 4.3.2",FULL*,§38.5 (p517),SKETCH,p30
 09,5.3,"Grid periods, dual pairings and height normalization",L,FULL,"units 4.4.1, 4.4.2",FULL*,"§43, §44.3.3-4",CITED,p31
 09,6.3,The safe-pairing walk and depth operators,L,FULL,children of 4.1.3.2.3.2.1,FULL*,p686,ABSENT,p34
-09,7.6,"Rows, odd classes and the final denominator arguments",L,FULL,"units 4.1, 4.1.1, 4.1.3",UNCERTAIN,not located by name,CITED,p30
+09,7.6,"Rows, odd classes and the final denominator arguments",L,FULL,"units 4.1, 4.1.1, 4.1.3",FULL*,"§38.4 p513, odd-class integer X_odd in the denominator clearing; located 17 Dec, body not read",CITED,p30
 09,7.7,Independent replay and the two scale comparisons,R+L,REBUILT,own-layer Lean rebuild,n/a,replay,ABSENT,no build run (p36)
 10,1.5,Triangle and Hecke-pairing inputs,L,FULL,"units 4.2, 4.2.1; Prop 4.2.A14 prose",FULL,pp606-610,SKETCH,chain factorization stated
 10,2.5,Comparison forms and fit-family construction,L,FULL,"units 4.3.1, 4.1",DIFF,"Hadamard and orthogonal projection, Prop 23.1",SKETCH,"p30, other edition"

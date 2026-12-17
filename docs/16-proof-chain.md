@@ -31,6 +31,13 @@ The whole chain is checked by a different route: the full compact project itself
 by independent kernels ([Status](../README.md#status)). The open dependencies below are gaps in the written
 explanation, not in that machine check.
 
+Every mathematical result listed below under **Not covered by this section's companion** is proved in
+the full Lean build ([docs/17](17-certification.md)). The heading names what the section's small companion file
+does not check, and what this translation does not yet explain in words. Until 17 December 2026 the
+heading read "Not proved here", which wrongly suggested the results were unproved. Two kinds of entry
+are not proofs at all: the textbook comparisons (matching a Lean comment to a book) and the full
+replay (a machine check, now done).
+
 | Section | Its job in the chain | Open dependencies |
 |---|---|---|
 | 1. Introduction and covolume comparison | the scalar cancellation behind the star inequality, and the reflection to the critical line | 3 |
@@ -62,7 +69,7 @@ critical line.
   it. Therefore $\Re\rho=1/2$.
 - The numerical value of $\varepsilon$ is checked by direct rational computation.
 
-**Not proved here.** Theorem C, the determinant construction, the prime-window estimate, and the
+**Not covered by this section's companion.** Theorem C, the determinant construction, the prime-window estimate, and the
 analytic functional equation. The three open dependencies are the two textbook comparisons and a full
 replay of the compact project. [Companion](../kimi-deliver/section-audits/01-introduction/section-01.lean)
 
@@ -83,7 +90,7 @@ replay of the compact project. [Companion](../kimi-deliver/section-audits/01-int
 - The top-to-thick ratio bound follows by clearing the positive thick-cardinality and logarithm
   denominators.
 
-**Not proved here.** The rank-one local valuation theorem, Theorem C, the full lattice construction,
+**Not covered by this section's companion.** The rank-one local valuation theorem, Theorem C, the full lattice construction,
 and the existence of a nonzero row space. Three open dependencies.
 [Companion](../kimi-deliver/section-audits/02-architecture/section-02.lean)
 
@@ -100,7 +107,7 @@ different quantifiers, witnesses or definitions.
 - The counterexample $z=2$ gives a nonzero complex number with $\lVert z\rVert\neq1$. So "nonzero
   complex scalar" and "complex number of modulus one" are different conditions.
 
-**Not proved here.** An exact term-by-term match between all thirteen Rubinstein v2 hypotheses and the
+**Not covered by this section's companion.** An exact term-by-term match between all thirteen Rubinstein v2 hypotheses and the
 compact declarations. Four open dependencies: the deeper A, B and C arguments, the exact v2 and
 manuscript correspondences, and replay. [Companion](../kimi-deliver/section-audits/03-relations/section-03.lean)
 
@@ -120,7 +127,7 @@ opposite residue channel, and how a one-sided bound gives a zero-free region.
 - Continuity gives the required zero imaginary part at $1$, under the stated real-axis hypothesis.
 - The critical-line reflection of section 1 is checked again.
 
-**Not proved here.** The continuation of the Dirichlet series, the logarithmic-derivative limit, the
+**Not covered by this section's companion.** The continuation of the Dirichlet series, the logarithmic-derivative limit, the
 moment differentiation, the twist-density estimate, the Landau criterion, and the gamma-factor and
 primitive-character analysis. Six open dependencies. [Companion](../kimi-deliver/section-audits/04-analytic/section-04.lean)
 
@@ -140,7 +147,7 @@ primitive-character analysis. Six open dependencies. [Companion](../kimi-deliver
 - The density models check the numerical product $1600$ and the ordering chain. They do not construct
   admissible data.
 
-**Not proved here.** The analytic prime-window theorem, the full Behrend construction, the
+**Not covered by this section's companion.** The analytic prime-window theorem, the full Behrend construction, the
 factorization of absolute ideal norms, positive row dimension, and the Montgomery and Vaughan
 comparison. Six open dependencies. [Companion](../kimi-deliver/section-audits/05-data/section-05.lean)
 
@@ -164,7 +171,7 @@ selection.
 - The numerical polynomial is expanded and bounded term by term. The tail estimate uses $m\le f$ and
   $0<u\le1$ to drop unselected exponents.
 
-**Not proved here.** The final level-scale comparison, spanning and archimedean bounds, local
+**Not covered by this section's companion.** The final level-scale comparison, spanning and archimedean bounds, local
 divisibility, the spread construction, packet and correlation estimates, and the full crude scale
 bound. Six open dependencies. [Companion](../kimi-deliver/section-audits/06-upper-bound/section-06.lean)
 
@@ -186,7 +193,7 @@ bound. Six open dependencies. [Companion](../kimi-deliver/section-audits/06-uppe
 - If the real parts of $r$ and of $-r$ are both nonnegative and $\Im r=0$, then $r=0$. The hypothesis
   on the imaginary part is essential.
 
-**Not proved here.** The analytic polar construction, the Landau and Tonelli machinery, Gaussian theta
+**Not covered by this section's companion.** The analytic polar construction, the Landau and Tonelli machinery, Gaussian theta
 estimates, Pólya and Vinogradov convergence, primitive reductions, arithmetic progressions, and the
 full twist-density argument. Seven open dependencies.
 [Companion](../kimi-deliver/section-audits/07-analytic-components/section-07.lean)
@@ -207,7 +214,7 @@ ratios and square laws.
   $\kappa\neq0$.
 - Phases of modulus one leave squared norms unchanged.
 
-**Not proved here.** The Fitting-ideal determinant construction, packet and filling estimates, period
+**Not covered by this section's companion.** The Fitting-ideal determinant construction, packet and filling estimates, period
 identities and exchange limits. Six open dependencies. [Companion](../kimi-deliver/section-audits/08-arithmetic/section-08.lean)
 
 ### 9. Seven residual local expansions
@@ -230,7 +237,7 @@ global-fit calculations.
 - The row-budget sum is expanded by finite induction, keeping the denominator and loss contributions
   apart.
 
-**Not proved here.** The sparse-window permutation and safe-pairing walk, the Gauss substitutions,
+**Not covered by this section's companion.** The sparse-window permutation and safe-pairing walk, the Gauss substitutions,
 comparison forms, odd-class constructions and the global twist machinery. Two rejected sparse-cup
 helper attempts are not counted as proofs. Eight open dependencies.
 [Companion](../kimi-deliver/section-audits/09-residual/section-09.lean)
@@ -253,7 +260,7 @@ bound.
 - For $q=-6/5$, the local valuations at $2,3,5,7,11$ and the product formula for absolute logarithms
   are checked explicitly.
 
-**Not proved here.** The weighted-chain and Hecke-pairing arguments, comparison forms, the fit-family
+**Not covered by this section's companion.** The weighted-chain and Hecke-pairing arguments, comparison forms, the fit-family
 construction, the basis association and the final scale bounds. Three open dependencies.
 [Companion](../kimi-deliver/section-audits/10-lower-bound/section-10.lean)
 
@@ -276,7 +283,7 @@ second scale with an exponentially small residual error.
 The resulting bound in the review is
 $$R_{N_0}(x)\le\frac{(\log b)^2\mathcal B}{maT}+e^{-10^6\log x}.$$
 
-**Not proved here.** The higher family data, the final scale bounds, the polar moments, admissibility
+**Not covered by this section's companion.** The higher family data, the final scale bounds, the polar moments, admissibility
 after the record change, and replay. Four open dependencies.
 [Companion](../kimi-deliver/section-audits/11-final-bound/section-11.lean)
 
@@ -305,7 +312,7 @@ zeta functional equation.
 - The primitive wrapper specializes the all-character result. It does not build a primitive
   representative for an arbitrary character.
 
-**Not proved here.** The polar prime-error construction, the eventual prime bound, the twist-density
+**Not covered by this section's companion.** The polar prime-error construction, the eventual prime bound, the twist-density
 result, the Landau criterion, the primitive functional equation, and a full compact replay. The five
 exported declarations are kept separate from those analytic inputs.
 [Companion](../kimi-deliver/section-audits/12-final-wrappers/section-12.lean)

@@ -30,7 +30,7 @@ questions below go only to the deep inputs, in the order the proof uses them.
 | 3 | Theorem C, long forms | `Data.integral_forms_long` | Zhou 4.1 to 4.3.1; Liu pp. 606 to 611 |
 | 4 | One family for A, B, C | `star_inequality` | Zhou main theorem; Liu p. 33 |
 | 5 | One-sided bound to no zeros | `entireL_ne_zero_of_primeError_le` | Liu §46.2; Zhou cites `Lib` |
-| 6 | Prime windows | the UNVERIFIED comparison | Montgomery and Vaughan |
+| 6 | Prime windows (settled) | `exists_prime_modEq_one_log_mem` | MV Cor. 11.19 and 11.21 |
 
 Files, all under `src/New/` at `72fead1`: A and B are in `Endgame/ShortAndEnough.lean` (lines 138 and
 173), C in `Endgame/LongForms.lean` (line 63), `star_inequality` in `Main.lean` (line 121), and the
@@ -72,6 +72,20 @@ $m\,\mathrm{rem}$ to be small. Its Lean proof is eight lines, and it calls a fit
 - *Is the exchange step correct?* In this project's derivations it takes 22,258 words, more than the
   rest of Theorem C together. In our judgement (ANALYSIS) it is the most likely place for an error a reader would miss.
 
+*Progress, 17 December 2026.* The guide
+[`guides/covolume-slice/GUIDE.pdf`](../guides/covolume-slice/GUIDE.pdf) (14 pp., author not stated in
+the file) answers the second point in ordinary mathematics. It bounds both a volume ratio $R$ and its
+reciprocal $S$ from above. Since $R^2S=1$, the product formula says the combined height cannot be
+negative, and rearranging gives $d(\mathfrak H-2L)\le V+2\delta+db$. The scale comparison
+$b\le L$ then turns $2L$ into $3L$. So the lower bound costs almost nothing once both upper bounds are
+in hand, and the depth of Theorem C sits in those upper bounds. The guide uses six inputs that it
+explains but does not write out in words: the exchange factorization (`Data.volume_iota_eq_prod_liftVolume`),
+the existence of a fit family (`exists_isFitFamily`), the Hecke-value bound
+(`heightLe_inv_heckeValueProd_div`), the comparison forms (`exists_comparison_forms`), the
+finite-place bound (`norm_det_compressedGramOp_padic_le`) and the crude rows. All six are proved in
+the Lean build; Claude Code confirmed the five named declarations at `72fead1`. The first and third points above
+(the fit family and the exchange step) remain the open ones for a reader.
+
 **4. One family for all three.** *Is the family that Theorems A and B produce the same family to which
 Theorem C applies, with the same index $\delta$ and the same covolume bound at every conjugate?*
 Proposition 4.1 in the phase 8 paper asserts this with no proof and no citation. In Lean it is
@@ -85,11 +99,12 @@ needs a quadratic twist that removes the opposite-sign channel and does not vani
 point. Liu writes the twist density out (§46.2, pp. 627 to 629) and gives the criterion by a
 different route (a one-sided Mellin criterion). Zhou cites `src/Lib` and does not re-prove it.
 
-**6. The textbook prime windows.** The admissible data need primes in short windows. Liu takes them
-from Montgomery and Vaughan Cor. 11.21 (Siegel and Walfisz), while this project's list of open items
-(row 05 6.2) names Cor. 11.19. *Which corollary is used, and does it hold with the uniformity the data
-need?* This is the referee note's own fifth question, kept because it is a real input and not
-bookkeeping.
+**6. The textbook prime windows. Settled 17 December 2026.** The admissible data need primes in
+short windows. In Montgomery and Vaughan, Cor. 11.19 is the Siegel and Walfisz theorem for
+$\psi(x;q,a)$, and Cor. 11.21 is the same estimate for $\vartheta$ and $\pi$, derived from it. The Lean
+cites 11.19 and Liu uses 11.21, so both are right. The Lean also proves its own weak form (one prime
+in a long window, `src/Lib/Analytic/Primes/AuxiliaryPrimes.lean`), so the book number is an
+attribution, not a premise. Details: [docs/21](21-written-proofs-compared.md), corrections.
 
 # What a yes would mean
 
