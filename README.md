@@ -414,6 +414,24 @@ third item, a human referee's reading of the deep arguments.
 
 The same text, typeset: [docs/16](docs/16-proof-chain.md) ([PDF](docs/16-proof-chain.pdf)).
 
+#### The glue on eight pages
+
+Kimi's phase 8 summary paper (17 December 2026) sets out, in eight pages, the part of the argument that
+this translation writes in ordinary notation: the definitions, the algebra and the inequalities that
+join the deep theorems into one chain (Claude Code's reading of the paper, checked page by page). The
+deep theorems themselves are stated there, not derived. Page 5 lists Theorems A, B
+and C (short forms, enough forms, integral forms long) as three numbered items with no proofs.
+Proposition 4.1 has neither a proof nor a citation, and the half-plane theorem 7.1 gets one paragraph.
+Those are the parts that Zhou et al. and Liu write out in full ([docs/21](docs/21-written-proofs-compared.md)).
+Click a page to enlarge it.
+
+| | | | |
+|:---:|:---:|:---:|:---:|
+| [<img src="docs/images/phase8-glue/page-1.png" width="200" alt="Page 1: title, abstract, Theorems 1.1 and 1.2">](docs/images/phase8-glue/page-1.png) | [<img src="docs/images/phase8-glue/page-2.png" width="200" alt="Page 2: scales, prime errors and analytic data">](docs/images/phase8-glue/page-2.png) | [<img src="docs/images/phase8-glue/page-3.png" width="200" alt="Page 3: one-sided analytic estimates">](docs/images/phase8-glue/page-3.png) | [<img src="docs/images/phase8-glue/page-4.png" width="200" alt="Page 4: arithmetic covolumes and heights">](docs/images/phase8-glue/page-4.png) |
+| 1. The two theorems and notation | 1. Scales and prime errors | 2. One-sided estimates | 3. Covolumes and heights |
+| [<img src="docs/images/phase8-glue/page-5.png" width="200" alt="Page 5: Theorems A, B and C stated without proof, and the covolume prime-error bound">](docs/images/phase8-glue/page-5.png) | [<img src="docs/images/phase8-glue/page-6.png" width="200" alt="Page 6: the good second scale and half-plane nonvanishing">](docs/images/phase8-glue/page-6.png) | [<img src="docs/images/phase8-glue/page-7.png" width="200" alt="Page 7: functional equations and the final zero statements">](docs/images/phase8-glue/page-7.png) | [<img src="docs/images/phase8-glue/page-8.png" width="200" alt="Page 8: references">](docs/images/phase8-glue/page-8.png) |
+| 4, 5. **A, B, C stated, not proved**; prime-error bound | 6, 7. Second scale; half-plane | 8. Functional equation; zeros on the line | 9. References |
+
 ### The full papers
 
 For the complete argument, rather than a section at a time:
