@@ -1,5 +1,8 @@
 # RH and Dirichlet GRH: toward a human-readable proof
 
+**What we did was translation. We turned each Lean step into a mathematical sentence, then audited each
+sentence. That makes every step readable and checkable.**
+
 This repository turns the Lean proof of the Riemann Hypothesis (RH) and of the Generalized Riemann
 Hypothesis for Dirichlet L-functions (GRH) into ordinary mathematics that a person can read and
 referee. The proof is by Levent Alpöge with Claude. The prose is written by the Open Math model
