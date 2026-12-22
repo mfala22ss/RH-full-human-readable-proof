@@ -120,7 +120,7 @@ RH places the zeros on a line. It says nothing about how they sit on that line. 
 
 ### 1.4 The great questions about primes are not touched
 
-ANALYSIS. RH controls how far $\pi(x)$ strays from $\operatorname{li}(x)$ on average over large ranges.
+ANALYSIS. RH controls how far $\pi(x)$ strays from $\mathrm{li}(x)$ on average over large ranges.
 It does not decide any of these:
 
 - twin primes;
@@ -179,7 +179,7 @@ unconditional ([MathWorld](https://mathworld.wolfram.com/RiemannZetaFunctionZero
 
 | Result | Statement | Source |
 |---|---|---|
-| Error in the prime number theorem | $\lvert\pi(x)-\operatorname{li}(x)\rvert<\dfrac{\sqrt x\,\log x}{8\pi}$ for $x\ge2657$, and $\lvert\psi(x)-x\rvert<\dfrac{\sqrt x\,\log^2x}{8\pi}$ for $x\ge73.2$ | [Schoenfeld, Math. Comp. 30 (1976) 337-360](https://www.ams.org/journals/mcom/1976-30-134/S0025-5718-1976-0457374-X/S0025-5718-1976-0457374-X.pdf). The $\psi$ bound is already a Lean theorem, `schoenfeld_strict_bound` ([Sutherland](https://math.mit.edu/~drew/shortgrh/)) |
+| Error in the prime number theorem | $\lvert\pi(x)-\mathrm{li}(x)\rvert<\dfrac{\sqrt x\,\log x}{8\pi}$ for $x\ge2657$, and $\lvert\psi(x)-x\rvert<\dfrac{\sqrt x\,\log^2x}{8\pi}$ for $x\ge73.2$ | [Schoenfeld, Math. Comp. 30 (1976) 337-360](https://www.ams.org/journals/mcom/1976-30-134/S0025-5718-1976-0457374-X/S0025-5718-1976-0457374-X.pdf). The $\psi$ bound is already a Lean theorem, `schoenfeld_strict_bound` ([Sutherland](https://math.mit.edu/~drew/shortgrh/)) |
 | Gaps between consecutive primes | For $x\ge4$ there is a prime in $[x,\,x+\tfrac{22}{25}\sqrt x\log x]$, so $p_{n+1}-p_n\le\tfrac{22}{25}\sqrt{p_n}\log p_n$ for $p_n>3$ | [Carneiro-Milinovich-Soundararajan, arXiv:1708.04122](https://arxiv.org/abs/1708.04122), Theorem 5 |
 | Large values of the divisor sum | $\sigma(n)<e^\gamma n\log\log n$ for all $n>5040$ (equivalent to RH) | [Robin, J. Math. Pures Appl. 63 (1984)](https://arxiv.org/abs/1211.6944) |
 | Deterministic Miller primality test | Every odd composite $n$ has a Miller witness at most $2(\log n)^2$, so testing those bases decides primality | [Bach, Math. Comp. 55 (1990) 355-380](https://www.ams.org/journals/mcom/1990-55-191/S0025-5718-1990-1023756-8/S0025-5718-1990-1023756-8.pdf) |
@@ -217,7 +217,7 @@ An unrefereed survey sorts the conditional literature this way too
 Partly. There are three different questions here.
 
 1. **A formula for the $n$th prime.** No. RH gives no such formula. It bounds how far the count of primes
-   is from $\operatorname{li}(x)$.
+   is from $\mathrm{li}(x)$.
 2. **Certifying that a number is prime.** Yes, and faster deterministically. Unconditionally, the best
    deterministic test is the Lenstra-Pomerance version of AKS, in time
    $\tilde O((\log n)^6)$ ([J. Eur. Math. Soc. 21 (2019)](https://ems.press/journals/jems/articles/16019)).
@@ -411,7 +411,7 @@ All retrieved 17 December 2026 unless marked.
 
 | Term | Meaning |
 |---|---|
-| $\pi(x)$, $\operatorname{li}(x)$ | The number of primes up to $x$; the logarithmic integral $\int_2^x dt/\log t$, its main approximation |
+| $\pi(x)$, $\mathrm{li}(x)$ | The number of primes up to $x$; the logarithmic integral $\int_2^x dt/\log t$, its main approximation |
 | $\psi(x)$ | Chebyshev's function, $\sum_{p^k\le x}\log p$ |
 | Dirichlet $L$-function | $L(s,\chi)=\sum\chi(n)n^{-s}$ for a character $\chi$ mod $q$; controls primes in progressions mod $q$ |
 | Dedekind zeta function | The zeta function of a number field; factors into Dirichlet $L$-functions only when the field is abelian |

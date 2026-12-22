@@ -18,15 +18,15 @@ foundations, with nothing assumed along the way:
 
 $$
 \texttt{riemannHypothesis} : \forall s\in\mathbb C,\ \zeta(s)=0,\ s\notin\{-2,-4,-6,\dots\},\ s\neq 1
-\ \Longrightarrow\ \operatorname{Re}s=\tfrac12 ,
+\ \Longrightarrow\ \mathrm{Re}\,s=\tfrac12 ,
 $$
 
 and, for every modulus $N\ge 1$ and every Dirichlet character $\chi$ mod $N$,
 
 $$
-L(s,\chi)\neq 0 \ \text{ for } \operatorname{Re}s>\tfrac12 \ \ (\chi\neq 1 \text{ or } s\neq 1),
+L(s,\chi)\neq 0 \ \text{ for } \mathrm{Re}\,s>\tfrac12 \ \ (\chi\neq 1 \text{ or } s\neq 1),
 \qquad
-0<\operatorname{Re}s<1,\ L(s,\chi)=0 \ \Longrightarrow\ \operatorname{Re}s=\tfrac12 .
+0<\mathrm{Re}\,s<1,\ L(s,\chi)=0 \ \Longrightarrow\ \mathrm{Re}\,s=\tfrac12 .
 $$
 
 The first statement is Mathlib's own definition `RiemannHypothesis`

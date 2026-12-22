@@ -163,7 +163,7 @@ selection.
 - A finite product $\prod_{\ell\in T}\ell^{g_\ell}$ of rational prime powers is positive, and its
   logarithm is $\sum_{\ell\in T}g_\ell\log\ell$.
 - Expanding finite sums gives the height-per-row cancellation exactly, separating
-  $H-m\,\operatorname{rem}$ from the level correction.
+  $H-m\,\mathrm{rem}$ from the level correction.
 - The strict potential inequality is proved after showing the denominators are positive, with the
   assumption $4D\eta<k$ stated explicitly.
 - The integer model proves $n=20$ from $n\le20$ and $19.2\le n$. (Correction: Kimi's summary wrote
@@ -273,10 +273,10 @@ second scale with an exponentially small residual error.
 
 - The missing-dimension multiplication gives the $4dx^{99}$ term after cancelling $b\neq0$, using
   $b^2x^{99}\ge0$.
-- Substituting $h=H-m\,\operatorname{rem}+L$ and using $d>0$ gives the star cancellation.
+- Substituting $h=H-m\,\mathrm{rem}+L$ and using $d>0$ gives the star cancellation.
 - The full denominator $maT$ is nonzero, since all three factors are positive.
 - The exact prime-error identity is proved by field algebra:
-  $$R=\frac{m\,\operatorname{rem}}{maT}+\left(R_x-\frac AT R_1\right).$$
+  $$R=\frac{m\,\mathrm{rem}}{maT}+\left(R_x-\frac AT R_1\right).$$
   The second residual term keeps its sign.
 - The residue class squares to $1$, and the exponential substitution keeps the required exponent.
 

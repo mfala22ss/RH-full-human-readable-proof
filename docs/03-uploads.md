@@ -26,7 +26,7 @@ around RH, not part of Alpöge's argument), **infrastructure** (tools other proo
 - Reading map posted on the mission "Verifying the Alpöge-Claude Proof of the Riemann Hypothesis" ([ce25d912](https://prove2.me/missions/Verifying_the_Alp%C3%B6ge%E2%80%93Claude_Proof_of_the_Riemann_Hypothesis)): the dozen nodes that carry the argument, in order, with glosses.
 - Readers' guide: the proof as Gelfond-Schnirelman's size-against-divisibility run in reverse.
 - Dissection of [`New/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean): the 204 lines that assemble the proof, part by part.
-- Adds to understanding: **core.** These are the first plain-language accounts of the spine on the platform. Finding recorded: the hard strip $1/2 < \operatorname{Re} s \le 0.875$ of mission M16 rests on the Alpöge chain (an earlier draft said otherwise; corrected after an independent check).
+- Adds to understanding: **core.** These are the first plain-language accounts of the spine on the platform. Finding recorded: the hard strip $1/2 < \mathrm{Re}\, s \le 0.875$ of mission M16 rests on the Alpöge chain (an earlier draft said otherwise; corrected after an independent check).
 - Limit: navigation and interpretation; glosses are not checked by Lean.
 
 ### A4. Mission: Riemann (1859): the xi function and nontrivial zeros
