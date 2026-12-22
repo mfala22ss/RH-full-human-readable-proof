@@ -14,7 +14,7 @@ reviewed.
 
 ## What the theorem says, in one picture
 
-<img src="docs/images/zeta-critical-line.svg" width="100%" alt="The Riemann zeta function in motion: a point climbs the critical line s = 1/2 + it from t = 0 to 50, and the curve of zeta(s) loops through the complex plane, passing through zero at each of the first 10 nontrivial zeros: t = 14.13, 21.02, 25.01, 30.42, 32.94, 37.59, 40.92, 43.33, 48.01 and 49.77.">
+<img src="docs/images/zeta-critical-line.svg?v=2" width="100%" alt="The Riemann zeta function in motion: a point climbs the critical line s = 1/2 + it from t = 0 to 50, and the curve of zeta(s) loops through the complex plane, passing through zero at each of the first 10 nontrivial zeros: t = 14.13, 21.02, 25.01, 30.42, 32.94, 37.59, 40.92, 43.33, 48.01 and 49.77.">
 
 A point climbs the critical line s = 1/2 + it (left), and the curve shows where ζ sends it (right).
 Each time the curve passes through 0 is a nontrivial zero. RH says every nontrivial zero lies on this
